@@ -6,7 +6,7 @@ This is a novice attempt to display a birth chart (jadagam) from birth data, wit
 
 A static web page that draws a South Indian rasi chakra and its predictions. Everything is calculated in the visitor's browser, so birth details never leave their device.
 
-**Live site:** https://ramkumaran.github.io/jadagam/
+**Live site:** https://jyotishakalyani.github.io/jadagam/
 
 ## What it shows
 
