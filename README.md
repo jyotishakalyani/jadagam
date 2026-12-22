@@ -1,5 +1,9 @@
 # Jadagam (test site)
 
+*Pranams to Shri K.N. Rao and Shri P.V.R. Narasimha Rao.*
+
+This is a novice attempt to display a birth chart (jadagam) from birth data, with predictions based on the planetary positions. It is a learning project, not professional astrological advice.
+
 A static web page that draws a South Indian rasi chakra and its predictions. Everything is calculated in the visitor's browser, so birth details never leave their device.
 
 **Live site:** https://ramkumaran.github.io/jadagam/
@@ -10,6 +14,7 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 - **Interactive drishti:** tap a graha to light up the bhavas it aspects, or tap a rasi to see which grahas aspect it. Every graha aspects the 7th house from itself. Shani also aspects the 3rd and 10th, Kuja the 4th and 8th, and Guru the 5th and 9th.
 - **Drishti grid:** the 9 grahas by the 12 bhavas, showing each aspect at a glance.
 - **Tables** of graha positions and bhavas.
+- **Graha condition:** each graha's placement (exalted, moolatrikona, own house, friend's, neutral's or enemy's house, debilitated) by the rules of Shri K.N. Rao's *Learn Hindu Astrology Easily*, Lesson 2, scored from 100% with deductions for weaker placements.
 - **Predictions:** PyJHora's classical texts (Janma rasi, grahas in bhavas, bhava lords) and the Vimsottari dasa with its bhuktis, including the period running now.
 
 ## How it works
@@ -35,6 +40,11 @@ node tools/compare.mjs
 - Rahu and Ketu are given only the 7th aspect. Ketu is Rahu + 180°, using PyJHora's default true node.
 - The dasa uses PyJHora's default year length (true tropical year).
 - Prediction texts are general in nature: PyJHora's excerpts from B.V. Raman's *How to Judge a Horoscope*, with Indian graha names.
+
+## With gratitude
+
+- **Shri K.N. Rao**, whose *Learn Hindu Astrology Easily* gives the graha condition rules used here.
+- **Shri P.V.R. Narasimha Rao**, author of Jagannatha Hora, whose work inspired this project; the calculations follow [PyJHora](https://pypi.org/project/PyJHora/), a Python implementation of Jagannatha Hora's methods.
 
 ## Licence
 
