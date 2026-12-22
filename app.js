@@ -1,5 +1,6 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
 import { Engine, PLANETS, RASIS } from "./engine.js";
+import { grahaStrength, CONDITIONS } from "./strength.js";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -120,8 +121,8 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawGrid(); drawTables(); drawPredictions(); drawLegend(); }
-function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawGrid(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
+function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
 }
@@ -341,6 +342,39 @@ function drawGrid() {
   fr.innerHTML = `<td class="gh">Aspects received</td>`;
   byHouse.forEach((r) => { const td = document.createElement("td"); td.textContent = r.aspected_by.length || "–"; fr.append(td); });
   foot.append(fr); t.append(foot);
+}
+
+// ------------------------------------------------------------------ graha condition (book rules)
+function drawStrength() {
+  const t = $("#sgrid"), s = sel(), rows = grahaStrength(chart);
+  t.innerHTML = "<thead><tr><th>Graha</th><th>Rasi · degree</th><th>Condition</th><th>Score</th><th>Why</th><th>What the book says</th></tr></thead>";
+  const body = document.createElement("tbody");
+  rows.forEach((r) => {
+    const p = chart.planets.find((x) => x.id === r.id), tr = document.createElement("tr");
+    if (s && s.graha === p.id) tr.classList.add("sel");
+    tr.onclick = () => setPinned({ graha: p.id });
+    const g = td(""); g.innerHTML = "<b></b>"; g.firstChild.textContent = p.name + (p.retro ? " ᴿ" : ""); g.firstChild.style.color = p.color;
+    tr.append(g, td(`${p.rasi} ${p.dms}`));
+    if (!r.covered) {
+      const c = td("Not covered by this book", "muted"); c.colSpan = 4; tr.append(c); body.append(tr); return;
+    }
+    const C = CONDITIONS[r.key];
+    const cond = td(""); cond.innerHTML = '<span class="badge"></span>';
+    Object.assign(cond.firstChild.style, { background: C.bg, color: C.color }); cond.firstChild.textContent = C.label;
+    const sc = td("", "score");
+    const col = r.score >= 70 ? "#2b8a3e" : r.score >= 45 ? "#e0a100" : "#c92a2a";
+    sc.innerHTML = `<div class="bar"><i style="width:${r.score}%;background:${col}"></i></div><b></b><small></small>`;
+    sc.querySelector("b").textContent = r.score + "%";
+    sc.querySelector("small").textContent = r.deductions.filter((d) => d.points).map((d) => `−${d.points} ${d.label}`).join(" · ") || "no deduction";
+    const why = td(r.why);
+    const book = td(C.result);
+    r.notes.forEach((n) => { const d = document.createElement("div"); d.className = "note"; d.textContent = n; book.append(d); });
+    tr.append(cond, sc, why, book); body.append(tr);
+  });
+  t.append(body);
+  const scored = rows.filter((r) => r.covered), avg = Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length);
+  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td colspan="2"></td></tr>`;
+  t.append(foot);
 }
 
 // ------------------------------------------------------------------ tables

@@ -1,0 +1,98 @@
+// Graha condition and score, following "Learn Hindu Astrology Easily", Lesson 2.
+// Every graha starts at 100% and loses points for where it sits. Edit BOOK_RULES to change the
+// degrees, relationships or deductions; nothing else needs to change.
+// Graha ids: 0 Surya, 1 Chandra, 2 Kuja, 3 Budha, 4 Guru, 5 Shukra, 6 Shani (7 Rahu, 8 Ketu: not covered by the book).
+// Rasi numbers: 0 Mesha ... 11 Meena.
+
+export const BOOK_RULES = {
+  // Exalted from 0° up to `upto`°; debilitated in the 7th rasi from it, same degrees.
+  exalted: { 0: { sign: 0, upto: 10 }, 1: { sign: 1, upto: 3 }, 2: { sign: 9, upto: 28 }, 3: { sign: 5, upto: 15 },
+             4: { sign: 3, upto: 5 }, 5: { sign: 11, upto: 27 }, 6: { sign: 6, upto: 20 } },
+  // Moolatrikona: [from°, to°) in its rasi (from = end of exaltation when both share the rasi).
+  moolatrikona: { 0: { sign: 4, from: 0, to: 20 }, 1: { sign: 1, from: 3, to: 27 }, 2: { sign: 0, from: 0, to: 12 },
+                  3: { sign: 5, from: 15, to: 20 }, 4: { sign: 8, from: 0, to: 10 }, 5: { sign: 6, from: 0, to: 15 },
+                  6: { sign: 10, from: 0, to: 20 } },
+  // Own rasis (the rest of the moolatrikona rasi counts as own house).
+  own: { 0: [4], 1: [3], 2: [0, 7], 3: [5, 2], 4: [8, 11], 5: [6, 1], 6: [10, 9] },
+  // Lord of each rasi, Mesha..Meena.
+  lord: [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4],
+  // Natural relationships (the book's consolidated table). "great" = friendship shown twice (note 1).
+  great:   { 0: [4, 2], 1: [3], 2: [4], 3: [5], 4: [2], 5: [3, 6], 6: [3, 5] },
+  friends: { 0: [1, 2, 4], 1: [0, 3], 2: [0, 1, 4], 3: [0, 5], 4: [0, 1, 2], 5: [3, 6], 6: [3, 5] },
+  // The consolidated table prints Kuja as Shukra's enemy and Shani's neutral; the book's own working
+  // tables (and Parashara) give the reverse, which is used here.
+  enemies: { 0: [5, 6], 1: [], 2: [3], 3: [1], 4: [3, 5], 5: [0, 1], 6: [0, 1, 2] },
+  // Points taken off 100 for each condition, best to worst.
+  deduct: { exalted: 0, moolatrikona: 10, own: 20, great: 30, friend: 40, neutral: 55, enemy: 70, debilitated: 90 },
+  combust: { within: 3, deduct: 10 }, // "within about three degrees of the Sun"
+  war: { within: 1 },                 // planetary war: noted only, the book gives no rule for the result
+};
+
+// Short paraphrase of the book's "ascribed result" for each condition.
+export const CONDITIONS = {
+  exalted:      { label: "Exalted (Uchcha)",  color: "#1b6b2d", bg: "#d3f9d8", result: "Courage, valour, high position." },
+  moolatrikona: { label: "Moolatrikona",      color: "#2b7a3d", bg: "#e6f6dc", result: "Favours from many sides: wealth, position, learning." },
+  own:          { label: "Own house",         color: "#2442a0", bg: "#dbe4ff", result: "Generally favourable; more good than bad." },
+  great:        { label: "Great friend's house", color: "#3f6a22", bg: "#eef7e6", result: "Generally good, though not extraordinary." },
+  friend:       { label: "Friend's house",    color: "#5c7f2f", bg: "#f3f9ec", result: "Peaceful; cheerful and genial nature." },
+  neutral:      { label: "Neutral's house",   color: "#7a6a12", bg: "#fbf6d8", result: "Success comes only with hard effort; enmities or illness possible." },
+  enemy:        { label: "Enemy's house",     color: "#9a4b00", bg: "#fff0e0", result: "Open hostility is visible." },
+  debilitated:  { label: "Debilitated (Neecha)", color: "#a51d1d", bg: "#ffe3e3", result: "Generally unfavourable, though not always; Shani and Kuja can give humility." },
+};
+
+const NAMES = ["Surya", "Chandra", "Kuja", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
+const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
+const sep = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+const fmt = (d) => `${Math.floor(d)}°${String(Math.floor((d % 1) * 60)).padStart(2, "0")}′`;
+
+export function relation(id, other, R = BOOK_RULES) {
+  if (R.great[id]?.includes(other)) return "great";
+  if (R.friends[id]?.includes(other)) return "friend";
+  if (R.enemies[id]?.includes(other)) return "enemy";
+  return "neutral";
+}
+
+// Condition of one graha from its sidereal longitude.
+export function condition(id, lon, R = BOOK_RULES) {
+  const sign = Math.floor(lon / 30), deg = lon - sign * 30;
+  const ex = R.exalted[id], mt = R.moolatrikona[id];
+  if (ex) {
+    if (sign === ex.sign && deg <= ex.upto) return { key: "exalted", why: `In ${RASI[sign]} up to ${ex.upto}° (exaltation)` };
+    const deb = (ex.sign + 6) % 12;
+    if (sign === deb && deg <= ex.upto) return { key: "debilitated", why: `In ${RASI[sign]} up to ${ex.upto}° (debilitation)` };
+  }
+  if (mt && sign === mt.sign && deg >= mt.from && deg < mt.to)
+    return { key: "moolatrikona", why: `In ${RASI[sign]} ${mt.from}°–${mt.to}° (moolatrikona)` };
+  if (R.own[id]?.includes(sign)) return { key: "own", why: `${RASI[sign]} is its own rasi` };
+  const lord = R.lord[sign], rel = relation(id, lord, R);
+  let why = `${RASI[sign]} is ruled by ${NAMES[lord]}, its ${{ great: "great friend", friend: "friend", neutral: "neutral", enemy: "enemy" }[rel]}`;
+  if (ex && sign === ex.sign) why = `Past the exaltation range (0–${ex.upto}°). ` + why;
+  if (ex && sign === (ex.sign + 6) % 12) why = `Past the debilitation range (0–${ex.upto}°). ` + why;
+  return { key: rel, why, lord };
+}
+
+// Scores for every graha of a chart from Engine.chart().
+export function grahaStrength(chart, R = BOOK_RULES) {
+  const lon = Object.fromEntries(chart.planets.map((p) => [p.id, p.lon]));
+  return chart.planets.map((p) => {
+    if (!(p.id in R.exalted)) return { id: p.id, covered: false };
+    const c = condition(p.id, p.lon, R);
+    const deductions = [{ label: CONDITIONS[c.key].label, points: R.deduct[c.key] }];
+    const notes = [];
+    if (p.id !== 0 && sep(p.lon, lon[0]) < R.combust.within) {
+      deductions.push({ label: `Combust (${fmt(sep(p.lon, lon[0]))} from Surya)`, points: R.combust.deduct });
+    }
+    if (p.id >= 2) for (const q of chart.planets) {
+      if (q.id >= 2 && q.id <= 6 && q.id !== p.id && sep(p.lon, q.lon) < R.war.within)
+        notes.push(`In planetary war with ${q.name} (${fmt(sep(p.lon, q.lon))} apart); the book gives no firm rule.`);
+    }
+    if (p.retro) notes.push("Retrograde: the book advises no conclusion without research, so no deduction.");
+    if (c.lord != null && c.lord !== p.id) {
+      const h = ((chart.planets.find((q) => q.id === c.lord).sign - p.sign + 12) % 12) + 1;
+      const temporal = [2, 3, 4, 10, 11, 12].includes(h) ? "temporal friend" : "temporal enemy";
+      notes.push(`Rasi lord ${NAMES[c.lord]} sits ${h === 1 ? "with it" : `${h}${{ 2: "nd", 3: "rd" }[h] || "th"} from it`}: ${temporal} (the book says this modifies the relationship).`);
+    }
+    const score = Math.max(0, 100 - deductions.reduce((s, d) => s + d.points, 0));
+    return { id: p.id, covered: true, key: c.key, why: c.why, deductions, notes, score };
+  });
+}
