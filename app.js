@@ -121,8 +121,8 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
-function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawGrid(); drawStrength(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
+function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
 }
@@ -166,6 +166,9 @@ function setPreview(s) { if (!sameSel(s, preview)) { preview = s; refreshSelecti
 $("#chakra").addEventListener("click", (e) => { const t = targetOf(e); if (t) setPinned(t); });
 $("#chakra").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") setPreview(targetOf(e)); });
 $("#chakra").addEventListener("pointerleave", () => setPreview(null));
+$("#wheel").addEventListener("click", (e) => { const t = targetOf(e); if (t) setPinned(t); });
+$("#wheel").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") setPreview(targetOf(e)); });
+$("#wheel").addEventListener("pointerleave", () => setPreview(null));
 
 function drawChakra() {
   const host = $("#chakra");
@@ -347,6 +350,7 @@ function drawGrid() {
 // ------------------------------------------------------------------ graha condition (book rules)
 function drawStrength() {
   const t = $("#sgrid"), s = sel(), rows = grahaStrength(chart);
+  drawRings(rows, s);
   t.innerHTML = "<thead><tr><th>Graha</th><th>Rasi · degree</th><th>Condition</th><th>Score</th><th>Why</th><th>What the book says</th></tr></thead>";
   const body = document.createElement("tbody");
   rows.forEach((r) => {
@@ -362,7 +366,7 @@ function drawStrength() {
     const cond = td(""); cond.innerHTML = '<span class="badge"></span>';
     Object.assign(cond.firstChild.style, { background: C.bg, color: C.color }); cond.firstChild.textContent = C.label;
     const sc = td("", "score");
-    const col = r.score >= 70 ? "#2b8a3e" : r.score >= 45 ? "#e0a100" : "#c92a2a";
+    const col = scoreColor(r.score);
     sc.innerHTML = `<div class="bar"><i style="width:${r.score}%;background:${col}"></i></div><b></b><small></small>`;
     sc.querySelector("b").textContent = r.score + "%";
     sc.querySelector("small").textContent = r.deductions.filter((d) => d.points).map((d) => `−${d.points} ${d.label}`).join(" · ") || "no deduction";
@@ -375,6 +379,115 @@ function drawStrength() {
   const scored = rows.filter((r) => r.covered), avg = Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length);
   const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td colspan="2"></td></tr>`;
   t.append(foot);
+}
+
+// ------------------------------------------------------------------ strength rings & drishti wheel
+const scoreColor = (v) => (v >= 70 ? "#2b8a3e" : v >= 45 ? "#d69e00" : "#c92a2a");
+// One ring per graha: the filled arc is its score out of 100%.
+function drawRings(rows, s) {
+  const box = $("#srings"); box.innerHTML = "";
+  const R = 34, C = 2 * Math.PI * R;
+  rows.filter((r) => r.covered).forEach((r) => {
+    const p = chart.planets.find((x) => x.id === r.id), Cn = CONDITIONS[r.key];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ring" + (s && s.graha === p.id ? " on" : "");
+    b.title = `${p.name}: ${r.score}% · ${Cn.label}. ${r.why}` + (r.deductions.length > 1 ? ` · ${r.deductions.slice(1).map((d) => `−${d.points} ${d.label}`).join(", ")}` : "");
+    const svg = el("svg", { viewBox: "0 0 84 84", width: 84, height: 84, role: "img", "aria-label": `${p.name} ${r.score} percent` });
+    svg.append(el("circle", { cx: 42, cy: 42, r: R, fill: "none", stroke: "#eeebe3", "stroke-width": 8 }));
+    if (r.score > 0) svg.append(el("circle", { cx: 42, cy: 42, r: R, fill: "none", stroke: scoreColor(r.score), "stroke-width": 8,
+      "stroke-linecap": "round", "stroke-dasharray": `${(C * r.score) / 100} ${C}`, transform: "rotate(-90 42 42)" }));
+    svg.append(el("text", { x: 42, y: 47, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "#2a2733" }, `${r.score}%`));
+    const name = document.createElement("div"); name.className = "rn";
+    name.innerHTML = "<i></i><span></span>"; name.firstChild.style.background = p.color; name.lastChild.textContent = p.name + (p.retro ? " ᴿ" : "");
+    const cond = document.createElement("div"); cond.className = "rc"; cond.textContent = Cn.label;
+    b.append(svg, name, cond);
+    b.onclick = () => setPinned({ graha: p.id });
+    box.append(b);
+  });
+}
+
+// Circular drishti wheel: 12 bhavas round the edge (H1 at the top, clockwise); each graha sits in its
+// bhava with a ring showing its strength; a curve runs from it to every bhava it aspects, thicker for
+// a stronger graha.
+function drawWheel() {
+  const host = $("#wheel"), s = sel(), strength = Object.fromEntries(grahaStrength(chart).map((r) => [r.id, r]));
+  const W = 460, c = W / 2, R0 = 172, R1 = 218, RG = 138, RT = 168;
+  const rad = (h, off = 0) => ((-90 + (h - 1) * 30 + off) * Math.PI) / 180;
+  const pt = (r, a) => [c + r * Math.cos(a), c + r * Math.sin(a)];
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Drishti wheel" });
+  const byHouse = {}; chart.rasis.forEach((r) => (byHouse[r.house] = r));
+  // Which grahas / bhavas the selection lights up.
+  let litG = null, litH = null;
+  if (s && s.graha !== undefined) { const p = chart.planets.find((x) => x.id === s.graha); litG = new Set([p.id]); litH = new Set([p.house, ...p.aspects.map((a) => a.house)]); }
+  if (s && s.sign !== undefined) { const r = chart.rasis[s.sign]; litH = new Set([r.house]); litG = new Set([...r.aspected_by.map((a) => a.id), ...chart.planets.filter((p) => p.sign === s.sign).map((p) => p.id)]); }
+  // Bhava ring
+  for (let h = 1; h <= 12; h++) {
+    const r = byHouse[h], a0 = rad(h, -15), a1 = rad(h, 15);
+    const [x0, y0] = pt(R1, a0), [x1, y1] = pt(R1, a1), [x2, y2] = pt(R0, a1), [x3, y3] = pt(R0, a0);
+    const g = el("g", { "data-sign": r.sign, class: "hit", opacity: litH && !litH.has(h) ? 0.4 : 1 });
+    g.append(el("path", { d: `M${x0},${y0} A${R1},${R1} 0 0 1 ${x1},${y1} L${x2},${y2} A${R0},${R0} 0 0 0 ${x3},${y3} Z`,
+      fill: ELEM_FILL[r.element], stroke: litH && litH.has(h) && s.sign === r.sign ? "#2a2733" : "#fff", "stroke-width": litH && s.sign === r.sign ? 2.5 : 1.5 }));
+    const [lx, ly] = pt((R0 + R1) / 2, rad(h));
+    g.append(el("text", { x: lx, y: ly - 3, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: PK_COLOR[r.purushartha] }, `H${h}`));
+    g.append(el("text", { x: lx, y: ly + 10, "text-anchor": "middle", "font-size": 10.5, fill: "#55516a" }, r.name.slice(0, 5)));
+    svg.append(g);
+  }
+  svg.append(el("circle", { cx: c, cy: c, r: R0 - 1, fill: "#fff", stroke: "#eeebe3" }));
+  // Graha positions inside their bhava, spread if several share it.
+  const pos = {};
+  for (let h = 1; h <= 12; h++) {
+    const here = chart.planets.filter((p) => p.house === h), n = here.length;
+    here.forEach((p, i) => {
+      // Stagger inward so neighbours never overlap: alternate rows, a little angular spread.
+      const off = n > 1 ? -8 + (16 * i) / (n - 1) : 0, rr = n > 1 ? RG - (i % 2) * 34 - Math.floor(i / 2) * 10 : RG;
+      pos[p.id] = { a: rad(h, off), xy: pt(rr, rad(h, off)) };
+    });
+  }
+  // Aspect curves (drawn under the markers).
+  const curves = el("g", { fill: "none" });
+  chart.planets.forEach((p, gi) => {
+    const st = strength[p.id], w = st && st.covered ? 1.2 + (3.3 * st.score) / 100 : 1.4;
+    const on = !litG || litG.has(p.id);
+    p.aspects.forEach((a) => {
+      if (s && s.sign !== undefined && on && a.sign !== s.sign) return; // rasi selected: only curves into it
+      const [x0, y0] = pos[p.id].xy, [x1, y1] = pt(RT, rad(a.house, (gi - 4) * 2.2));
+      const [qx, qy] = [c + (x0 + x1 - 2 * c) * 0.18, c + (y0 + y1 - 2 * c) * 0.18];
+      const path = el("path", { d: `M${x0},${y0} Q${qx},${qy} ${x1},${y1}`, stroke: p.color, "stroke-width": w,
+        "stroke-linecap": "round", opacity: on ? (litG ? 0.9 : 0.5) : 0.06, "stroke-dasharray": st && st.covered ? "" : "5 4" });
+      path.append(el("title", {}, `${p.name} → ${ord(a.offset)} aspect on H${a.house} ${byHouse[a.house].name}`));
+      curves.append(path);
+      curves.append(el("circle", { cx: x1, cy: y1, r: on && litG ? 3.5 : 2.5, fill: p.color, opacity: on ? 0.95 : 0.1 }));
+    });
+  });
+  svg.append(curves);
+  // Graha markers with a strength ring.
+  chart.planets.forEach((p) => {
+    const [x, y] = pos[p.id].xy, st = strength[p.id], on = !litG || litG.has(p.id);
+    const g = el("g", { "data-graha": p.id, class: "hit", opacity: on ? 1 : 0.3 });
+    g.append(el("circle", { cx: x, cy: y, r: 17, fill: "#fff", stroke: "#eeebe3", "stroke-width": 4 }));
+    if (st && st.covered && st.score > 0) {
+      const C = 2 * Math.PI * 17;
+      g.append(el("circle", { cx: x, cy: y, r: 17, fill: "none", stroke: scoreColor(st.score), "stroke-width": 4,
+        "stroke-dasharray": `${(C * st.score) / 100} ${C}`, transform: `rotate(-90 ${x} ${y})` }));
+    }
+    g.append(el("circle", { cx: x, cy: y, r: 12.5, fill: p.color }));
+    g.append(el("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "#fff" }, p.short));
+    g.append(el("title", {}, `${p.name} in H${p.house} ${p.rasi}` + (st && st.covered ? ` · strength ${st.score}% (${CONDITIONS[st.key].label})` : " · strength not covered by the book")));
+    svg.append(g);
+  });
+  // Centre text
+  const lines = [];
+  if (s && s.graha !== undefined) {
+    const p = chart.planets.find((x) => x.id === s.graha), st = strength[p.id];
+    lines.push([p.name, 17, 700, p.color], [st && st.covered ? `Strength ${st.score}%` : "Strength: not in book", 12.5, 600, "#2a2733"],
+      [`In H${p.house} ${p.rasi}`, 11.5, 400, "#55516a"], ["Sees " + p.aspects.map((a) => `H${a.house}`).join(", "), 11.5, 400, "#55516a"]);
+  } else if (s && s.sign !== undefined) {
+    const r = chart.rasis[s.sign];
+    lines.push([`H${r.house} ${r.name}`, 16, 700, "#2a2733"], [r.aspected_by.length ? "Seen by " + r.aspected_by.map((a) => a.name).join(", ") : "No graha aspects it", 11.5, 400, "#55516a"],
+      [r.grahas.length ? "Holds " + r.grahas.join(", ") : "No graha in it", 11.5, 400, "#55516a"]);
+  } else lines.push(["Drishti wheel", 15, 700, "#2a2733"], ["Tap a graha or a bhava", 11.5, 400, "#55516a"]);
+  lines.forEach(([t, f, w, col], i) => svg.append(el("text", { x: c, y: c - (lines.length - 1) * 9 + i * 19, "text-anchor": "middle", "font-size": f, "font-weight": w, fill: col }, t)));
+  host.innerHTML = ""; host.append(svg);
 }
 
 // ------------------------------------------------------------------ tables

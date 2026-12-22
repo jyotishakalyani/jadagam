@@ -60,6 +60,23 @@
   table.agrid .me { font-size: 11px; font-weight: 700; }
   table.agrid tr.sel td, table.agrid td.sel, table.agrid th.sel { background: #efeafc; }
   table.agrid tfoot td { font-size: 11.5px; color: var(--muted); cursor: default; }
+  .wheel-layout { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 18px; align-items: start; }
+  #wheel svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  #wheel svg .hit { cursor: pointer; }
+  .wheel-layout .note p { margin: 0 0 8px; line-height: 1.45; }
+  @media (max-width: 980px) { .wheel-layout { grid-template-columns: 1fr; } }
+  .rings { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 4px 0 6px; }
+  .ring { background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 6px 2px; cursor: pointer; color: inherit; font: inherit; }
+  .ring:hover { background: #faf9f6; }
+  .ring.on { border-color: #c9bdf0; background: #f4f0fd; }
+  .ring svg { display: block; margin: 0 auto; }
+  .ring .rn { font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .ring .rn i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+  .ring .rc { font-size: 11px; color: var(--muted); line-height: 1.25; }
+  .rkey span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 10px; vertical-align: -1px; }
+  .rkey span:first-child { margin-left: 0; }
+  @media (max-width: 720px) { .rings { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 400px) { .rings { grid-template-columns: repeat(3, 1fr); } }
   table.sgrid { min-width: 820px; }
   table.sgrid tbody tr { cursor: pointer; }
   table.sgrid tr.sel td { background: #efeafc; }
@@ -141,7 +158,21 @@
     </div>
 
     <div class="card">
+      <h2>Drishti wheel <span class="note">— which graha sees which bhava, and how strong it is</span></h2>
+      <div class="wheel-layout">
+        <div id="wheel"></div>
+        <div class="note">
+          <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by tattva; the H label is coloured by purushartha. Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Kuja 4th and 8th, Guru 5th and 9th).</p>
+          <p><b>Strength.</b> The ring round each graha fills to its condition score from the Graha condition grid below (green 70%+, amber 45–69%, red under 45%), and its curves are thicker the stronger it is. Rahu and Ketu, not scored by the book, have dashed curves.</p>
+          <p>Tap a graha to see only its aspects, or tap a bhava to see who aspects it. The chakra, grid and tables follow the same selection.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Graha condition <span class="note">— how well placed each graha is (Learn Hindu Astrology Easily, Lesson 2)</span></h2>
+      <div class="rings" id="srings"></div>
+      <p class="note rkey"><span style="background:#2b8a3e"></span>70–100% well placed <span style="background:#d69e00"></span>45–69% middling <span style="background:#c92a2a"></span>below 45% weak</p>
       <div class="gridwrap"><table class="sgrid" id="sgrid"></table></div>
       <p class="note">Each graha starts at 100%. Deductions by placement, best to worst: exalted 0, moolatrikona −10, own house −20, great friend's house −30, friend's −40, neutral's −55, enemy's −70, debilitated −90; combust (within 3° of Surya) a further −10. Retrograde and planetary war are shown but not scored, as the book advises. The book does not cover Rahu and Ketu. Tap a row to show the graha on the chakra.</p>
     </div>
