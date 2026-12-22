@@ -1,0 +1,428 @@
+import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
+import { Engine, PLANETS, RASIS } from "./engine.js";
+
+const $ = (s) => document.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+// South Indian chart: fixed sign positions [row, col]; Meena top-left, signs run clockwise.
+const POS = { 11: [0, 0], 0: [0, 1], 1: [0, 2], 2: [0, 3], 3: [1, 3], 4: [2, 3], 5: [3, 3], 6: [3, 2], 7: [3, 1], 8: [3, 0], 9: [2, 0], 10: [1, 0] };
+const ELEM_FILL = { Fire: "#fde2d4", Earth: "#e3efd6", Air: "#fdf4c9", Water: "#d8e9fb" };
+const ELEM_IN = { Fire: "Agni", Earth: "Prithvi", Air: "Vayu", Water: "Jala" };
+const PK_COLOR = { Dharma: "#b5482a", Artha: "#2b7a3d", Kama: "#b8338a", Moksha: "#3355a8" };
+const DIG_COLOR = { Uchcha: "#1b6b2d", Neecha: "#c92a2a", Swakshetra: "#2442a0", Mitra: "#5c7f2f", Shatru: "#b35c00" };
+const LAGNA_RED = "#b42318";
+
+let engine = null, chart = null;
+let pinned = null, preview = null; // selection: {graha: id} | {sign: n}
+const sel = () => preview || pinned;
+const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th");
+
+// ------------------------------------------------------------------ start-up
+const status = (t, err) => { const s = $("#status"); s.textContent = t; s.className = err ? "err" : ""; };
+async function start() {
+  try {
+    const swe = new SwissEph();
+    const [tables, texts] = await Promise.all([
+      fetch("data/tables.json").then((r) => r.json()),
+      fetch("data/predictions.json").then((r) => r.json()),
+      swe.initSwissEph(),
+    ]);
+    engine = new Engine(swe, tables, texts);
+    $("#go").disabled = $("#sample").disabled = false;
+    status("Ready. Enter the birth details, or try the example.");
+    if (location.hash.length > 1) fromHash();
+  } catch (e) {
+    status("Could not load the ephemeris: " + e.message, true);
+  }
+}
+
+// ------------------------------------------------------------------ places
+const placeCache = {}, placeByLabel = new Map();
+const bucketOf = (q) => { const c = q[0].toLowerCase(); return c >= "a" && c <= "z" ? c : "_"; };
+async function loadBucket(k) {
+  if (!placeCache[k]) placeCache[k] = fetch(`data/places/${k}.json`).then((r) => r.json()).catch(() => []);
+  return placeCache[k];
+}
+const labelOf = (p) => [p[0], p[1] && p[1] !== p[0] ? p[1] : null, p[2]].filter(Boolean).join(", ");
+let searchSeq = 0;
+$("#place").addEventListener("input", async (e) => {
+  const raw = e.target.value.trim();
+  if (placeByLabel.has(raw)) return pickPlace(raw);
+  if (raw.length < 2) return;
+  const seq = ++searchSeq;
+  const rows = await loadBucket(bucketOf(raw));
+  if (seq !== searchSeq) return;
+  const [city, ...rest] = raw.toLowerCase().split(",").map((s) => s.trim());
+  const extra = rest.join(" ");
+  const hits = [];
+  for (const p of rows) {
+    const n = p[0].toLowerCase();
+    if (!n.startsWith(city)) continue;
+    if (extra && !(p[1] + " " + p[2]).toLowerCase().includes(extra)) continue;
+    hits.push(p);
+  }
+  hits.sort((a, b) => (a[0].toLowerCase() === city ? 0 : 1) - (b[0].toLowerCase() === city ? 0 : 1) || a[0].length - b[0].length);
+  const opts = hits.slice(0, 15).map((p) => {
+    const label = labelOf(p);
+    placeByLabel.set(label, p);
+    const o = document.createElement("option"); o.value = label; return o;
+  });
+  $("#places").replaceChildren(...opts);
+  const typed = $("#place").value.trim();   // the visitor may have finished typing a full name meanwhile
+  if (placeByLabel.has(typed)) pickPlace(typed);
+});
+$("#place").addEventListener("change", (e) => { if (placeByLabel.has(e.target.value.trim())) pickPlace(e.target.value.trim()); });
+function pickPlace(label) {
+  const p = placeByLabel.get(label);
+  $("#lat").value = p[3]; $("#lon").value = p[4]; $("#tz").value = p[5];
+  status(`${label}: ${p[3]}, ${p[4]}, time zone ${p[5] >= 0 ? "+" : ""}${p[5]} h`);
+}
+
+// ------------------------------------------------------------------ form
+function readForm() {
+  const typed = $("#place").value.trim();
+  if (placeByLabel.has(typed) && !$("#lat").value) pickPlace(typed);
+  const lat = parseFloat($("#lat").value), lon = parseFloat($("#lon").value), tz = parseFloat($("#tz").value);
+  if (!$("#date").value) throw new Error("Enter the date of birth.");
+  if (![lat, lon, tz].every(Number.isFinite)) throw new Error("Pick a place from the list, or enter latitude, longitude and time zone.");
+  if (Math.abs(lat) > 90 || Math.abs(lon) > 180 || Math.abs(tz) > 14) throw new Error("Latitude, longitude or time zone is out of range.");
+  let time = $("#time").value || "00:00:00";
+  if (time.length === 5) time += ":00";
+  return { name: $("#name").value.trim(), date: $("#date").value, time, place: $("#place").value.trim() || "Custom place",
+    lat, lon, tz, ayanamsa: $("#ayan").value };
+}
+$("#f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  try {
+    const input = readForm();
+    const y = Number(input.date.slice(0, 4));
+    if (y < 1800 || y > 2399) throw new Error("This site covers births from 1800 to 2399.");
+    chart = engine.chart(input);
+    pinned = preview = null;
+    $("#out").hidden = false;
+    renderAll();
+    history.replaceState(null, "", "#" + new URLSearchParams({ n: input.name, d: input.date, t: input.time, p: input.place,
+      la: input.lat, lo: input.lon, tz: input.tz, a: input.ayanamsa }).toString());
+    status(`Calculated for ${input.place}. The link in the address bar reopens this chart (it stays in your browser).`);
+  } catch (err) { status(err.message, true); }
+});
+function fromHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  $("#name").value = q.get("n") || ""; $("#date").value = q.get("d") || ""; $("#time").value = q.get("t") || "";
+  $("#place").value = q.get("p") || ""; $("#lat").value = q.get("la") || ""; $("#lon").value = q.get("lo") || "";
+  $("#tz").value = q.get("tz") || ""; if (q.get("a")) $("#ayan").value = q.get("a");
+  if ($("#date").value) $("#f").requestSubmit();
+}
+$("#sample").onclick = () => {
+  $("#name").value = "India (Independence)"; $("#date").value = "1947-08-15"; $("#time").value = "00:00:00";
+  $("#place").value = "New Delhi, India"; $("#lat").value = "28.6139"; $("#lon").value = "77.209"; $("#tz").value = "5.5";
+  $("#ayan").value = "LAHIRI"; $("#f").requestSubmit();
+};
+let resizeT;
+addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
+
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawGrid(); drawTables(); drawPredictions(); drawLegend(); }
+function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawGrid(); }
+function setPinned(s) {
+  pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
+}
+
+// ------------------------------------------------------------------ chakra
+function el(tag, attrs = {}, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+// What the current selection lights up: {focus:Set(sign), marks: Map(sign -> [{color,label}]), grahas:Set(id)}
+function highlight() {
+  const s = sel();
+  if (!s) return null;
+  const focus = new Set(), marks = new Map(), grahas = new Set();
+  const mark = (sign, m) => { if (!marks.has(sign)) marks.set(sign, []); marks.get(sign).push(m); };
+  if (s.graha !== undefined) {
+    const p = chart.planets[s.graha];
+    grahas.add(p.id); focus.add(p.sign);
+    p.aspects.forEach((a) => { focus.add(a.sign); mark(a.sign, { color: p.color, label: ord(a.offset) }); });
+  } else {
+    focus.add(s.sign);
+    chart.rasis[s.sign].aspected_by.forEach((a) => {
+      const p = chart.planets[a.id];
+      grahas.add(p.id); focus.add(p.sign);
+      mark(s.sign, { color: p.color, label: `${p.short} ${ord(a.offset)}` });
+    });
+  }
+  return { s, focus, marks, grahas };
+}
+
+// One set of listeners on the (stable) chakra container; the SVG inside is redrawn freely.
+const targetOf = (e) => {
+  const t = e.target.closest && e.target.closest("[data-graha],[data-sign]");
+  if (!t) return null;
+  return t.dataset.graha !== undefined ? { graha: Number(t.dataset.graha) } : { sign: Number(t.dataset.sign) };
+};
+const sameSel = (a, b) => (!a && !b) || (a && b && a.graha === b.graha && a.sign === b.sign);
+function setPreview(s) { if (!sameSel(s, preview)) { preview = s; refreshSelection(); } }
+$("#chakra").addEventListener("click", (e) => { const t = targetOf(e); if (t) setPinned(t); });
+$("#chakra").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") setPreview(targetOf(e)); });
+$("#chakra").addEventListener("pointerleave", () => setPreview(null));
+
+function drawChakra() {
+  const host = $("#chakra");
+  const compact = host.clientWidth < 560;
+  const S = 170, W = S * 4, k = compact ? 1.8 : 1; // bigger text on phones
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Rasi chakra" });
+  const hl = highlight();
+  for (const r of chart.rasis) {
+    const [row, col] = POS[r.sign], x = col * S, y = row * S;
+    const dim = hl && !hl.focus.has(r.sign);
+    const g = el("g", { class: "hit", opacity: dim ? 0.32 : 1, "data-sign": r.sign });
+    g.append(el("rect", { x, y, width: S, height: S, fill: ELEM_FILL[r.element], stroke: "#8b8f99" }));
+    g.append(el("text", { x: x + 6, y: y + 15 * k, "font-size": 12 * k, "font-weight": 700, fill: "#333" }, compact ? r.name.slice(0, 4) : r.name));
+    if (!compact) g.append(el("text", { x: x + 6, y: y + 29, "font-size": 10, fill: "#666" }, `${r.element} · H${r.house}`));
+    const chipW = compact ? 30 * k : 56;
+    g.append(el("rect", { x: x + S - chipW - 5, y: y + 5, width: chipW, height: 15 * k, rx: 7 * k, fill: PK_COLOR[r.purushartha] }));
+    g.append(el("text", { x: x + S - chipW / 2 - 5, y: y + 5 + 11 * k, "font-size": 10 * k, fill: "#fff", "text-anchor": "middle", "font-weight": 700 },
+      compact ? `${r.purushartha[0]}${r.house}` : r.purushartha));
+    if (r.sign === chart.lagna.sign) g.append(el("line", { x1: x, y1: y + Math.min(40 * k, 50), x2: x + Math.min(40 * k, 50), y2: y, stroke: LAGNA_RED, "stroke-width": 2.5 }));
+
+    const rows = [];
+    if (r.sign === chart.lagna.sign) rows.push({ label: compact ? "Lg" : "Lagna", deg: chart.lagna, color: LAGNA_RED });
+    chart.planets.filter((p) => p.sign === r.sign).sort((a, b) => a.deg - b.deg)
+      .forEach((p) => rows.push({ label: (compact ? p.short : p.name) + (p.retro ? "ᴿ" : ""), deg: p, color: p.color, p }));
+    const top = y + (compact ? 56 : 50), avail = S - (compact ? 60 : 54);
+    const lh = Math.min(22 * k, avail / Math.max(rows.length, 1));
+    const fs = Math.min(12.5 * k, lh * 0.82);
+    rows.forEach((rw, i) => {
+      const ty = top + i * lh + fs * 0.4;
+      const on = hl && rw.p && hl.grahas.has(rw.p.id);
+      if (on) g.append(el("rect", { x: x + 3, y: ty - fs * 0.95, width: S - 6, height: fs * 1.3, rx: 4, fill: rw.color, opacity: 0.16 }));
+      const t = el("text", { x: x + 7, y: ty, "font-size": fs, "font-weight": 700, fill: rw.color }, rw.label);
+      g.append(t);
+      const degTxt = compact ? rw.deg.dms.replace(/\d+″$/, "") : rw.deg.dms;
+      g.append(el("text", { x: x + 7 + fs * (compact ? 1.75 : 5.9), y: ty, "font-size": fs * 0.92, fill: "#222" }, degTxt));
+      if (rw.p && rw.p.dignity_short) {
+        const d = el("text", { x: x + S - 6, y: ty, "font-size": fs * 0.85, "font-weight": 700, "text-anchor": "end", fill: DIG_COLOR[rw.p.dignity] }, rw.p.dignity_short);
+        d.append(el("title", {}, `${rw.p.dignity} (${rw.p.dignity_en})`));
+        g.append(d);
+      }
+      if (rw.p) {
+        g.append(el("rect", { x, y: ty - fs, width: S, height: lh, fill: "transparent", "data-graha": rw.p.id }));
+      }
+    });
+    svg.append(g);
+  }
+  // selection outlines and aspect badges on top
+  if (hl) {
+    for (const sign of hl.focus) {
+      const [row, col] = POS[sign], x = col * S, y = row * S;
+      const isSource = hl.s.graha !== undefined ? chart.planets[hl.s.graha].sign === sign : sign === hl.s.sign;
+      const color = hl.s.graha !== undefined ? chart.planets[hl.s.graha].color : "#2d2a3e";
+      svg.append(el("rect", { x: x + 2, y: y + 2, width: S - 4, height: S - 4, fill: "none", stroke: color,
+        "stroke-width": isSource ? 5 : 3, "stroke-dasharray": isSource ? "none" : "7 4", "pointer-events": "none" }));
+      (hl.marks.get(sign) || []).forEach((m, i) => {
+        const bw = Math.max(34, m.label.length * 7.2) * k, bh = 17 * k;
+        const bx = x + S - bw - 5, by = y + S - (i + 1) * (bh + 3) - 2;
+        svg.append(el("rect", { x: bx, y: by, width: bw, height: bh, rx: bh / 2, fill: m.color, "pointer-events": "none" }));
+        svg.append(el("text", { x: bx + bw / 2, y: by + bh * 0.72, "font-size": 11 * k, fill: "#fff", "font-weight": 700, "text-anchor": "middle", "pointer-events": "none" }, m.label));
+      });
+    }
+  }
+  // centre panel
+  svg.append(el("rect", { x: S, y: S, width: 2 * S, height: 2 * S, fill: "#fff", stroke: "#8b8f99" }));
+  const i = chart.input, cx = 2 * S;
+  const lines = [
+    [i.name || "Rasi Chakra", 17, 700], [`${i.date}  ${i.time}`, 13, 400], [i.place, 12, 400],
+    [`${i.lat.toFixed(3)}, ${i.lon.toFixed(3)} · UTC${i.tz >= 0 ? "+" : ""}${i.tz}`, 11, 400],
+    [`Lagna ${chart.lagna.rasi} ${chart.lagna.dms}`, 13, 700], [`${chart.lagna.nakshatra} pada ${chart.lagna.pada}`, 12, 400],
+    [`${i.ayanamsa} ${i.ayanamsa_value.toFixed(4)}°`, 11, 400],
+  ];
+  lines.forEach(([t, f, w], n) => svg.append(el("text", { x: cx, y: S + (compact ? 52 : 70) + n * (compact ? 35 : 26), "font-size": f * (compact ? 1.5 : 1), "font-weight": w, "text-anchor": "middle", fill: "#333" }, t)));
+  svg.append(el("text", { x: cx, y: 3 * S - 14, "font-size": 10.5 * (compact ? 1.45 : 1), "text-anchor": "middle", fill: "#8a86a3" },
+    hl ? "Tap the same item again to clear" : "Tap a graha or a rasi to see drishti"));
+  host.replaceChildren(svg);
+}
+
+function drawPills() {
+  const box = $("#pills"); box.innerHTML = "";
+  const s = sel();
+  chart.planets.forEach((p) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pill" + (s && s.graha === p.id ? " on" : ""); b.style.color = p.color;
+    b.innerHTML = `<span class="dot" style="background:${p.color}"></span>`;
+    b.append(document.createTextNode(p.name));
+    b.onclick = () => setPinned({ graha: p.id });
+    box.append(b);
+  });
+  if (pinned) {
+    const c = document.createElement("button"); c.type = "button"; c.className = "pill clear"; c.textContent = "Clear";
+    c.onclick = () => setPinned(null); box.append(c);
+  }
+}
+
+function drawDetail() {
+  const box = $("#detail"), s = sel();
+  const L = (sign) => { const r = chart.rasis[sign]; return `${r.name} (H${r.house}, ${r.purushartha})`; };
+  if (!s) {
+    box.innerHTML = `<h3>Drishti</h3><p class="hint">Tap a graha (or its name in the chakra) to light up the bhavas it aspects.
+      Tap a rasi to see which grahas aspect it. On a computer, hovering works too.</p>`;
+    return;
+  }
+  box.innerHTML = "";
+  const h = document.createElement("h3"), ul = document.createElement("ul"), p = document.createElement("p");
+  const li = (t) => { const x = document.createElement("li"); x.textContent = t; ul.append(x); };
+  if (s.graha !== undefined) {
+    const g = chart.planets[s.graha];
+    h.textContent = `${g.name}${g.retro ? " (retrograde)" : ""}`; h.style.color = g.color;
+    p.textContent = `In ${L(g.sign)} at ${g.dms} · ${g.nakshatra} pada ${g.pada}` + (g.dignity ? ` · ${g.dignity} (${g.dignity_en})` : "");
+    g.aspects.forEach((a) => {
+      const r = chart.rasis[a.sign];
+      const there = r.grahas.length ? ` — falls on ${r.grahas.join(", ")}` : "";
+      li(`${ord(a.offset)} aspect → ${L(a.sign)}, ${r.element}${there}`);
+    });
+  } else {
+    const r = chart.rasis[s.sign];
+    h.textContent = `${r.name} · bhava ${r.house}`;
+    const inside = [...(r.sign === chart.lagna.sign ? ["Lagna"] : []), ...r.grahas];
+    p.textContent = `${r.element} (${ELEM_IN[r.element]}) · ${r.purushartha} · lord ${r.lord} (in ${L(chart.planets[r.lord_id].sign)})` +
+      ` · ${inside.length ? "contains " + inside.join(", ") : "no grahas"}`;
+    if (r.aspected_by.length) r.aspected_by.forEach((a) => li(`${a.name}: ${ord(a.offset)} aspect from ${L(chart.planets[a.id].sign)}`));
+    else li("No graha aspects this rasi.");
+  }
+  box.append(h, p, ul);
+}
+
+function drawLegend() {
+  const L = $("#legend"); L.innerHTML = "";
+  Object.entries(ELEM_FILL).forEach(([t, c]) => L.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${c}"></span>${t} (${ELEM_IN[t]})</span>`));
+  Object.entries(PK_COLOR).forEach(([t, c]) => L.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${c}"></span>${t}</span>`));
+  L.insertAdjacentHTML("beforeend", `<span>Uc Uchcha · Ni Neecha · Sw Swakshetra (own) · Mi Mitra · Sh Shatru · ᴿ retrograde · red diagonal = Lagna · H = bhava from Lagna. On phones the purushartha chip shows its first letter and the bhava number (D1 = Dharma, H1).</span>`);
+}
+
+// ------------------------------------------------------------------ drishti grid
+function drawGrid() {
+  const t = $("#agrid"), s = sel();
+  const byHouse = [...chart.rasis].sort((a, b) => a.house - b.house);
+  t.innerHTML = "";
+  const head = document.createElement("thead"), hr = document.createElement("tr");
+  hr.innerHTML = `<th class="gh">Graha (bhava)</th>`;
+  byHouse.forEach((r) => {
+    const th = document.createElement("th");
+    th.innerHTML = `H${r.house}<small></small>`; th.querySelector("small").textContent = r.name;
+    th.style.borderBottom = `3px solid ${PK_COLOR[r.purushartha]}`;
+    th.title = `${r.name} · ${r.purushartha} · ${r.element}`;
+    if (s && s.sign === r.sign) th.classList.add("sel");
+    th.style.cursor = "pointer"; th.onclick = () => setPinned({ sign: r.sign });
+    hr.append(th);
+  });
+  head.append(hr); t.append(head);
+  const body = document.createElement("tbody");
+  chart.planets.forEach((p) => {
+    const tr = document.createElement("tr");
+    if (s && s.graha === p.id) tr.classList.add("sel");
+    const th = document.createElement("td"); th.className = "gh";
+    th.innerHTML = `<b></b> <span class="note"></span>`;
+    th.querySelector("b").textContent = p.name; th.querySelector("b").style.color = p.color;
+    th.querySelector(".note").textContent = `H${p.house}`;
+    th.onclick = () => setPinned({ graha: p.id });
+    tr.append(th);
+    byHouse.forEach((r) => {
+      const td = document.createElement("td");
+      const a = p.aspects.find((x) => x.sign === r.sign);
+      if (r.sign === p.sign) { td.classList.add("own"); td.innerHTML = `<span class="me" style="color:${p.color}">${p.short}</span>`; td.title = `${p.name} sits in H${r.house}`; }
+      if (a) { td.innerHTML = `<span class="a" style="background:${p.color}">${a.offset}</span>`; td.title = `${p.name}: ${ord(a.offset)} aspect on H${r.house} ${r.name}`; }
+      if (s && s.sign === r.sign) td.classList.add("sel");
+      td.onclick = () => setPinned(a || r.sign === p.sign ? { graha: p.id } : { sign: r.sign });
+      tr.append(td);
+    });
+    body.append(tr);
+  });
+  t.append(body);
+  const foot = document.createElement("tfoot"), fr = document.createElement("tr");
+  fr.innerHTML = `<td class="gh">Aspects received</td>`;
+  byHouse.forEach((r) => { const td = document.createElement("td"); td.textContent = r.aspected_by.length || "–"; fr.append(td); });
+  foot.append(fr); t.append(foot);
+}
+
+// ------------------------------------------------------------------ tables
+const td = (text, cls) => { const c = document.createElement("td"); if (cls) c.className = cls; c.textContent = text; return c; };
+function drawTables() {
+  const pt = $("#ptable");
+  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Aspects (bhava)</th></tr>";
+  const lag = document.createElement("tr");
+  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""));
+  lag.firstChild.style.color = LAGNA_RED; pt.append(lag);
+  chart.planets.forEach((p) => {
+    const tr = document.createElement("tr");
+    const n = td(p.name + (p.retro ? " (R)" : ""), "pk"); n.style.color = p.color;
+    const dg = document.createElement("td");
+    if (p.dignity) {
+      dg.innerHTML = `<span class="badge b-${p.dignity}"></span> <span class="note"></span>`;
+      dg.firstChild.textContent = p.dignity;
+      dg.lastChild.textContent = p.dignity_en + (p.moolatrikona_sign ? " · moolatrikona sign" : "");
+    }
+    tr.append(n, td(p.rasi), td(p.dms), td(`${p.nakshatra} · ${p.pada}`), td(String(p.house)), dg,
+      td(p.aspects.map((a) => `${ord(a.offset)} → H${a.house} ${RASIS[a.sign]}`).join(", ")));
+    pt.append(tr);
+  });
+  const ht = $("#htable");
+  ht.innerHTML = "<tr><th>Bhava</th><th>Rasi</th><th>Tattva</th><th>Purushartha</th><th>Rasi lord</th><th>Grahas in bhava</th><th>Aspected by</th></tr>";
+  [...chart.rasis].sort((a, b) => a.house - b.house).forEach((r) => {
+    const tr = document.createElement("tr");
+    const inH = [...(r.sign === chart.lagna.sign ? ["Lagna"] : []), ...r.grahas];
+    tr.append(td(String(r.house)), td(r.name), td(`${r.element} (${ELEM_IN[r.element]})`), td(r.purushartha, "pk pk-" + r.purushartha),
+      td(r.lord), td(inH.join(", ")), td(r.aspected_by.map((a) => `${a.name} (${ord(a.offset)})`).join(", ")));
+    ht.append(tr);
+  });
+}
+
+// ------------------------------------------------------------------ predictions
+function drawPredictions() {
+  const pr = chart.predictions, cur = chart.dasha.current;
+  const now = $("#current"); now.innerHTML = "";
+  if (cur) {
+    const d = document.createElement("div"); d.className = "now";
+    d.textContent = `Running now: ${cur.maha} mahadasa (until ${cur.maha_end})` + (cur.bhukti ? ` · ${cur.bhukti} bhukti (until ${cur.bhukti_end})` : "");
+    now.append(d);
+  }
+  const section = (items) => {
+    const f = document.createDocumentFragment();
+    items.forEach((it) => { const h = document.createElement("h4"); h.textContent = it.heading; const p = document.createElement("p"); p.textContent = it.text; f.append(h, p); });
+    return f;
+  };
+  const caution = () => { const p = document.createElement("p"); p.className = "note"; p.textContent = pr.caution; return p; };
+  const tabs = [
+    ...pr.janma.map((j, n) => [n === 0 ? "Janma rasi (B.V. Raman)" : "Janma rasi (2)", () => {
+      const f = document.createDocumentFragment(); const s = document.createElement("p"); s.className = "note";
+      s.textContent = `Chandra in ${chart.planets[1].rasi}. ${j.source}`; f.append(s, section(j.sections)); return f;
+    }]),
+    ["Grahas in bhavas", () => section(pr.planetsInHouses)],
+    ["Bhava lords", () => section(pr.lords)],
+    ["Vimsottari dasa", () => {
+      const f = document.createDocumentFragment();
+      pr.dasha.forEach((m, i) => {
+        const md = chart.dasha.mahas[i];
+        const isCur = cur && cur.maha === md.name && md.end_date === cur.maha_end;
+        const det = document.createElement("details"); det.className = "maha" + (isCur ? " cur" : ""); det.open = isCur;
+        const sm = document.createElement("summary"); sm.textContent = m.heading;
+        const body = document.createElement("div"); body.className = "body";
+        const p = document.createElement("p"); p.textContent = m.text; body.append(p);
+        m.bhuktis.forEach((b, j) => {
+          const bd = md.bhuktis[j], div = document.createElement("div");
+          div.className = "bk" + (isCur && cur.bhukti === bd.name && cur.bhukti_end === bd.end_date ? " cur" : "");
+          div.append(section([b]));
+          body.append(div);
+        });
+        det.append(sm, body); f.append(det);
+      });
+      return f;
+    }],
+  ];
+  const bar = $("#ptabs"); bar.innerHTML = "";
+  tabs.forEach(([name, fn], i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+    b.onclick = () => { [...bar.children].forEach((c) => c.classList.remove("on")); b.classList.add("on"); $("#pbody").replaceChildren(caution(), fn()); };
+    bar.append(b); if (i === 0) b.click();
+  });
+}
+
+start();

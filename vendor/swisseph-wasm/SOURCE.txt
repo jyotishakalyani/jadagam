@@ -1,0 +1,2 @@
+swisseph-wasm 1.1.0 (https://github.com/prolaxu/swisseph-wasm), AGPL-3.0-or-later.
+Swiss Ephemeris 2.10.03 by Astrodienst AG, AGPL-3.0 edition. Unmodified copy of src/ and wasm/ from the npm package.
