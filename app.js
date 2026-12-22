@@ -1,6 +1,6 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS } from "./engine.js";
-import { grahaStrength, CONDITIONS } from "./strength.js";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=4";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=4";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -121,8 +121,8 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
-function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawGrid(); drawStrength(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
+function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
 }
@@ -169,6 +169,11 @@ $("#chakra").addEventListener("pointerleave", () => setPreview(null));
 $("#wheel").addEventListener("click", (e) => { const t = targetOf(e); if (t) setPinned(t); });
 $("#wheel").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") setPreview(targetOf(e)); });
 $("#wheel").addEventListener("pointerleave", () => setPreview(null));
+for (const id of ["#d9", "#padas"]) {
+  $(id).addEventListener("click", (e) => { const t = targetOf(e); if (t && t.graha !== undefined) setPinned(t); });
+  $(id).addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const t = targetOf(e); setPreview(t && t.graha !== undefined ? t : null); } });
+  $(id).addEventListener("pointerleave", () => setPreview(null));
+}
 
 function drawChakra() {
   const host = $("#chakra");
@@ -379,6 +384,98 @@ function drawStrength() {
   const scored = rows.filter((r) => r.covered), avg = Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length);
   const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td colspan="2"></td></tr>`;
   t.append(foot);
+}
+
+// ------------------------------------------------------------------ navamsa (D9) and nakshatra-pada chakras
+const NK_SHORT = ["Ashw", "Bhar", "Krit", "Rohi", "Mrig", "Ardr", "Puna", "Push", "Ashl", "Magh", "PPha", "UPha", "Hast", "Chit",
+  "Swat", "Vish", "Anur", "Jyes", "Mool", "PAsh", "UAsh", "Shra", "Dhan", "Shat", "PBha", "UBha", "Reva"];
+const RASI_SHORT = RASIS.map((n) => n.slice(0, 4));
+// Bodies placed in a chakra: Lagna first, then the 9 grahas.
+const bodies = () => [{ id: "L", name: "Lagna", short: "Lg", color: LAGNA_RED, lon: chart.lagna.lon, sign: chart.lagna.sign, retro: false },
+  ...chart.planets];
+function chakraFrame(svg, S, signLabel) {
+  for (let sign = 0; sign < 12; sign++) {
+    const [row, col] = POS[sign], x = col * S, y = row * S;
+    const g = el("g", {});
+    g.append(el("rect", { x, y, width: S, height: S, fill: ELEM_FILL[chart.rasis[sign].element], stroke: "#8b8f99" }));
+    if (signLabel) g.append(el("text", { x: x + 6, y: y + 18, "font-size": 15, "font-weight": 700, fill: "#333" }, signLabel(sign)));
+    svg.append(g);
+  }
+  svg.append(el("rect", { x: S, y: S, width: 2 * S, height: 2 * S, fill: "#fff", stroke: "#8b8f99" }));
+}
+function drawD9() {
+  const host = $("#d9"), s = sel(), S = 170, W = S * 4;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Navamsa chart" });
+  chakraFrame(svg, S, (sign) => RASIS[sign]);
+  const d9Lagna = navamsaOf(chart.lagna.lon);
+  const vargottama = [];
+  for (let sign = 0; sign < 12; sign++) {
+    const [row, col] = POS[sign], x = col * S, y = row * S;
+    if (sign === d9Lagna) svg.append(el("line", { x1: x + S - 40, y1: y, x2: x + S, y2: y + 40, stroke: LAGNA_RED, "stroke-width": 2.5 }));
+    const here = bodies().filter((b) => navamsaOf(b.lon) === sign);
+    const lh = Math.min(30, (S - 36) / Math.max(here.length, 1)), fs = Math.min(20, lh * 0.78);
+    here.forEach((b, i) => {
+      const ty = y + 34 + i * lh + fs * 0.9, varg = b.sign === sign;
+      if (varg) vargottama.push(b.name);
+      const on = s && s.graha === b.id;
+      const g = el("g", b.id === "L" ? {} : { "data-graha": b.id, class: "hit" });
+      g.append(el("rect", { x: x + 3, y: ty - fs, width: S - 6, height: fs * 1.3, rx: 4, fill: on ? b.color : "transparent", opacity: on ? 0.18 : 1 }));
+      g.append(el("text", { x: x + 8, y: ty, "font-size": fs, "font-weight": 700, fill: b.color }, b.name + (b.retro ? "ᴿ" : "")));
+      if (varg) {
+        const v = el("text", { x: x + S - 8, y: ty, "font-size": fs * 0.8, "font-weight": 700, "text-anchor": "end", fill: "#1b6b2d" }, "Vg");
+        v.append(el("title", {}, "Vargottama: same rasi in the rasi chart and the navamsa"));
+        g.append(v);
+      }
+      svg.append(g);
+    });
+  }
+  const cx = 2 * S, lines = [["Navamsa (D9)", 22, 700], [`Lagna in ${RASIS[d9Lagna]}`, 16, 600],
+    ["Vargottama (Vg):", 14, 600], [vargottama.length ? vargottama.join(", ") : "none", 14, 400],
+    ["Each 3°20′ pada of the rasi", 12.5, 400], ["chart is one navamsa", 12.5, 400]];
+  lines.forEach(([t, f, w], n) => svg.append(el("text", { x: cx, y: S + 92 + n * 32, "font-size": f, "font-weight": w, "text-anchor": "middle", fill: "#333" }, t)));
+  host.replaceChildren(svg);
+}
+// Rasi chakra drawn as padas: each rasi holds 9 padas (2¼ nakshatras), shown as a 3×3 grid read
+// left to right, top to bottom; every body sits in the pada it occupies.
+function drawPadas() {
+  const host = $("#padas"), s = sel(), S = 210, W = S * 4, cell = (S - 26) / 3;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Nakshatra pada chakra" });
+  chakraFrame(svg, S, (sign) => RASIS[sign]);
+  const all = bodies();
+  for (let sign = 0; sign < 12; sign++) {
+    const [row, col] = POS[sign], x = col * S, y = row * S;
+    if (sign === chart.lagna.sign) svg.append(el("line", { x1: x + S - 34, y1: y, x2: x + S, y2: y + 34, stroke: LAGNA_RED, "stroke-width": 2.5 }));
+    for (let i = 0; i < 9; i++) {
+      const gp = sign * 9 + i, nk = Math.floor(gp / 4), pada = (gp % 4) + 1;
+      const cx = x + 4 + (i % 3) * (cell + 1), cy = y + 24 + Math.floor(i / 3) * (cell + 1);
+      const here = all.filter((b) => Math.floor(b.lon / (10 / 3)) === gp);
+      svg.append(el("rect", { x: cx, y: cy, width: cell, height: cell, rx: 3, fill: nk % 2 ? "#ffffffc0" : "#ffffff70", stroke: here.length ? "#5c5873" : "#00000018" }));
+      const lab = el("text", { x: cx + 3, y: cy + 12, "font-size": 10.5, fill: "#55516a" }, `${NK_SHORT[nk]} ${pada}`);
+      lab.append(el("title", {}, `${NAKSHATRAS[nk]} pada ${pada} · navamsa ${RASIS[gp % 12]}`));
+      svg.append(lab);
+      here.forEach((b, j) => {
+        const on = s && s.graha === b.id, bx = cx + 5 + (j % 2) * (cell / 2 - 2), by = cy + 30 + Math.floor(j / 2) * 17;
+        const g = el("g", b.id === "L" ? {} : { "data-graha": b.id, class: "hit" });
+        if (on) g.append(el("rect", { x: bx - 3, y: by - 13, width: cell / 2 - 2, height: 17, rx: 4, fill: b.color, opacity: 0.2 }));
+        g.append(el("text", { x: bx, y: by, "font-size": 14, "font-weight": 700, fill: b.color }, b.short + (b.retro ? "ᴿ" : "")));
+        g.append(el("title", {}, `${b.name}: ${NAKSHATRAS[nk]} pada ${pada} (${RASIS[sign]})`));
+        svg.append(g);
+      });
+    }
+  }
+  // centre: each body's nakshatra and pada
+  const cx = 2 * S;
+  svg.append(el("text", { x: cx, y: S + 34, "font-size": 19, "font-weight": 700, "text-anchor": "middle", fill: "#333" }, "Nakshatra padas"));
+  all.forEach((b, n) => {
+    const gp = Math.floor(b.lon / (10 / 3)), nk = Math.floor(gp / 4), on = s && s.graha === b.id;
+    const g = el("g", b.id === "L" ? {} : { "data-graha": b.id, class: "hit" });
+    const ty = S + 68 + n * 33;
+    if (on) g.append(el("rect", { x: S + 20, y: ty - 19, width: 2 * S - 40, height: 26, rx: 5, fill: b.color, opacity: 0.16 }));
+    g.append(el("text", { x: S + 30, y: ty, "font-size": 15, "font-weight": 700, fill: b.color }, b.name + (b.retro ? "ᴿ" : "")));
+    g.append(el("text", { x: 3 * S - 30, y: ty, "font-size": 15, "text-anchor": "end", fill: "#333" }, `${NAKSHATRAS[nk]} ${(gp % 4) + 1}`));
+    svg.append(g);
+  });
+  host.replaceChildren(svg);
 }
 
 // ------------------------------------------------------------------ strength rings & drishti wheel

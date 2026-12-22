@@ -60,6 +60,12 @@
   table.agrid .me { font-size: 11px; font-weight: 700; }
   table.agrid tr.sel td, table.agrid td.sel, table.agrid th.sel { background: #efeafc; }
   table.agrid tfoot td { font-size: 11.5px; color: var(--muted); cursor: default; }
+  .vargas { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+  .vargas > .card { margin: 0; min-width: 0; }
+  #d9 svg, #padas svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  #d9 .hit, #padas .hit { cursor: pointer; }
+  @media (max-width: 980px) { .vargas { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { #padas { min-width: 560px; } }
   .wheel-layout { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 18px; align-items: start; }
   #wheel svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
   #wheel svg .hit { cursor: pointer; }
@@ -157,6 +163,19 @@
       </div>
     </div>
 
+    <div class="vargas">
+      <div class="card">
+        <h2>Navamsa (D9)</h2>
+        <div id="d9"></div>
+        <p class="note">Each rasi is split into 9 navamsas of 3°20′. A graha's navamsa is the rasi shown here. Vg = vargottama: the same rasi in both the rasi chart and the navamsa. Red diagonal = navamsa Lagna.</p>
+      </div>
+      <div class="card">
+        <h2>Nakshatra pada chakra</h2>
+        <div class="gridwrap"><div id="padas"></div></div>
+        <p class="note">The rasi chart again, with each rasi's 9 padas (2¼ nakshatras) as small boxes, read left to right, top to bottom. Every graha and the Lagna (Lg) sits in its own pada; the centre lists them. Each pada is also one navamsa, so this links the two charts.</p>
+      </div>
+    </div>
+
     <div class="card">
       <h2>Drishti wheel <span class="note">— which graha sees which bhava, and how strong it is</span></h2>
       <div class="wheel-layout">
@@ -207,6 +226,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

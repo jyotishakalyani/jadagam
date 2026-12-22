@@ -53,6 +53,10 @@ export function nakshatraOf(lon) {
   return { nakshatra: NAKSHATRAS[n], index: n, pada };
 }
 
+// Navamsa (D9) rasi: each 3°20' pada is one navamsa, cycling Mesha..Meena from 0° Mesha
+// (same as PyJHora's default D9).
+export const navamsaOf = (lon) => Math.floor((lon * 9) / 30) % 12;
+
 export const houseOffsetsOf = (id) => ASPECTS[id] || [7];
 
 export class Engine {
