@@ -14,7 +14,6 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 - **Interactive drishti:** tap a graha to light up the bhavas it aspects, or tap a rasi to see which grahas aspect it. Every graha aspects the 7th house from itself. Shani also aspects the 3rd and 10th, Mangal the 4th and 8th, and Guru the 5th and 9th.
 - **Navamsa (D9) chart** with vargottama grahas marked, and a **nakshatra pada chakra**: the rasi chart with each rasi's 9 padas, showing which nakshatra pada every graha and the Lagna occupy.
 - **Sex option:** readings are adjusted for a male or female chart (sentences meant only for the other sex are hidden; for a female chart wife/husband and he/she are swapped, as PyJHora's texts are written for a male). See `gender.js`.
-- **Purushartha trikonas:** Dharma 1·5·9, Artha 2·6·10, Kama 3·7·11 and Moksha 4·8·12 drawn as triangles, with the grahas, their condition scores and the bhava lords.
 - **Nakshatra lords:** the pada chakra's centre table lists each body's nakshatra, pada and Vimsottari nakshatra lord.
 - **Drishti wheel:** a circular view of which graha aspects which bhava, with each graha's strength shown as a ring.
 - **Drishti grid:** the 9 grahas by the 12 bhavas, showing each aspect at a glance.

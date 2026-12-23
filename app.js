@@ -1,7 +1,7 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=6";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=6";
-import { genderize } from "./gender.js?v=6";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=7";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=7";
+import { genderize } from "./gender.js?v=7";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -24,8 +24,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=6").then((r) => r.json()),
-      fetch("data/predictions.json?v=6").then((r) => r.json()),
+      fetch("data/tables.json?v=7").then((r) => r.json()),
+      fetch("data/predictions.json?v=7").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -123,8 +123,8 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawTrikonas(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
-function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawTrikonas(); drawGrid(); drawStrength(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
+function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
 }
@@ -171,7 +171,7 @@ $("#chakra").addEventListener("pointerleave", () => setPreview(null));
 $("#wheel").addEventListener("click", (e) => { const t = targetOf(e); if (t) setPinned(t); });
 $("#wheel").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") setPreview(targetOf(e)); });
 $("#wheel").addEventListener("pointerleave", () => setPreview(null));
-for (const id of ["#d9", "#padas", "#trikonas"]) {
+for (const id of ["#d9", "#padas"]) {
   $(id).addEventListener("click", (e) => { const t = targetOf(e); if (t && t.graha !== undefined) setPinned(t); });
   $(id).addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const t = targetOf(e); setPreview(t && t.graha !== undefined ? t : null); } });
   $(id).addEventListener("pointerleave", () => setPreview(null));
@@ -489,54 +489,6 @@ function drawPadas() {
     svg.append(g);
   });
   host.replaceChildren(svg);
-}
-
-// ------------------------------------------------------------------ purushartha trikonas
-// Dharma 1-5-9, Artha 2-6-10, Kama 3-7-11, Moksha 4-8-12: each drawn as a triangle of its three bhavas,
-// with the rasi, the grahas in it (with their condition score) and the bhava lord.
-const TRIKONAS = [["Dharma", [1, 5, 9]], ["Artha", [2, 6, 10]], ["Kama", [3, 7, 11]], ["Moksha", [4, 8, 12]]];
-function drawTrikonas() {
-  const host = $("#trikonas"), s = sel(), strength = Object.fromEntries(grahaStrength(chart).map((r) => [r.id, r]));
-  const byHouse = {}; chart.rasis.forEach((r) => (byHouse[r.house] = r));
-  host.innerHTML = "";
-  TRIKONAS.forEach(([pk, houses]) => {
-    const W = 380, H = 340, col = PK_COLOR[pk];
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${pk} trikona` });
-    const pts = [[W / 2, 66], [86, H - 74], [W - 86, H - 74]];
-    svg.append(el("polygon", { points: pts.map((p) => p.join(",")).join(" "), fill: col, "fill-opacity": 0.07, stroke: col, "stroke-width": 3, "stroke-linejoin": "round" }));
-    const inside = chart.planets.filter((p) => houses.includes(p.house));
-    const scored = inside.map((p) => strength[p.id]).filter((r) => r && r.covered);
-    const cy = H / 2 + 26;
-    svg.append(el("text", { x: W / 2, y: cy - 8, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: col }, pk));
-    svg.append(el("text", { x: W / 2, y: cy + 14, "text-anchor": "middle", "font-size": 12.5, fill: "#55516a" },
-      `${inside.length} graha${inside.length === 1 ? "" : "s"}` + (scored.length ? ` · avg ${Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length)}%` : "")));
-    houses.forEach((h, k) => {
-      const r = byHouse[h], [x, y] = pts[k], here = chart.planets.filter((p) => p.house === h);
-      const lord = PLANETS[r.lord_id], lordHouse = chart.planets[r.lord_id].house;
-      const bw = 158, bh = 58 + Math.max(1, here.length) * 17, bx = x - bw / 2, by = k === 0 ? y - 56 : y - bh / 2 + 6;
-      const lit = s && (s.sign === r.sign || (s.graha !== undefined && here.some((p) => p.id === s.graha)));
-      const g = el("g", { "data-sign": r.sign, class: "hit" });
-      g.append(el("rect", { x: bx, y: by, width: bw, height: bh, rx: 8, fill: ELEM_FILL[r.element], stroke: lit ? "#2a2733" : col, "stroke-width": lit ? 3 : 1.5 }));
-      g.append(el("text", { x: bx + 8, y: by + 18, "font-size": 13.5, "font-weight": 700, fill: col }, `H${h}`));
-      g.append(el("text", { x: bx + (h >= 10 ? 44 : 36), y: by + 18, "font-size": 13.5, "font-weight": 700, fill: "#2a2733" }, r.name));
-      if (h === 1) g.append(el("text", { x: bx + bw - 8, y: by + 18, "font-size": 11, "font-weight": 700, "text-anchor": "end", fill: LAGNA_RED }, "Lagna"));
-      svg.append(g);
-      if (!here.length) svg.append(el("text", { x: bx + 8, y: by + 37, "font-size": 12, fill: "#8a86a3", "font-style": "italic" }, "no graha"));
-      here.forEach((p, j) => {
-        const st = strength[p.id], on = s && s.graha === p.id;
-        const pg = el("g", { "data-graha": p.id, class: "hit" });
-        const ty = by + 37 + j * 17;
-        if (on) pg.append(el("rect", { x: bx + 4, y: ty - 12.5, width: bw - 8, height: 16, rx: 4, fill: p.color, opacity: 0.18 }));
-        pg.append(el("text", { x: bx + 8, y: ty, "font-size": 13, "font-weight": 700, fill: p.color }, p.name + (p.retro ? "ᴿ" : "")));
-        if (st && st.covered) pg.append(el("text", { x: bx + bw - 8, y: ty, "font-size": 12, "font-weight": 700, "text-anchor": "end", fill: scoreColor(st.score) }, `${st.score}%`));
-        pg.append(el("title", {}, `${p.name} in H${h} ${r.name}` + (st && st.covered ? ` · ${st.score}% (${CONDITIONS[st.key].label})` : "")));
-        svg.append(pg);
-      });
-      svg.append(el("text", { x: bx + 8, y: by + bh - 8, "font-size": 11.5, fill: "#55516a" }, `Lord ${lord.name} in H${lordHouse}`));
-    });
-    const card = document.createElement("div"); card.className = "tri";
-    card.append(svg); host.append(card);
-  });
 }
 
 // ------------------------------------------------------------------ strength rings & drishti wheel
