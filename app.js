@@ -1,7 +1,7 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=7";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=7";
-import { genderize } from "./gender.js?v=7";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=8";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=8";
+import { genderize } from "./gender.js?v=8";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -24,8 +24,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=7").then((r) => r.json()),
-      fetch("data/predictions.json?v=7").then((r) => r.json()),
+      fetch("data/tables.json?v=8").then((r) => r.json()),
+      fetch("data/predictions.json?v=8").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -712,40 +712,68 @@ function exportView(fn) {
   const keep = [pinned, preview]; pinned = preview = null; refreshSelection();
   try { return fn(); } finally { [pinned, preview] = keep; refreshSelection(); }
 }
-$("#dl-html").onclick = () => exportView(() => {
+// The saved page: a header with the birth details, every chart and table, and all prediction tabs
+// one after another with every section opened. Download and Print both use this same document.
+function exportTitle() {
+  const i = chart.input;
+  return `${i.sex === "M" ? "Male · " : i.sex === "F" ? "Female · " : ""}Born ${i.date} at ${i.time} in ${i.place} (${i.lat.toFixed(4)}, ${i.lon.toFixed(4)}, UTC${i.tz >= 0 ? "+" : ""}${i.tz}) · ` +
+    `Ayanamsa ${i.ayanamsa} ${i.ayanamsa_value.toFixed(4)}° · Saved ${new Date().toISOString().slice(0, 10)} from ${location.origin}${location.pathname}`;
+}
+const exportDoc = () => exportView(() => {
   const i = chart.input, out = $("#out").cloneNode(true);
   out.hidden = false;
   out.querySelectorAll(".no-export, #pills, #ptabs").forEach((n) => n.remove());
   out.querySelector("#pbody").replaceChildren(allPredictions());
+  out.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
   out.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
   const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
   const head = document.createElement("div");
   head.className = "card";
   head.innerHTML = "<h1></h1><p></p>";
   head.querySelector("h1").textContent = `Jadagam: ${i.name || "Birth chart"}`;
-  head.querySelector("p").textContent = `${i.sex === "M" ? "Male · " : i.sex === "F" ? "Female · " : ""}Born ${i.date} at ${i.time} in ${i.place} (${i.lat.toFixed(4)}, ${i.lon.toFixed(4)}, UTC${i.tz >= 0 ? "+" : ""}${i.tz}) · ` +
-    `Ayanamsa ${i.ayanamsa} ${i.ayanamsa_value.toFixed(4)}° · Saved ${new Date().toISOString().slice(0, 10)} from ${location.origin}${location.pathname}`;
-  const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
+  head.querySelector("p").textContent = exportTitle();
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
     `<title>Jadagam – ${(i.name || "Birth chart").replace(/[<&]/g, "")}</title><style>${css}\n.ring{cursor:default}</style></head><body><main>` +
     head.outerHTML + out.innerHTML +
     `<p class="note">Calculated in the browser with Swiss Ephemeris, following PyJHora. Prediction texts are general excerpts; this is a learning project, not professional advice.</p></main></body></html>`;
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([doc], { type: "text/html" }));
+});
+$("#dl-html").onclick = () => {
+  const i = chart.input, a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([exportDoc()], { type: "text/html" }));
   a.download = `jadagam-${slug(i.name) || "chart"}-${i.date}.html`;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-});
-// Printing (or "Save as PDF") shows every prediction tab and no selection.
+};
+// Print / Save as PDF: print the saved-page document from a hidden frame, so the printout matches the download.
+$("#dl-pdf").onclick = () => {
+  document.querySelector("iframe.printframe")?.remove();
+  const f = document.createElement("iframe");
+  f.className = "printframe"; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
+  f.style.cssText = "position:fixed;right:0;bottom:0;width:1000px;height:800px;border:0;opacity:0;pointer-events:none;";
+  f.onload = () => {
+    const w = f.contentWindow;
+    w.onafterprint = () => setTimeout(() => f.remove(), 500);
+    setTimeout(() => { w.focus(); w.print(); }, 150);
+  };
+  f.srcdoc = exportDoc();
+  document.body.append(f);
+};
+// Printing the page itself (Ctrl+P): show the same content as the saved page: header, every tab, all sections open.
 let printKeep = null;
 addEventListener("beforeprint", () => {
-  if (!chart) return;
+  if (!chart || document.querySelector("iframe.printframe")?.contentDocument?.hasFocus()) return;
   printKeep = [pinned, preview]; pinned = preview = null; refreshSelection();
   $("#pbody").replaceChildren(allPredictions());
+  $("#out").querySelectorAll("details").forEach((d) => { if (!d.open) { d.open = true; d.dataset.printOpened = "1"; } });
+  const h = $("#printhead"); h.hidden = false;
+  h.querySelector("h1").textContent = `Jadagam: ${chart.input.name || "Birth chart"}`;
+  h.querySelector("p").textContent = exportTitle();
 });
 addEventListener("afterprint", () => {
   if (!chart || !printKeep) return;
+  $("#printhead").hidden = true;
+  $("#out").querySelectorAll("details[data-print-opened]").forEach((d) => { d.open = false; delete d.dataset.printOpened; });
   [pinned, preview] = printKeep; printKeep = null; refreshSelection(); drawPredictions();
 });
-$("#dl-pdf").onclick = () => print();
 
 start();
