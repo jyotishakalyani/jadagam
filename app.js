@@ -1,6 +1,6 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=4";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=4";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=5";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=5";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -23,8 +23,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json").then((r) => r.json()),
-      fetch("data/predictions.json").then((r) => r.json()),
+      fetch("data/tables.json?v=5").then((r) => r.json()),
+      fetch("data/predictions.json?v=5").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -186,7 +186,9 @@ function drawChakra() {
     const dim = hl && !hl.focus.has(r.sign);
     const g = el("g", { class: "hit", opacity: dim ? 0.32 : 1, "data-sign": r.sign });
     g.append(el("rect", { x, y, width: S, height: S, fill: ELEM_FILL[r.element], stroke: "#8b8f99" }));
-    g.append(el("text", { x: x + 6, y: y + 15 * k, "font-size": 12 * k, "font-weight": 700, fill: "#333" }, compact ? r.name.slice(0, 4) : r.name));
+    // Full rasi name; on phones shrink it just enough to fit beside the purushartha chip.
+    const nameFs = compact ? Math.min(12 * k, (S - 30 * k - 18) / (r.name.length * 0.6)) : 12;
+    g.append(el("text", { x: x + 6, y: y + 15 * k, "font-size": nameFs, "font-weight": 700, fill: "#333" }, r.name));
     if (!compact) g.append(el("text", { x: x + 6, y: y + 29, "font-size": 10, fill: "#666" }, `${r.element} · H${r.house}`));
     const chipW = compact ? 30 * k : 56;
     g.append(el("rect", { x: x + S - chipW - 5, y: y + 5, width: chipW, height: 15 * k, rx: 7 * k, fill: PK_COLOR[r.purushartha] }));
@@ -389,7 +391,6 @@ function drawStrength() {
 // ------------------------------------------------------------------ navamsa (D9) and nakshatra-pada chakras
 const NK_SHORT = ["Ashw", "Bhar", "Krit", "Rohi", "Mrig", "Ardr", "Puna", "Push", "Ashl", "Magh", "PPha", "UPha", "Hast", "Chit",
   "Swat", "Vish", "Anur", "Jyes", "Mool", "PAsh", "UAsh", "Shra", "Dhan", "Shat", "PBha", "UBha", "Reva"];
-const RASI_SHORT = RASIS.map((n) => n.slice(0, 4));
 // Bodies placed in a chakra: Lagna first, then the 9 grahas.
 const bodies = () => [{ id: "L", name: "Lagna", short: "Lg", color: LAGNA_RED, lon: chart.lagna.lon, sign: chart.lagna.sign, retro: false },
   ...chart.planets];
@@ -526,7 +527,7 @@ function drawWheel() {
       fill: ELEM_FILL[r.element], stroke: litH && litH.has(h) && s.sign === r.sign ? "#2a2733" : "#fff", "stroke-width": litH && s.sign === r.sign ? 2.5 : 1.5 }));
     const [lx, ly] = pt((R0 + R1) / 2, rad(h));
     g.append(el("text", { x: lx, y: ly - 3, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: PK_COLOR[r.purushartha] }, `H${h}`));
-    g.append(el("text", { x: lx, y: ly + 10, "text-anchor": "middle", "font-size": 10.5, fill: "#55516a" }, r.name.slice(0, 5)));
+    g.append(el("text", { x: lx, y: ly + 10, "text-anchor": "middle", "font-size": 10, fill: "#55516a" }, r.name));
     svg.append(g);
   }
   svg.append(el("circle", { cx: c, cy: c, r: R0 - 1, fill: "#fff", stroke: "#eeebe3" }));
@@ -661,6 +662,7 @@ function drawPredictions() {
       return f;
     }],
   ];
+  predTabs = tabs; predCaution = caution;
   const bar = $("#ptabs"); bar.innerHTML = "";
   tabs.forEach(([name, fn], i) => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = name;
@@ -668,5 +670,60 @@ function drawPredictions() {
     bar.append(b); if (i === 0) b.click();
   });
 }
+
+// ------------------------------------------------------------------ download & print
+let predTabs = [], predCaution = null;
+// Every prediction tab one after another (for the saved page and for printing).
+function allPredictions() {
+  const f = document.createDocumentFragment();
+  f.append(predCaution());
+  predTabs.forEach(([name, fn]) => {
+    const h = document.createElement("h3"); h.className = "ptitle"; h.textContent = name;
+    f.append(h, fn());
+  });
+  f.querySelectorAll("details").forEach((d) => (d.open = true));
+  return f;
+}
+const slug = (t) => (t || "").normalize("NFKD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+function exportView(fn) {
+  // Draw everything without a selection, run fn, then put the user's view back.
+  const keep = [pinned, preview]; pinned = preview = null; refreshSelection();
+  try { return fn(); } finally { [pinned, preview] = keep; refreshSelection(); }
+}
+$("#dl-html").onclick = () => exportView(() => {
+  const i = chart.input, out = $("#out").cloneNode(true);
+  out.hidden = false;
+  out.querySelectorAll(".no-export, #pills, #ptabs").forEach((n) => n.remove());
+  out.querySelector("#pbody").replaceChildren(allPredictions());
+  out.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
+  const head = document.createElement("div");
+  head.className = "card";
+  head.innerHTML = "<h1></h1><p></p>";
+  head.querySelector("h1").textContent = `Jadagam: ${i.name || "Birth chart"}`;
+  head.querySelector("p").textContent = `Born ${i.date} at ${i.time} in ${i.place} (${i.lat.toFixed(4)}, ${i.lon.toFixed(4)}, UTC${i.tz >= 0 ? "+" : ""}${i.tz}) · ` +
+    `Ayanamsa ${i.ayanamsa} ${i.ayanamsa_value.toFixed(4)}° · Saved ${new Date().toISOString().slice(0, 10)} from ${location.origin}${location.pathname}`;
+  const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
+    `<title>Jadagam – ${(i.name || "Birth chart").replace(/[<&]/g, "")}</title><style>${css}\n.ring{cursor:default}</style></head><body><main>` +
+    head.outerHTML + out.innerHTML +
+    `<p class="note">Calculated in the browser with Swiss Ephemeris, following PyJHora. Prediction texts are general excerpts; this is a learning project, not professional advice.</p></main></body></html>`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([doc], { type: "text/html" }));
+  a.download = `jadagam-${slug(i.name) || "chart"}-${i.date}.html`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+// Printing (or "Save as PDF") shows every prediction tab and no selection.
+let printKeep = null;
+addEventListener("beforeprint", () => {
+  if (!chart) return;
+  printKeep = [pinned, preview]; pinned = preview = null; refreshSelection();
+  $("#pbody").replaceChildren(allPredictions());
+});
+addEventListener("afterprint", () => {
+  if (!chart || !printKeep) return;
+  [pinned, preview] = printKeep; printKeep = null; refreshSelection(); drawPredictions();
+});
+$("#dl-pdf").onclick = () => print();
 
 start();

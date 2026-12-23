@@ -1,7 +1,7 @@
 // Graha condition and score, following "Learn Hindu Astrology Easily", Lesson 2.
 // Every graha starts at 100% and loses points for where it sits. Edit BOOK_RULES to change the
 // degrees, relationships or deductions; nothing else needs to change.
-// Graha ids: 0 Surya, 1 Chandra, 2 Kuja, 3 Budha, 4 Guru, 5 Shukra, 6 Shani (7 Rahu, 8 Ketu: not covered by the book).
+// Graha ids: 0 Surya, 1 Chandra, 2 Mangal, 3 Budha, 4 Guru, 5 Shukra, 6 Shani (7 Rahu, 8 Ketu: not covered by the book).
 // Rasi numbers: 0 Mesha ... 11 Meena.
 
 export const BOOK_RULES = {
@@ -19,7 +19,7 @@ export const BOOK_RULES = {
   // Natural relationships (the book's consolidated table). "great" = friendship shown twice (note 1).
   great:   { 0: [4, 2], 1: [3], 2: [4], 3: [5], 4: [2], 5: [3, 6], 6: [3, 5] },
   friends: { 0: [1, 2, 4], 1: [0, 3], 2: [0, 1, 4], 3: [0, 5], 4: [0, 1, 2], 5: [3, 6], 6: [3, 5] },
-  // The consolidated table prints Kuja as Shukra's enemy and Shani's neutral; the book's own working
+  // The consolidated table prints Mangal as Shukra's enemy and Shani's neutral; the book's own working
   // tables (and Parashara) give the reverse, which is used here.
   enemies: { 0: [5, 6], 1: [], 2: [3], 3: [1], 4: [3, 5], 5: [0, 1], 6: [0, 1, 2] },
   // Points taken off 100 for each condition, best to worst.
@@ -37,10 +37,10 @@ export const CONDITIONS = {
   friend:       { label: "Friend's house",    color: "#5c7f2f", bg: "#f3f9ec", result: "Peaceful; cheerful and genial nature." },
   neutral:      { label: "Neutral's house",   color: "#7a6a12", bg: "#fbf6d8", result: "Success comes only with hard effort; enmities or illness possible." },
   enemy:        { label: "Enemy's house",     color: "#9a4b00", bg: "#fff0e0", result: "Open hostility is visible." },
-  debilitated:  { label: "Debilitated (Neecha)", color: "#a51d1d", bg: "#ffe3e3", result: "Generally unfavourable, though not always; Shani and Kuja can give humility." },
+  debilitated:  { label: "Debilitated (Neecha)", color: "#a51d1d", bg: "#ffe3e3", result: "Generally unfavourable, though not always; Shani and Mangal can give humility." },
 };
 
-const NAMES = ["Surya", "Chandra", "Kuja", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
+const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
 const sep = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 const fmt = (d) => `${Math.floor(d)}°${String(Math.floor((d % 1) * 60)).padStart(2, "0")}′`;

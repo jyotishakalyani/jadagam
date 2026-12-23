@@ -8,7 +8,7 @@
 export const PLANETS = [
   { id: 0, name: "Surya", short: "Su", color: "#e8590c", se: 0 },
   { id: 1, name: "Chandra", short: "Ch", color: "#868e96", se: 1 },
-  { id: 2, name: "Kuja", short: "Ku", color: "#e03131", se: 4 },
+  { id: 2, name: "Mangal", short: "Ma", color: "#e03131", se: 4 },
   { id: 3, name: "Budha", short: "Bu", color: "#2f9e44", se: 2 },
   { id: 4, name: "Guru", short: "Gu", color: "#f59f00", se: 5 },
   { id: 5, name: "Shukra", short: "Sk", color: "#d6336c", se: 3 },
@@ -26,7 +26,7 @@ export const NAKSHATRAS = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashi
   "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana",
   "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"];
 // Drishti counted inclusively from the graha's own house (7 = the 7th house from it).
-export const ASPECTS = { 6: [3, 7, 10], 2: [4, 7, 8], 4: [5, 7, 9] }; // Shani, Kuja, Guru; others [7]
+export const ASPECTS = { 6: [3, 7, 10], 2: [4, 7, 8], 4: [5, 7, 9] }; // Shani, Mangal, Guru; others [7]
 // Swiss Ephemeris sidereal mode numbers (PyJHora const.available_ayanamsa_modes).
 export const AYANAMSAS = { LAHIRI: 1, TRUE_PUSHYA: 29, RAMAN: 3, KP: 5, TRUE_CITRA: 27, YUKTESHWAR: 7 };
 

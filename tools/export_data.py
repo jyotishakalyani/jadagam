@@ -20,7 +20,7 @@ RASIS = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya",
          "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"]
 SIGN_EN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio",
            "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
-EN_TO_IN = {"Sun": "Surya", "Moon": "Chandra", "Mars": "Kuja", "Mercury": "Budha",
+EN_TO_IN = {"Sun": "Surya", "Moon": "Chandra", "Mars": "Mangal", "Mercury": "Budha",
             "Jupiter": "Guru", "Venus": "Shukra", "Saturn": "Shani"}
 SYMBOLS = re.compile("[\u2609\u263d\u263e\u2642\u263f\u2643\u2640\u2644\u260a\u260b\u2648-\u2653\ufe0e\ufe0f]")
 
@@ -28,6 +28,9 @@ SYMBOLS = re.compile("[\u2609\u263d\u263e\u2642\u263f\u2643\u2640\u2644\u260a\u2
 def indianize(text):
     s = SYMBOLS.sub("", str(text))
     for en, ind in EN_TO_IN.items():
+        s = re.sub(rf"\b{en}\b", ind, s)
+    # Western rasi names -> Indian (case-sensitive, so the disease "cancer" is left alone).
+    for en, ind in zip(SIGN_EN, RASIS):
         s = re.sub(rf"\b{en}\b", ind, s)
     return s
 

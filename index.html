@@ -64,6 +64,20 @@
   .vargas > .card { margin: 0; min-width: 0; }
   #d9 svg, #padas svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
   #d9 .hit, #padas .hit { cursor: pointer; }
+  .dlbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .dlbar button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .dlbar .note { flex-basis: 100%; }
+  h3.ptitle { margin: 22px 0 6px; padding-top: 10px; border-top: 1px solid #e4e1d8; font-size: 16px; }
+  @media print {
+    .no-print, .no-export, #pills, #ptabs, footer { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; }
+    #chakra, #d9, #padas, #wheel, .rings, table tr { break-inside: avoid; }
+    .gridwrap { overflow: visible; }
+    table.agrid, table.sgrid { min-width: 0; font-size: 10.5px; }
+    #padas { min-width: 0 !important; }
+    details > summary { list-style: none; }
+  }
   @media (max-width: 980px) { .vargas { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { #padas { min-width: 560px; } }
   .wheel-layout { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 18px; align-items: start; }
@@ -123,7 +137,7 @@
   <span class="test">TEST SITE</span>
 </header>
 <main>
-  <section class="card">
+  <section class="card no-print">
     <form id="f" autocomplete="off">
       <label>Name<input id="name" placeholder="optional"></label>
       <label>Date of birth<input id="date" type="date" required></label>
@@ -149,6 +163,12 @@
   </section>
 
   <section id="out" hidden>
+    <div class="card dlbar no-export">
+      <span><b>Keep this chart:</b> save it to your device.</span>
+      <button type="button" id="dl-html">Download page</button>
+      <button type="button" id="dl-pdf" class="ghost">Print / Save as PDF</button>
+      <span class="note">The page file opens in any browser, even offline. For a PDF, choose “Save as PDF” as the printer.</span>
+    </div>
     <div class="card">
       <h2>Rasi Chakra</h2>
       <div class="chakra-layout">
@@ -181,7 +201,7 @@
       <div class="wheel-layout">
         <div id="wheel"></div>
         <div class="note">
-          <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by tattva; the H label is coloured by purushartha. Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Kuja 4th and 8th, Guru 5th and 9th).</p>
+          <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by tattva; the H label is coloured by purushartha. Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th).</p>
           <p><b>Strength.</b> The ring round each graha fills to its condition score from the Graha condition grid below (green 70%+, amber 45–69%, red under 45%), and its curves are thicker the stronger it is. Rahu and Ketu, not scored by the book, have dashed curves.</p>
           <p>Tap a graha to see only its aspects, or tap a bhava to see who aspects it. The chakra, grid and tables follow the same selection.</p>
         </div>
@@ -199,7 +219,7 @@
     <div class="card">
       <h2>Drishti grid <span class="note">— which bhava each graha aspects</span></h2>
       <div class="gridwrap"><table class="agrid" id="agrid"></table></div>
-      <p class="note">Numbers are counted from the graha's own bhava as 1. Every graha aspects the 7th; Shani also the 3rd and 10th, Kuja the 4th and 8th, Guru the 5th and 9th. Striped cell = the graha's own bhava. Tap a row or a column to show it on the chakra.</p>
+      <p class="note">Numbers are counted from the graha's own bhava as 1. Every graha aspects the 7th; Shani also the 3rd and 10th, Mangal the 4th and 8th, Guru the 5th and 9th. Striped cell = the graha's own bhava. Tap a row or a column to show it on the chakra.</p>
     </div>
 
     <div class="card">
@@ -226,6 +246,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

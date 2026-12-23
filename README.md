@@ -11,7 +11,7 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 ## What it shows
 
 - **Rasi chakra:** each graha in its rasi with its degree, its dignity (Uchcha, Neecha, Swakshetra, Mitra, Shatru) and a retrograde mark. Each rasi is tinted by tattva (Mesha fire, Vrishabha earth, Mithuna air, Kataka water, repeating) and labelled with its bhava number and purushartha (Dharma, Artha, Kama, Moksha, counted from Lagna).
-- **Interactive drishti:** tap a graha to light up the bhavas it aspects, or tap a rasi to see which grahas aspect it. Every graha aspects the 7th house from itself. Shani also aspects the 3rd and 10th, Kuja the 4th and 8th, and Guru the 5th and 9th.
+- **Interactive drishti:** tap a graha to light up the bhavas it aspects, or tap a rasi to see which grahas aspect it. Every graha aspects the 7th house from itself. Shani also aspects the 3rd and 10th, Mangal the 4th and 8th, and Guru the 5th and 9th.
 - **Navamsa (D9) chart** with vargottama grahas marked, and a **nakshatra pada chakra**: the rasi chart with each rasi's 9 padas, showing which nakshatra pada every graha and the Lagna occupy.
 - **Drishti wheel:** a circular view of which graha aspects which bhava, with each graha's strength shown as a ring.
 - **Drishti grid:** the 9 grahas by the 12 bhavas, showing each aspect at a glance.
