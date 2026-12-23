@@ -80,6 +80,11 @@
   }
   @media (max-width: 980px) { .vargas { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { #padas { min-width: 560px; } }
+  .trikonas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .trikonas svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  .trikonas .hit { cursor: pointer; }
+  @media (max-width: 1100px) { .trikonas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .trikonas { grid-template-columns: 1fr; } }
   .wheel-layout { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 18px; align-items: start; }
   #wheel svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
   #wheel svg .hit { cursor: pointer; }
@@ -143,6 +148,9 @@
       <label>Date of birth<input id="date" type="date" required></label>
       <label>Time of birth<input id="time" type="time" step="1" required></label>
       <label class="wide">Place (type 2+ letters, then pick)<input id="place" list="places" placeholder="e.g. Chennai"></label>
+      <label>Sex<select id="sex">
+        <option value="">Not specified</option><option value="M">Male</option><option value="F">Female</option>
+      </select></label>
       <label>Ayanamsa<select id="ayan">
         <option>LAHIRI</option><option>TRUE_PUSHYA</option><option>RAMAN</option>
         <option>KP</option><option>TRUE_CITRA</option><option>YUKTESHWAR</option>
@@ -197,6 +205,12 @@
     </div>
 
     <div class="card">
+      <h2>Purushartha trikonas <span class="note">— Dharma 1·5·9, Artha 2·6·10, Kama 3·7·11, Moksha 4·8·12</span></h2>
+      <div class="trikonas" id="trikonas"></div>
+      <p class="note">Each triangle joins the three bhavas of one aim of life, counted from Lagna: <b class="pk-Dharma">Dharma</b> (duty, fortune), <b class="pk-Artha">Artha</b> (wealth, work), <b class="pk-Kama">Kama</b> (desires, relationships), <b class="pk-Moksha">Moksha</b> (liberation, endings). Each box shows the rasi, the grahas in it with their condition score, and where the bhava lord sits. The centre counts the grahas in that trikona and their average score. Tap a graha or a bhava to select it everywhere.</p>
+    </div>
+
+    <div class="card">
       <h2>Drishti wheel <span class="note">— which graha sees which bhava, and how strong it is</span></h2>
       <div class="wheel-layout">
         <div id="wheel"></div>
@@ -246,6 +260,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

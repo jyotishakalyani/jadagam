@@ -1,6 +1,7 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=5";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=5";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=6";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=6";
+import { genderize } from "./gender.js?v=6";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -23,8 +24,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=5").then((r) => r.json()),
-      fetch("data/predictions.json?v=5").then((r) => r.json()),
+      fetch("data/tables.json?v=6").then((r) => r.json()),
+      fetch("data/predictions.json?v=6").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -89,7 +90,7 @@ function readForm() {
   let time = $("#time").value || "00:00:00";
   if (time.length === 5) time += ":00";
   return { name: $("#name").value.trim(), date: $("#date").value, time, place: $("#place").value.trim() || "Custom place",
-    lat, lon, tz, ayanamsa: $("#ayan").value };
+    lat, lon, tz, ayanamsa: $("#ayan").value, sex: $("#sex").value };
 }
 $("#f").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -102,7 +103,7 @@ $("#f").addEventListener("submit", (e) => {
     $("#out").hidden = false;
     renderAll();
     history.replaceState(null, "", "#" + new URLSearchParams({ n: input.name, d: input.date, t: input.time, p: input.place,
-      la: input.lat, lo: input.lon, tz: input.tz, a: input.ayanamsa }).toString());
+      la: input.lat, lo: input.lon, tz: input.tz, a: input.ayanamsa, s: input.sex }).toString());
     status(`Calculated for ${input.place}. The link in the address bar reopens this chart (it stays in your browser).`);
   } catch (err) { status(err.message, true); }
 });
@@ -111,18 +112,19 @@ function fromHash() {
   $("#name").value = q.get("n") || ""; $("#date").value = q.get("d") || ""; $("#time").value = q.get("t") || "";
   $("#place").value = q.get("p") || ""; $("#lat").value = q.get("la") || ""; $("#lon").value = q.get("lo") || "";
   $("#tz").value = q.get("tz") || ""; if (q.get("a")) $("#ayan").value = q.get("a");
+  $("#sex").value = ["M", "F"].includes(q.get("s")) ? q.get("s") : "";
   if ($("#date").value) $("#f").requestSubmit();
 }
 $("#sample").onclick = () => {
   $("#name").value = "India (Independence)"; $("#date").value = "1947-08-15"; $("#time").value = "00:00:00";
   $("#place").value = "New Delhi, India"; $("#lat").value = "28.6139"; $("#lon").value = "77.209"; $("#tz").value = "5.5";
-  $("#ayan").value = "LAHIRI"; $("#f").requestSubmit();
+  $("#ayan").value = "LAHIRI"; $("#sex").value = ""; $("#f").requestSubmit();
 };
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
-function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawTrikonas(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
+function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawTrikonas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
 }
@@ -169,7 +171,7 @@ $("#chakra").addEventListener("pointerleave", () => setPreview(null));
 $("#wheel").addEventListener("click", (e) => { const t = targetOf(e); if (t) setPinned(t); });
 $("#wheel").addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") setPreview(targetOf(e)); });
 $("#wheel").addEventListener("pointerleave", () => setPreview(null));
-for (const id of ["#d9", "#padas"]) {
+for (const id of ["#d9", "#padas", "#trikonas"]) {
   $(id).addEventListener("click", (e) => { const t = targetOf(e); if (t && t.graha !== undefined) setPinned(t); });
   $(id).addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { const t = targetOf(e); setPreview(t && t.graha !== undefined ? t : null); } });
   $(id).addEventListener("pointerleave", () => setPreview(null));
@@ -242,7 +244,7 @@ function drawChakra() {
   svg.append(el("rect", { x: S, y: S, width: 2 * S, height: 2 * S, fill: "#fff", stroke: "#8b8f99" }));
   const i = chart.input, cx = 2 * S;
   const lines = [
-    [i.name || "Rasi Chakra", 17, 700], [`${i.date}  ${i.time}`, 13, 400], [i.place, 12, 400],
+    [(i.name || "Rasi Chakra") + (i.sex === "M" ? " (M)" : i.sex === "F" ? " (F)" : ""), 17, 700], [`${i.date}  ${i.time}`, 13, 400], [i.place, 12, 400],
     [`${i.lat.toFixed(3)}, ${i.lon.toFixed(3)} · UTC${i.tz >= 0 ? "+" : ""}${i.tz}`, 11, 400],
     [`Lagna ${chart.lagna.rasi} ${chart.lagna.dms}`, 13, 700], [`${chart.lagna.nakshatra} pada ${chart.lagna.pada}`, 12, 400],
     [`${i.ayanamsa} ${i.ayanamsa_value.toFixed(4)}°`, 11, 400],
@@ -436,6 +438,9 @@ function drawD9() {
   lines.forEach(([t, f, w], n) => svg.append(el("text", { x: cx, y: S + 92 + n * 32, "font-size": f, "font-weight": w, "text-anchor": "middle", fill: "#333" }, t)));
   host.replaceChildren(svg);
 }
+// Vimsottari lord of each nakshatra: Ketu, Shukra, Surya, Chandra, Mangal, Rahu, Guru, Shani, Budha, repeating.
+const NK_LORD = [8, 5, 0, 1, 2, 7, 4, 6, 3];
+const nkLord = (nk) => PLANETS[NK_LORD[nk % 9]];
 // Rasi chakra drawn as padas: each rasi holds 9 padas (2¼ nakshatras), shown as a 3×3 grid read
 // left to right, top to bottom; every body sits in the pada it occupies.
 function drawPadas() {
@@ -452,7 +457,7 @@ function drawPadas() {
       const here = all.filter((b) => Math.floor(b.lon / (10 / 3)) === gp);
       svg.append(el("rect", { x: cx, y: cy, width: cell, height: cell, rx: 3, fill: nk % 2 ? "#ffffffc0" : "#ffffff70", stroke: here.length ? "#5c5873" : "#00000018" }));
       const lab = el("text", { x: cx + 3, y: cy + 12, "font-size": 10.5, fill: "#55516a" }, `${NK_SHORT[nk]} ${pada}`);
-      lab.append(el("title", {}, `${NAKSHATRAS[nk]} pada ${pada} · navamsa ${RASIS[gp % 12]}`));
+      lab.append(el("title", {}, `${NAKSHATRAS[nk]} pada ${pada} · lord ${nkLord(nk).name} · navamsa ${RASIS[gp % 12]}`));
       svg.append(lab);
       here.forEach((b, j) => {
         const on = s && s.graha === b.id, bx = cx + 5 + (j % 2) * (cell / 2 - 2), by = cy + 30 + Math.floor(j / 2) * 17;
@@ -466,17 +471,72 @@ function drawPadas() {
   }
   // centre: each body's nakshatra and pada
   const cx = 2 * S;
-  svg.append(el("text", { x: cx, y: S + 34, "font-size": 19, "font-weight": 700, "text-anchor": "middle", fill: "#333" }, "Nakshatra padas"));
+  svg.append(el("text", { x: cx, y: S + 30, "font-size": 18, "font-weight": 700, "text-anchor": "middle", fill: "#333" }, "Nakshatra padas"));
+  const cG = S + 16, cN = S + 128, cP = S + 300, cL = 3 * S - 16; // columns: graha, nakshatra, pada, lord
+  [["Graha", cG, "start"], ["Nakshatra", cN, "start"], ["Pada", cP, "middle"], ["Lord", cL, "end"]].forEach(([t, x, a]) =>
+    svg.append(el("text", { x, y: S + 56, "font-size": 12, "font-weight": 700, "text-anchor": a, fill: "#8a86a3" }, t)));
+  svg.append(el("line", { x1: S + 12, y1: S + 62, x2: 3 * S - 12, y2: S + 62, stroke: "#e4e1d8" }));
   all.forEach((b, n) => {
-    const gp = Math.floor(b.lon / (10 / 3)), nk = Math.floor(gp / 4), on = s && s.graha === b.id;
+    const gp = Math.floor(b.lon / (10 / 3)), nk = Math.floor(gp / 4), on = s && s.graha === b.id, lord = nkLord(nk);
     const g = el("g", b.id === "L" ? {} : { "data-graha": b.id, class: "hit" });
-    const ty = S + 68 + n * 33;
-    if (on) g.append(el("rect", { x: S + 20, y: ty - 19, width: 2 * S - 40, height: 26, rx: 5, fill: b.color, opacity: 0.16 }));
-    g.append(el("text", { x: S + 30, y: ty, "font-size": 15, "font-weight": 700, fill: b.color }, b.name + (b.retro ? "ᴿ" : "")));
-    g.append(el("text", { x: 3 * S - 30, y: ty, "font-size": 15, "text-anchor": "end", fill: "#333" }, `${NAKSHATRAS[nk]} ${(gp % 4) + 1}`));
+    const ty = S + 84 + n * 31;
+    if (on) g.append(el("rect", { x: S + 10, y: ty - 19, width: 2 * S - 20, height: 26, rx: 5, fill: b.color, opacity: 0.16 }));
+    g.append(el("text", { x: cG, y: ty, "font-size": 14.5, "font-weight": 700, fill: b.color }, b.name + (b.retro ? "ᴿ" : "")));
+    g.append(el("text", { x: cN, y: ty, "font-size": 14.5, fill: "#333" }, NAKSHATRAS[nk]));
+    g.append(el("text", { x: cP, y: ty, "font-size": 14.5, "text-anchor": "middle", fill: "#333" }, String((gp % 4) + 1)));
+    g.append(el("text", { x: cL, y: ty, "font-size": 14.5, "font-weight": 600, "text-anchor": "end", fill: lord.color }, lord.name));
+    g.append(el("title", {}, `${b.name}: ${NAKSHATRAS[nk]} pada ${(gp % 4) + 1}, nakshatra lord ${lord.name}`));
     svg.append(g);
   });
   host.replaceChildren(svg);
+}
+
+// ------------------------------------------------------------------ purushartha trikonas
+// Dharma 1-5-9, Artha 2-6-10, Kama 3-7-11, Moksha 4-8-12: each drawn as a triangle of its three bhavas,
+// with the rasi, the grahas in it (with their condition score) and the bhava lord.
+const TRIKONAS = [["Dharma", [1, 5, 9]], ["Artha", [2, 6, 10]], ["Kama", [3, 7, 11]], ["Moksha", [4, 8, 12]]];
+function drawTrikonas() {
+  const host = $("#trikonas"), s = sel(), strength = Object.fromEntries(grahaStrength(chart).map((r) => [r.id, r]));
+  const byHouse = {}; chart.rasis.forEach((r) => (byHouse[r.house] = r));
+  host.innerHTML = "";
+  TRIKONAS.forEach(([pk, houses]) => {
+    const W = 380, H = 340, col = PK_COLOR[pk];
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${pk} trikona` });
+    const pts = [[W / 2, 66], [86, H - 74], [W - 86, H - 74]];
+    svg.append(el("polygon", { points: pts.map((p) => p.join(",")).join(" "), fill: col, "fill-opacity": 0.07, stroke: col, "stroke-width": 3, "stroke-linejoin": "round" }));
+    const inside = chart.planets.filter((p) => houses.includes(p.house));
+    const scored = inside.map((p) => strength[p.id]).filter((r) => r && r.covered);
+    const cy = H / 2 + 26;
+    svg.append(el("text", { x: W / 2, y: cy - 8, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: col }, pk));
+    svg.append(el("text", { x: W / 2, y: cy + 14, "text-anchor": "middle", "font-size": 12.5, fill: "#55516a" },
+      `${inside.length} graha${inside.length === 1 ? "" : "s"}` + (scored.length ? ` · avg ${Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length)}%` : "")));
+    houses.forEach((h, k) => {
+      const r = byHouse[h], [x, y] = pts[k], here = chart.planets.filter((p) => p.house === h);
+      const lord = PLANETS[r.lord_id], lordHouse = chart.planets[r.lord_id].house;
+      const bw = 158, bh = 58 + Math.max(1, here.length) * 17, bx = x - bw / 2, by = k === 0 ? y - 56 : y - bh / 2 + 6;
+      const lit = s && (s.sign === r.sign || (s.graha !== undefined && here.some((p) => p.id === s.graha)));
+      const g = el("g", { "data-sign": r.sign, class: "hit" });
+      g.append(el("rect", { x: bx, y: by, width: bw, height: bh, rx: 8, fill: ELEM_FILL[r.element], stroke: lit ? "#2a2733" : col, "stroke-width": lit ? 3 : 1.5 }));
+      g.append(el("text", { x: bx + 8, y: by + 18, "font-size": 13.5, "font-weight": 700, fill: col }, `H${h}`));
+      g.append(el("text", { x: bx + (h >= 10 ? 44 : 36), y: by + 18, "font-size": 13.5, "font-weight": 700, fill: "#2a2733" }, r.name));
+      if (h === 1) g.append(el("text", { x: bx + bw - 8, y: by + 18, "font-size": 11, "font-weight": 700, "text-anchor": "end", fill: LAGNA_RED }, "Lagna"));
+      svg.append(g);
+      if (!here.length) svg.append(el("text", { x: bx + 8, y: by + 37, "font-size": 12, fill: "#8a86a3", "font-style": "italic" }, "no graha"));
+      here.forEach((p, j) => {
+        const st = strength[p.id], on = s && s.graha === p.id;
+        const pg = el("g", { "data-graha": p.id, class: "hit" });
+        const ty = by + 37 + j * 17;
+        if (on) pg.append(el("rect", { x: bx + 4, y: ty - 12.5, width: bw - 8, height: 16, rx: 4, fill: p.color, opacity: 0.18 }));
+        pg.append(el("text", { x: bx + 8, y: ty, "font-size": 13, "font-weight": 700, fill: p.color }, p.name + (p.retro ? "ᴿ" : "")));
+        if (st && st.covered) pg.append(el("text", { x: bx + bw - 8, y: ty, "font-size": 12, "font-weight": 700, "text-anchor": "end", fill: scoreColor(st.score) }, `${st.score}%`));
+        pg.append(el("title", {}, `${p.name} in H${h} ${r.name}` + (st && st.covered ? ` · ${st.score}% (${CONDITIONS[st.key].label})` : "")));
+        svg.append(pg);
+      });
+      svg.append(el("text", { x: bx + 8, y: by + bh - 8, "font-size": 11.5, fill: "#55516a" }, `Lord ${lord.name} in H${lordHouse}`));
+    });
+    const card = document.createElement("div"); card.className = "tri";
+    card.append(svg); host.append(card);
+  });
 }
 
 // ------------------------------------------------------------------ strength rings & drishti wheel
@@ -629,12 +689,22 @@ function drawPredictions() {
     d.textContent = `Running now: ${cur.maha} mahadasa (until ${cur.maha_end})` + (cur.bhukti ? ` · ${cur.bhukti} bhukti (until ${cur.bhukti_end})` : "");
     now.append(d);
   }
+  const sex = chart.input.sex || "";
+  const adj = (t) => genderize(t, sex).text;
   const section = (items) => {
     const f = document.createDocumentFragment();
-    items.forEach((it) => { const h = document.createElement("h4"); h.textContent = it.heading; const p = document.createElement("p"); p.textContent = it.text; f.append(h, p); });
+    items.forEach((it) => { const h = document.createElement("h4"); h.textContent = it.heading; const p = document.createElement("p"); p.textContent = adj(it.text); f.append(h, p); });
     return f;
   };
-  const caution = () => { const p = document.createElement("p"); p.className = "note"; p.textContent = pr.caution; return p; };
+  const caution = () => {
+    const f = document.createDocumentFragment();
+    const p = document.createElement("p"); p.className = "note"; p.textContent = pr.caution; f.append(p);
+    const g = document.createElement("p"); g.className = "note sexnote";
+    g.textContent = sex === "M" ? "Readings for a male chart: sentences meant only for a female are hidden, and “wife or husband” reads “wife”."
+      : sex === "F" ? "Readings for a female chart: sentences meant only for a male are hidden; wife/husband and he/she are adjusted, as the original texts are written for a male."
+      : "Sex not specified: readings are shown as written (mostly worded for a male). Choose Male or Female above to adjust them.";
+    f.append(g); return f;
+  };
   const tabs = [
     ...pr.janma.map((j, n) => [n === 0 ? "Janma rasi (B.V. Raman)" : "Janma rasi (2)", () => {
       const f = document.createDocumentFragment(); const s = document.createElement("p"); s.className = "note";
@@ -650,7 +720,7 @@ function drawPredictions() {
         const det = document.createElement("details"); det.className = "maha" + (isCur ? " cur" : ""); det.open = isCur;
         const sm = document.createElement("summary"); sm.textContent = m.heading;
         const body = document.createElement("div"); body.className = "body";
-        const p = document.createElement("p"); p.textContent = m.text; body.append(p);
+        const p = document.createElement("p"); p.textContent = adj(m.text); body.append(p);
         m.bhuktis.forEach((b, j) => {
           const bd = md.bhuktis[j], div = document.createElement("div");
           div.className = "bk" + (isCur && cur.bhukti === bd.name && cur.bhukti_end === bd.end_date ? " cur" : "");
@@ -701,7 +771,7 @@ $("#dl-html").onclick = () => exportView(() => {
   head.className = "card";
   head.innerHTML = "<h1></h1><p></p>";
   head.querySelector("h1").textContent = `Jadagam: ${i.name || "Birth chart"}`;
-  head.querySelector("p").textContent = `Born ${i.date} at ${i.time} in ${i.place} (${i.lat.toFixed(4)}, ${i.lon.toFixed(4)}, UTC${i.tz >= 0 ? "+" : ""}${i.tz}) · ` +
+  head.querySelector("p").textContent = `${i.sex === "M" ? "Male · " : i.sex === "F" ? "Female · " : ""}Born ${i.date} at ${i.time} in ${i.place} (${i.lat.toFixed(4)}, ${i.lon.toFixed(4)}, UTC${i.tz >= 0 ? "+" : ""}${i.tz}) · ` +
     `Ayanamsa ${i.ayanamsa} ${i.ayanamsa_value.toFixed(4)}° · Saved ${new Date().toISOString().slice(0, 10)} from ${location.origin}${location.pathname}`;
   const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
     `<title>Jadagam – ${(i.name || "Birth chart").replace(/[<&]/g, "")}</title><style>${css}\n.ring{cursor:default}</style></head><body><main>` +
