@@ -2,6 +2,9 @@
 // A sentence goes into every topic whose keywords it contains. A sentence with no keyword goes to the topic
 // of the bhava (or the Janma rasi heading) it came from; if that gives none, to "Other".
 // Dasa texts stay in their own tab, because they describe periods rather than the birth chart.
+// The "If ..." sentences of the Grahas in bhavas and Bhava lords readings are judged against the chart first
+// (conditions.js): kept as conclusions with their reasons when the condition holds, left out when it does not.
+import { judgeText, dusthanaLine, BHAVA_KARAKA } from "./conditions.js?v=29";
 
 export const TOPICS = [
   // Appearance: the body and looks. Personality: character traits only (fame and reputation go under Career).
@@ -53,18 +56,36 @@ export function byTopic(items, adjust = (t) => t) {
   return new Map([...out].map(([k, m]) => [k, [...m.values()]]));
 }
 
-// The natal readings of a chart as items for byTopic.
-export function natalItems(chart) {
-  const pr = chart.predictions, items = [];
+// The natal readings of a chart as items for byTopic. With chart.judged (judgeGrahas) and the tables, the
+// conditional sentences are resolved; the subject is the planet (Grahas in bhavas) or the lord of the bhava
+// (Bhava lords). chart.dropped counts what was left out, for the note on the page.
+const sfx = (h) => h + (h === 1 ? "st" : h === 2 ? "nd" : h === 3 ? "rd" : "th");
+export function natalItems(chart, tables) {
+  const pr = chart.predictions, items = [], J = chart.judged;
+  const judge = (text, ctx) => {
+    if (!J || !tables) return text;
+    const r = judgeText(text, { chart, tables, J, ...ctx });
+    chart.dropped = (chart.dropped || 0) + r.dropped.length;
+    return r.text;
+  };
+  chart.dropped = 0;
+  const lordOf = (h) => tables?.house_owners[(chart.lagna.sign + h - 1) % 12];
   pr.janma.forEach((j, n) => j.sections.forEach((s) =>
     items.push({ text: s.text, source: `Janma rasi${n ? " (2)" : ""}: ${s.heading}`, fallback: HEADING_TOPIC[s.heading] || "Personality" })));
   chart.planets.forEach((p, i) => {
     const t = pr.planetsInHouses[i];
-    if (t) items.push({ text: t.text, source: `${p.name} in H${p.house}`, fallback: BHAVA_TOPIC[p.house] });
+    if (t) items.push({ text: judge(t.text, { subject: p.id, subjectWho: p.name, karaka: BHAVA_KARAKA[p.house], house: p.house }),
+      source: `${p.name} in H${p.house}`, fallback: BHAVA_TOPIC[p.house] });
   });
   pr.lords.forEach((l, h) => {
     const m = /\((\w+)\) in house (\d+)/.exec(l.heading);
-    items.push({ text: l.text, source: m ? `Lord of H${h + 1} (${m[1]}) in H${m[2]}` : l.heading, fallback: BHAVA_TOPIC[h + 1] });
+    const source = m ? `Lord of H${h + 1} (${m[1]}) in H${m[2]}` : l.heading;
+    const lord = lordOf(h + 1), w = lord != null ? chart.planets[lord].house : null;
+    const text = lord == null ? l.text : judge(l.text, { subject: lord, subjectWho: `the ${sfx(h + 1)} lord ${chart.planets[lord].name}`,
+      other: lordOf(w), karaka: BHAVA_KARAKA[h + 1], h: h + 1 });
+    items.push({ text, source, fallback: BHAVA_TOPIC[h + 1] });
+    const d = J && lord != null ? dusthanaLine(h + 1, J, lord) : "";
+    if (d) items.push({ text: d, source, fallback: BHAVA_TOPIC[h + 1] });
   });
   return items;
 }

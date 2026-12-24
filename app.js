@@ -1,14 +1,15 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=28";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=28";
-import { genderize } from "./gender.js?v=28";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=28";
-import { findYogas } from "./yogas.js?v=28";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=28";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=28";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=28";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=28";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=28";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=29";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=29";
+import { genderize } from "./gender.js?v=29";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=29";
+import { findYogas } from "./yogas.js?v=29";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=29";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=29";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=29";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=29";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=29";
+import { judgeGrahas } from "./conditions.js?v=29";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -36,9 +37,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=28").then((r) => r.json()),
-      fetch("data/predictions.json?v=28").then((r) => r.json()),
-      fetch("data/yogas.json?v=28").then((r) => r.json()),
+      fetch("data/tables.json?v=29").then((r) => r.json()),
+      fetch("data/predictions.json?v=29").then((r) => r.json()),
+      fetch("data/yogas.json?v=29").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -124,6 +125,7 @@ $("#f").addEventListener("submit", async (e) => {
     chart.found = findYogas(chart, engine.tables);
     chart.yogaReadings = yogaReadings(chart.found, yogaTexts);
     chart.combustRetro = combustRetro(chart);
+    chart.judged = judgeGrahas(chart, engine.tables); // strength verdict per graha, for the "If ..." sentences (conditions.js)
     chart.outlook = periodOutlook(chart, engine);
     chart.chara = charaKarakas(chart.planets.map((p) => ((p.lon % 30) + 30) % 30)); // Surya..Rahu by degrees in rasi
     chart.sthira = sthiraKarakas(chart, engine.tables); // father, mother, younger siblings, maternal relatives, husband, wife, elder siblings
@@ -873,10 +875,10 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira)];
+    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const intro = document.createElement("p"); intro.className = "note";
-    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, the readings for combust and retrograde grahas, and the summaries from the divisional charts, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
+    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, the readings for combust and retrograde grahas, and the summaries from the divisional charts, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods." + (chart.judged ? ` The sentences of the form “If the 7th lord is weak, …” in the Grahas in bhavas and Bhava lords readings are checked against this chart: when the condition holds, the sentence is given as a conclusion with its reasons in brackets; when it does not, it is left out (${chart.dropped} left out here). Conditions the birth chart alone cannot settle (a dasa running, marriage, other combinations) stay as written. A graha is judged by its dignity, its bhava (kendras and trikonas strengthen, dusthanas weaken), its nakshatra lord, the navamsa, combustion, a provisional sthana bala (uchcha, kendradi and ojayugma bala) and the benefics and malefics joining or aspecting it; following PVR Narasimha Rao, a weak lord of the 6th, 8th or 12th is good and a strong one brings trouble.` : "");
     // One topic at a time, chosen from a row of tabs; the download and the printout show every topic.
     const nav = document.createElement("div"); nav.className = "tabs topictabs no-export"; nav.setAttribute("role", "tablist");
     const panels = document.createElement("div"); panels.className = "tpanels";

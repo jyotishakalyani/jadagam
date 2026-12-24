@@ -1,0 +1,51 @@
+// Check conditions.js on the real texts: every "If ..." clause of the Bhava lords and Grahas in bhavas readings
+// (data/predictions.json), judged for each of the 60 test charts (tools/varga_reference.json).
+//   node tools/conditions_check.mjs [report.txt]
+// Prints how many clauses are judged and how many stay as written, and checks that the topic view (topics.js)
+// gets whole sentences (no reason cut in two). With a file name, writes every clause with a sample conclusion.
+// conditions.js is the site's own synthesis of Parashari rules, so there is no PyJHora reference to compare with.
+import { readFileSync, writeFileSync } from "node:fs";
+import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
+import { Engine } from "../engine.js?v=29";
+import { findYogas } from "../yogas.js?v=29";
+import { combustRetro } from "../readings.js?v=29";
+import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=29";
+import { natalItems, byTopic } from "../topics.js?v=29";
+
+const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const swe = new SwissEph(); await swe.initSwissEph();
+const tables = read("../data/tables.json"), texts = read("../data/predictions.json"), G = texts.general;
+const engine = new Engine(swe, tables, texts);
+const sfx = (h) => h + (h === 1 ? "st" : h === 2 ? "nd" : h === 3 ? "rd" : "th");
+const seen = new Map(), verdicts = { strong: 0, moderate: 0, weak: 0 };
+let afflicted = 0, grahas = 0, broken = [], errors = 0;
+for (const ref of read("./varga_reference.json")) {
+  const c = engine.chart(ref.input); c.found = findYogas(c, tables); c.combustRetro = combustRetro(c);
+  const J = (c.judged = judgeGrahas(c, tables));
+  J.forEach((g) => { verdicts[g.verdict]++; grahas++; if (g.afflicted) afflicted++; });
+  const lordOf = (h) => tables.house_owners[(c.lagna.sign + h - 1) % 12];
+  const log = (cl, r) => {
+    const e = seen.get(cl) || { kept: 0, dropped: 0, ex: "" };
+    if (r) { if (r.keep) { e.kept++; e.ex = r.text; } else e.dropped++; }
+    seen.set(cl, e);
+  };
+  const run = (t, ctx) => { try { judgeText(t, { chart: c, tables, J, ...ctx, log }); } catch (err) { errors++; console.log("ERROR", err.message, t.slice(0, 80)); } };
+  // Every text, judged for this chart's grahas (the placement words then hold only where the chart has them).
+  for (let h = 1; h <= 12; h++) for (let w = 1; w <= 12; w++) {
+    const lord = lordOf(h);
+    run(G.lord_of_a_house_joining_lord_of_another_house[h][w - 1], { subject: lord, subjectWho: `the ${sfx(h)} lord ${c.planets[lord].name}`, other: lordOf(w), karaka: BHAVA_KARAKA[h], h });
+  }
+  for (let h = 1; h <= 12; h++) G.planets_in_houses[h].forEach((t, i) => run(t, { subject: i, subjectWho: c.planets[i].name, karaka: BHAVA_KARAKA[h], house: h }));
+  // The topic view of this chart: brackets must stay balanced in every sentence that carries a reason.
+  for (const [, list] of byTopic(natalItems(c, tables))) for (const e of list) {
+    const o = (e.text.match(/\(/g) || []).length, k = (e.text.match(/\)/g) || []).length;
+    if (o !== k && / (?:is|are) (?:weak|strong|afflicted|in H\d)/.test(e.text)) broken.push(e.text.slice(0, 120));
+  }
+}
+const cond = [...seen].filter(([cl]) => /\b(if|when|unless)\b/i.test(cl));
+const judged = cond.filter(([, e]) => e.kept || e.dropped);
+console.log(`Grahas judged: ${grahas} (strong ${verdicts.strong}, moderate ${verdicts.moderate}, weak ${verdicts.weak}; afflicted ${afflicted}).`);
+console.log(`Conditional clauses: ${cond.length}. Judged: ${judged.length}. Left as written: ${cond.length - judged.length}. Errors: ${errors}. Broken topic sentences: ${broken.length}.`);
+broken.slice(0, 5).forEach((b) => console.log("  broken:", b));
+if (process.argv[2]) writeFileSync(process.argv[2], cond.map(([cl, e]) => `${cl}\n  [kept ${e.kept}, dropped ${e.dropped}]${e.ex ? " -> " + e.ex : ""}`).join("\n"));
+swe.close();
