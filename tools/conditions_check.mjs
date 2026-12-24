@@ -6,11 +6,15 @@
 // conditions.js is the site's own synthesis of Parashari rules, so there is no PyJHora reference to compare with.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=29";
-import { findYogas } from "../yogas.js?v=29";
-import { combustRetro } from "../readings.js?v=29";
-import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=29";
-import { natalItems, byTopic } from "../topics.js?v=29";
+import { Engine } from "../engine.js?v=30";
+import { findYogas } from "../yogas.js?v=30";
+import { combustRetro } from "../readings.js?v=30";
+import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=30";
+import { natalItems, byTopic } from "../topics.js?v=30";
+import { topicVerdicts } from "../verdicts.js?v=30";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=30";
+import { vargaReadings } from "../vargaread.js?v=30";
+import { periodOutlook } from "../readings.js?v=30";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
@@ -18,10 +22,16 @@ const tables = read("../data/tables.json"), texts = read("../data/predictions.js
 const engine = new Engine(swe, tables, texts);
 const sfx = (h) => h + (h === 1 ? "st" : h === 2 ? "nd" : h === 3 ? "rd" : "th");
 const seen = new Map(), verdicts = { strong: 0, moderate: 0, weak: 0 };
-let afflicted = 0, grahas = 0, broken = [], errors = 0;
+let afflicted = 0, grahas = 0, broken = [], errors = 0, vErr = 0; const bands = {};
 for (const ref of read("./varga_reference.json")) {
   const c = engine.chart(ref.input); c.found = findYogas(c, tables); c.combustRetro = combustRetro(c);
   const J = (c.judged = judgeGrahas(c, tables));
+  // The verdicts per topic (verdicts.js) on the area readings.
+  try {
+    c.outlook = periodOutlook(c, engine); c.chara = charaKarakas(c.planets.map((p) => ((p.lon % 30) + 30) % 30)); c.sthira = sthiraKarakas(c, tables);
+    c.areas = vargaReadings(c, tables);
+    for (const [, v] of topicVerdicts(c, tables)) { bands[v.band] = (bands[v.band] || 0) + 1; if (!v.text || v.remedies.some((r) => /undefined|NaN/.test(r))) vErr++; }
+  } catch (err) { vErr++; console.log("VERDICT ERROR", err.message); }
   J.forEach((g) => { verdicts[g.verdict]++; grahas++; if (g.afflicted) afflicted++; });
   const lordOf = (h) => tables.house_owners[(c.lagna.sign + h - 1) % 12];
   const log = (cl, r) => {
@@ -46,6 +56,7 @@ const cond = [...seen].filter(([cl]) => /\b(if|when|unless)\b/i.test(cl));
 const judged = cond.filter(([, e]) => e.kept || e.dropped);
 console.log(`Grahas judged: ${grahas} (strong ${verdicts.strong}, moderate ${verdicts.moderate}, weak ${verdicts.weak}; afflicted ${afflicted}).`);
 console.log(`Conditional clauses: ${cond.length}. Judged: ${judged.length}. Left as written: ${cond.length - judged.length}. Errors: ${errors}. Broken topic sentences: ${broken.length}.`);
+console.log(`Topic verdicts: ${JSON.stringify(bands)}. Verdict errors: ${vErr}.`);
 broken.slice(0, 5).forEach((b) => console.log("  broken:", b));
 if (process.argv[2]) writeFileSync(process.argv[2], cond.map(([cl, e]) => `${cl}\n  [kept ${e.kept}, dropped ${e.dropped}]${e.ex ? " -> " + e.ex : ""}`).join("\n"));
 swe.close();

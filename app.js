@@ -1,15 +1,16 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=29";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=29";
-import { genderize } from "./gender.js?v=29";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=29";
-import { findYogas } from "./yogas.js?v=29";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=29";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=29";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=29";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=29";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=29";
-import { judgeGrahas } from "./conditions.js?v=29";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=30";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=30";
+import { genderize } from "./gender.js?v=30";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=30";
+import { findYogas } from "./yogas.js?v=30";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=30";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=30";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=30";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=30";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=30";
+import { judgeGrahas } from "./conditions.js?v=30";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=30";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -37,9 +38,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=29").then((r) => r.json()),
-      fetch("data/predictions.json?v=29").then((r) => r.json()),
-      fetch("data/yogas.json?v=29").then((r) => r.json()),
+      fetch("data/tables.json?v=30").then((r) => r.json()),
+      fetch("data/predictions.json?v=30").then((r) => r.json()),
+      fetch("data/yogas.json?v=30").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -877,6 +878,7 @@ function drawPredictions() {
   const topicView = () => {
     const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
+    const V = topicVerdicts(chart, engine.tables); // one weighed verdict, and remedies, per topic
     const intro = document.createElement("p"); intro.className = "note";
     intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, the readings for combust and retrograde grahas, and the summaries from the divisional charts, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods." + (chart.judged ? ` The sentences of the form “If the 7th lord is weak, …” in the Grahas in bhavas and Bhava lords readings are checked against this chart: when the condition holds, the sentence is given as a conclusion with its reasons in brackets; when it does not, it is left out (${chart.dropped} left out here). Conditions the birth chart alone cannot settle (a dasa running, marriage, other combinations) stay as written. A graha is judged by its dignity, its bhava (kendras and trikonas strengthen, dusthanas weaken), its nakshatra lord, the navamsa, combustion, a provisional sthana bala (uchcha, kendradi and ojayugma bala) and the benefics and malefics joining or aspecting it; following PVR Narasimha Rao, a weak lord of the 6th, 8th or 12th is good and a strong one brings trouble.` : "");
     // One topic at a time, chosen from a row of tabs; the download and the printout show every topic.
@@ -889,13 +891,34 @@ function drawPredictions() {
       const list = groups.get(name);
       const panel = document.createElement("div"); panel.className = "tpanel"; panel.setAttribute("role", "tabpanel");
       const h = document.createElement("h3"); h.className = "thead"; h.textContent = name;
+      const v = V.get(name);
+      if (v) {
+        const p = document.createElement("p"); p.className = "verdict v-" + v.band;
+        const b0 = document.createElement("b"); b0.textContent = v.text.replace(/^Verdict: /, "").split(" (score")[0];
+        p.append("Verdict for " + name + ": ", b0, " " + v.text.slice(v.text.indexOf("(score")) + " ");
+        const s0 = document.createElement("span"); s0.className = "src"; s0.textContent = v.source; p.append(s0);
+        panel.append(h, p);
+      } else panel.append(h);
       const ul = document.createElement("ul");
+      const WORD = { outweighed: "outweighed by the verdict", partly: "comes only in part", agrees: "agrees with the verdict" };
       list.forEach((e) => {
         const li = document.createElement("li"); li.textContent = e.text + " ";
+        const st = standing(e.text, v);
+        if (st && st !== "agrees") { li.classList.add("st-" + st); const t = document.createElement("span"); t.className = "stand"; t.textContent = WORD[st]; li.append(t, " "); }
         const src = document.createElement("span"); src.className = "src"; src.textContent = e.sources.join(" · ");
         li.append(src); ul.append(li);
       });
-      panel.append(h, ul); panels.append(panel);
+      panel.append(ul);
+      if (v && (v.remedies.length || v.precautions.length)) {
+        const box = document.createElement("div"); box.className = "remedies";
+        const h4 = document.createElement("h4"); h4.textContent = "Remedies and precautions";
+        const note = document.createElement("p"); note.className = "note";
+        note.textContent = `Following ${PVR34}, retold in our own words: commonsense care in the difficult periods; gems only for the grahas that are functional benefics in this chart; good deeds, grain given in charity and fasting on the graha's weekday; and worship of the lord of the Lagna of the divisional chart for this area. The prayers are the traditional Navagraha stotra shlokas.`;
+        const rl = document.createElement("ul");
+        [...v.precautions, ...v.remedies].forEach((t) => { const li = document.createElement("li"); li.textContent = t; rl.append(li); });
+        box.append(h4, note, rl); panel.append(box);
+      }
+      panels.append(panel);
       const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
       b.append(name + " "); const n = document.createElement("span"); n.className = "count"; n.textContent = list.length; b.append(n);
       const pick = () => {

@@ -120,6 +120,17 @@
   .tpanel ul { margin: 0 0 12px; padding-left: 20px; }
   .tpanel li { margin: 5px 0; line-height: 1.5; }
   .tpanel .src { font-size: 11.5px; color: #8a86a3; white-space: nowrap; }
+  .tpanel .verdict { margin: 4px 0 10px; padding: 8px 12px; border-radius: 8px; line-height: 1.5; background: #f4f2fb; border-left: 4px solid #8a86a3; }
+  .tpanel .verdict.v-strong, .tpanel .verdict.v-good { background: #eef7e6; border-left-color: #2b7a3d; }
+  .tpanel .verdict.v-weak, .tpanel .verdict.v-challenging { background: #fff0e0; border-left-color: #b4530a; }
+  .tpanel li.st-outweighed { color: #8a8799; }
+  .tpanel .stand { font-size: 11px; padding: 0 6px; border-radius: 8px; background: #eceaf5; color: #5a5480; white-space: nowrap; }
+  .tpanel li.st-outweighed .stand { background: #f1f0f4; color: #8a8799; }
+  .tpanel li.st-agrees .stand { background: #e6f4ea; color: #2b6b3d; }
+  .tpanel li.st-partly .stand { background: #fbf3dc; color: #7a5c12; }
+  .tpanel .remedies { margin: 6px 0 14px; padding: 8px 12px; border: 1px solid #e3e0f0; border-radius: 8px; }
+  .tpanel .remedies h4 { margin: 2px 0 4px; font-size: 14px; }
+  .tpanel .remedies li { margin: 6px 0; }
   @media print { .topictabs { display: none !important; } .tpanels .tpanel, .tpanels .thead { display: block !important; } .tpanel li { break-inside: avoid; } }
   @media print {
     details.panel > summary::before { display: none; } }
@@ -361,6 +372,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=29"></script>
+<script type="module" src="app.js?v=30"></script>
 </body>
 </html>
