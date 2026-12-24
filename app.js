@@ -894,10 +894,11 @@ function drawPredictions() {
       const v = V.get(name);
       if (v) {
         const p = document.createElement("p"); p.className = "verdict v-" + v.band;
-        const b0 = document.createElement("b"); b0.textContent = v.text.replace(/^Verdict: /, "").split(" (score")[0];
-        p.append("Verdict for " + name + ": ", b0, " " + v.text.slice(v.text.indexOf("(score")) + " ");
+        const b0 = document.createElement("b"); b0.textContent = v.label;
+        p.append("Verdict for " + name + ": ", b0, " " + v.text.slice(v.text.indexOf("(graded")) + " ");
         const s0 = document.createElement("span"); s0.className = "src"; s0.textContent = v.source; p.append(s0);
         panel.append(h, p);
+        if (v.seriousText) { const q = document.createElement("p"); q.className = v.level; q.textContent = v.seriousText; panel.append(q); }
       } else panel.append(h);
       const ul = document.createElement("ul");
       const WORD = { outweighed: "outweighed by the verdict", partly: "comes only in part", agrees: "agrees with the verdict" };

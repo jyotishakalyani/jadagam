@@ -25,12 +25,16 @@
 // a lord of a trikona (1, 5, 9) is a functional benefic; a graha owning the 3rd, 6th, 8th, 11th or 12th and no
 // trikona is a functional malefic; a kendra lord alone is neutral; Rahu and Ketu are treated as functional malefics.
 import { vargaSign } from "./vargas.js?v=30";
+import { KARAKAS } from "./karakas.js?v=30";
+import { BHAVA_KARAKA } from "./conditions.js?v=30";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
 const DUSTHANA = [6, 8, 12];
 const list = (a, w = "and") => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + ` ${w} ` + a[a.length - 1]);
 const fmt = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(Math.round(x * 100) / 100);
+const ASPECTS = { 2: [4, 7, 8], 4: [5, 7, 9], 6: [3, 7, 10] };
+const placeScore = (h) => ([1, 4, 7, 10, 5, 9].includes(h) ? 1 : [2, 11].includes(h) ? 0.5 : DUSTHANA.includes(h) ? -1 : 0);
 const ord = (n) => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
 
 export const PVR34 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 34";
@@ -83,9 +87,27 @@ const TOPIC_AREA = { Education: "education", Health: "health", Wealth: "wealth",
   Siblings: "siblings", Housing: "property", Vehicles: "vehicles", Marriage: "marriage", Children: "children", Other: "spiritual" };
 const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: [3, 9, 12] };
 
-export const BANDS = [[2.5, "strong", "favourable"], [0.75, "good", "favourable, with minor setbacks"], [-0.75, "mixed", "mixed"],
-  [-2.5, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-const band = (t) => BANDS.find(([min]) => t > min || (min === -Infinity));
+// The bands are set on a graded score: the raw total, less the median of that topic over the 60 reference charts
+// (tools/varga_reference.json), divided by its spread (standard deviation) there. So about one chart in ten comes
+// out favourable, two in ten favourable with minor setbacks, a third mixed, two in ten difficult and one in ten very
+// difficult, in every topic alike: neither too rosy nor too grim. Half of the chart's own average (over its topics)
+// is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
+export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
+  [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
+export const CAL = {"Education":[0.9,1.5], "Health":[2.69,2.09], "Wealth":[2.86,1.9], "Career":[2,2.57], "Business":[2,2.57], "Parents":[1.79,2.03], "Siblings":[3.34,2.01], "Housing":[1.3,3.47], "Vehicles":[2.19,3.64], "Marriage":[2.07,2.78], "Children":[1.81,2.67], "Other":[1.3,2.07], "Personality":[0.24,1.63], "Appearance":[0.24,1.63], "Enemies":[0.65,1.56], "Travel":[0.63,1.26], "_k":0.85}; // topic -> [median, sd]
+
+// What a serious affliction means for each topic, said plainly.
+const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
+  Health: "serious illness, and danger to the body in the periods of the grahas involved",
+  Children: "delay or denial of children, or grave worry over a child's health",
+  Career: "serious setbacks in work — loss of position or long spells without work",
+  Wealth: "heavy financial losses and debt", Education: "breaks in or failure of education",
+  Housing: "loss of home or property, or disputes over it", Vehicles: "accidents and losses through vehicles",
+  Parents: "a parent's serious illness or early loss", Siblings: "serious discord with, or the loss of, a brother or sister",
+  Enemies: "powerful enemies, litigation and open hostility", Business: "heavy losses in business, or betrayal by a partner",
+  Travel: "mishaps and losses on journeys, or an unwanted life away from home", Personality: "poor vitality, and setbacks brought on by one's own conduct",
+  Appearance: "injury or illness that marks the body", Other: "serious obstacles on the spiritual path" };
+const band = (t) => BANDS.find(([min]) => t >= min || (min === -Infinity));
 
 // Tone of a sentence: +1 favourable, -1 unfavourable, 0 neutral or unclear. Simple word lists.
 const POS = /\b(happy|happiness|fortunate|fortune|devoted|charming|beautiful|rich|wealthy|affluent|prosper\w*|gains?|success\w*|famous|fame|respected|honour\w*|advantage\w*|comforts?|comfortable|blessed|favours?|favourable|legacy|aristocratic|long-lived|long life|harmon\w*|helpful|benefit\w*|good health|well-to-do|lucky|durable|smooth|excellent|learned|distinction|influential|esteem|love|loving|affection\w*|good|peace\w*|joy\w*|cordial)\b/gi;
@@ -115,7 +137,8 @@ function runningMaha(chart, today = new Date()) {
 
 // Verdicts for every topic. chart: with judged (conditions.js) and areas (vargaread.js).
 // Returns Map topic -> { band, label, total, text, plus, minus, remedies: [lines], precautions: [lines], source }.
-export function topicVerdicts(chart, tables) {
+// opts.raw: return only the raw totals (for the calibration tool).
+export function topicVerdicts(chart, tables, opts = {}) {
   const J = chart.judged, L = chart.lagna.sign, out = new Map();
   if (!J) return out;
   const lordOf = (h) => tables.house_owners[(L + h - 1) % 12];
@@ -123,8 +146,13 @@ export function topicVerdicts(chart, tables) {
   const maha = runningMaha(chart), marakas = [lordOf(2), lordOf(7)];
   const marakaDasa = maha && marakas.includes(maha.lord);
   const topics = [...new Set([...Object.keys(TOPIC_AREA), ...Object.keys(TOPIC_HOUSES)])];
+  // The chart's own average: topics share lords and karakas, so they rise and fall together; half of the chart-wide
+  // tone is taken out, so that every chart shows its stronger and weaker areas (see CAL above).
+  const zOf = (t, r) => (r - (CAL[t] || [0, 1])[0]) / (CAL[t] || [0, 1])[1];
+  let meanZ = 0;
+  if (!opts.raw) { const R = topicVerdicts(chart, tables, { raw: true }); meanZ = [...R].reduce((a, [t, r]) => a + zOf(t, r), 0) / (R.size || 1); }
   for (const topic of topics) {
-    let total, plus = [], minus = [], grahas = [], varga = 1, source, area = null, houses;
+    let total, plus = [], minus = [], grahas = [], varga = 1, source, area = null, houses, kar = [];
     if (TOPIC_AREA[topic]) {
       area = chart.areas?.find((a) => a.key === TOPIC_AREA[topic]);
       if (!area) continue;
@@ -132,7 +160,9 @@ export function topicVerdicts(chart, tables) {
       const fs = area.factors.filter((f) => f.score);
       plus = fs.filter((f) => f.score > 0).sort((a, b) => b.score - a.score).map((f) => f.text);
       minus = fs.filter((f) => f.score < 0).sort((a, b) => a.score - b.score).map((f) => f.text);
-      const kar = (typeof area.karakas === "function" ? area.karakas(chart.input?.sex || "") : area.karakas || []).map((k) => (Array.isArray(k) ? k[0] : k));
+      kar = (typeof area.karakas === "function" ? area.karakas(chart.input?.sex || "") : area.karakas || []).map((k) => (Array.isArray(k) ? k[0] : k));
+      kar = [...kar, ...(area.chara || []).map((k) => chart.chara?.[KARAKAS.findIndex((x) => x.key === k)]).filter((x) => x != null)];
+      kar = [...new Set(kar)];
       grahas = [...new Set([...houses.map(lordOf), ...kar])];
       varga = area.vargas[0]?.n || 1;
       source = `${area.name}: D1 + ${area.vargas.map((v) => "D" + v.n).join(" + ")}`;
@@ -140,7 +170,7 @@ export function topicVerdicts(chart, tables) {
       houses = TOPIC_HOUSES[topic];
       const per = houses.map((h) => {
         const lord = lordOf(h), g = J[lord];
-        const flip = DUSTHANA.includes(h) && !g.owns.includes(1), s = flip ? -g.score : g.score;
+        const flip = DUSTHANA.includes(h) && !g.owns.includes(1), s = Math.max(-2.5, Math.min(2.5, flip ? -g.score : g.score));
         const line = `the ${ord(h)} lord ${NAMES[lord]} is ${g.verdict === "moderate" ? "of moderate strength" : g.verdict} (score ${fmt(g.score)})${flip && g.verdict !== "moderate" ? `, which for a dusthana lord is ${g.verdict === "weak" ? "good" : "trouble"}` : DUSTHANA.includes(h) ? (g.verdict === "weak" ? ", and as it also rules the Lagna its weakness hurts" : ", and as it also rules the Lagna its strength helps") : ""}`;
         (s >= 0 ? plus : minus).push(`D1: ${line}.`);
         let v = s;
@@ -154,12 +184,83 @@ export function topicVerdicts(chart, tables) {
       });
       total = per.reduce((a, b) => a + b, 0) / per.length;
       source = `Rasi chart: ${houses.map((h) => "H" + h).join(", ")}`;
+      kar = [...new Set(houses.map((h) => BHAVA_KARAKA[h]))];
     }
+    // Influences on the key grahas, which the area readings count only by dignity: for each karaka and (in the area
+    // topics) each bhava lord, the grahas joining or aspecting it (benefic +0.25, malefic −0.25, the node pair once, at most ±0.5 for one graha),
+    // the lord of the nakshatra it sits in (a sixth of that lord's strength score, at most ±0.25), and for a karaka
+    // the bhava it sits in (half the placement score). Together they count at most ±1.25 a topic, so one crowded
+    // rasi cannot sink every topic. In the house topics a lord's strength score (at most ±2.5) already holds these.
+    const lords = area ? houses.map(lordOf) : [];
+    let extra = 0;
+    for (const id of [...new Set([...lords, ...kar])]) {
+      const g = J[id], isKar = kar.includes(id), role = [lords.includes(id) && `lord of ${houses.filter((h) => lordOf(h) === id).map((h) => "H" + h).join(" and ")}`, isKar && "karaka"].filter(Boolean).join(", ");
+      let sc = 0; const bits = [];
+      const nodes = g.bad.includes(7) && g.bad.includes(8);
+      const ben = g.good, mal = g.bad.filter((o) => !(nodes && o === 8));
+      sc += Math.max(-0.5, Math.min(0.5, 0.25 * ben.length - 0.25 * mal.length)); // a crowd of grahas counts at most ±0.5
+      const how = (o) => `${NAMES[o]} ${g.withIt.includes(o) ? "joining it" : "aspecting it"}`;
+      if (ben.length) bits.push(`helped by ${list(ben.map(how))}`);
+      if (mal.length) bits.push(`afflicted by ${list(g.bad.map(how))}`);
+      const nl = g.starLord;
+      if (nl !== id) {
+        const ns = Math.max(-0.25, Math.min(0.25, J[nl].score / 6));
+        sc += ns;
+        if (Math.abs(ns) >= 0.25) bits.push(`in the nakshatra of ${NAMES[nl]}, which is ${J[nl].verdict === "moderate" ? "of moderate strength" : J[nl].verdict} in H${J[nl].house}`);
+      }
+      if (isKar) {
+        const ps = placeScore(g.house) / 2; sc += ps;
+        if (ps) bits.push(`placed in H${g.house}${ps > 0 ? "" : ", a dusthana"}`);
+      }
+      if (!sc || !bits.length) continue;
+      extra += sc;
+      (sc > 0 ? plus : minus).push(`D1: ${NAMES[id]} (${role}) is ${list(bits)}.`);
+    }
+    total += Math.max(-1.25, Math.min(1.25, extra)); // the influences together count at most ±1.25
+    if (opts.raw) { out.set(topic, total); continue; }
+    const raw = total;
+    total = (zOf(topic, raw) - 0.5 * meanZ) / (CAL._k || 1);
+    // Serious afflictions, flagged whatever the total: they show the worst the topic holds.
+    const serious = [];
+    const aspectsTo = (h) => chart.planets.filter((p) => p.house !== h && (ASPECTS[p.id] || [7]).some((k) => ((p.house + k - 2) % 12) + 1 === h)).map((p) => p.id);
+    for (const h of houses) {
+      const lord = lordOf(h), g = J[lord];
+      // The lord of a good bhava fallen into a dusthana, and afflicted or debilitated there.
+      if (!DUSTHANA.includes(h) && DUSTHANA.includes(g.house) && g.verdict === "weak" && (g.afflicted || g.code === 0) && !g.owns.includes(g.house))
+        serious.push(`The lord of H${h}, ${NAMES[lord]}, has fallen into H${g.house} and is ${[g.code === 0 && "debilitated", g.afflicted && `afflicted (${g.infWords})`].filter(Boolean).join(" and ")}`);
+      // The bhava itself: two or more malefics in it with no benefic in or aspecting it, or hemmed in by malefics.
+      if ([3, 6, 11].includes(h) || h !== houses[0]) continue; // the bhava itself: only the main bhava of the topic
+      const inH = chart.planets.filter((p) => p.house === h), mal = inH.filter((p) => !benefics.has(p.id));
+      const benHelp = inH.some((p) => benefics.has(p.id)) || aspectsTo(h).some((id) => benefics.has(id));
+      if (mal.length >= 2 && !benHelp) serious.push(`H${h} holds ${list(mal.map((p) => p.name))}, malefics, with no benefic in it or aspecting it`);
+      const side = (k) => chart.planets.filter((p) => p.house === ((h + k + 11) % 12) + 1);
+      const hem = (k) => side(k).length && side(k).every((p) => !benefics.has(p.id));
+      if (!benHelp && hem(-1) && hem(1)) serious.push(`H${h} is hemmed in by malefics on both sides (papakartari: ${list(side(-1).map((p) => p.name))} in H${((h + 10) % 12) + 1}, ${list(side(1).map((p) => p.name))} in H${(h % 12) + 1})`);
+    }
+    for (const id of kar) {
+      const g = J[id];
+      // Only a karaka that is weak as well as badly afflicted; Budha's combustion (it is nearly always near Surya)
+      // and the nodes (which always aspect each other) are not counted.
+      if (id >= 7 || g.verdict !== "weak") continue;
+      const fallen = g.code === 0 || (g.combust && id !== 3) || DUSTHANA.includes(g.house);
+      if ((g.severe && fallen) || (g.afflicted && g.code === 0))
+        serious.push(`The karaka ${NAMES[id]} is ${g.severe ? "severely afflicted" : "afflicted"}${g.code === 0 ? " and debilitated" : ""}${g.combust && id !== 3 ? " and combust" : ""}${DUSTHANA.includes(g.house) ? ` in H${g.house}` : ""} (${g.infWords})`);
+    }
+    if (topic === "Health") {
+      const g = J[lordOf(1)];
+      if ((g.house === 8 && g.afflicted) || (g.severe && g.verdict === "weak")) serious.push(`The Lagna lord ${NAMES[lordOf(1)]}, which holds the body, is ${g.house === 8 ? "in H8" : ""}${g.house === 8 && g.severe ? " and " : ""}${g.severe ? "severely afflicted" : ""}`);
+    }
+    if (topic === "Enemies") {
+      const g = J[lordOf(6)];
+      if (g.verdict === "strong" && [1, 4, 7, 10].includes(g.house) && !g.owns.includes(1)) serious.push(`The 6th lord ${NAMES[lordOf(6)]} is strong in H${g.house}, a kendra: enemies are powerful`);
+    }
+    // A serious affliction keeps the verdict from the top band, and the bottom band always counts as serious.
+    if (serious.length && total >= BANDS[0][0]) total = BANDS[0][0] - 0.01;
     const [, key, label0] = band(total);
-    const lean = key === "mixed" ? (total >= 0.25 ? 1 : total <= -0.25 ? -1 : 0) : key === "strong" || key === "good" ? 1 : -1;
+    const lean = key === "mixed" ? (total >= 0.15 ? 1 : total <= -0.15 ? -1 : 0) : key === "strong" || key === "good" ? 1 : -1;
     const label = key === "mixed" && lean ? `mixed, leaning ${lean > 0 ? "favourable" : "difficult"}` : label0;
     const top = (a, n) => a.slice(0, n).map((t) => t.replace(/\.$/, "")).join("; ");
-    let text = `Verdict: ${label} (score ${fmt(total)}).`;
+    let text = `Verdict: ${label} (graded score ${fmt(total)}; 0 is an ordinary chart).`;
     if (plus.length) text += ` For it: ${top(plus, 3)}.`;
     if (minus.length) text += ` Against it: ${top(minus, 3)}.`;
     text += key === "strong" || key === "good" ? " The favourable factors win: where the readings below speak of trouble, it is outweighed and comes only in a small measure."
@@ -199,7 +300,12 @@ export function topicVerdicts(chart, tables) {
       periods.forEach((b) => precautions.push(`In the ${b.maha}–${b.bhukti} period (${b.status === "now" ? "running now" : "from " + b.start_date}): ${PRECAUTION[topic]}.`));
       if (!periods.length && key !== "good") precautions.push(`Generally: ${PRECAUTION[topic]}.`);
     }
-    out.set(topic, { band: key, lean, label, total, text, plus, minus, remedies, precautions, source, trouble });
+    // Two or more such signs, or one in a topic that is not on the favourable side, are serious; a single sign in an
+    // otherwise favourable topic is a caution: the trouble comes, but in a smaller measure and is overcome.
+    const level = !serious.length ? "" : serious.length >= 2 || total < 0.15 ? "serious" : "caution";
+    const seriousText = level === "serious" ? `Serious: ${serious.slice(0, 3).join(" — ")}. This shows as ${SERIOUS[topic]}.`
+      : level === "caution" ? `Caution: ${serious[0]}. The rest of the chart holds this up, but expect a spell of ${SERIOUS[topic].replace(/^serious |^heavy /, "")}, in a smaller measure, in the periods of the grahas involved.` : "";
+    out.set(topic, { band: key, lean, label, total, raw, serious, level, seriousText, text, plus, minus, remedies, precautions, source, trouble });
   }
   return out;
 }
