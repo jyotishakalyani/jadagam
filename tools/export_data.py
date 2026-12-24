@@ -21,7 +21,7 @@ RASIS = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya",
 SIGN_EN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio",
            "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 EN_TO_IN = {"Sun": "Surya", "Moon": "Chandra", "Mars": "Mangal", "Mercury": "Budha",
-            "Jupiter": "Guru", "Venus": "Shukra", "Saturn": "Shani"}
+            "Jupiter": "Guru", "Venus": "Shukra", "Saturn": "Shani", "Kuja": "Mangal"}
 SYMBOLS = re.compile("[\u2609\u263d\u263e\u2642\u263f\u2643\u2640\u2644\u260a\u260b\u2648-\u2653\ufe0e\ufe0f]")
 
 
@@ -51,6 +51,66 @@ def write(name, obj):
     print(f"{name}: {os.path.getsize(path) // 1024} KB")
 
 
+# Yogas ported in yogas.js (same order). Display names where PyJHora's is missing or unclear.
+YOGA_KEYS = ["vesi_yoga", "vosi_yoga", "ubhayachara_yoga", "nipuna_yoga", "sunaphaa_yoga", "anaphaa_yoga",
+             "duradhara_yoga", "kemadruma_yoga", "chandra_mangala_yoga", "adhi_yoga", "ruchaka_yoga", "bhadra_yoga",
+             "sasa_yoga", "maalavya_yoga", "hamsa_yoga", "subha_yoga", "asubha_yoga", "gaja_kesari_yoga",
+             "guru_mangala_yoga", "amala_yoga", "parvata_yoga", "kaahala_yoga", "kahala_yoga", "lakshmi_yoga",
+             "saraswathi_yoga"] + [f"dhana_yoga_{n}" for n in range(118, 129)] + \
+            ["dharidhra_yoga"] + [f"dharidhra_yoga_{n}" for n in range(144, 154)]
+YOGA_NAMES = {"nipuna_yoga": "Budha-Aditya (Nipuna) Yoga", "gaja_kesari_yoga": "Gaja Kesari Yoga",
+              "guru_mangala_yoga": "Guru Mangala Yoga", "vesi_yoga": "Vesi Yoga"}
+# Rule texts corrected where they misspell a rasi or describe more than PyJHora's code checks.
+RULE_FIX = [
+    (r"^Gaja-Kesari Yoga: ", ""),
+    (r"Jupiter32", "Jupiter"),
+    (r" Alternately, this yoga is present if the 4th lord is exalted or in own sign and the 10th lord joins him\.", ""),
+    (r"Aquariius", "Aquarius"), (r"Sagitarius, Pisces or Capricornn", "Sagittarius, Pisces or Cancer"),
+    (r"maleefics", "malefics"), (r"Sagitariusor", "Sagittarius or"), (r"Aquarious", "Aquarius"),
+    (r" NOTE: Checks only the first 3 conditions below\. 4 and 5 to be done in future version", ""),
+    (r"\\n", " "), (r"aspectedby", "aspected by"), (r"identicalwith", "identical with"), (r"shouldbe", "should be"),
+]
+DOSHA_NAMES = {"kala_sarpa": "Kala Sarpa Dosha", "manglik": "Manglik (Kuja) Dosha", "pitru": "Pitru Dosha",
+               "guru_chandal": "Guru Chandala Dosha", "ganda_moola": "Ganda Moola Dosha",
+               "kalathra": "Kalathra Dosha", "ghata": "Ghata Dosha", "shrapit": "Shrapit Dosha"}
+
+
+LOWER_NAMES = {"sun": "Surya", "moon": "Chandra", "mars": "Mangal", "mercury": "Budha", "jupiter": "Guru",
+               "venus": "Shukra", "saturn": "Shani", "rahu": "Rahu", "ketu": "Ketu"}
+
+
+def fix(text):
+    s = re.sub(r"\s*<br\s*/?>\s*", " ", str(text))
+    for a, b in RULE_FIX:
+        s = re.sub(a, b, s)
+    # In these texts lowercase planet names are planets too ("sun, moon, rahu or ketu").
+    s = re.sub(r"\b(" + "|".join(LOWER_NAMES) + r")\b", lambda m: LOWER_NAMES[m.group(1)], s)
+    return re.sub(r"\s+", " ", indianize(s)).strip()
+
+
+def yoga_texts():
+    def load(name):
+        with open(os.path.join(LANG, name), encoding="utf-8") as f:
+            return json.load(f)
+    y, r, d = load("yoga_msgs_en.json"), load("raja_yoga_msgs_en.json"), load("dosha_msgs_en.json")
+    yogas = {k: [YOGA_NAMES.get(k, y[k][0]), fix(y[k][1]), fix(y[k][2])] for k in YOGA_KEYS}
+    # PyJHora's text for the combined Dharidhra yoga describes its method 1; its default (method 2) is any of
+    # B.V. Raman's #144-#153.
+    yogas["dharidhra_yoga"][1] = "One of B.V. Raman's Dharidhra yoga combinations (#144 to #153) is present."
+    from jhora import utils
+    utils.set_language("en")
+    rs = utils.resource_strings
+    return {
+        "source": "PyJHora lang/yoga_msgs_en.json, raja_yoga_msgs_en.json and dosha_msgs_en.json; English planet "
+                  "and rasi names replaced with Indian names, and a few spelling fixes.",
+        "yogas": yogas,
+        "raja": {k: [v[0], fix(v[1]), fix(v[2])] for k, v in r.items()},
+        "doshas": {k: [fix(t) for t in v] for k, v in d.items()},
+        "dosha_names": DOSHA_NAMES,
+        "guru_stronger": {"7": fix(rs["guru_stronger_than_rahu"]), "8": fix(rs["guru_stronger_than_ketu"])},
+    }
+
+
 def main():
     write("tables.json", {
         "source": "PyJHora const.py",
@@ -75,6 +135,8 @@ def main():
         "general": deep(msgs),
         "dasha": deep(dasha),
     })
+
+    write("yogas.json", yoga_texts())
 
     # City list: one file per first letter, loaded only when the visitor searches.
     buckets = defaultdict(list)

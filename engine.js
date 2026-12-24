@@ -138,6 +138,16 @@ export class Engine {
     return chart;
   }
 
+  // ------------------------------------------------------------ transits (for the period outlook)
+  // Sidereal longitude of graha `id` at a moment given as a UT Julian day, with the given ayanamsa.
+  siderealLon(id, jdUt, ayanamsa) {
+    this.swe.set_sid_mode(AYANAMSAS[ayanamsa] ?? AYANAMSAS.LAHIRI, 0, 0);
+    if (id === 8) return norm(this.swe.calc_ut(jdUt, 11, PLANET_FLAGS)[0] + 180);
+    return norm(this.swe.calc_ut(jdUt, PLANETS[id].se, PLANET_FLAGS)[0]);
+  }
+  // "YYYY-MM-DD" of a Julian day.
+  dateOf(jd) { const r = this.swe.revjul(jd, 1); return `${r.year}-${String(r.month).padStart(2, "0")}-${String(r.day).padStart(2, "0")}`; }
+
   // ------------------------------------------------------------ Vimsottari (PyJHora defaults)
   #sunTropical(jdUt) { return norm(this.swe.calc_ut(jdUt, 0, TROPICAL)[0]); }
 

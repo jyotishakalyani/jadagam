@@ -1,0 +1,3657 @@
+[
+ {
+  "input": {
+   "date": "1947-08-15",
+   "time": "00:00:00",
+   "lat": 28.6667,
+   "lon": 77.2167,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "anaphaa_yoga",
+   "asubha_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": true,
+   "manglik": [
+    true,
+    [
+     2
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 28
+ },
+ {
+  "input": {
+   "date": "1990-01-01",
+   "time": "06:30:00",
+   "lat": 13.08784,
+   "lon": 80.27847,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "anaphaa_yoga",
+   "asubha_yoga",
+   "kaahala_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     4
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 4
+ },
+ {
+  "input": {
+   "date": "1969-07-20",
+   "time": "20:17:00",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": -4.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "nipuna_yoga",
+   "anaphaa_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 6
+ },
+ {
+  "input": {
+   "date": "2001-03-14",
+   "time": "23:55:30",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": 0.0,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "sunaphaa_yoga",
+   "chandra_mangala_yoga",
+   "ruchaka_yoga",
+   "asubha_yoga",
+   "guru_mangala_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 21
+ },
+ {
+  "input": {
+   "date": "1984-11-02",
+   "time": "12:05:00",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "tz": 5.5,
+   "ayanamsa": "KP"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "sasa_yoga",
+   "guru_mangala_yoga",
+   "amala_yoga",
+   "kaahala_yoga"
+  ],
+  "raja": {
+   "dharma_karmadhipati_raja_yoga": [
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12,
+     16
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 10
+ },
+ {
+  "input": {
+   "date": "2015-06-21",
+   "time": "04:40:00",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "tz": 10.0,
+   "ayanamsa": "TRUE_CITRA"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "subha_yoga",
+   "gaja_kesari_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     2,
+     7,
+     9
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 5
+ },
+ {
+  "input": {
+   "date": "1955-02-24",
+   "time": "19:15:00",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "tz": -8.0,
+   "ayanamsa": "TRUE_PUSHYA"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "sunaphaa_yoga",
+   "amala_yoga",
+   "kaahala_yoga",
+   "kahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12,
+     13
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    true,
+    true
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 3
+ },
+ {
+  "input": {
+   "date": "2024-12-31",
+   "time": "18:00:00",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "tz": 5.5,
+   "ayanamsa": "YUKTESHWAR"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "anaphaa_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     13
+    ]
+   ],
+   "pitru": [
+    false,
+    []
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 1
+ },
+ {
+  "input": {
+   "date": "2029-11-03",
+   "time": "03:07:10",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.5,
+   "ayanamsa": "KP"
+  },
+  "yogas": [
+   "nipuna_yoga",
+   "asubha_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {
+   "neecha_bhanga_raja_yoga": [
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12,
+     16
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 27
+ },
+ {
+  "input": {
+   "date": "1907-12-11",
+   "time": "20:19:32",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "nipuna_yoga",
+   "chandra_mangala_yoga",
+   "hamsa_yoga",
+   "subha_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_147",
+   "dharidhra_yoga_148"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     1,
+     7,
+     15,
+     17
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": true,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 7
+ },
+ {
+  "input": {
+   "date": "1919-08-17",
+   "time": "20:18:21",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "gaja_kesari_yoga",
+   "guru_mangala_yoga",
+   "kahala_yoga"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     2,
+     3
+    ]
+   ],
+   "neecha_bhanga_raja_yoga": [
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 22
+ },
+ {
+  "input": {
+   "date": "1945-05-22",
+   "time": "09:32:01",
+   "lat": 25.2048,
+   "lon": 55.2708,
+   "tz": 4.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "anaphaa_yoga",
+   "amala_yoga",
+   "parvata_yoga",
+   "saraswathi_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": true
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 11
+ },
+ {
+  "input": {
+   "date": "2026-02-21",
+   "time": "00:01:29",
+   "lat": 59.9139,
+   "lon": 10.7522,
+   "tz": 1.0,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "ruchaka_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_151"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     9,
+     12,
+     13
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 4
+ },
+ {
+  "input": {
+   "date": "1991-11-14",
+   "time": "23:40:16",
+   "lat": -23.5505,
+   "lon": -46.6333,
+   "tz": -3.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "anaphaa_yoga",
+   "sasa_yoga",
+   "gaja_kesari_yoga",
+   "amala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_147"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     9,
+     13,
+     15
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 8
+ },
+ {
+  "input": {
+   "date": "1915-01-19",
+   "time": "02:55:33",
+   "lat": -23.5505,
+   "lon": -46.6333,
+   "tz": -3.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "subha_yoga",
+   "gaja_kesari_yoga",
+   "amala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     9,
+     12,
+     17
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    true,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 4
+ },
+ {
+  "input": {
+   "date": "1932-11-15",
+   "time": "15:50:35",
+   "lat": -26.2041,
+   "lon": 28.0473,
+   "tz": 2.0,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "nipuna_yoga",
+   "gaja_kesari_yoga",
+   "guru_mangala_yoga",
+   "parvata_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_148"
+  ],
+  "raja": {
+   "dharma_karmadhipati_raja_yoga": [
+    [
+     2,
+     4
+    ]
+   ],
+   "vipareetha_raja_yoga": [
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    true,
+    true
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 18
+ },
+ {
+  "input": {
+   "date": "1999-07-13",
+   "time": "09:16:39",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": 0.0,
+   "ayanamsa": "YUKTESHWAR"
+  },
+  "yogas": [
+   "sunaphaa_yoga",
+   "subha_yoga",
+   "gaja_kesari_yoga",
+   "guru_mangala_yoga",
+   "amala_yoga",
+   "parvata_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 1
+ },
+ {
+  "input": {
+   "date": "1942-07-11",
+   "time": "21:16:27",
+   "lat": 13.0878,
+   "lon": 80.2785,
+   "tz": 5.5,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "anaphaa_yoga",
+   "duradhara_yoga",
+   "maalavya_yoga",
+   "asubha_yoga",
+   "kahala_yoga",
+   "lakshmi_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": true,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 29
+ },
+ {
+  "input": {
+   "date": "1913-08-05",
+   "time": "22:02:46",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "hamsa_yoga",
+   "asubha_yoga",
+   "gaja_kesari_yoga",
+   "amala_yoga",
+   "saraswathi_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": true,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 4
+ },
+ {
+  "input": {
+   "date": "2026-03-08",
+   "time": "16:42:44",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": 0.0,
+   "ayanamsa": "TRUE_CITRA"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "nipuna_yoga",
+   "asubha_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     1,
+     7,
+     15
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": true,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 21
+ },
+ {
+  "input": {
+   "date": "1983-07-01",
+   "time": "16:27:31",
+   "lat": 59.9139,
+   "lon": 10.7522,
+   "tz": 1.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "nipuna_yoga",
+   "sasa_yoga",
+   "asubha_yoga",
+   "gaja_kesari_yoga",
+   "amala_yoga",
+   "saraswathi_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_150"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3,
+     4,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 21
+ },
+ {
+  "input": {
+   "date": "1916-10-16",
+   "time": "13:57:32",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": 0.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "bhadra_yoga",
+   "asubha_yoga",
+   "amala_yoga",
+   "kaahala_yoga",
+   "kahala_yoga",
+   "saraswathi_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 21
+ },
+ {
+  "input": {
+   "date": "1958-01-18",
+   "time": "23:32:47",
+   "lat": 59.9139,
+   "lon": 10.7522,
+   "tz": 1.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "anaphaa_yoga",
+   "kaahala_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_150"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": true,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    true,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": true,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 30
+ },
+ {
+  "input": {
+   "date": "1967-12-10",
+   "time": "17:10:40",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": 0.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "amala_yoga",
+   "kaahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12,
+     13
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 10
+ },
+ {
+  "input": {
+   "date": "1908-01-28",
+   "time": "10:04:45",
+   "lat": 59.9139,
+   "lon": 10.7522,
+   "tz": 1.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "asubha_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": true,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 25
+ },
+ {
+  "input": {
+   "date": "1971-02-09",
+   "time": "09:01:42",
+   "lat": 13.0878,
+   "lon": 80.2785,
+   "tz": 5.5,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "asubha_yoga",
+   "guru_mangala_yoga",
+   "amala_yoga",
+   "parvata_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 14
+ },
+ {
+  "input": {
+   "date": "1982-04-27",
+   "time": "14:24:22",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "nipuna_yoga",
+   "parvata_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     2,
+     7,
+     15
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": true,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 5
+ },
+ {
+  "input": {
+   "date": "2004-11-21",
+   "time": "11:25:37",
+   "lat": 13.0878,
+   "lon": 80.2785,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "maalavya_yoga",
+   "amala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_151"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 10
+ },
+ {
+  "input": {
+   "date": "1976-12-05",
+   "time": "22:11:10",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "tz": 10.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "anaphaa_yoga",
+   "asubha_yoga",
+   "guru_mangala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_151",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {
+   "neecha_bhanga_raja_yoga": [
+    [
+     2,
+     8
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 14
+ },
+ {
+  "input": {
+   "date": "1950-06-20",
+   "time": "22:29:49",
+   "lat": 1.3521,
+   "lon": 103.8198,
+   "tz": 8.0,
+   "ayanamsa": "TRUE_PUSHYA"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "sunaphaa_yoga",
+   "gaja_kesari_yoga",
+   "amala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_147"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 5
+ },
+ {
+  "input": {
+   "date": "1938-11-06",
+   "time": "17:10:16",
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "tz": 3.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "anaphaa_yoga",
+   "amala_yoga",
+   "parvata_yoga",
+   "kaahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 14
+ },
+ {
+  "input": {
+   "date": "1924-05-14",
+   "time": "04:29:13",
+   "lat": 25.2048,
+   "lon": 55.2708,
+   "tz": 4.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "ruchaka_yoga",
+   "sasa_yoga",
+   "subha_yoga",
+   "gaja_kesari_yoga",
+   "kaahala_yoga",
+   "kahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 10
+ },
+ {
+  "input": {
+   "date": "1973-04-03",
+   "time": "17:17:53",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "tz": 5.5,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "anaphaa_yoga",
+   "guru_mangala_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_151"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "neecha_bhanga_raja_yoga": [
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": true,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    false,
+    []
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 1
+ },
+ {
+  "input": {
+   "date": "1961-09-13",
+   "time": "18:12:36",
+   "lat": -23.5505,
+   "lon": -46.6333,
+   "tz": -3.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "anaphaa_yoga",
+   "bhadra_yoga",
+   "amala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 4
+ },
+ {
+  "input": {
+   "date": "1963-06-18",
+   "time": "08:19:02",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": -5.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "sunaphaa_yoga",
+   "anaphaa_yoga",
+   "duradhara_yoga",
+   "sasa_yoga",
+   "asubha_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_151"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     1,
+     7,
+     12,
+     15
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 27
+ },
+ {
+  "input": {
+   "date": "2012-01-01",
+   "time": "08:48:02",
+   "lat": 1.3521,
+   "lon": 103.8198,
+   "tz": 8.0,
+   "ayanamsa": "TRUE_PUSHYA"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "sasa_yoga",
+   "subha_yoga",
+   "kahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     1,
+     7,
+     12,
+     17
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 8
+ },
+ {
+  "input": {
+   "date": "1955-08-22",
+   "time": "06:26:53",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "subha_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {
+   "dharma_karmadhipati_raja_yoga": [
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": true,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 5
+ },
+ {
+  "input": {
+   "date": "1984-05-11",
+   "time": "19:51:04",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "asubha_yoga",
+   "gaja_kesari_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_148",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     6,
+     7,
+     8,
+     10,
+     13
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": true,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 11
+ },
+ {
+  "input": {
+   "date": "1965-11-03",
+   "time": "23:01:10",
+   "lat": -23.5505,
+   "lon": -46.6333,
+   "tz": -3.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "subha_yoga",
+   "parvata_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 10
+ },
+ {
+  "input": {
+   "date": "1900-09-10",
+   "time": "05:27:05",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "tz": 10.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "asubha_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {
+   "neecha_bhanga_raja_yoga": [
+    [
+     4,
+     7
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    true,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 16
+ },
+ {
+  "input": {
+   "date": "1967-02-18",
+   "time": "21:58:27",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.5,
+   "ayanamsa": "KP"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "nipuna_yoga",
+   "anaphaa_yoga",
+   "hamsa_yoga",
+   "asubha_yoga",
+   "amala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_151",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     5,
+     6
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 9
+ },
+ {
+  "input": {
+   "date": "2024-03-06",
+   "time": "06:35:20",
+   "lat": 59.9139,
+   "lon": 10.7522,
+   "tz": 1.0,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "ruchaka_yoga",
+   "asubha_yoga",
+   "kaahala_yoga",
+   "saraswathi_yoga"
+  ],
+  "raja": {
+   "dharma_karmadhipati_raja_yoga": [
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     4
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 26
+ },
+ {
+  "input": {
+   "date": "1993-08-04",
+   "time": "07:23:48",
+   "lat": 35.6762,
+   "lon": 139.6503,
+   "tz": 9.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "sasa_yoga",
+   "guru_mangala_yoga",
+   "kaahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     2,
+     7,
+     15,
+     16
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 17
+ },
+ {
+  "input": {
+   "date": "1935-03-01",
+   "time": "19:15:56",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "tz": 10.0,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "anaphaa_yoga",
+   "duradhara_yoga",
+   "maalavya_yoga",
+   "kaahala_yoga",
+   "lakshmi_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_150",
+   "dharidhra_yoga_151"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     13
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     4
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 26
+ },
+ {
+  "input": {
+   "date": "1976-01-07",
+   "time": "10:10:22",
+   "lat": 27.7172,
+   "lon": 85.324,
+   "tz": 5.75,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "anaphaa_yoga",
+   "duradhara_yoga",
+   "subha_yoga",
+   "amala_yoga"
+  ],
+  "raja": {
+   "dharma_karmadhipati_raja_yoga": [
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 6
+ },
+ {
+  "input": {
+   "date": "1941-07-10",
+   "time": "10:57:58",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.5,
+   "ayanamsa": "TRUE_PUSHYA"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "nipuna_yoga",
+   "bhadra_yoga",
+   "asubha_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 17
+ },
+ {
+  "input": {
+   "date": "1988-02-09",
+   "time": "23:03:20",
+   "lat": -23.5505,
+   "lon": -46.6333,
+   "tz": -3.0,
+   "ayanamsa": "TRUE_PUSHYA"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "anaphaa_yoga",
+   "duradhara_yoga",
+   "asubha_yoga",
+   "gaja_kesari_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_148",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_151"
+  ],
+  "raja": {
+   "vipareetha_raja_yoga": [
+    [
+     5,
+     7
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     9,
+     12
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 22
+ },
+ {
+  "input": {
+   "date": "1975-12-18",
+   "time": "23:33:58",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "anaphaa_yoga",
+   "duradhara_yoga",
+   "gaja_kesari_yoga",
+   "amala_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 16
+ },
+ {
+  "input": {
+   "date": "2027-01-02",
+   "time": "06:27:02",
+   "lat": 27.7172,
+   "lon": 85.324,
+   "tz": 5.75,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "asubha_yoga",
+   "guru_mangala_yoga",
+   "kaahala_yoga"
+  ],
+  "raja": {
+   "dharma_karmadhipati_raja_yoga": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 25
+ },
+ {
+  "input": {
+   "date": "1966-11-01",
+   "time": "04:50:26",
+   "lat": 59.9139,
+   "lon": 10.7522,
+   "tz": 1.0,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "anaphaa_yoga",
+   "kaahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     1,
+     7,
+     12
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 18
+ },
+ {
+  "input": {
+   "date": "1916-03-24",
+   "time": "05:18:04",
+   "lat": -26.2041,
+   "lon": 28.0473,
+   "tz": 2.0,
+   "ayanamsa": "KP"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "subha_yoga",
+   "kahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 20
+ },
+ {
+  "input": {
+   "date": "1940-03-01",
+   "time": "15:44:53",
+   "lat": 1.3521,
+   "lon": 103.8198,
+   "tz": 8.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "maalavya_yoga",
+   "hamsa_yoga",
+   "amala_yoga",
+   "kaahala_yoga",
+   "saraswathi_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {
+   "neecha_bhanga_raja_yoga": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    true,
+    true
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": true,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 23
+ },
+ {
+  "input": {
+   "date": "1905-09-06",
+   "time": "09:38:41",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "tz": 5.5,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "chandra_mangala_yoga",
+   "guru_mangala_yoga",
+   "amala_yoga",
+   "parvata_yoga",
+   "kaahala_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_150"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     12
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 8
+ },
+ {
+  "input": {
+   "date": "1960-10-09",
+   "time": "07:15:20",
+   "lat": -26.2041,
+   "lon": 28.0473,
+   "tz": 2.0,
+   "ayanamsa": "RAMAN"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "adhi_yoga",
+   "maalavya_yoga",
+   "subha_yoga",
+   "guru_mangala_yoga",
+   "kaahala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 20
+ },
+ {
+  "input": {
+   "date": "1983-03-08",
+   "time": "22:53:32",
+   "lat": -23.5505,
+   "lon": -46.6333,
+   "tz": -3.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "nipuna_yoga",
+   "anaphaa_yoga",
+   "subha_yoga",
+   "asubha_yoga",
+   "saraswathi_yoga"
+  ],
+  "raja": {
+   "neecha_bhanga_raja_yoga": [
+    [
+     1,
+     8
+    ],
+    [
+     4,
+     8
+    ]
+   ]
+  },
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 25
+ },
+ {
+  "input": {
+   "date": "2018-02-23",
+   "time": "08:30:01",
+   "lat": 13.0878,
+   "lon": 80.2785,
+   "tz": 5.5,
+   "ayanamsa": "KP"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "amala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_147"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    false,
+    []
+   ],
+   "pitru": [
+    true,
+    [
+     3,
+     4
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 8
+ },
+ {
+  "input": {
+   "date": "1938-08-27",
+   "time": "05:57:35",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": -5.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "nipuna_yoga",
+   "sunaphaa_yoga",
+   "asubha_yoga",
+   "kahala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     9,
+     13,
+     15
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   1,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   8
+  ],
+  "tithi": 3
+ },
+ {
+  "input": {
+   "date": "1993-02-11",
+   "time": "12:02:01",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.5,
+   "ayanamsa": "TRUE_CITRA"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "asubha_yoga",
+   "amala_yoga",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149",
+   "dharidhra_yoga_152"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     2,
+     7
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 20
+ },
+ {
+  "input": {
+   "date": "1956-09-04",
+   "time": "06:00:15",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.5,
+   "ayanamsa": "TRUE_CITRA"
+  },
+  "yogas": [
+   "vesi_yoga",
+   "vosi_yoga",
+   "ubhayachara_yoga",
+   "sunaphaa_yoga",
+   "anaphaa_yoga",
+   "duradhara_yoga",
+   "subha_yoga",
+   "guru_mangala_yoga",
+   "kaahala_yoga",
+   "kahala_yoga",
+   "dhana_yoga_123",
+   "dharidhra_yoga",
+   "dharidhra_yoga_149"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     1,
+     7,
+     8,
+     15,
+     17
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     2,
+     3
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": true,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": true
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 30
+ },
+ {
+  "input": {
+   "date": "2006-03-24",
+   "time": "09:44:49",
+   "lat": -26.2041,
+   "lon": 28.0473,
+   "tz": 2.0,
+   "ayanamsa": "LAHIRI"
+  },
+  "yogas": [
+   "vosi_yoga",
+   "sunaphaa_yoga",
+   "asubha_yoga",
+   "amala_yoga"
+  ],
+  "raja": {},
+  "doshas": {
+   "kala_sarpa": false,
+   "manglik": [
+    true,
+    [
+     7,
+     10
+    ]
+   ],
+   "pitru": [
+    true,
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "guru_chandal": [
+    false,
+    false
+   ],
+   "ganda_moola": false,
+   "kalathra": false,
+   "ghata": false,
+   "shrapit": false
+  },
+  "benefics": [
+   3,
+   4,
+   5
+  ],
+  "malefics": [
+   0,
+   1,
+   2,
+   6,
+   7,
+   8
+  ],
+  "tithi": 25
+ }
+]

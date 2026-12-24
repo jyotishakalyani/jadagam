@@ -1,8 +1,10 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=14";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=14";
-import { genderize } from "./gender.js?v=14";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=14";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=15";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=15";
+import { genderize } from "./gender.js?v=15";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=15";
+import { findYogas } from "./yogas.js?v=15";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=15";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -14,7 +16,7 @@ const PK_COLOR = { Dharma: "#b5482a", Artha: "#2b7a3d", Kama: "#b8338a", Moksha:
 const DIG_COLOR = { Uchcha: "#1b6b2d", Neecha: "#c92a2a", Swakshetra: "#2442a0", Mitra: "#5c7f2f", Shatru: "#b35c00" };
 const LAGNA_RED = "#b42318";
 
-let engine = null, chart = null;
+let engine = null, chart = null, yogaTexts = null;
 let pinned = null, preview = null; // selection: {graha: id} | {sign: n}
 const sel = () => preview || pinned;
 const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th");
@@ -24,12 +26,14 @@ const status = (t, err) => { const s = $("#status"); s.textContent = t; s.classN
 async function start() {
   try {
     const swe = new SwissEph();
-    const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=14").then((r) => r.json()),
-      fetch("data/predictions.json?v=14").then((r) => r.json()),
+    const [tables, texts, ytexts] = await Promise.all([
+      fetch("data/tables.json?v=15").then((r) => r.json()),
+      fetch("data/predictions.json?v=15").then((r) => r.json()),
+      fetch("data/yogas.json?v=15").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
+    yogaTexts = ytexts;
     $("#go").disabled = $("#sample").disabled = false;
     status("Ready. Enter the birth details, or try the example.");
     if (location.hash.length > 1) fromHash();
@@ -100,6 +104,10 @@ $("#f").addEventListener("submit", (e) => {
     const y = Number(input.date.slice(0, 4));
     if (y < 1800 || y > 2399) throw new Error("This site covers births from 1800 to 2399.");
     chart = engine.chart(input);
+    // Yogas, Raja yogas and doshas (PyJHora's rules), combust and retrograde grahas, and the period outlook.
+    chart.yogaReadings = yogaReadings(findYogas(chart, engine.tables), yogaTexts);
+    chart.combustRetro = combustRetro(chart);
+    chart.outlook = periodOutlook(chart, engine);
     pinned = preview = null;
     $("#out").hidden = false;
     renderAll();
@@ -124,7 +132,7 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawTables(); drawPredictions(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -786,9 +794,10 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const f = document.createDocumentFragment(), groups = byTopic(natalItems(chart), adj);
+    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro)];
+    const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const intro = document.createElement("p"); intro.className = "note";
-    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings below, regrouped sentence by sentence. A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
+    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, and the readings for combust and retrograde grahas, regrouped sentence by sentence. A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
     const nav = document.createElement("div"); nav.className = "topicnav no-print no-export";
     f.append(intro, nav);
     const dets = [];
@@ -849,6 +858,82 @@ function drawPredictions() {
     b.onclick = () => { [...bar.children].forEach((c) => c.classList.remove("on")); b.classList.add("on"); $("#pbody").replaceChildren(caution(), fn()); };
     bar.append(b); if (i === 0) b.click();
   });
+}
+
+// ------------------------------------------------------------------ yogas and doshas
+function drawYogas() {
+  const box = $("#yogas"), Y = chart.yogaReadings, sex = chart.input.sex || "";
+  const adj = (t) => genderize(t, sex).text;
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const f = document.createDocumentFragment();
+  f.append(mk("p", "note", "Classical combinations in the rasi chart (D1), found with PyJHora's own rules and texts (B.V. Raman, P.V.R. Narasimha Rao). Benefics and malefics follow PyJHora: Guru and Shukra are benefics, Chandra when waxing, Budha when alone or with more benefics. Results are general in nature; the strength of the grahas involved decides how much of a yoga is felt."));
+  const card = (name, rules, result, extra) => {
+    const d = mk("div", "yoga");
+    d.append(mk("h4", "", name));
+    rules.forEach((r) => d.append(mk("p", "rule", "Rule: " + r)));
+    if (extra) d.append(mk("p", "rule", extra));
+    if (result) d.append(mk("p", "", adj(result)));
+    return d;
+  };
+  f.append(mk("h3", "ysub", `Yogas present (${Y.yogas.length})`));
+  if (!Y.yogas.length) f.append(mk("p", "muted", "None of the yogas checked is present."));
+  Y.yogas.forEach((y) => f.append(card(y.name, y.rules, y.result)));
+  f.append(mk("h3", "ysub", `Raja yogas (${Y.raja.length})`));
+  if (!Y.raja.length) f.append(mk("p", "muted", "No Dharma Karmadhipati, Vipareetha or Neecha Bhanga Raja yoga: no lord of a kendra is associated (together in one rasi, or exchanging rasis) with a lord of a trikona in the way these yogas need."));
+  Y.raja.forEach((r) => f.append(card(r.name, [r.rule], r.result, `Formed by ${r.pairs.join("; ")} (a kendra lord and a trikona lord that are together or exchange rasis).`)));
+  const present = Y.doshas.filter((d) => d.present), absent = Y.doshas.filter((d) => !d.present);
+  f.append(mk("h3", "ysub", `Doshas (${present.length} of ${Y.doshas.length})`));
+  present.forEach((d) => {
+    const div = mk("div", "yoga dosha");
+    div.append(mk("h4", "", d.name));
+    d.paras.forEach((t) => div.append(mk("p", t.startsWith("• ") ? "rule" : "", adj(t))));
+    f.append(div);
+  });
+  if (absent.length) f.append(mk("p", "muted", "Not present: " + absent.map((d) => d.name).join(", ") + "."));
+  const cr = chart.combustRetro;
+  f.append(mk("h3", "ysub", "Combust and retrograde grahas"));
+  if (!cr.length) f.append(mk("p", "muted", "No graha is combust or retrograde."));
+  cr.forEach((c) => {
+    const div = mk("div", "yoga");
+    div.append(mk("h4", "", `${c.name}: ${[c.combust && "combust (asta)", c.retro && "retrograde (vakri)"].filter(Boolean).join(" and ")}`));
+    div.append(mk("p", "", adj(c.text)));
+    f.append(div);
+  });
+  f.append(mk("p", "note", "Combustion here uses the classical limits from Surya (Chandra 12°, Mangal 17°, Budha 14° or 12° when retrograde, Guru 11°, Shukra 10° or 8° when retrograde, Shani 15°). The Graha condition table above uses its book's own, tighter 3° rule for its score. These combust and retrograde readings are this site's short summary of the classical view, not PyJHora texts."));
+  f.append(mk("p", "muted", "Also checked, not present: " + Y.absent.join(", ") + "."));
+  box.replaceChildren(f);
+}
+
+// ------------------------------------------------------------------ the last 6 months and the coming year
+function drawOutlook() {
+  const O = chart.outlook, sex = chart.input.sex || "", box = $("#outlook");
+  const adj = (t) => genderize(t, sex).text;
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const tag = (st) => mk("span", "when " + st, { past: "past", now: "running now", coming: "coming" }[st]);
+  const f = document.createDocumentFragment();
+  f.append(mk("p", "note", `From ${O.from} to ${O.to} (today is ${O.today}). Two classical tools together: the Vimsottari dasa periods running in this time, with PyJHora's readings, and the transits (gochara) of the slow grahas counted from your Janma rasi, ${O.janma}. Both are general indications; a period gives the results of its lords as they stand in the birth chart.`));
+  f.append(mk("h3", "ysub", "Dasa periods"));
+  const ul = mk("div", "olist");
+  O.bhuktis.forEach((b) => {
+    const d = mk("div", "oitem " + b.status);
+    const h = mk("h4", "", `${b.maha} mahadasa · ${b.bhukti} bhukti `);
+    h.append(tag(b.status));
+    d.append(h, mk("p", "dates", `${b.start_date} to ${b.end_date}`), mk("p", "", adj(b.text)));
+    ul.append(d);
+  });
+  f.append(ul);
+  f.append(mk("h3", "ysub", "Transits of Shani, Guru, Rahu and Ketu"));
+  const tl = mk("div", "olist");
+  O.transits.forEach((t) => {
+    const d = mk("div", "oitem " + t.status);
+    const h = mk("h4", "", `${t.name} in ${t.rasi} · ${t.fromMoon}${({ 1: "st", 2: "nd", 3: "rd" }[t.fromMoon] || "th")} from Janma rasi (H${t.fromLagna} from Lagna) `);
+    h.append(tag(t.status));
+    d.append(h, mk("p", "dates", `${t.start_date ? "From " + t.start_date : "Since before " + O.from} ${t.end_date ? "to " + t.end_date : "until after " + O.to}`), mk("p", "", t.text));
+    tl.append(d);
+  });
+  f.append(tl);
+  f.append(mk("p", "note", "Transit readings are this site's short summary of the usual classical rules (favourable from the Janma rasi: Guru in the 2nd, 5th, 7th, 9th and 11th; Shani, Rahu and Ketu in the 3rd, 6th and 11th; Shani in the 12th, 1st and 2nd is Sade Sati). They ignore finer rules such as vedha and ashtakavarga."));
+  box.replaceChildren(f);
 }
 
 // ------------------------------------------------------------------ download & print
