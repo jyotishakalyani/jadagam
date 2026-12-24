@@ -95,6 +95,11 @@
   @media print { .topictabs { display: none !important; } .tpanels .tpanel, .tpanels .thead { display: block !important; } .tpanel li { break-inside: avoid; } }
   @media print {
     details.panel > summary::before { display: none; } }
+  /* Spinner beside the status message, and a dimmed result area while a chart is being worked out. */
+  #status.busy::before { content: ""; display: inline-block; width: 14px; height: 14px; margin: 0 8px -2px 0; border: 2px solid #d9d5ea; border-top-color: #3b3560; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #status.busy::before { animation-duration: 2.4s; } }
+  #out.busy { opacity: .45; pointer-events: none; transition: opacity .15s; }
   h3.ysub { font-size: 15px; margin: 18px 0 6px; color: #3b3560; }
   .yoga { border-left: 3px solid #c8bfe8; padding: 2px 0 2px 12px; margin: 10px 0; }
   .yoga.dosha { border-left-color: #e8b4a8; }
@@ -305,6 +310,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=16"></script>
+<script type="module" src="app.js?v=17"></script>
 </body>
 </html>

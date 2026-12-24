@@ -1,10 +1,10 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=16";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=16";
-import { genderize } from "./gender.js?v=16";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=16";
-import { findYogas } from "./yogas.js?v=16";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=16";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=17";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=17";
+import { genderize } from "./gender.js?v=17";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=17";
+import { findYogas } from "./yogas.js?v=17";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=17";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -23,14 +23,16 @@ const sel = () => preview || pinned;
 const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th");
 
 // ------------------------------------------------------------------ start-up
-const status = (t, err) => { const s = $("#status"); s.textContent = t; s.className = err ? "err" : ""; };
+// busy: shows a spinner beside the message (while the ephemeris loads or a chart is being worked out).
+const status = (t, err, busy) => { const s = $("#status"); s.textContent = t; s.className = err ? "err" : busy ? "busy" : ""; s.setAttribute("aria-busy", busy ? "true" : "false"); };
 async function start() {
+  status($("#status").textContent, false, true);
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=16").then((r) => r.json()),
-      fetch("data/predictions.json?v=16").then((r) => r.json()),
-      fetch("data/yogas.json?v=16").then((r) => r.json()),
+      fetch("data/tables.json?v=17").then((r) => r.json()),
+      fetch("data/predictions.json?v=17").then((r) => r.json()),
+      fetch("data/yogas.json?v=17").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -98,12 +100,19 @@ function readForm() {
   return { name: $("#name").value.trim(), date: $("#date").value, time, place: $("#place").value.trim() || "Custom place",
     lat, lon, tz, ayanamsa: $("#ayan").value, sex: $("#sex").value };
 }
-$("#f").addEventListener("submit", (e) => {
+let working = false;
+$("#f").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (working) return;
   try {
     const input = readForm();
     const y = Number(input.date.slice(0, 4));
     if (y < 1800 || y > 2399) throw new Error("This site covers births from 1800 to 2399.");
+    // Show the spinner first, and let the browser draw it before the (blocking) calculation starts.
+    working = true; $("#go").disabled = $("#sample").disabled = true;
+    status("Working out the chart and predictions…", false, true);
+    $("#out").classList.add("busy");
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
     chart = engine.chart(input);
     // Yogas, Raja yogas and doshas (PyJHora's rules), combust and retrograde grahas, and the period outlook.
     chart.yogaReadings = yogaReadings(findYogas(chart, engine.tables), yogaTexts);
@@ -116,6 +125,9 @@ $("#f").addEventListener("submit", (e) => {
       la: input.lat, lo: input.lon, tz: input.tz, a: input.ayanamsa, s: input.sex }).toString());
     status(`Calculated for ${input.place}. The link in the address bar reopens this chart (it stays in your browser).`);
   } catch (err) { status(err.message, true); }
+  finally {
+    if (working) { working = false; $("#go").disabled = $("#sample").disabled = false; $("#out").classList.remove("busy"); }
+  }
 });
 function fromHash() {
   const q = new URLSearchParams(location.hash.slice(1));
