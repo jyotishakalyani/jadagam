@@ -23,10 +23,11 @@ const YEAR = 365.2425;
 const LIFE = {
   marriage: {
     // No marriage is predicted after age 50 (the user's rule): later periods speak of married life and the spouse.
-    event: { what: "marriage", from: 21, to: 36, late: 44, cap: 50 },
+    // The main window is the usual 21-36; from 15 (the user's rule) a strong period is named as an early possibility.
+    event: { what: "marriage", early: 15, from: 21, to: 36, late: 44, cap: 50 },
     stages: [
-      [0, 18, null],
-      [18, 50, { good: "harmony and support in partnership; for the unmarried, a time of proposals and commitment", mixed: "ups and downs in relationships, with understanding needed on both sides", hard: "strain or distance in partnership; differences with the spouse need patience" }],
+      [0, 15, null],
+      [15, 50, { good: "harmony and support in partnership; for the unmarried, a time of proposals and commitment", mixed: "ups and downs in relationships, with understanding needed on both sides", hard: "strain or distance in partnership; differences with the spouse need patience" }],
       [50, 200, { good: "a close, supportive married life and good fortune for the spouse", mixed: "a steady married life with some differences or worries about the spouse", hard: "strain in married life, or trouble and ill health for the spouse" }],
     ],
   },
@@ -197,10 +198,14 @@ export function lifeStory(ctx) {
       const when = `the ${p.maha.name}–${p.b.name} period (${range(p.a0, p.a1)}, ${year(p.b.start_date)} to ${year(p.b.end_date)})`;
       const why = [...new Set([...link[p.maha.lord].why.map((w) => `${p.maha.name} ${w}`), ...(p.b.lord !== p.maha.lord ? link[p.b.lord].why.map((w) => `${p.b.name} ${w}`) : [])])];
       const nw = nextWindow(p, E);
+      // An early possibility (from E.early): a clearly favourable period before the usual window.
+      const ep = E.early != null && periods.find((q) => q.active && q.a1 > E.early && q.a0 < E.from && q.tone >= 0.5 && q.act >= 2 && q !== p);
+      const y0 = ep && (ep.a0 < E.early ? String(+chart.input.date.slice(0, 4) + E.early) : year(ep.b.start_date)), y1 = ep && year(ep.b.end_date);
+      const early = ep ? ` An early ${E.what} ${ep.status === "past" ? "was" : "is"} also possible, in the ${ep.maha.name}–${ep.b.name} period (${range(Math.max(ep.a0, E.early), ep.a1)}, ${y0 === y1 ? y0 : `${y0} to ${y1}`}).` : "";
       const text = p.status === "past"
-        ? `${cap(E.what)} was indicated in ${when}${late ? ", later than usual" : ""}.${nw && ageNow < E.late ? ` If it did not happen then, the next strong window is ${nw}.` : ""}`
-        : p.status === "now" ? `${cap(E.what)} is indicated now, in ${when}${late ? ", later than usual" : ""}.`
-        : `${cap(E.what)} is indicated in ${when}${late ? ", later than usual" : ""}.`;
+        ? `${cap(E.what)} was indicated in ${when}${late ? ", later than usual" : ""}.${early}${nw && ageNow < E.late ? ` If it did not happen ${early ? "in either period" : "then"}, the next strong window is ${nw}.` : ""}`
+        : p.status === "now" ? `${cap(E.what)} is indicated now, in ${when}${late ? ", later than usual" : ""}.${early}`
+        : `${cap(E.what)} is indicated in ${when}${late ? ", later than usual" : ""}.${early}`;
       event = { text, why, period: p };
     } else {
       event = { text: `The charts give no clear window for ${E.what}; it may come late, after delays, or need extra effort.`, why: [] };

@@ -24,12 +24,12 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature, as used here:
 // a lord of a trikona (1, 5, 9) is a functional benefic; a graha owning the 3rd, 6th, 8th, 11th or 12th and no
 // trikona is a functional malefic; a kendra lord alone is neutral; Rahu and Ketu are treated as functional malefics.
-import { vargaSign } from "./vargas.js?v=31";
-import { KARAKAS } from "./karakas.js?v=31";
-import { BHAVA_KARAKA } from "./conditions.js?v=31";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=31";
-import { argalaReadings } from "./argala.js?v=31";
-import { signOwner } from "./yogas.js?v=31";
+import { vargaSign } from "./vargas.js?v=33";
+import { KARAKAS } from "./karakas.js?v=33";
+import { BHAVA_KARAKA } from "./conditions.js?v=33";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=33";
+import { argalaReadings } from "./argala.js?v=33";
+import { signOwner } from "./yogas.js?v=33";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
