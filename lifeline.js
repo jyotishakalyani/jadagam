@@ -22,10 +22,12 @@ const YEAR = 365.2425;
 // Each phrase is a noun phrase, so it reads after "was", "is" or "will be" a period of ...
 const LIFE = {
   marriage: {
-    event: { what: "marriage", from: 21, to: 36, late: 44 },
+    // No marriage is predicted after age 50 (the user's rule): later periods speak of married life and the spouse.
+    event: { what: "marriage", from: 21, to: 36, late: 44, cap: 50 },
     stages: [
       [0, 18, null],
-      [18, 200, { good: "harmony and support in partnership; for the unmarried, a time of proposals and commitment", mixed: "ups and downs in relationships, with understanding needed on both sides", hard: "strain or distance in partnership; differences with the spouse need patience" }],
+      [18, 50, { good: "harmony and support in partnership; for the unmarried, a time of proposals and commitment", mixed: "ups and downs in relationships, with understanding needed on both sides", hard: "strain or distance in partnership; differences with the spouse need patience" }],
+      [50, 200, { good: "a close, supportive married life and good fortune for the spouse", mixed: "a steady married life with some differences or worries about the spouse", hard: "strain in married life, or trouble and ill health for the spouse" }],
     ],
   },
   career: {
@@ -100,7 +102,8 @@ const LIFE = {
 
 // Short words for one bhukti, by area: [good, mixed, hard].
 const SHORT = {
-  marriage: ["harmony with the partner; for the unmarried, proposals or commitment", "give and take in the relationship", "friction or distance with the partner"],
+  marriage: [[50, ["harmony with the partner; for the unmarried, proposals or commitment", "give and take in the relationship", "friction or distance with the partner"]],
+    [200, ["closeness with the spouse and good news for the spouse", "give and take in married life", "friction with the spouse, or worry about the spouse's health"]]],
   career: [[23, ["good progress in studies and training", "searching for the right direction", "uncertainty about the line of work"]],
     [62, ["progress, recognition or a step up at work", "steady work with some pressure", "setbacks, a change of job or trouble with superiors"]],
     [200, ["respect for past work and a useful role", "stepping back with some duties", "less activity and some disappointment"]]],
@@ -125,9 +128,9 @@ const range = (a, b) => (fmtAge(a) === fmtAge(b) ? `age ${fmtAge(a)}` : `ages ${
 const year = (d) => d.slice(0, 4);
 const toneOf = (t) => (t >= 1.3 ? "good" : t <= -0.2 ? "hard" : "mixed");
 
-// ctx: { chart, A, karakas, D1, C (the area's main varga), dig, aspecting, benefic, combust, placeScore, total }
+// ctx: { chart, A, karakas, karName (how the graha is a karaka here, natural or chara), D1, C (the area's main varga), dig, aspecting, benefic, combust, placeScore, total }
 export function lifeStory(ctx) {
-  const { chart, A, karakas, D1, C, dig, aspecting, benefic, combust, placeScore, total } = ctx;
+  const { chart, A, karakas, karName, D1, C, dig, aspecting, benefic, combust, placeScore, total } = ctx;
   const L = LIFE[A.key];
   if (!L) return null;
   const nowJd = Date.now() / 86400000 + 2440587.5 + chart.input.tz / 24;
@@ -142,7 +145,7 @@ export function lifeStory(ctx) {
       if (D1.house(id) === h) { s += 1.5; why.push(`in H${h}`); }
       else if (aspecting(D1, h).includes(id)) s += 0.5;
     });
-    if (karakas.includes(id)) { s += 1; why.push("karaka"); }
+    if (karakas.includes(id)) { s += 1; why.push(karName ? karName(id) : "karaka"); }
     const vh = A.vargas[0][1];
     vh.forEach((h) => {
       if (C.lordOf(h) === id) { s += 1; why.push(`lord of H${h} in the D${C.n}`); }
@@ -204,7 +207,7 @@ export function lifeStory(ctx) {
     }
   }
   function nextWindow(p, E) {
-    const n = periods.find((q) => q.b.start > p.b.start && q.active && q.tone > -0.3 && q.status !== "past" && q.a0 < E.late + 4);
+    const n = periods.find((q) => q.b.start > p.b.start && q.active && q.tone > -0.3 && q.status !== "past" && q.a0 < Math.min(E.late + 4, E.cap || 200));
     return n ? `the ${n.maha.name}–${n.b.name} period (${range(n.a0, n.a1)}, from ${year(n.b.start_date)})` : "";
   }
 

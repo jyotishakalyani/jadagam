@@ -1,13 +1,14 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=27";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=27";
-import { genderize } from "./gender.js?v=27";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=27";
-import { findYogas } from "./yogas.js?v=27";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=27";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=27";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=27";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=27";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=28";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=28";
+import { genderize } from "./gender.js?v=28";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=28";
+import { findYogas } from "./yogas.js?v=28";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=28";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=28";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=28";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=28";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=28";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -35,9 +36,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=27").then((r) => r.json()),
-      fetch("data/predictions.json?v=27").then((r) => r.json()),
-      fetch("data/yogas.json?v=27").then((r) => r.json()),
+      fetch("data/tables.json?v=28").then((r) => r.json()),
+      fetch("data/predictions.json?v=28").then((r) => r.json()),
+      fetch("data/yogas.json?v=28").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -124,6 +125,8 @@ $("#f").addEventListener("submit", async (e) => {
     chart.yogaReadings = yogaReadings(chart.found, yogaTexts);
     chart.combustRetro = combustRetro(chart);
     chart.outlook = periodOutlook(chart, engine);
+    chart.chara = charaKarakas(chart.planets.map((p) => ((p.lon % 30) + 30) % 30)); // Surya..Rahu by degrees in rasi
+    chart.sthira = sthiraKarakas(chart, engine.tables); // father, mother, younger siblings, maternal relatives, husband, wife, elder siblings
     chart.areas = vargaReadings(chart, engine.tables); // readings from the divisional charts, by area of life
     pinned = preview = null;
     $("#out").hidden = false;
@@ -798,10 +801,11 @@ function drawWheel() {
 const td = (text, cls) => { const c = document.createElement("td"); if (cls) c.className = cls; c.textContent = text; return c; };
 function drawTables() {
   const pt = $("#ptable");
-  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Mood</th><th>Aspects (bhava)</th><th>Cabinet</th><th>Sex</th><th>Tattva</th><th>Deity</th><th>Taste</th></tr>";
+  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Chara karaka</th><th>Dignity</th><th>Mood</th><th>Aspects (bhava)</th><th>Cabinet</th><th>Sex</th><th>Tattva</th><th>Deity</th><th>Taste</th></tr>";
   const lag = document.createElement("tr");
-  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""), td(""), td(""), td(""), td(""), td(""), td(""));
+  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""), td(""), td(""), td(""), td(""), td(""), td(""), td(""));
   lag.firstChild.style.color = LAGNA_RED; pt.append(lag);
+  const ck = karakasByGraha(chart.chara);
   chart.planets.forEach((p) => {
     const tr = document.createElement("tr");
     const n = td(p.name + (p.retro ? " (R)" : ""), "pk"); n.style.color = p.color;
@@ -812,7 +816,7 @@ function drawTables() {
       dg.lastChild.textContent = p.dignity_en + (p.moolatrikona_sign ? " · moolatrikona sign" : "");
     }
     const md = moods(p, engine.tables.strength_codes).map((k) => MOOD[k]).join("; ");
-    tr.append(n, td(p.rasi), td(p.dms), td(`${p.nakshatra} · ${p.pada}`), td(String(p.house)), dg, td(md),
+    tr.append(n, td(p.rasi), td(p.dms), td(`${p.nakshatra} · ${p.pada}`), td(String(p.house)), td((ck[p.id] || []).join(", ") || "—"), dg, td(md),
       td(p.aspects.map((a) => `${ord(a.offset)} → H${a.house} ${RASIS[a.sign]}`).join(", ")),
       td(GRAHA_PVR[p.id].cabinet), td(GRAHA_PVR[p.id].sex), td(GRAHA_PVR[p.id].tattva), td(GRAHA_PVR[p.id].deity), td(GRAHA_PVR[p.id].taste));
     pt.append(tr);
@@ -869,7 +873,7 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart)];
+    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const intro = document.createElement("p"); intro.className = "note";
     intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, the readings for combust and retrograde grahas, and the summaries from the divisional charts, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";

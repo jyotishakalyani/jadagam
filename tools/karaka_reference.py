@@ -1,5 +1,6 @@
 """Chara karakas of the test charts with PyJHora, for tools/karaka_compare.mjs to check karakas.js against.
-Records house.chara_karakas (the 8-karaka list) and charts.chara_karakas under each const.CHARA_KARAKA_METHOD.
+Records house.chara_karakas (the 8-karaka list), charts.chara_karakas under each const.CHARA_KARAKA_METHOD
+and house.sthira_karakas (the fixed karakas, from the stronger-planet rules).
 
     python tools/karaka_reference.py        # writes tools/karaka_reference.json (the 60 charts of yoga_reference.py)
     python tools/karaka_reference.py 300    # 8 fixed + 300 random charts
@@ -40,6 +41,7 @@ def main():
         out.append({"input": {"date": date, "time": time, "lat": lat, "lon": lon, "tz": tz, "ayanamsa": ayan},
                     "degs": [round(x, 6) for _, (_, x) in pp[1:9]],
                     "house": house.chara_karakas(pp),
+                    "sthira": house.sthira_karakas(pp),
                     "methods": {int(mm): by_method(pp, mm) for mm in const.CHARA_KARAKA_METHOD}})
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "karaka_reference.json")
     with open(path, "w", encoding="utf-8") as f:

@@ -17,7 +17,8 @@
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { lifeStory } from "./lifeline.js?v=27";
+import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=28";
+import { lifeStory } from "./lifeline.js?v=28";
 import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -37,40 +38,56 @@ const placeWord = (h) => ([1, 4, 7, 10].includes(h) ? (h === 1 ? "the Lagna (a k
   : [5, 9].includes(h) ? `H${h}, a trikona` : [6, 8, 12].includes(h) ? `H${h}, a dusthana` : `H${h}`);
 
 // The areas of life, with the charts and bhavas the method reads for each.
-// karakas(sex) gives the significators; vargas: [chart, bhavas read there].
+// karakas(sex) gives the natural significators; chara: the chara karakas read too (karakas.js, from chart.chara);
+// vargas: [chart, bhavas read there].
+// karakas(sex): the natural karakas as [graha, [houses counted from it]] (P.V.R. Narasimha Rao, ch. 8, Tables 15–16:
+// the house counted from the karaka shows the matter in general, e.g. the 7th from Shukra for marriage).
+// chara: the chara karakas read too; sthira: the sthira (fixed) karakas of the relatives (karakas.js).
+// vargas: [chart, bhavas read there].
 export const AREAS = [
-  { key: "marriage", name: "Marriage", topic: "Marriage", what: "marriage and married life", houses: [7],
-    karakas: (sex) => (sex === "F" ? [5, 4] : [5]), vargas: [[9, [7]]], direction: { h: 7, of: "the spouse (the direction the spouse comes from or is linked with)" },
+  { key: "marriage", chara: ["DK"], sthira: (sex) => (sex === "F" ? ["husband"] : sex === "M" ? ["wife"] : []), name: "Marriage", topic: "Marriage", what: "marriage and married life", houses: [7],
+    karakas: (sex) => (sex === "F" ? [[5, [7]], [4, [7]]] : [[5, [7]]]), vargas: [[9, [7]]], direction: { h: 7, of: "the spouse (the direction the spouse comes from or is linked with)" },
     ind: { h: 7, fields: ["looks", "nature"], of: "the spouse's look and nature" },
-    note: "For a woman's chart Guru is also read as the karaka of the husband, as is traditional." },
-  { key: "career", name: "Career", topic: "Career", what: "career, work and standing", houses: [10],
-    karakas: () => [0, 6, 3, 4], vargas: [[10, [10, 6, 11]]], ind: { h: 10, fields: ["work", "places"], of: "the kind of work and workplace" },
-    note: "Ability, actual employment, income and status are different things; this reads the chart's support for the career as a whole." },
+    note: "The 7th from Shukra is read for both sexes; for a woman's chart Guru is also read as the karaka of the husband, as is traditional. The Dara karaka is the spouse. Marriage itself is not predicted after age 50." },
+  { key: "career", chara: ["AmK"], name: "Career", topic: "Career", what: "career, work and standing", houses: [10],
+    karakas: () => [[0, [10]], [3, [10]]], vargas: [[10, [10, 6, 11]]], ind: { h: 10, fields: ["work", "places"], of: "the kind of work and workplace" },
+    note: "Surya and Budha are the book's karakas of career, with the Amatya karaka. Shani and Guru are read only for the kind of work they show." },
   { key: "wealth", name: "Wealth", topic: "Wealth", what: "wealth and finances", houses: [2, 11],
-    karakas: () => [4, 5], vargas: [[2, [2, 11]], [9, [2, 11]]],
-    note: "This is not a measure of net worth; it reads the support for earning and keeping wealth." },
-  { key: "children", name: "Children", topic: "Children", what: "children and the joy from them", houses: [5],
-    karakas: () => [4], vargas: [[7, [5]], [9, [5]]], childSex: true,
+    karakas: () => [[4, [2, 11]], [5, [2]]], vargas: [[2, [2, 11]], [9, [2, 11]]],
+    note: "This reads the support for earning and keeping wealth. Budha joins as a karaka when it is strongly linked to H2, H11 or H10." },
+  { key: "children", chara: ["PK"], name: "Children", topic: "Children", what: "children and the joy from them", houses: [5],
+    karakas: () => [[4, [5]]], vargas: [[7, [5]], [9, [5]]], childSex: true,
     note: "Astrology cannot diagnose fertility, nor say with certainty the number or sex of children." },
   { key: "education", name: "Education", topic: "Education", what: "learning and education", houses: [4, 5, 9],
-    karakas: () => [3, 4], vargas: [[24, [4, 5, 9]]],
+    karakas: () => [[3, [4]], [4, [5]]], vargas: [[24, [4, 5, 9]]],
     note: "The D24 changes rasi every 1¼°, so it is sensitive to the birth time." },
-  { key: "property", name: "Property", topic: "Housing", what: "home and property", houses: [4],
-    karakas: () => [2, 1], vargas: [[4, [4]]], direction: { h: 4, of: "home and property" },
-    ind: { h: 4, fields: ["places"], of: "the surroundings of home and property" }, abroad: true, note: "" },
-  { key: "vehicles", name: "Vehicles and comforts", topic: "Vehicles", what: "vehicles and comforts", houses: [4],
-    karakas: () => [5, 1], vargas: [[16, [4]]], note: "The D16 is not used to predict accidents." },
-  { key: "parents", name: "Parents", topic: "Parents", what: "the parents and the family background", houses: [4, 9],
-    karakas: () => [1, 0], vargas: [[12, [4, 9]]],
-    note: "H4 and Chandra stand for the mother, H9 and Surya for the father. Nothing here speaks of the parents' longevity." },
-  { key: "siblings", name: "Siblings", topic: "Siblings", what: "brothers and sisters, courage and effort", houses: [3, 11],
-    karakas: () => [2], vargas: [[3, [3, 11]]], note: "" },
-  { key: "spiritual", name: "Spiritual life", topic: "Other", what: "religious and spiritual life", houses: [5, 9, 12],
-    karakas: () => [4, 8], vargas: [[20, [5, 9, 12]], [9, [9]]], note: "No chart alone shows liberation (moksha)." },
-  { key: "health", name: "Health and adversity", topic: "Health", what: "resilience in health and in difficult times",
-    houses: [1, 6, 8], karakas: () => [0], vargas: [[6, [1, 6]], [30, [1]]], ind: { h: [6, 8], fields: ["body"], of: "the parts of the body to look after", d1only: true }, diet: true,
-    note: "Read with caution: astrology does not replace medical advice, and nothing here predicts illness, accidents or death. The D30 changes rasi every few degrees and is sensitive to the birth time." },
+  { key: "property", chara: ["MK"], name: "Property", topic: "Housing", what: "home and property", houses: [4],
+    karakas: () => [[2, [4]], [1, [4]]], vargas: [[4, [4]]], direction: { h: 4, of: "home and property" },
+    ind: { h: 4, fields: ["places"], of: "the surroundings of home and property" }, abroad: true, maternal: true,
+    note: "Mangal is the karaka of land and buildings; Chandra is read for wealth that comes through the mother (the 4th from Chandra, and H5, the 2nd from H4)." },
+  { key: "vehicles", name: "Vehicles", topic: "Vehicles", what: "vehicles and comforts", houses: [4],
+    karakas: () => [[5, [4]], [2, [4]], [6, [4]]], vargas: [[16, [4]]], spend: 3,
+    note: "Shukra for comfortable vehicles, Mangal for machines and engines, Shani for heavy vehicles and iron; the 4th from each is read. H3 (the 12th from H4) shows spending on vehicles." },
+  { key: "parents", chara: ["MK", "PiK"], sthira: () => ["father", "mother", "maternal"], name: "Parents", topic: "Parents", what: "the parents and the family background", houses: [4, 9],
+    karakas: () => [[1, [4]], [0, [9]]], vargas: [[12, [4, 9]]],
+    note: "H4 and the 4th from Chandra stand for the mother, H9 and the 9th from Surya for the father." },
+  { key: "siblings", chara: ["BK"], sthira: () => ["younger", "elder"], name: "Siblings", topic: "Siblings", what: "brothers and sisters, courage and effort", houses: [3, 11],
+    karakas: () => [[2, [3]], [4, [11]]], vargas: [[3, [3, 11]]], note: "The 3rd from Mangal shows younger siblings, the 11th from Guru elder ones." },
+  { key: "spiritual", chara: ["AK"], name: "Spiritual life", topic: "Other", what: "religious and spiritual life", houses: [5, 9, 12],
+    karakas: () => [[4, [9]], [8, [12]]], vargas: [[20, [5, 9, 12]], [9, [9]]], note: "No chart alone shows liberation (moksha)." },
+  { key: "health", name: "Health and adversity", topic: "Health", what: "health and the troubles of life",
+    houses: [1, 6, 8], karakas: () => [[0, [1]], [2, [6]], [6, [8]], [3, []], [7, []]], vargas: [[6, [1, 6]], [30, [1]]], ind: { h: [6, 8], fields: ["body"], of: "the parts of the body to look after", d1only: true }, diet: true,
+    note: "Surya (the 1st from it) is read for vitality, Mangal (the 6th) for illness and injury, Shani (the 8th) for long trouble and longevity, Budha for the nerves and Rahu for skin disease. The D30 changes rasi every few degrees and is sensitive to the birth time." },
 ];
+
+// What a karaka stands for in one area (shown with the house counted from it).
+const KAR_OF = { marriage: { 5: "the spouse and marriage", 4: "the husband" }, career: { 0: "status and authority", 3: "skill, trade and intellect in work" },
+  wealth: { 4: "wealth and its growth", 5: "money, comforts and luxury", 3: "trade, accounts and handling money" }, children: { 4: "children" },
+  education: { 3: "learning and intellect", 4: "wisdom and higher learning" }, property: { 2: "land and buildings", 1: "the mother and her wealth" },
+  vehicles: { 5: "comfortable vehicles", 2: "machines and engines", 6: "heavy vehicles, iron and machinery" },
+  parents: { 1: "the mother", 0: "the father" }, siblings: { 2: "younger siblings", 4: "elder siblings" },
+  spiritual: { 4: "dharma and the teacher", 8: "liberation and renunciation" },
+  health: { 0: "vitality", 2: "illness and injury", 6: "long trouble and longevity", 3: "the nerves and the skin", 7: "skin disease and hidden trouble" } };
 
 // chart: engine chart (with chart.found = findYogas result, chart.combustRetro, chart.outlook).
 export function vargaReadings(chart, tables) {
@@ -93,27 +110,62 @@ export function vargaReadings(chart, tables) {
 
   return AREAS.map((A) => {
     const factors = [], add = (where, score, text) => factors.push({ where, score, text });
-    const karakas = A.karakas(sex);
-    // --- one bhava of one chart: its lord, occupants and aspects
-    const readHouse = (C, h, where, label) => {
+    // Natural karakas (each with the houses counted from it), the chara karakas and the sthira karakas of this area.
+    const order = chart.chara || charaKarakas(chart.planets.map((p) => ((p.lon % 30) + 30) % 30));
+    const sthira = chart.sthira || sthiraKarakas(chart, tables);
+    const keyId = (key) => order[KARAKAS.findIndex((k) => k.key === key)];
+    const amk = keyId("AmK");
+    // A graha strongly linked to bhavas: at least two links (lord, occupant or aspect) in the D1 and the given varga, or the AmK.
+    const linkCount = (id, hs, Cs) => Cs.reduce((n, C) => n + hs.reduce((m, h) => m + (C.lordOf(h) === id) + (C.house(id) === h) + aspecting(C, h).includes(id), 0), 0);
+    const strongly = (id, hs, Cs) => linkCount(id, hs, Cs) >= 2 || id === amk;
+    const natPairs = A.karakas(sex).slice();
+    const extra = []; // the conditional lines (kind of work, machinery, money work)
+    if (A.key === "wealth" && strongly(3, [2, 11, 10], [D1, chartOf(10)])) {
+      natPairs.push([3, [11]]);
+      extra.push("Budha is strongly linked to the bhavas of money or work, so it joins as a karaka of wealth: work that handles money, accounts, trade or finance suits this chart.");
+    }
+    if (A.key === "career" || A.key === "vehicles") {
+      const D10 = chartOf(10);
+      const shaniWork = A.key === "career" && strongly(6, [10], [D1, D10]);
+      const mach = [2, 6].filter((id) => strongly(id, [10], [D1, D10]) && !(id === 6 && shaniWork));
+      if (mach.length) extra.push(`${list(mach.map((id) => NAMES[id]))} ${mach.length > 1 ? "are" : "is"} strongly linked to H10 or the D10${mach.includes(amk) ? " (or is the Amatya karaka)" : ""}: the work involves machinery, engines or ${mach.includes(6) ? "heavy equipment" : "tools"}.`);
+      if (A.key === "career") {
+        if (shaniWork) extra.push(`Shani is strongly linked to H10 or the D10${amk === 6 ? " (it is also the Amatya karaka)" : ""}: the work is hands-on, hard and laborious — manual, field or industrial work, work with labourers, machinery or heavy equipment — and success comes slowly through persistence.`);
+        if (strongly(4, [10], [D1, D10])) {
+          const dh = [9, 12].some((h) => D1.house(4) === h || D1.lordOf(h) === 4 || D1.lordOf(10) === D1.lordOf(h));
+          extra.push(`Guru is strongly linked to H10 or the D10${dh ? ", with H9 or H12 involved" : ""}: ${dh ? "a religious or spiritual profession — teacher, priest, counsellor or guide —" : "teaching, advising, law or counselling"} suits this chart.`);
+        }
+      }
+    }
+    const fromOf = {}; natPairs.forEach(([id, hs]) => { fromOf[id] = [...new Set([...(fromOf[id] || []), ...hs])]; });
+    const natural = Object.keys(fromOf).map(Number);
+    const charaOf = {};
+    (A.chara || []).forEach((key) => { const id = keyId(key); if (id !== null && id !== undefined) (charaOf[id] ||= []).push(key); });
+    const sthiraOf = {};
+    (A.sthira ? A.sthira(sex) : []).forEach((key) => { const k = STHIRA.findIndex((x) => x.key === key); (sthiraOf[sthira[k]] ||= []).push(STHIRA[k].of); });
+    const karakas = [...new Set([...natural, ...Object.keys(charaOf).map(Number), ...Object.keys(sthiraOf).map(Number)])];
+    const karName = (id) => [natural.includes(id) && "karaka", ...(charaOf[id] || []).map((key) => `${KARAKAS.find((k) => k.key === key).name} (${key})`),
+      sthiraOf[id] && `sthira karaka of ${list(sthiraOf[id])}`].filter(Boolean).join(", ");
+    // --- one bhava of one chart: its lord, occupants and aspects. w scales the scores; nm names the bhava in the texts;
+    // up says whether it counts as an upachaya (3, 6, 11 from where it is counted).
+    const readHouse = (C, h, where, label, w = 1, nm = `H${h}`, up = [3, 6, 11].includes(h)) => {
       const lord = C.lordOf(h), lh = C.house(lord), [dw, ds] = dig(lord, C.signs[lord]);
       const ps = placeScore(lh), lines = [];
-      add(where, ps, `${label}: the lord of H${h}, ${NAMES[lord]}, sits in ${placeWord(lh)}${ps > 0 ? " — support" : ps < 0 ? " — a weakness" : ""}.`);
-      add(where, ds, `${label}: ${NAMES[lord]}, lord of H${h}, is ${dw}.`);
-      if (where === "D1" && combust.has(lord)) add(where, -0.5, `${label}: ${NAMES[lord]}, lord of H${h}, is combust.`);
+      add(where, w * ps, `${label}: the lord of ${nm}, ${NAMES[lord]}, sits in ${placeWord(lh)}${ps > 0 ? " — support" : ps < 0 ? " — a weakness" : ""}.`);
+      add(where, w * ds, `${label}: ${NAMES[lord]}, lord of ${nm}, is ${dw}.`);
+      if (where === "D1" && combust.has(lord)) add(where, -0.5 * w, `${label}: ${NAMES[lord]}, lord of ${nm}, is combust.`);
       const inside = NAMES.map((_, id) => id).filter((id) => C.house(id) === h);
-      const upachaya = [3, 6, 11].includes(h);
       for (const id of inside) {
-        const good = benefic.has(id) || upachaya;
-        add(where, good ? 0.5 : -0.5, `${label}: ${NAMES[id]} sits in H${h}${benefic.has(id) ? " (a benefic)" : upachaya ? " (a malefic, but helpful in an upachaya bhava)" : " (a malefic)"}.`);
+        const good = benefic.has(id) || up;
+        add(where, w * (good ? 0.5 : -0.5), `${label}: ${NAMES[id]} sits in ${nm}${benefic.has(id) ? " (a benefic)" : up ? " (a malefic, but helpful in an upachaya bhava)" : " (a malefic)"}.`);
       }
       const asp = aspecting(C, h).filter((id) => !inside.includes(id));
       for (const id of asp) {
-        const good = benefic.has(id) || upachaya;
-        add(where, good ? 0.25 : -0.25, `${label}: ${NAMES[id]} aspects H${h}${benefic.has(id) ? " (a benefic)" : upachaya ? " (a malefic, helpful here)" : " (a malefic)"}.`);
+        const good = benefic.has(id) || up;
+        add(where, w * (good ? 0.25 : -0.25), `${label}: ${NAMES[id]} aspects ${nm}${benefic.has(id) ? " (a benefic)" : up ? " (a malefic, helpful here)" : " (a malefic)"}.`);
       }
-      lines.push(`H${h} is ${RASI[(C.L + h - 1) % 12]}; its lord ${NAMES[lord]} is in H${lh} (${RASI[C.signs[lord]]}), ${dw}.`);
-      lines.push(inside.length ? `In H${h}: ${list(inside.map((id) => NAMES[id]))}.` : `No graha in H${h}.`);
+      lines.push(`${nm} is ${RASI[(C.L + h - 1) % 12]}; its lord ${NAMES[lord]} is in H${lh} (${RASI[C.signs[lord]]}), ${dw}.`);
+      lines.push(inside.length ? `In it: ${list(inside.map((id) => NAMES[id]))}.` : "No graha in it.");
       if (asp.length) lines.push(`Aspected by ${list(asp.map((id) => NAMES[id]))}.`);
       return { h, lord, lines };
     };
@@ -122,10 +174,29 @@ export function vargaReadings(chart, tables) {
     const d1 = A.houses.map((h) => readHouse(D1, h, "D1", "D1"));
     const kar = karakas.map((id) => {
       const h = D1.house(id), [dw, ds] = dig(id, D1.signs[id]);
-      add("D1", ds * 0.5, `D1: the karaka ${NAMES[id]} is ${dw}.`);
-      if (combust.has(id)) add("D1", -0.25, `D1: the karaka ${NAMES[id]} is combust.`);
-      return `${NAMES[id]} in H${h} (${RASI[D1.signs[id]]}), ${dw}${combust.has(id) ? ", combust" : ""}${chart.planets[id].retro ? ", retrograde" : ""}.`;
+      add("D1", ds * 0.5, `D1: the ${karName(id)} ${NAMES[id]} is ${dw}.`);
+      if (combust.has(id)) add("D1", -0.25, `D1: the ${karName(id)} ${NAMES[id]} is combust.`);
+      const roles = [natural.includes(id) && KAR_OF[A.key] && KAR_OF[A.key][id], ...(charaOf[id] || []).map((key) => `${KARAKAS.find((k) => k.key === key).name}, ${key}`),
+        sthiraOf[id] && `sthira karaka of ${list(sthiraOf[id])}`].filter(Boolean);
+      let t = `${NAMES[id]}${roles.length ? ` (${roles.join("; ")})` : ""} in H${h} (${RASI[D1.signs[id]]}), ${dw}${combust.has(id) ? ", combust" : ""}${chart.planets[id].retro ? ", retrograde" : ""}.`;
+      // The house counted from the natural karaka (P.V.R. Narasimha Rao ch. 7–8), read like a bhava at half weight.
+      (natural.includes(id) ? fromOf[id] : []).forEach((k) => {
+        const hh = ((h + k - 2) % 12) + 1, r = readHouse(D1, hh, "D1", "D1", 0.5, `the ${ord(k)} from ${NAMES[id]} (H${hh})`, [3, 6, 11].includes(k));
+        t += ` The ${ord(k)} from ${NAMES[id]} is H${hh}: ${r.lines.slice(1).join(" ")} Its lord ${NAMES[r.lord]} is ${dig(r.lord, D1.signs[r.lord])[0]} in H${D1.house(r.lord)}.`;
+      });
+      return t;
     });
+    // Property: the mother's wealth — H5 (the 2nd from H4) is read at half weight with the 4th from Chandra above.
+    if (A.maternal) {
+      const r = readHouse(D1, 5, "D1", "D1", 0.5, "H5 (the 2nd from H4, the mother's wealth)");
+      kar.push(`The mother's wealth: ${r.lines.join(" ")}`);
+    }
+    // Vehicles: H3, the 12th from H4, shows the spending on vehicles.
+    if (A.spend) {
+      const l3 = D1.lordOf(3), [w3, s3] = dig(l3, D1.signs[l3]), p3 = placeScore(D1.house(l3));
+      kar.push(`Spending on vehicles (H3, the 12th from H4): its lord ${NAMES[l3]} is ${w3} in H${D1.house(l3)} — ${s3 + p3 >= 1 ? "money spent on vehicles is well used and brings good ones" : s3 + p3 <= -1 ? "vehicles bring heavy or wasted expense (repairs, losses)" : "spending on vehicles is ordinary"}.`);
+    }
+    extra.forEach((e) => kar.push(e));
 
     // Steps 2–7: each relevant varga.
     const natalLords = [...new Set(A.houses.map((h) => D1.lordOf(h)))];
@@ -138,7 +209,7 @@ export function vargaReadings(chart, tables) {
       // The natal lords and karakas carried into the varga (the varga qualifies the D1 promise).
       const carried = [...new Set([...natalLords, ...karakas])].map((id) => {
         const [w, s] = dig(id, C.signs[id]);
-        const role = natalLords.includes(id) ? `natal lord of ${A.houses.filter((h) => D1.lordOf(h) === id).map((h) => "H" + h).join(", ")}` : "karaka";
+        const role = [natalLords.includes(id) && `natal lord of ${A.houses.filter((h) => D1.lordOf(h) === id).map((h) => "H" + h).join(", ")}`, karakas.includes(id) && karName(id)].filter(Boolean).join("; ");
         add(tag, s * 0.5, `${tag}: ${NAMES[id]} (${role}) is ${w} in the ${tag}.`);
         let t = `${NAMES[id]} (${role}): H${C.house(id)} of the ${tag}, ${RASI[C.signs[id]]}, ${w}`;
         if (n === 9 && C.signs[id] === D1.signs[id]) { add(tag, 0.75, `D9: ${NAMES[id]} is vargottama (same rasi in D1 and D9).`); t += ", vargottama"; }
@@ -151,7 +222,7 @@ export function vargaReadings(chart, tables) {
     const hits = (id) => {
       const why = [];
       A.houses.forEach((h) => { if (D1.lordOf(h) === id) why.push(`lord of H${h}`); if (D1.house(id) === h) why.push(`in H${h}`); });
-      if (karakas.includes(id)) why.push("karaka");
+      if (karakas.includes(id)) why.push(karName(id));
       return why;
     };
     const dasa = chart.outlook.bhuktis.filter((b) => b.status !== "past").map((b) => {
@@ -305,9 +376,9 @@ export function vargaReadings(chart, tables) {
     else if (nextActive) timing = `The ${nextActive.maha}–${nextActive.bhukti} period from ${nextActive.start_date} brings them up (${nextActive.why.join("; ")}).`;
     const gTransit = transits.find((t) => t.id === 4);
     if (gTransit) timing += ` Guru's transit through ${gTransit.rasi} (${gTransit.start_date ? "from " + gTransit.start_date : "now"}) supports ${A.houses.length > 1 ? "these bhavas" : "this bhava"}.`;
-    const life = lifeStory({ chart, A, karakas, D1, C: chartOf(A.vargas[0][0]), dig: (id, sg) => dig(id, sg), aspecting, benefic, combust, placeScore, total });
+    const life = lifeStory({ chart, A, karakas, karName, D1, C: chartOf(A.vargas[0][0]), dig: (id, sg) => dig(id, sg), aspecting, benefic, combust, placeScore, total });
     return { ...A, life, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex, childCount, diet, abroad,
-      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}${abroad && abroad.text ? " " + abroad.text : ""}${life && life.event ? " " + life.event.text : ""}${childCount ? " " + childCount.text : ""}` };
+      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}${abroad && abroad.text ? " " + abroad.text : ""}${life && life.event ? " " + life.event.text : ""}${childCount ? " " + childCount.text : ""}${extra.length ? " " + extra.join(" ") : ""}` };
   });
 }
 

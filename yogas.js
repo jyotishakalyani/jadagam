@@ -447,3 +447,10 @@ export function findYogas(chart, tables) {
   const moonStar = Math.floor(moon / (360 / 27)) + 1;
   return { yogas, raja: rajaYogas(pp), doshas: doshas(pp, moonStar), benefics: nb, malefics: nm, tithi };
 }
+
+// The stronger of two grahas in the rasi chart (house.stronger_planet_from_planet_positions), for other modules.
+export function strongerPlanet(chart, tables, p1, p2) {
+  S = tables.house_strengths_of_planets;
+  const pp = [["L", [chart.lagna.sign, chart.lagna.deg]], ...chart.planets.map((p) => [p.id, [p.sign, p.deg]])];
+  return stronger(pp, p1, p2);
+}
