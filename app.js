@@ -1,13 +1,13 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=20";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=20";
-import { genderize } from "./gender.js?v=20";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=20";
-import { findYogas } from "./yogas.js?v=20";
-import { vargaSign, VARGAS } from "./vargas.js?v=20";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=20";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR } from "./pvr.js?v=20";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=20";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=21";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=21";
+import { genderize } from "./gender.js?v=21";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=21";
+import { findYogas } from "./yogas.js?v=21";
+import { vargaSign, VARGAS } from "./vargas.js?v=21";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=21";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR } from "./pvr.js?v=21";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=21";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -35,9 +35,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=20").then((r) => r.json()),
-      fetch("data/predictions.json?v=20").then((r) => r.json()),
-      fetch("data/yogas.json?v=20").then((r) => r.json()),
+      fetch("data/tables.json?v=21").then((r) => r.json()),
+      fetch("data/predictions.json?v=21").then((r) => r.json()),
+      fetch("data/yogas.json?v=21").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -798,9 +798,9 @@ function drawWheel() {
 const td = (text, cls) => { const c = document.createElement("td"); if (cls) c.className = cls; c.textContent = text; return c; };
 function drawTables() {
   const pt = $("#ptable");
-  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Aspects (bhava)</th><th>Cabinet</th><th>Sex</th><th>Tattva</th><th>Deity</th></tr>";
+  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Aspects (bhava)</th><th>Cabinet</th><th>Sex</th><th>Tattva</th><th>Deity</th><th>Taste</th></tr>";
   const lag = document.createElement("tr");
-  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""), td(""), td(""), td(""), td(""));
+  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""), td(""), td(""), td(""), td(""), td(""));
   lag.firstChild.style.color = LAGNA_RED; pt.append(lag);
   chart.planets.forEach((p) => {
     const tr = document.createElement("tr");
@@ -813,7 +813,7 @@ function drawTables() {
     }
     tr.append(n, td(p.rasi), td(p.dms), td(`${p.nakshatra} · ${p.pada}`), td(String(p.house)), dg,
       td(p.aspects.map((a) => `${ord(a.offset)} → H${a.house} ${RASIS[a.sign]}`).join(", ")),
-      td(GRAHA_PVR[p.id].cabinet), td(GRAHA_PVR[p.id].sex), td(GRAHA_PVR[p.id].tattva), td(GRAHA_PVR[p.id].deity));
+      td(GRAHA_PVR[p.id].cabinet), td(GRAHA_PVR[p.id].sex), td(GRAHA_PVR[p.id].tattva), td(GRAHA_PVR[p.id].deity), td(GRAHA_PVR[p.id].taste));
     pt.append(tr);
   });
   const ht = $("#htable");
@@ -995,6 +995,7 @@ function drawAreas() {
     let k = a.vargas.length + 2;
     if (a.ind) step(`${k++}. Rasi indications (P.V.R. Narasimha Rao)`, a.ind.lines);
     if (a.direction) step(`${k++}. Direction (P.V.R. Narasimha Rao)`, a.direction.lines);
+    if (a.diet) step(`${k++}. Tastes and diet (P.V.R. Narasimha Rao)`, a.diet);
     if (a.childSex) step(`${k++}. Sex of the first child — an indication only (P.V.R. Narasimha Rao)`, a.childSex.lines);
     step(`${k}. Dasa periods (now and the coming year)`, a.dasa.length ? a.dasa.map((b) => `${b.maha}–${b.bhukti}, ${b.start_date} to ${b.end_date}${b.status === "now" ? " (running now)" : ""}: ${b.active ? "brings these matters up — " + b.why.join("; ") : "not directly linked to these bhavas"}.`) : ["No dasa period in this window."]);
     step(`${k + 1}. Transits of Guru and Shani (now and the coming year)`, a.transits.length ? a.transits.map((t) => `${t.name} in ${t.rasi} (H${t.fromLagna} from Lagna), ${t.start_date ? "from " + t.start_date : "now"}${t.end_date ? " to " + t.end_date : ""}: ${t.fromLagna === t.on[0] ? "over" : "aspects"} ${t.on.map((h) => "H" + h).join(", ")} — ${t.id === 4 ? "support" : "pressure and responsibility; steady effort pays"}.`) : ["Neither Guru nor Shani transits or aspects these bhavas in this window."]);

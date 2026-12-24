@@ -17,7 +17,7 @@
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR } from "./pvr.js";
+import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -67,7 +67,7 @@ export const AREAS = [
   { key: "spiritual", name: "Spiritual life", topic: "Other", what: "religious and spiritual life", houses: [5, 9, 12],
     karakas: () => [4, 8], vargas: [[20, [5, 9, 12]], [9, [9]]], note: "No chart alone shows liberation (moksha)." },
   { key: "health", name: "Health and adversity", topic: "Health", what: "resilience in health and in difficult times",
-    houses: [1, 6, 8], karakas: () => [0], vargas: [[6, [1, 6]], [30, [1]]], ind: { h: [6, 8], fields: ["body"], of: "the parts of the body to look after", d1only: true },
+    houses: [1, 6, 8], karakas: () => [0], vargas: [[6, [1, 6]], [30, [1]]], ind: { h: [6, 8], fields: ["body"], of: "the parts of the body to look after", d1only: true }, diet: true,
     note: "Read with caution: astrology does not replace medical advice, and nothing here predicts illness, accidents or death. The D30 changes rasi every few degrees and is sensitive to the birth time." },
 ];
 
@@ -220,6 +220,15 @@ export function vargaReadings(chart, tables) {
       childSex = { lines };
     }
 
+    // Diet (ch. 3, grahas and tastes): avoid the taste of a graha whose troubles are indicated. The book times
+    // this with Shoola dasa, which the site does not calculate, so only the rule and its examples are shown.
+    const diet = A.diet ? [
+      `Each graha governs a taste: ${NAMES.slice(0, 7).map((n, id) => `${n} ${GRAHA_PVR[id].taste}${GRAHA_PVR[id].eg ? " (" + GRAHA_PVR[id].eg + ")" : ""}`).join("; ")}.`,
+      "His advice: in a period when a graha's troubles are indicated, cut down on that graha's taste. His examples: " + Object.values(TASTE_CAUTION).join("; ") + ".",
+      "He times such periods with Shoola dasa (a dasa that shows suffering), which this site does not calculate yet, so no period is named here.",
+      `Source: ${PVR_BOOK}, ch. 3 (grahas and tastes). General guidance, not medical advice.`,
+    ] : null;
+
     // Step 11: the synthesis.
     const sum = (w) => factors.filter((f) => (w === "D1" ? f.where === "D1" : f.where !== "D1")).reduce((a, f) => a + f.score, 0);
     // Averaged per bhava read, so an area that reads three bhavas is judged on the same scale as one that reads one.
@@ -244,7 +253,7 @@ export function vargaReadings(chart, tables) {
     else if (nextActive) timing = `The ${nextActive.maha}–${nextActive.bhukti} period from ${nextActive.start_date} brings them up (${nextActive.why.join("; ")}).`;
     const gTransit = transits.find((t) => t.id === 4);
     if (gTransit) timing += ` Guru's transit through ${gTransit.rasi} (${gTransit.start_date ? "from " + gTransit.start_date : "now"}) supports ${A.houses.length > 1 ? "these bhavas" : "this bhava"}.`;
-    return { ...A, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex,
+    return { ...A, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex, diet,
       summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}` };
   });
 }

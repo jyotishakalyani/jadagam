@@ -57,23 +57,37 @@ export function pvrItems(chart) {
   // The nature of the Lagna lord by its element (§3.2.8): applying it to the Lagna lord is this site's use.
   const ll = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4][L], t = GRAHA_PVR[ll].tattva, NM = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani"];
   items.push({ text: `The Lagna lord ${NM[ll]} is a graha of the ${t} element, which governs ${TATTVA_NATURE[t]}; this colours the whole personality.`, source: `Lagna lord's element (${PVR_BOOK.split(",")[0]}, §3.2.8)`, fallback: "Personality" });
+  // Favourite taste (ch. 3, grahas and tastes): H2 shows the preference in food, and the grahas influencing it may
+  // decide the favourite taste. Influence here = in H2, aspecting H2, or lord of H2 (this choice is the site's).
+  const ASP = { 2: [4, 7, 8], 4: [5, 7, 9], 6: [3, 7, 10] }, hOf = (sg) => ((sg - L + 12) % 12) + 1;
+  const h2 = (L + 1) % 12, inH2 = chart.planets.filter((p) => p.sign === h2).map((p) => p.id);
+  const aspH2 = chart.planets.filter((p) => (ASP[p.id] || [7]).some((k) => ((hOf(p.sign) + k - 2) % 12) + 1 === 2)).map((p) => p.id);
+  const infl = [...new Set([...inH2, ...aspH2, [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4][h2]])].filter((id) => id < 7);
+  const NN = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani"];
+  const tastes = infl.map((id) => `${GRAHA_PVR[id].taste} (${NN[id]}${GRAHA_PVR[id].eg ? ": " + GRAHA_PVR[id].eg : ""})`);
+  items.push({ text: `H2, which shows one's preference in food, is influenced by ${infl.map((id) => NN[id]).join(", ").replace(/, ([^,]*)$/, " and $1")}, so the favourite tastes may be ${tastes.join("; ").replace(/; ([^;]*)$/, " and $1")}.`,
+    source: `Favourite taste (${PVR_BOOK.split(",")[0]}, ch. 3, grahas and tastes)`, fallback: "Health" });
   return items;
 }
 
 // §3.2.5–3.2.8, for each graha (0 Surya ... 8 Ketu): its place in the planetary cabinet, ruling deity, sex and
 // element (tattva), with the basic nature the book draws from the element. The book gives no deity, sex or
 // element for Rahu and Ketu.
+// taste: the book's passage on grahas and tastes (ch. 3), with its examples; none is given for Rahu and Ketu.
 export const GRAHA_PVR = [
-  { cabinet: "king", deity: "Agni (the fire god)", sex: "male", tattva: "Agni (fire)" },
-  { cabinet: "king", deity: "Varuna (the rain god)", sex: "female", tattva: "Jala (water)" },
-  { cabinet: "army chief", deity: "Subrahmanya (the army chief of the gods)", sex: "male", tattva: "Agni (fire)" },
-  { cabinet: "prince", deity: "Maha Vishnu (the supreme sustaining force)", sex: "eunuch", tattva: "Bhoo (earth)" },
-  { cabinet: "minister", deity: "Indra (the ruler of the gods)", sex: "male", tattva: "Aakaasa (ether)" },
-  { cabinet: "minister", deity: "Sachi Devi (Indra's wife)", sex: "female", tattva: "Jala (water)" },
-  { cabinet: "servant", deity: "Brahma (the creator)", sex: "eunuch", tattva: "Vaayu (air)" },
-  { cabinet: "army", deity: "", sex: "", tattva: "" },
-  { cabinet: "army", deity: "", sex: "", tattva: "" },
+  { cabinet: "king", deity: "Agni (the fire god)", sex: "male", tattva: "Agni (fire)", taste: "pungent", eg: "onion, ginger, pepper" },
+  { cabinet: "king", deity: "Varuna (the rain god)", sex: "female", tattva: "Jala (water)", taste: "saline", eg: "sea salt, rock salt" },
+  { cabinet: "army chief", deity: "Subrahmanya (the army chief of the gods)", sex: "male", tattva: "Agni (fire)", taste: "bitter", eg: "bitter gourd (karela), dandelion root, rhubarb root, neem leaves" },
+  { cabinet: "prince", deity: "Maha Vishnu (the supreme sustaining force)", sex: "eunuch", tattva: "Bhoo (earth)", taste: "mixed", eg: "" },
+  { cabinet: "minister", deity: "Indra (the ruler of the gods)", sex: "male", tattva: "Aakaasa (ether)", taste: "sweet", eg: "sugar, dates" },
+  { cabinet: "minister", deity: "Sachi Devi (Indra's wife)", sex: "female", tattva: "Jala (water)", taste: "sour", eg: "lemon, tamarind" },
+  { cabinet: "servant", deity: "Brahma (the creator)", sex: "eunuch", tattva: "Vaayu (air)", taste: "astringent", eg: "plantain, pomegranate" },
+  { cabinet: "army", deity: "", sex: "", tattva: "", taste: "", eg: "" },
+  { cabinet: "army", deity: "", sex: "", tattva: "", taste: "", eg: "" },
 ];
+// The book's examples of what a graha can bring when its troubles are indicated, and so which taste to cut down then.
+export const TASTE_CAUTION = { 1: "Chandra governs blood, so too much salt in his troubled periods may raise blood pressure",
+  4: "too many sweets in Guru's troubled periods may bring too much fat or other Guru-related troubles" };
 // The basic nature of each element as the book describes it for its ruling graha (Mangal fire, Budha earth,
 // Shani air, Shukra water, Guru ether; Surya shares fire and Chandra water).
 export const TATTVA_NATURE = {
