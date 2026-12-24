@@ -12,9 +12,9 @@ import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./kara
 import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=37";
 import { judgeGrahas } from "./conditions.js?v=37";
 import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=37";
-import { arudhaReadings } from "./arudhas.js?v=37";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=37";
 import { argalaReadings } from "./argala.js?v=37";
-import { chartAshtakavarga, savReadings, transitBindus, SAV_STRONG, SAV_WEAK } from "./ashtakavarga.js?v=37";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=37";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -133,6 +133,7 @@ $("#f").addEventListener("submit", async (e) => {
     chart.judged = judgeGrahas(chart, engine.tables); // strength verdict per graha, for the "If ..." sentences (conditions.js)
     chart.outlook = periodOutlook(chart, engine);
     chart.av = chartAshtakavarga(chart); // BAV, SAV, sodhana and pindas (ashtakavarga.js)
+    chart.avAreas = areaSav(chart, RASIS, (n) => bhavaArudhas(chart, engine.tables, n).A[0]); // each area by the SAV of the D1 and its varga (PVR §12.5)
     chart.chara = charaKarakas(chart.planets.map((p) => ((p.lon % 30) + 30) % 30)); // Surya..Rahu by degrees in rasi
     chart.sthira = sthiraKarakas(chart, engine.tables); // father, mother, younger siblings, maternal relatives, husband, wife, elder siblings
     chart.areas = vargaReadings(chart, engine.tables); // readings from the divisional charts, by area of life
@@ -881,7 +882,7 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items, ...rajaTopicItems(chart)];
+    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items, ...rajaTopicItems(chart), ...ashtakavargaItems(chart.av, chart.avAreas, RASIS)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const V = topicVerdicts(chart, engine.tables); // one weighed verdict, and remedies, per topic
     const intro = document.createElement("p"); intro.className = "note";
@@ -1185,71 +1186,131 @@ function drawOutlook() {
     tl.append(d);
   });
   f.append(tl);
-  f.append(mk("p", "note", "Transit readings are this site's short summary of the usual classical rules (favourable from the Janma rasi: Guru in the 2nd, 5th, 7th, 9th and 11th; Shani, Rahu and Ketu in the 3rd, 6th and 11th; Shani in the 12th, 1st and 2nd is Sade Sati). Each is then weighed by its ashtakavarga bindus: a graha moving through a rasi where its own BAV has 5 or more bindus gives good results, and one with 3 or fewer poor results, whatever the usual reading; Rahu and Ketu, which have no BAV, are weighed by the SAV of the rasi (28 or more strong, under 25 weak). Finer rules such as vedha are not applied."));
+  f.append(mk("p", "note", "Transit readings are this site's short summary of the usual classical rules (favourable from the Janma rasi: Guru in the 2nd, 5th, 7th, 9th and 11th; Shani, Rahu and Ketu in the 3rd, 6th and 11th; Shani in the 12th, 1st and 2nd is Sade Sati). Each is then weighed by ashtakavarga (P.V.R. Narasimha Rao, ch. 12): a graha moving through a rasi where its own BAV has 5 or more rekhas gives good results, and one with 3 or fewer poor results, whatever the usual reading; the SAV of the rasi (30 or more strong, under 25 weak) adds to this, and alone weighs Rahu and Ketu, which have no BAV. Finer rules such as vedha are not applied."));
   box.replaceChildren(f);
 }
 
 // ------------------------------------------------------------------ ashtakavarga
-let avView = "bav";
+// After P.V.R. Narasimha Rao ch. 12 (ashtakavarga.js): a grid, chakras as in the book's Chart 11, the prastara and the
+// sodhita BAV with the pindas, for the rasi chart or any divisional chart; the readings are from the rasi chart.
+let avView = "grid", avVarga = 1, avGraha = 0;
 document.querySelectorAll("#avtabs button").forEach((b) => (b.onclick = () => {
   document.querySelectorAll("#avtabs button").forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
   avView = b.dataset.av; drawAshtakavarga();
 }));
-const savColor = (v) => (v >= SAV_STRONG ? "#2b8a3e" : v < SAV_WEAK ? "#c92a2a" : "#d69e00");
+$("#avvarga").append(...VARGAS.map(([n, nm]) => { const o = document.createElement("option"); o.value = n; o.textContent = `D${n} ${nm}`; return o; }));
+$("#avvarga").onchange = (e) => { avVarga = Number(e.target.value); drawAshtakavarga(); };
+const savColor = (v) => ({ strong: "#2b8a3e", average: "#d69e00", weak: "#c92a2a" }[savLevel(v)]);
+const bavShade = (v) => `rgba(59,53,96,${(v / 8 * 0.42).toFixed(3)})`;
+const SI_CELL = { 11: [1, 1], 0: [1, 2], 1: [1, 3], 2: [1, 4], 3: [2, 4], 4: [3, 4], 5: [4, 4], 6: [4, 3], 7: [4, 2], 8: [4, 1], 9: [3, 1], 10: [2, 1] };
 function drawAshtakavarga() {
-  const av = chart.av, t = $("#avgrid"), rows = avView === "bav" ? av.bav : av.sodhita;
-  const bh = Array.from({ length: 12 }, (_, i) => (av.lagna + i) % 12);
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-  t.innerHTML = "";
-  const head = mk("thead"), hr = mk("tr");
-  hr.append(mk("th", "gh", "Graha"));
-  bh.forEach((sg, i) => { const th = mk("th", "", `H${i + 1}`); th.append(mk("small", "", RASIS[sg])); hr.append(th); });
-  hr.append(mk("th", "", "Total"));
-  head.append(hr); t.append(head);
-  const body = mk("tbody");
-  const names = [...chart.planets.slice(0, 7).map((p) => [p.name, p.color, p.sign]), ["Lagna", LAGNA_RED, av.lagna]];
-  rows.forEach((row, g) => {
-    const tr = mk("tr", g === 7 ? "lg" : "");
-    const th = mk("td", "gh"); const b = mk("b", "", names[g][0]); b.style.color = names[g][1]; th.append(b); tr.append(th);
-    bh.forEach((sg, i) => {
-      const v = row[sg], here = names[g][2] === sg, td = mk("td", here ? "occ" : "", String(v)), a = v / 8 * 0.42;
-      td.style.background = `rgba(59,53,96,${a.toFixed(3)})`;
-      if (a > 0.25) td.style.color = "#fff";
-      td.title = `${names[g][0]}: ${v} bindu${v === 1 ? "" : "s"} in H${i + 1} ${RASIS[sg]}${here ? ` (${names[g][0]} is here)` : ""}`;
-      tr.append(td);
+  const av = avVarga === 1 ? chart.av : chartAshtakavarga(chart, avVarga);
+  const bh = Array.from({ length: 12 }, (_, i) => (av.lagna + i) % 12);
+  const G = [...chart.planets.slice(0, 7).map((p) => ({ name: p.name, short: p.short, color: p.color, sign: av.signs[p.id] })),
+    { name: "Lagna", short: "Lg", color: LAGNA_RED, sign: av.lagna }];
+  const here = (sg) => G.filter((g) => g.sign === sg);
+  $("#avname").textContent = avVarga === 1 ? "Rasi chart (D1)." : `D${avVarga} ${VARGAS.find((v) => v[0] === avVarga)[1]}: ${VARGAS.find((v) => v[0] === avVarga)[2]}. Its Lagna is ${RASIS[av.lagna]}; the bhavas below are counted from it.`;
+  const host = $("#avview"), f = document.createDocumentFragment();
+  const head = (first, extra) => {
+    const th = mk("thead"), hr = mk("tr");
+    hr.append(mk("th", "gh", first));
+    bh.forEach((sg, i) => { const c = mk("th", "", `H${i + 1}`); c.append(mk("small", "", RASIS[sg])); hr.append(c); });
+    if (extra) hr.append(mk("th", "", extra));
+    th.append(hr); return th;
+  };
+  const nameCell = (g) => { const td = mk("td", "gh"), b = mk("b", "", g.name); b.style.color = g.color; td.append(b); return td; };
+  if (avView === "grid" || avView === "sodhita") {
+    const rows = avView === "grid" ? av.bav : av.sodhita, t = mk("table", "agrid avgrid"), body = mk("tbody");
+    t.append(head("Graha", "Total"));
+    rows.forEach((row, g) => {
+      const tr = mk("tr", g === 7 ? "lg" : ""); tr.append(nameCell(G[g]));
+      bh.forEach((sg, i) => {
+        const v = row[sg], on = G[g].sign === sg, td = mk("td", on ? "occ" : "", String(v));
+        td.style.background = bavShade(v); if (v / 8 * 0.42 > 0.25) td.style.color = "#fff";
+        td.title = `${G[g].name}: ${v} rekha${v === 1 ? "" : "s"} in H${i + 1} ${RASIS[sg]}${on ? ` (${G[g].name} is here)` : ""}`;
+        tr.append(td);
+      });
+      tr.append(mk("td", "", String(row.reduce((x, y) => x + y, 0)))); body.append(tr);
     });
-    tr.append(mk("td", "", String(row.reduce((x, y) => x + y, 0))));
-    body.append(tr);
-  });
-  if (avView === "bav") {
-    const tr = mk("tr", "sav"), th = mk("td", "gh", "SAV");
-    th.style.color = "inherit"; tr.append(th);
-    bh.forEach((sg, i) => { const v = av.sav[sg], td = mk("td", "", String(v)); td.style.background = savColor(v); td.title = `SAV ${v} in H${i + 1} ${RASIS[sg]}`; tr.append(td); });
-    const tot = mk("td", "", String(av.sav.reduce((x, y) => x + y, 0))); tot.style.background = "#3b3560"; tr.append(tot);
-    body.append(tr);
+    if (avView === "grid") {
+      const tr = mk("tr", "sav"), th = mk("td", "gh", "SAV"); th.style.color = "inherit"; tr.append(th);
+      bh.forEach((sg, i) => { const v = av.sav[sg], td = mk("td", "", String(v)); td.style.background = savColor(v); td.title = `SAV ${v} in H${i + 1} ${RASIS[sg]}: ${savLevel(v)}`; tr.append(td); });
+      const tot = mk("td", "", "337"); tot.style.background = "#3b3560"; tr.append(tot); body.append(tr);
+    }
+    t.append(body);
+    const w = mk("div", "gridwrap"); w.append(t); f.append(w);
+    if (avView === "sodhita") {
+      const pt = mk("table", "avpt"), r0 = mk("tr");
+      ["", ...G.map((g) => g.name)].forEach((x) => r0.append(mk("th", "", x))); pt.append(r0);
+      [["Rasi pinda", av.rasi], ["Graha pinda", av.graha], ["Sodhya pinda", av.sodhya]].forEach(([n, v]) => {
+        const tr = mk("tr"); tr.append(mk("th", "", n)); v.forEach((x) => tr.append(mk("td", "", String(x)))); pt.append(tr);
+      });
+      const w2 = mk("div", "gridwrap"); w2.append(pt);
+      f.append(w2, mk("p", "note", "The SoAV and the sodhya pindas are used for timing events in transit (PVR §12.7). The book gives the pindas of the seven grahas; PyJHora also works one out for the Lagna, the same way."));
+    }
+  } else if (avView === "chakra") {
+    // South Indian layout, as the book draws its Chart 11: the SAV, then one chakra per BAV.
+    const chakra = (title, sub, val, color, marks, big) => {
+      const c = mk("div", "avck" + (big ? " big" : ""));
+      for (let sg = 0; sg < 12; sg++) {
+        const v = val(sg), d = mk("div", "", String(v)), [r, col] = SI_CELL[sg];
+        d.style.gridRow = r; d.style.gridColumn = col; d.prepend(mk("small", "", RASIS[sg].slice(0, 3)));
+        color(d, v); d.title = `${title}: ${v} in ${RASIS[sg]}`;
+        const m = marks(sg); if (m.length) { const i = mk("i"); m.forEach((g, k) => { const s = mk("span", "", (k ? " " : "") + g.short); s.style.color = g.color; i.append(s); }); d.append(i); }
+        c.append(d);
+      }
+      const mid = mk("div", "mid", title); mid.append(mk("span", "", sub)); c.append(mid);
+      return c;
+    };
+    const box = mk("div", "avchakras");
+    box.append(chakra("SAV", `${avVarga === 1 ? "D1" : "D" + avVarga} · 337`, (sg) => av.sav[sg], (d, v) => { d.style.background = savColor(v); d.style.color = "#fff"; d.querySelector("small").style.color = "#fff"; }, here, true));
+    G.forEach((g, k) => box.append(chakra(`${g.name}'s BAV`, `total ${av.bav[k].reduce((x, y) => x + y, 0)}`, (sg) => av.bav[k][sg],
+      (d, v) => { d.style.background = bavShade(v); if (v / 8 * 0.42 > 0.25) { d.style.color = "#fff"; d.querySelector("small").style.color = "#eee"; } },
+      (sg) => (g.sign === sg ? [g] : []))));
+    f.append(box, mk("p", "note", "Each chakra is laid out South Indian style, Meena at top left and Mesha next to it. The small letters show where the graha (or, in the SAV, every graha and the Lagna) sits."));
+  } else {
+    // Prastara: which of the eight references give the chosen graha a rekha in each rasi (book, Table 27).
+    const bar = mk("div", "tabs subtabs");
+    G.forEach((g, k) => { const b = mk("button", k === avGraha ? "on" : "", g.name); b.type = "button"; b.onclick = () => { avGraha = k; drawAshtakavarga(); }; bar.append(b); });
+    const t = mk("table", "agrid avgrid avpav"), body = mk("tbody");
+    t.append(head(`From (${G[avGraha].name}'s PAV)`));
+    G.forEach((ref, r) => {
+      const tr = mk("tr"); tr.append(nameCell(ref));
+      bh.forEach((sg, i) => { const on = av.prastara[avGraha][r][sg] === 1, td = mk("td", on ? "on" : "", on ? "●" : "·"); td.title = `${G[avGraha].name} ${on ? "is" : "is not"} benefic in H${i + 1} ${RASIS[sg]} from ${ref.name} (${ref.name} in ${RASIS[ref.sign]})`; tr.append(td); });
+      body.append(tr);
+    });
+    const tr = mk("tr", "sav"), th = mk("td", "gh", "BAV"); th.style.color = "inherit"; tr.append(th);
+    bh.forEach((sg) => { const v = av.bav[avGraha][sg], td = mk("td", "", String(v)); td.style.background = { favourable: "#2b8a3e", neutral: "#d69e00", unfavourable: "#c92a2a" }[bavLevel(v)]; tr.append(td); });
+    body.append(tr); t.append(body);
+    const w = mk("div", "gridwrap"); w.append(t);
+    f.append(bar, w, mk("p", "note", "A dot means the graha is benefic in that rasi counted from that reference; each column adds up to the BAV below it. The prastara lets a transit be judged by its exact references, for example Guru benefic from Shukra or the Dara karaka for marriage (PVR §12.6)."));
   }
-  t.append(body);
-  const pb = $("#avpinda");
-  if (avView === "sodhita") {
-    const pt = mk("table", "avpt"), r0 = mk("tr");
-    ["", ...names.map((n) => n[0])].forEach((x) => r0.append(mk("th", "", x)));
-    pt.append(r0);
-    [["Rasi pinda", av.rasi], ["Graha pinda", av.graha], ["Sodhya pinda", av.sodhya]].forEach(([n, v]) => {
-      const tr = mk("tr"); tr.append(mk("th", "", n)); v.forEach((x) => tr.append(mk("td", "", String(x)))); pt.append(tr);
-    });
-    const w = mk("div", "gridwrap"); w.append(pt);
-    pb.replaceChildren(w, mk("p", "note", "The sodhya pinda is used for longevity and for timing (the ashtakavarga dasas): the higher it is, the more the graha can give. PyJHora also computes it for the Lagna, the same way."));
-  } else pb.replaceChildren();
-  const R = savReadings(av, RASIS), f = document.createDocumentFragment();
-  const list = (lv) => R.rows.filter((r) => r.level === lv).map((r) => `H${r.house} (${r.bindus})`).join(", ") || "none";
-  f.append(mk("h3", "ysub", "Reading the SAV"));
-  f.append(mk("p", "muted", `Strong (28 or more): ${list("strong")}. Weak (under 25): ${list("weak")}.`));
+  host.replaceChildren(f);
+  // Readings, always from the rasi chart.
+  const D1 = chart.av, R = savReadings(D1, RASIS), r = document.createDocumentFragment();
+  const list = (lv) => R.rows.filter((x) => x.level === lv).map((x) => `H${x.house} (${x.bindus})`).join(", ") || "none";
+  r.append(mk("h3", "ysub", "The bhavas by the SAV (rasi chart)"));
+  r.append(mk("p", "muted", `Strong (30 or more): ${list("strong")}. Average (25–29): ${list("average")}. Weak (under 25): ${list("weak")}.`));
   const ul = mk("ul");
   [...R.items.filter((x) => x.good), ...R.items.filter((x) => !x.good)].forEach((x) => { const li = mk("li", "", x.text); if (!x.good) li.style.color = "#8a2b2b"; ul.append(li); });
-  if (ul.children.length) f.append(ul);
-  const ub = mk("ul"); R.balance.forEach((x) => ub.append(mk("li", "", x))); f.append(ub);
-  f.append(mk("p", "note", "Transits are weighed by these bindus under The last 6 months and the coming year."));
-  $("#avread").replaceChildren(f);
+  ul.append(mk("li", "", R.balance));
+  r.append(ul);
+  r.append(mk("h3", "ysub", "Each graha by its own BAV"));
+  const ug = mk("ul");
+  natalBav(D1, RASIS).forEach((x) => { const li = mk("li", "", x.text); if (x.level === "unfavourable") li.style.color = "#8a2b2b"; ug.append(li); });
+  r.append(ug);
+  r.append(mk("h3", "ysub", "Areas of life in the divisional charts"));
+  r.append(mk("p", "note", "PVR reads A.B. Vajpayee's career from the SAV of his D-10 (Example 39): his D1 Lagna and 10th were only average, but the D-10 Lagna had 35 rekhas and its Arudha Lagna over 30, which explains his success, while a strong 8th house in the D-10 explains his long struggle. Here each area is read the same way from its divisional chart."));
+  const ua = mk("ul");
+  chart.avAreas.forEach((a) => { const li = mk("li", "", a.text); if (a.lean === "weak") li.style.color = "#8a2b2b"; ua.append(li); });
+  r.append(ua);
+  const mr = muhurtaRasis(D1);
+  r.append(mk("h3", "ysub", "For a muhurta"));
+  r.append(mk("p", "", mr.length ? `Rasis with 30 or more rekhas in this SAV: ${mr.map((s) => `${RASIS[s]} (${D1.sav[s]})`).join(", ")}. For a wedding, a house-warming or another important start, choose a time when the Lagna, Chandra and Surya are in these rasis (PVR §12.4).`
+    : "No rasi has 30 or more rekhas in this SAV, so for a muhurta prefer the rasis with the most rekhas for the Lagna, Chandra and Surya (PVR §12.4)."));
+  r.append(mk("p", "note", `Transits of Shani, Guru, Rahu and Ketu are weighed by these rekhas under The last 6 months and the coming year. Readings summarised from ${PVR12}, in our own words.`));
+  $("#avread").replaceChildren(r);
 }
 
 // ------------------------------------------------------------------ download & print

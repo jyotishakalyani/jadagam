@@ -66,6 +66,20 @@
   table.avpt { margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   table.avpt th, table.avpt td { padding: 4px 8px; border: 1px solid #eeebe3; text-align: right; }
   table.avpt th:first-child { text-align: left; }
+  .avbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .avbar label { font-size: 13.5px; }
+  .avbar .tabs { margin: 0; }
+  .avchakras { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .avck { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); width: 210px; height: 210px; border: 1px solid #d8d3c4; background: #fff; }
+  .avck.big { width: 320px; height: 320px; }
+  .avck > div { border: 1px solid #eeebe3; position: relative; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .avck.big > div { font-size: 22px; }
+  .avck > div small { position: absolute; top: 2px; left: 4px; font-size: 9.5px; font-weight: 400; color: var(--muted); }
+  .avck > div i { position: absolute; bottom: 2px; right: 4px; font-size: 9.5px; font-style: normal; font-weight: 700; }
+  .avck > .mid { grid-column: 2 / 4; grid-row: 2 / 4; flex-direction: column; font-size: 13px; font-weight: 600; color: #3b3560; text-align: center; background: #faf9f6; }
+  .avck > .mid span { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+  table.avpav td.on { color: #3b3560; font-weight: 700; }
+  @media (max-width: 600px) { .avck.big { width: 100%; height: auto; aspect-ratio: 1; } .avck { width: calc(50% - 7px); height: auto; aspect-ratio: 1; } .avck > div { font-size: 14px; } }
   table.agrid tfoot td { font-size: 11.5px; color: var(--muted); cursor: default; }
   .vargas { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-bottom: 16px; align-items: start; }
   .vargas > .card { margin: 0; min-width: 0; }
@@ -332,13 +346,14 @@
       <p class="note">Each graha starts at 100%. Deductions by placement, best to worst: exalted 0, moolatrikona −10, own house −20, great friend's house −30, friend's −40, neutral's −55, enemy's −70, debilitated −90; combust (within 3° of Surya) a further −10. Retrograde and planetary war are shown but not scored, as the book advises. The book does not cover Rahu and Ketu. Tap a row to show the graha on the chakra.</p>
     </details>
 
-    <details class="card panel"><summary><h2>Ashtakavarga <span class="note">— bindus of each graha per bhava, and their sum (PyJHora's rules)</span></h2></summary>
-      <div class="tabs subtabs no-export" id="avtabs" role="tablist"><button type="button" class="on" data-av="bav" role="tab" aria-selected="true">Bindus</button><button type="button" data-av="sodhita" role="tab" aria-selected="false">After sodhana</button></div>
-      <div class="gridwrap"><table class="agrid avgrid" id="avgrid"></table></div>
-      <p class="note rkey"><span style="background:#2b8a3e"></span>SAV 28 or more: strong <span style="background:#d69e00"></span>25–27 middling <span style="background:#c92a2a"></span>under 25: weak · in a graha's row, the darker the cell the more bindus (4 of 8 is the middle)</p>
-      <div id="avpinda"></div>
+    <details class="card panel"><summary><h2>Ashtakavarga <span class="note">— rekhas (benefic points) of each graha per rasi, and their sum (P.V.R. Narasimha Rao, ch. 12)</span></h2></summary>
+      <div class="avbar no-export"><label>Chart <select id="avvarga"></select></label>
+        <div class="tabs subtabs" id="avtabs" role="tablist"><button type="button" class="on" data-av="grid" role="tab" aria-selected="true">Grid</button><button type="button" data-av="chakra" role="tab" aria-selected="false">Chakra</button><button type="button" data-av="prastara" role="tab" aria-selected="false">Prastara</button><button type="button" data-av="sodhita" role="tab" aria-selected="false">After sodhana</button></div></div>
+      <p class="vname" id="avname"></p>
+      <div id="avview"></div>
+      <p class="note rkey"><span style="background:#2b8a3e"></span>SAV 30 or more: strong <span style="background:#d69e00"></span>25–29 average <span style="background:#c92a2a"></span>under 25: weak · in a graha's BAV, 5–8 rekhas favourable, 4 neutral, 0–3 unfavourable (darker = more)</p>
       <div class="pred full" id="avread"></div>
-      <p class="note">Binna ashtakavarga (BAV): each of Surya to Shani, and the Lagna, gets a bindu (benefic point) in a rasi from each of the eight givers (the seven grahas and the Lagna) that has that rasi among its benefic places, counted from where the giver sits. A graha's row has at most 8 bindus in a rasi. Sarvashtakavarga (SAV): the seven grahas' rows added up, 337 bindus in all, about 28 a rasi. After sodhana: the reduced BAV, first by trikona sodhana (each set of three trine rasis is reduced by its lowest value) and then by ekadhipatya sodhana (the two rasis of one lord are reduced by whether they are occupied); the sodhya pinda of a graha is its rasi pinda plus its graha pinda, the reduced bindus weighed by rasi and graha multipliers. Computed as in PyJHora (its default settings), checked against it on 60 charts; the readings below are this site's summary of the usual rules.</p>
+      <p class="note">Bhinna ashtakavarga (BAV): each of Surya to Shani, and the Lagna, is benefic in a rasi from each of the eight references (the seven grahas and the Lagna) that has that rasi among its benefic places, counted from where the reference sits; the count, 0 to 8, is the number of rekhas. Prastara (PAV) spreads this out to show which references give the rekhas. Samudaya or sarva ashtakavarga (SAV): the seven grahas' BAVs added up, 337 rekhas in all. After sodhana: the sodhita ashtakavarga (SoAV), reduced first by trikona sodhana (each set of three trine rasis loses its lowest value) and then by ekadhipatya sodhana (the two rasis of one lord, by whether they are occupied); the sodhya pinda of a graha is its rasi pinda plus its graha pinda, the SoAV weighed by the rasimana and grahamana multipliers, and is used in timing. Following Parasara, as the book does, for the three places where Varahamihira differs (Chandra from Chandra, Mangal and Guru; Shukra from Mangal); each rasi is one whole house. As PVR explains (§12.5), all of this applies to the divisional charts too: pick one above. Summarised in our own words from P.V.R. Narasimha Rao, <i>Vedic Astrology: An Integrated Approach</i>, ch. 12; computed as in PyJHora and checked against it on 60 charts and against the book's worked examples (Charts 6 and 7). The book's printed pindas use 5 as Kanya's rasimana, as PyJHora does, though its Table 28 shows 6.</p>
     </details>
 
     <details class="card panel"><summary><h2>Yogas and doshas <span class="note">— classical combinations in the rasi chart (PyJHora's rules)</span></h2></summary>
