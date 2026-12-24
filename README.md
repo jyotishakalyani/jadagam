@@ -23,6 +23,7 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 - **Drishti panel**, with two tabs: the **wheel** (shown first), a circular view of which graha aspects which bhava with each graha's strength as a ring, and the **grid**, the 9 grahas by the 12 bhavas. The download and printout show both.
 - **Tables** of graha positions and bhavas.
 - **Graha condition:** each graha's placement (exalted, moolatrikona, own house, friend's, neutral's or enemy's house, debilitated) by the rules of Shri K.N. Rao's *Learn Hindu Astrology Easily*, Lesson 2, scored from 100% with deductions for weaker placements.
+- **Readings from the divisional charts:** for 11 areas of life (marriage, career, wealth, children, education, property, vehicles, parents, siblings, spiritual life, health and adversity), the rasi chart is read first and then the divisional chart for that area (D9, D10, D2, D7, D24, D4, D16, D12, D3, D20, D6/D30), with the strength of the lords and karakas, the dasa periods and the transits of Guru and Shani, following the usual Parashari sequence. Each area shows every step and every factor counted, a leaning (strong support to challenging) and a confidence note, and a summary goes into Predictions by topic. This is the site's own synthesis of standard rules, not a PyJHora feature; the rules are listed at the top of `vargaread.js` and on the page.
 - **The last 6 months and the coming year:** the Vimsottari bhuktis running in that time, with PyJHora's readings, and the transits (gochara) of Shani, Guru, Rahu and Ketu counted from the Janma rasi, with short readings by the usual classical rules (Sade Sati, Ashtama Shani and so on). See `readings.js`.
 - **Predictions:** PyJHora's classical texts (Janma rasi, grahas in bhavas, bhava lords) and the Vimsottari dasa with its bhuktis, including the period running now.
 
@@ -32,6 +33,7 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 |---|---|
 | `engine.js` | Chart engine: a JavaScript port of the parts of [PyJHora](https://pypi.org/project/PyJHora/) this site uses, with the same Swiss Ephemeris settings |
 | `vargas.js` | Divisional charts D2–D60: a port of PyJHora's varga functions in `charts.py`, default method for each |
+| `vargaread.js` | Readings from the divisional charts, by area of life (the site's own rule-based synthesis) |
 | `yogas.js` | Yogas, Raja yogas and doshas: a line-by-line port of PyJHora's `yoga.py`, `raja_yoga.py` and `dosha.py` for the rasi chart |
 | `readings.js` | Turns the yogas, doshas, combust/retrograde grahas and the period outlook into readings |
 | `app.js`, `index.html` | The page: chakra, drishti grid, tables, predictions |
@@ -62,7 +64,7 @@ node tools/varga_compare.mjs
 
 ## Notes
 
-- When you change `app.js`, `engine.js`, `strength.js`, `gender.js`, `topics.js`, `yogas.js`, `readings.js` or `vargas.js` (or a file in `data/`), raise the `?v=` number in `index.html` and in the imports at the top of `app.js`, so visitors never load a mix of old and new files.
+- When you change `app.js`, `engine.js`, `strength.js`, `gender.js`, `topics.js`, `yogas.js`, `readings.js`, `vargas.js` or `vargaread.js` (or a file in `data/`), raise the `?v=` number in `index.html` and in the imports at the top of `app.js`, so visitors never load a mix of old and new files.
 
 - The city list gives each place's current standard time zone, with no daylight-saving history. For births during daylight saving time, add 1 hour to the time zone field.
 - Rahu and Ketu are given only the 7th aspect. Ketu is Rahu + 180°, using PyJHora's default true node.

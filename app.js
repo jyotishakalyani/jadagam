@@ -1,11 +1,12 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=18";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=18";
-import { genderize } from "./gender.js?v=18";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=18";
-import { findYogas } from "./yogas.js?v=18";
-import { vargaSign, VARGAS } from "./vargas.js?v=18";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=18";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=19";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=19";
+import { genderize } from "./gender.js?v=19";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=19";
+import { findYogas } from "./yogas.js?v=19";
+import { vargaSign, VARGAS } from "./vargas.js?v=19";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=19";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=19";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -19,6 +20,7 @@ const LAGNA_RED = "#b42318";
 
 let engine = null, chart = null, yogaTexts = null;
 let vargaNow = 9; // the divisional chart shown (Navamsa first)
+let areaNow = null; // the area tab chosen in "Readings from the divisional charts"
 let topicNow = null; // the topic tab chosen in "Predictions by topic"; kept when the chart is redrawn
 let pinned = null, preview = null; // selection: {graha: id} | {sign: n}
 const sel = () => preview || pinned;
@@ -32,9 +34,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=18").then((r) => r.json()),
-      fetch("data/predictions.json?v=18").then((r) => r.json()),
-      fetch("data/yogas.json?v=18").then((r) => r.json()),
+      fetch("data/tables.json?v=19").then((r) => r.json()),
+      fetch("data/predictions.json?v=19").then((r) => r.json()),
+      fetch("data/yogas.json?v=19").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -117,9 +119,11 @@ $("#f").addEventListener("submit", async (e) => {
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
     chart = engine.chart(input);
     // Yogas, Raja yogas and doshas (PyJHora's rules), combust and retrograde grahas, and the period outlook.
-    chart.yogaReadings = yogaReadings(findYogas(chart, engine.tables), yogaTexts);
+    chart.found = findYogas(chart, engine.tables);
+    chart.yogaReadings = yogaReadings(chart.found, yogaTexts);
     chart.combustRetro = combustRetro(chart);
     chart.outlook = periodOutlook(chart, engine);
+    chart.areas = vargaReadings(chart, engine.tables); // readings from the divisional charts, by area of life
     pinned = preview = null;
     $("#out").hidden = false;
     renderAll();
@@ -147,7 +151,7 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawOutlook(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawAreas(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -848,10 +852,10 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro)];
+    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const intro = document.createElement("p"); intro.className = "note";
-    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, and the readings for combust and retrograde grahas, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
+    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, the readings for combust and retrograde grahas, and the summaries from the divisional charts, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
     // One topic at a time, chosen from a row of tabs; the download and the printout show every topic.
     const nav = document.createElement("div"); nav.className = "tabs topictabs no-export"; nav.setAttribute("role", "tablist");
     const panels = document.createElement("div"); panels.className = "tpanels";
@@ -959,6 +963,49 @@ function drawYogas() {
   });
   f.append(mk("p", "note", "Combustion here uses the classical limits from Surya (Chandra 12°, Mangal 17°, Budha 14° or 12° when retrograde, Guru 11°, Shukra 10° or 8° when retrograde, Shani 15°). The Graha condition table above uses its book's own, tighter 3° rule for its score. These combust and retrograde readings are this site's short summary of the classical view, not PyJHora texts."));
   f.append(mk("p", "muted", "Also checked, not present: " + Y.absent.join(", ") + "."));
+  box.replaceChildren(f);
+}
+
+// ------------------------------------------------------------------ readings from the divisional charts
+const LEAN = { strong: ["Strong support", "#1b6b2d", "#d3f9d8"], good: ["Supported", "#2b7a3d", "#e6f6dc"],
+  mixed: ["Mixed", "#7a6a12", "#fbf6d8"], weak: ["Needs effort", "#9a4b00", "#fff0e0"], challenging: ["Challenging", "#a51d1d", "#ffe3e3"] };
+function drawAreas() {
+  const box = $("#areas"), mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const f = document.createDocumentFragment();
+  f.append(mk("p", "note", "For each area of life, the rasi chart is read first, then the divisional chart for that area, then the strength of the grahas involved, the dasa periods and the transits, as Parashari practice advises: a divisional chart is never read on its own. Each step is shown, with every factor counted. This is the site's own synthesis of standard rules, not a PyJHora feature, and it is general in nature."));
+  const nav = mk("div", "tabs topictabs no-export"); nav.setAttribute("role", "tablist");
+  const panels = mk("div", "tpanels");
+  f.append(nav, panels);
+  if (!chart.areas.some((a) => a.key === areaNow)) areaNow = chart.areas[0].key;
+  chart.areas.forEach((a) => {
+    const [label, color, bg] = LEAN[a.lean[0]];
+    const panel = mk("div", "tpanel area"); panel.setAttribute("role", "tabpanel");
+    panel.append(mk("h3", "thead", a.name));
+    const top = mk("div", "areatop");
+    const badge = mk("span", "lean", label); badge.style.color = color; badge.style.background = bg;
+    top.append(badge, mk("span", "charts", `Read from D1 + ${a.vargas.map((v) => "D" + v.n).join(" + ")}, with the dasa and transits · confidence ${a.confidence}`));
+    panel.append(top, mk("p", "areasum", a.summary));
+    if (!a.agree) panel.append(mk("p", "muted", "The rasi chart and the divisional chart point in different directions here, so the result is less certain."));
+    if (a.note) panel.append(mk("p", "muted", a.note));
+    const step = (title, lines) => { panel.append(mk("h4", "", title)); const ul = mk("ul", "steps"); lines.forEach((t) => ul.append(mk("li", "", t))); panel.append(ul); };
+    step("1. The promise in the rasi chart (D1)", [...a.d1.flatMap((h) => h.lines), ...a.kar.map((t) => "Karaka: " + t)]);
+    a.vargas.forEach((v, i) => step(`${i + 2}. The ${v.name}`, [...v.lines, ...v.houses.flatMap((h) => h.lines), ...v.carried]));
+    const k = a.vargas.length + 2;
+    step(`${k}. Dasa periods (now and the coming year)`, a.dasa.length ? a.dasa.map((b) => `${b.maha}–${b.bhukti}, ${b.start_date} to ${b.end_date}${b.status === "now" ? " (running now)" : ""}: ${b.active ? "brings these matters up — " + b.why.join("; ") : "not directly linked to these bhavas"}.`) : ["No dasa period in this window."]);
+    step(`${k + 1}. Transits of Guru and Shani (now and the coming year)`, a.transits.length ? a.transits.map((t) => `${t.name} in ${t.rasi} (H${t.fromLagna} from Lagna), ${t.start_date ? "from " + t.start_date : "now"}${t.end_date ? " to " + t.end_date : ""}: ${t.fromLagna === t.on[0] ? "over" : "aspects"} ${t.on.map((h) => "H" + h).join(", ")} — ${t.id === 4 ? "support" : "pressure and responsibility; steady effort pays"}.`) : ["Neither Guru nor Shani transits or aspects these bhavas in this window."]);
+    const det = mk("details", "factors"); det.append(mk("summary", "", `Factors counted (rasi chart ${a.s1 >= 0 ? "+" : ""}${a.s1.toFixed(1)}, divisional ${a.sv >= 0 ? "+" : ""}${a.sv.toFixed(1)}, overall ${a.total >= 0 ? "+" : ""}${a.total.toFixed(1)})`));
+    const ul = mk("ul", "steps");
+    a.factors.forEach((x) => { const li = mk("li", x.score > 0 ? "plus" : x.score < 0 ? "minus" : "zero", `${x.score > 0 ? "+" : x.score < 0 ? "−" : "·"}${Math.abs(x.score).toFixed(2)}  ${x.text}`); ul.append(li); });
+    det.append(ul, mk("p", "muted", "Scores per bhava read: the rasi chart counts fully and the divisional chart at 0.7. Overall 2.5 or more = strong support, 0.75 or more = supported, above −0.75 = mixed, above −2.5 = needs effort, lower = challenging."));
+    panel.append(det);
+    panels.append(panel);
+    const b = mk("button", "", a.name); b.type = "button"; b.setAttribute("role", "tab");
+    const dot = mk("span", "dot"); dot.style.background = color; b.prepend(dot);
+    const pick = () => { areaNow = a.key; [...nav.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); }); [...panels.children].forEach((c) => c.classList.toggle("on", c === panel)); };
+    b.onclick = pick; nav.append(b);
+    if (a.key === areaNow) pick();
+  });
+  f.append(mk("p", "note", "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); dignity by rasi from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time."));
   box.replaceChildren(f);
 }
 

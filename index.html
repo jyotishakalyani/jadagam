@@ -89,6 +89,15 @@
   .topictabs { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 4px; }
   .topictabs button { font-size: 13.5px; padding: 7px 11px; }
   @media (max-width: 700px) { .tabs.topictabs, .tabs.vtabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; } .tabs.topictabs button, .tabs.vtabs button { white-space: nowrap; flex: none; } }
+  .areatop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }
+  .lean { font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 12px; }
+  .areatop .charts { font-size: 12.5px; color: var(--muted); }
+  .areasum { font-size: 15px; line-height: 1.55; margin: 6px 0 !important; }
+  .area h4 { margin: 14px 0 4px !important; }
+  ul.steps { margin: 0 0 6px; padding-left: 20px; } ul.steps li { margin: 3px 0; line-height: 1.45; }
+  ul.steps li.plus { color: #1b6b2d; } ul.steps li.minus { color: #a51d1d; } ul.steps li.zero { color: var(--muted); }
+  details.factors { margin: 10px 0; } details.factors > summary { cursor: pointer; font-size: 13px; color: #3b3560; }
+  .topictabs .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
   .topictabs .count { font-size: 11px; color: #8a86a3; margin-left: 2px; }
   .topictabs button.on .count { color: #3b3270; }
   .tpanels:not(.showall) .tpanel:not(.on), .tpanels:not(.showall) .thead { display: none; }
@@ -302,6 +311,10 @@
       <div class="pred" id="topics"></div>
     </div>
     <div class="card">
+      <h2>Readings from the divisional charts <span class="note">— each area of life read from the rasi chart and its divisional chart</span></h2>
+      <div class="pred" id="areas"></div>
+    </div>
+    <div class="card">
       <h2>The last 6 months and the coming year <span class="note">— dasa periods and transits</span></h2>
       <div class="pred" id="outlook"></div>
     </div>
@@ -321,6 +334,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=18"></script>
+<script type="module" src="app.js?v=19"></script>
 </body>
 </html>
