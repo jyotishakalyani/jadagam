@@ -21,17 +21,18 @@
 //  - good deeds in the graha's field, and its grain given away on its weekday;
 //  - fasting on the graha's weekday;
 //  - worship of the lord of the Lagna of the divisional chart for that area of life.
-// The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature, as used here:
-// a lord of a trikona (1, 5, 9) is a functional benefic; a graha owning the 3rd, 6th, 8th, 11th or 12th and no
-// trikona is a functional malefic; a kendra lord alone is neutral; Rahu and Ketu are treated as functional malefics.
-import { vargaSign } from "./vargas.js?v=37";
-import { KARAKAS } from "./karakas.js?v=37";
-import { BHAVA_KARAKA } from "./conditions.js?v=37";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=37";
-import { argalaReadings } from "./argala.js?v=37";
-import { signOwner } from "./yogas.js?v=37";
-import { yogaEffects } from "./readings.js?v=37";
-import { advancedRajaYogas } from "./rajayogas.js?v=37";
+// The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
+// (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
+// are treated as functional malefics here.
+import { vargaSign } from "./vargas.js?v=38";
+import { KARAKAS } from "./karakas.js?v=38";
+import { BHAVA_KARAKA } from "./conditions.js?v=38";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=38";
+import { argalaReadings } from "./argala.js?v=38";
+import { signOwner } from "./yogas.js?v=38";
+import { yogaEffects } from "./readings.js?v=38";
+import { advancedRajaYogas } from "./rajayogas.js?v=38";
+import { functionalNature } from "./functional.js?v=38";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -147,13 +148,9 @@ export function tone(text) {
   return score > 0 ? 1 : score < 0 ? -1 : 0;
 }
 
-// Functional nature of a graha in the rasi chart.
-function nature(id, lordOf) {
-  if (id >= 7) return "malefic";
-  const owns = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((h) => lordOf(h) === id);
-  if (owns.some((h) => [1, 5, 9].includes(h))) return "benefic";
-  if (owns.some((h) => [3, 6, 8, 11, 12].includes(h))) return "malefic";
-  return "neutral";
+// Functional nature of a graha in the rasi chart (PVR Table 30; Rahu and Ketu as malefics).
+function nature(id, chart) {
+  return functionalNature(chart.lagna.sign, id, (chart.found?.benefics || []).includes(1)) || "malefic";
 }
 
 // The running mahadasa lord (Vimsottari), from the chart's dasa list.
@@ -364,7 +361,7 @@ export function topicVerdicts(chart, tables, opts = {}) {
     });
     if (key !== "strong") {
       for (const id of trouble) {
-        const g = J[id], r = REMEDY[id], nat = nature(id, lordOf);
+        const g = J[id], r = REMEDY[id], nat = nature(id, chart);
         const occ = occupants.includes(id) ? `a malefic in H${chart.planets[id].house}` : "";
         const why = [occ, ...(grahas.includes(id) ? [`${NAMES[id]} is ${[g.verdict === "moderate" ? "of moderate strength" : g.verdict, g.afflicted ? "afflicted" : ""].filter(Boolean).join(" and ")}`] : [])].filter(Boolean).join("; ");
         const parts = [`give ${r.grain} on a ${r.day} morning`, `${r.deed}`, `fast on ${r.day}s`,
