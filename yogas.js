@@ -330,6 +330,152 @@ export const YOGA_KEYS = ["vesi_yoga", "vosi_yoga", "ubhayachara_yoga", "nipuna_
   ...[118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128].map((n) => `dhana_yoga_${n}`),
   "dharidhra_yoga", ...[144, 145, 146, 147, 148, 149, 150, 151, 152, 153].map((n) => `dharidhra_yoga_${n}`)];
 
+// ------------------------------------------------------------------ yoga.py: the rest of PVR's chapter 11
+// The Naabhasa yogas and "Other popular yogas" of P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach,
+// ch. 11, as PyJHora codes them (its *_yoga_from_jd_place functions, with their defaults). Where PyJHora's code
+// cannot give the book's yoga, the book's rule is used instead, and tools/yoga_compare.mjs does not compare it:
+// BOOK_RULE below. Matsya and Koorma use PyJHora's method 2, which is PVR's rule (method 1 follows other authors).
+const DEEP_EXALTATION = [10, 33, 298, 165, 95, 357, 200], DEEP_EX_TOLERANCE = 1;
+const COMPOUND_REL = [[-1, 5, 5, 4, 3, 3, 3, 3, 3], [5, -1, 2, 5, 2, 2, 4, 1, 1], [5, 3, -1, 3, 3, 2, 4, 1, 5], // const.compound_planet_relations
+  [5, 3, 4, -1, 2, 5, 2, 4, 2], [3, 3, 3, 1, -1, 1, 2, 3, 4], [3, 1, 2, 5, 2, -1, 5, 3, 5], [3, 3, 3, 3, 2, 5, -1, 5, 1],
+  [3, 1, 1, 4, 2, 3, 5, -1, 1], [3, 1, 5, 2, 4, 5, 1, 1, -1]];
+export const BOOK_RULE = {
+  maalaa_yoga: "PyJHora compares the benefics as text with numbers, so it never finds Maalaa yoga; the book's rule is used: natural benefics in three of the four kendras.",
+  kalaanidhi_yoga: "PyJHora tests Guru in place of Shukra; the book's rule is used: Guru in H2 or H5, joined or aspected by both Budha and Shukra.",
+  sankha_yoga: "PyJHora tests the wrong rasi for 'a movable sign'; the book's rule is used: the Lagna lord and the 10th lord together in a movable rasi.",
+};
+function bookYogaChecks(pp, nb, nm, pp9) {
+  const hp = hToP(pp), P = pToH(hp), asc = P.L, own = (h) => owner(pp, m12(h));
+  const N = pToH(hToP(pp9)), SS = [0, 1, 2, 3, 4, 5, 6], SK = PLANETS;
+  const NB = [4, 5], NM = NATURAL_MALEFICS; // const.natural_benefics / natural_malefics
+  const h = (k) => (asc + k - 1) % 12; // the k-th house from the Lagna
+  const occ = (r) => SK.filter((p) => P[p] === r);
+  const arp = grahaDrishti(hp).arp; // rasis each graha aspects
+  const exalted = (p, r, deep = true) => // utils.is_planet_in_exalation with planet positions
+    deep && SS.includes(p) ? Math.abs(pp[p + 1][1][0] * 30 + pp[p + 1][1][1] - DEEP_EXALTATION[p]) <= DEEP_EX_TOLERANCE : S[p][r] >= EXALTED;
+  const signsOf = (ps) => [...new Set(ps.map((p) => P[p]))].sort((a, b) => a - b);
+  const sameSet = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const exactly = (houses) => sameSet(signsOf(SS), [...new Set(houses)].sort((a, b) => a - b));
+  const allIn = (houses) => SS.every((p) => houses.includes(P[p]));
+  const filled = (houses) => allIn(houses) && houses.every((r) => SS.some((p) => P[p] === r));
+  const span7 = (start) => filled([0, 1, 2, 3, 4, 5, 6].map((i) => (start + i) % 12));
+  const sankhya = (n) => signsOf(SS).length === n;
+  const kendraCount = (set) => quadrants(asc).filter((r) => occ(r).some((p) => has(set, p))).length;
+  const anyIn = (set, r) => set.some((p) => P[p] === r);
+  const mutualKendra = (a, b) => has(quadrants(b), a) && has(quadrants(a), b);
+  const L1 = own(asc), L2 = own(h(2)), L4 = own(h(4)), L5 = own(h(5)), L6 = own(h(6)), L7 = own(h(7)), L9 = own(h(9)), L10 = own(h(10)), L11 = own(h(11));
+  const lordIn = (k) => P[own(h(k))] === h(k);
+  return {
+    // Aasraya
+    rajju_yoga: () => SK.every((p) => has(MOVABLE, P[p])),
+    musala_yoga: () => SK.every((p) => has(FIXED, P[p])),
+    nala_yoga: () => SK.every((p) => has(DUAL, P[p])),
+    // Dala
+    maalaa_yoga: () => kendraCount(nb) === 3,
+    sarpa_yoga: () => kendraCount(nm) === 3,
+    // Aakriti
+    gadaa_yoga: () => [[1, 4], [4, 7], [7, 10], [10, 1]].some(([a, b]) => exactly([h(a), h(b)])),
+    sakata_yoga: () => exactly([h(1), h(7)]),
+    vihanga_yoga: () => exactly([h(4), h(10)]),
+    sringaataka_yoga: () => exactly([h(1), h(5), h(9)]),
+    hala_yoga: () => [[2, 6, 10], [3, 7, 11], [4, 8, 12]].some((t) => exactly(t.map(h))),
+    vajra_yoga: () => anyIn(NB, h(1)) && anyIn(NB, h(7)) && anyIn(NM, h(4)) && anyIn(NM, h(10)),
+    yava_yoga: () => anyIn(NM, h(1)) && anyIn(NM, h(7)) && anyIn(NB, h(4)) && anyIn(NB, h(10)),
+    kamala_yoga: () => allIn(quadrants(asc)),
+    vaapi_yoga: () => allIn([2, 5, 8, 11].map(h)) || allIn([3, 6, 9, 12].map(h)),
+    yoopa_yoga: () => allIn([1, 2, 3, 4].map(h)),
+    sara_yoga: () => allIn([4, 5, 6, 7].map(h)),
+    sakti_yoga: () => allIn([7, 8, 9, 10].map(h)),
+    danda_yoga: () => allIn([10, 11, 12, 1].map(h)),
+    naukaa_yoga: () => span7(h(1)),
+    koota_yoga: () => span7(h(4)),
+    chatra_yoga: () => span7(h(7)),
+    chaapa_yoga: () => span7(h(10)),
+    ardha_chandra_yoga: () => [2, 5, 8, 11, 3, 6, 9, 12].some((k) => span7(h(k))),
+    chakra_yoga: () => filled([1, 3, 5, 7, 9, 11].map(h)),
+    samudra_yoga: () => filled([2, 4, 6, 8, 10, 12].map(h)),
+    // Sankhya
+    veenaa_yoga: () => sankhya(7), daama_yoga: () => sankhya(6), paasa_yoga: () => sankhya(5), kedaara_yoga: () => sankhya(4),
+    soola_yoga: () => sankhya(3), yuga_yoga: () => sankhya(2), gola_yoga: () => sankhya(1),
+    // Other popular yogas
+    chaamara_yoga: () => [h(7), h(9), h(10)].some((t) => SK.filter((p) => P[p] === t && has(nb, p)).length >= 2)
+      || (has(quadrants(asc), P[L1]) && has(arp[4], P[L1]) && exalted(L1, P[L1])),
+    sankha_yoga: () => (has(quadrants(P[L6]), P[L5]) && has(quadrants(P[L5]), P[L6]) && S[L1][P[L1]] >= FRIEND)
+      || (S[L9][P[L9]] >= FRIEND && P[L1] === P[L10] && has(MOVABLE, P[L1])), // BOOK_RULE
+    bheri_yoga: () => S[L9][P[L9]] >= NEUTRAL && ([1, 2, 7, 12].every((k) => occ(h(k)).length > 0)
+      || (mutualKendra(P[4], P[5]) && mutualKendra(P[4], P[L1]) && mutualKendra(P[5], P[L1]))),
+    mridanga_yoga: () => SK.some((p) => has(quadrants(asc), P[p]) && S[p][P[p]] > FRIEND) && SK.some((p) => has(trines(asc), P[p]) && S[p][P[p]] > FRIEND)
+      && S[L1][P[L1]] > FRIEND,
+    sreenaatha_yoga: () => P[L7] === h(10) && exalted(L7, h(10)) && P[L9] === P[L10],
+    matsya_yoga: () => { // method 2
+      const o = (k) => occ(h(k)), only = (a, set) => a.length > 0 && a.every((p) => has(set, p));
+      return only(o(1), nb) && only(o(9), nb) && o(5).some((p) => has(nb, p)) && o(5).some((p) => has(nm, p)) && only(o(4), nm) && only(o(8), nm);
+    },
+    koorma_yoga: () => { // method 2
+      const ok = (k, set, min) => { const ps = occ(h(k)).filter((p) => has(set, p)); return ps.length > 0 && ps.every((p) => S[p][P[p]] >= min); };
+      return [5, 6, 7].every((k) => ok(k, nb, FRIEND)) && [1, 3, 11].every((k) => ok(k, NM, EXALTED));
+    },
+    khadga_yoga: () => P[L2] === h(9) && P[L9] === h(2) && (has(quadrants(asc), P[L1]) || has(trines(asc), P[L1])),
+    kusuma_yoga: () => has(FIXED, asc) && has(quadrants(asc), P[5]) && P[6] === h(10) && nb.some((b) => has(trines(P[b]), P[1])),
+    kalaanidhi_yoga: () => has([h(2), h(5)], P[4]) && [3, 5].every((q) => P[q] === P[4] || has(aspectedBy(hp, q), 4)), // BOOK_RULE
+    kalpadruma_yoga: () => {
+      const d1 = owner(pp, P[L1]), d2 = owner(pp, P[d1]), d3 = owner(pp9, N[d1]), four = [L1, d1, d2, d3];
+      const fav = (a) => [...quadrants(a), ...trines(a)];
+      const well = (pos, f) => four.every((p) => S[p][pos[p]] >= EXALTED || has(f, pos[p]));
+      return well(P, fav(asc)) && well(N, fav(N.L));
+    },
+    lagnaadhi_yoga: () => {
+      const t = [h(6), h(7), h(8)];
+      if (!nb.every((b) => has(t, P[b])) || nm.some((m) => has(t, P[m]))) return false;
+      return !nb.some((b) => nm.some((m) => has(aspectedBy(hp, b), m)));
+    },
+    hari_yoga: () => { const r = P[L2]; return nb.every((b) => has([(r + 1) % 12, (r + 7) % 12, (r + 11) % 12], P[b])); },
+    hara_yoga: () => { const r = P[L7]; return nb.filter((b) => b !== L7).every((b) => has([(r + 3) % 12, (r + 8) % 12, (r + 7) % 12], P[b])); },
+    brahma_yoga: () => { const r = P[L1]; return nb.filter((b) => b !== L1).every((b) => has([(r + 3) % 12, (r + 9) % 12, (r + 10) % 12], P[b])); },
+    vishnu_yoga: () => P[L9] === h(2) && P[L10] === h(2) && P[owner(pp, N[L9])] === h(2),
+    siva_yoga: () => P[L5] === h(9) && P[L9] === h(10) && P[L10] === h(5),
+    trilochana_yoga: () => has(trines(P[0]), P[1]) && has(trines(P[0]), P[2]),
+    gouri_yoga: () => { const nl = owner(pp, N[L10]); return S[nl][h(10)] >= EXALTED && P[nl] === h(10) && P[L1] === h(10); },
+    chandikaa_yoga: () => {
+      if (!has(FIXED, asc) || !has(arp[L6], asc)) return false;
+      const d6 = owner(pp, N[L6]), d9 = owner(pp, N[L9]);
+      return P[0] === P[d6] && P[d6] === P[d9];
+    },
+    saarada_yoga: () => P[L10] === h(5) && has(quadrants(asc), P[3]) && P[0] === 4 && S[0][4] >= EXALTED
+      && (has(trines(P[1]), P[3]) || has(trines(P[1]), P[4])) && P[2] === h(11),
+    bhaarathi_yoga: () => [L2, L5, L11].map((l) => owner(pp9, N[l])).some((nl) => P[nl] === P[L9] && S[nl][P[nl]] >= EXALTED),
+    amsaavatara_yoga: () => [4, 5, 6].every((p) => has(quadrants(asc), P[p])) && S[6][P[6]] === EXALTED,
+    devendra_yoga: () => has(FIXED, asc) && P[L2] === h(10) && P[L10] === h(2) && P[L1] === h(11) && P[L11] === asc,
+    indra_yoga: () => P[L5] === h(11) && P[L11] === h(5) && P[1] === h(5),
+    ravi_yoga: () => P[0] === h(10) && P[L10] === h(3) && P[6] === h(3),
+    bhaaskara_yoga: () => P[1] === (P[0] + 11) % 12 && P[3] === (P[0] + 1) % 12 && (P[4] === (P[1] + 4) % 12 || P[4] === (P[1] + 8) % 12),
+    kulavardhana_yoga: () => SS.every((p) => has([h(5), (P[1] + 4) % 12, (P[0] + 4) % 12], P[p])),
+    vasumathi_yoga: () => { const up = (r) => [3, 6, 10, 11].map((k) => (r + k - 1) % 12); return nb.every((b) => has(up(asc), P[b]) || has(up(P[1]), P[b])); },
+    gandharva_yoga: () => has(trines(h(7)), P[L10]) && has(arp[4], asc) && S[0][P[0]] >= EXALTED && P[1] === h(9), // method 1
+    go_yoga: () => pp[5][1][0] === 8 && P[L2] === P[4] && S[L1][P[L1]] >= EXALTED,
+    vidyut_yoga: () => exalted(L11, P[L11]) && P[L11] === P[5] && has(quadrants(P[L1]), P[L11]),
+    chapa_yoga: () => P[L4] === h(10) && P[L10] === h(4) && exalted(L1, P[L1]),
+    pushkala_yoga: () => {
+      if (P[L1] !== P[1]) return false;
+      const lm = owner(pp, P[1]), so = owner(pp, P[lm]);
+      if (!(has(quadrants(asc), P[lm]) || COMPOUND_REL[lm][so] === 5)) return false;
+      return has(arp[lm], asc);
+    },
+    makuta_yoga: () => P[6] === h(10) && P[4] === (P[L9] + 8) % 12 && inHouse((P[4] + 8) % 12, P).some((p) => has(nb, p)),
+    jaya_yoga: () => exalted(L10, P[L10]) && S[L6][P[L6]] === DEBILITATED,
+    harsha_yoga: () => lordIn(6), sarala_yoga: () => lordIn(8), vimala_yoga: () => lordIn(12),
+  };
+}
+export const BOOK_YOGA_KEYS = ["rajju_yoga", "musala_yoga", "nala_yoga", "maalaa_yoga", "sarpa_yoga", "gadaa_yoga", "sakata_yoga",
+  "vihanga_yoga", "sringaataka_yoga", "hala_yoga", "vajra_yoga", "yava_yoga", "kamala_yoga", "vaapi_yoga", "yoopa_yoga", "sara_yoga",
+  "sakti_yoga", "danda_yoga", "naukaa_yoga", "koota_yoga", "chatra_yoga", "chaapa_yoga", "ardha_chandra_yoga", "chakra_yoga",
+  "samudra_yoga", "veenaa_yoga", "daama_yoga", "paasa_yoga", "kedaara_yoga", "soola_yoga", "yuga_yoga", "gola_yoga",
+  "chaamara_yoga", "sankha_yoga", "bheri_yoga", "mridanga_yoga", "sreenaatha_yoga", "matsya_yoga", "koorma_yoga", "khadga_yoga",
+  "kusuma_yoga", "kalaanidhi_yoga", "kalpadruma_yoga", "lagnaadhi_yoga", "hari_yoga", "hara_yoga", "brahma_yoga", "vishnu_yoga",
+  "siva_yoga", "trilochana_yoga", "gouri_yoga", "chandikaa_yoga", "saarada_yoga", "bhaarathi_yoga", "amsaavatara_yoga",
+  "devendra_yoga", "indra_yoga", "ravi_yoga", "bhaaskara_yoga", "kulavardhana_yoga", "vasumathi_yoga", "gandharva_yoga", "go_yoga",
+  "vidyut_yoga", "chapa_yoga", "pushkala_yoga", "makuta_yoga", "jaya_yoga", "harsha_yoga", "sarala_yoga", "vimala_yoga"];
+
 // ------------------------------------------------------------------ raja_yoga.py
 // PyJHora's raja_yoga functions, given the rasi chart. (Its wrapper get_raja_yoga_details is not followed: it takes
 // the Lagna from drik.ascendant()[1], the degree within the rasi, so it always puts the Lagna in Mesha.)
@@ -442,8 +588,8 @@ export function findYogas(chart, tables) {
   const sun = chart.planets[0].lon, moon = chart.planets[1].lon;
   const tithi = Math.floor((((moon - sun) % 360) + 360) % 360 / 12) + 1;  // tithi at the birth moment
   const [nb, nm] = beneficsAndMalefics(pp, tithi);
-  const checks = yogaChecks(pp, nb, nm, pp9);
-  const yogas = YOGA_KEYS.filter((k) => checks[k]());
+  const checks = { ...yogaChecks(pp, nb, nm, pp9), ...bookYogaChecks(pp, nb, nm, pp9) };
+  const yogas = [...YOGA_KEYS, ...BOOK_YOGA_KEYS].filter((k) => checks[k]());
   const moonStar = Math.floor(moon / (360 / 27)) + 1;
   return { yogas, raja: rajaYogas(pp), doshas: doshas(pp, moonStar), benefics: nb, malefics: nm, tithi };
 }

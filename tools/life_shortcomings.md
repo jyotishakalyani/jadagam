@@ -32,7 +32,7 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH10 | all | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
-Last run 2026-12-24: topics and flags 19/34 as expected; events 14/18 hit (13.5 expected by luck).
+Last run 2026-12-24: topics and flags 21/34 as expected; events 14/18 hit (13.5 expected by luck).
 
 | Id | Status | What the run found |
 |---|---|---|
@@ -40,7 +40,7 @@ Last run 2026-12-24: topics and flags 19/34 as expected; events 14/18 hit (13.5 
 | SH2 | open | Sri Aurobindo Enemies flag: none |
 | SH3 | open | Sri Aurobindo Parents flag: none |
 | SH4 | fixed | Sri Aurobindo Marriage: weak, expected weak/challenging |
-| SH5 | open | Sri Aurobindo Other: good, expected strong |
+| SH5 | fixed | Sri Aurobindo Other: strong, expected strong |
 | SH6 | open | Sri Aurobindo Career: weak, expected mixed/mixed+/good/strong |
 | SH7 | open | Mohandas Gandhi Parents: good, expected mixed/mixed-/weak/challenging |
 | SH8 | open | Mohandas Gandhi Other: mixed+, expected strong |
@@ -53,7 +53,7 @@ Last run 2026-12-24: topics and flags 19/34 as expected; events 14/18 hit (13.5 
 | SH15 | open | Ronald Reagan Wealth: weak, expected strong/good/mixed+ |
 | SH16 | open | Ronald Reagan Children: weak, expected mixed/mixed-/mixed+ |
 | SH17 | open | Ronald Reagan Health: mixed-, expected strong/good/mixed+/mixed |
-| SH18 | open | Ronald Reagan Enemies: good, expected mixed/mixed+/mixed- |
+| SH18 | fixed | Ronald Reagan Enemies: mixed+, expected mixed/mixed+/mixed- |
 | SH19 | open | Ronald Reagan becomes President: Shani–Shani |
 | SH20 | open | Sri Aurobindo married 1901: main Surya–Surya 1896–1896, early none; Mohandas Gandhi married 1883: main Shukra–Guru 1889–1892, early Shukra–Shukra 1879–1882; Ronald Reagan married 1940: main Chandra–Shukra 1935–1936, early Surya–Shukra 1926–1927 |
 <!-- status:end -->

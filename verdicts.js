@@ -24,12 +24,13 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature, as used here:
 // a lord of a trikona (1, 5, 9) is a functional benefic; a graha owning the 3rd, 6th, 8th, 11th or 12th and no
 // trikona is a functional malefic; a kendra lord alone is neutral; Rahu and Ketu are treated as functional malefics.
-import { vargaSign } from "./vargas.js?v=34";
-import { KARAKAS } from "./karakas.js?v=34";
-import { BHAVA_KARAKA } from "./conditions.js?v=34";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=34";
-import { argalaReadings } from "./argala.js?v=34";
-import { signOwner } from "./yogas.js?v=34";
+import { vargaSign } from "./vargas.js?v=35";
+import { KARAKAS } from "./karakas.js?v=35";
+import { BHAVA_KARAKA } from "./conditions.js?v=35";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=35";
+import { argalaReadings } from "./argala.js?v=35";
+import { signOwner } from "./yogas.js?v=35";
+import { yogaEffects } from "./readings.js?v=35";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -97,7 +98,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[0.92,1.53], "Health":[2.59,2.19], "Wealth":[3.19,1.97], "Career":[2.45,2.61], "Business":[2.01,2.68], "Parents":[1.72,2.15], "Siblings":[3.26,2.06], "Housing":[1.14,3.5], "Vehicles":[2.26,3.68], "Marriage":[1.76,2.83], "Children":[1.69,2.65], "Other":[1.59,2.08], "Personality":[0.17,1.74], "Appearance":[0.5,1.71], "Enemies":[0.94,1.59], "Travel":[0.65,1.32], "_k":0.85}; // topic -> [median, sd]
+export const CAL = {"Education":[1.39,1.61], "Health":[2.74,2.23], "Wealth":[3.63,2.02], "Career":[3.36,2.61], "Business":[2.01,2.68], "Parents":[1.72,2.14], "Siblings":[3.26,2.06], "Housing":[1.14,3.5], "Vehicles":[2.39,3.72], "Marriage":[2.02,2.78], "Children":[2.09,2.68], "Other":[1.59,2.1], "Personality":[1.14,1.85], "Appearance":[0.54,1.77], "Enemies":[0.94,1.6], "Travel":[0.65,1.32], "_k":0.84}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -158,6 +159,28 @@ function nature(id, lordOf) {
 function runningMaha(chart, today = new Date()) {
   const d = today.toISOString().slice(0, 10);
   return chart.dasha?.mahas?.find((m) => m.start_date <= d && d < m.end_date) || null;
+}
+
+// Yoga factors for the verdicts: [{ topic, score, text }].
+const NAABHASA = ["rajju", "musala", "nala", "maalaa", "sarpa", "gadaa", "sakata", "vihanga", "sringaataka", "hala", "vajra", "yava",
+  "kamala", "vaapi", "yoopa", "sara", "sakti", "danda", "naukaa", "koota", "chatra", "chaapa", "ardha_chandra", "chakra", "samudra"].map((k) => k + "_yoga");
+const SANKHYA = ["veenaa", "daama", "paasa", "kedaara", "soola", "yuga", "gola"].map((k) => k + "_yoga");
+const CHANDRA_YOGAS = ["sunaphaa_yoga", "anaphaa_yoga", "duradhara_yoga", "chandra_mangala_yoga", "adhi_yoga"];
+const yogaName = (k) => k.replace(/_\d+$/, "").replace(/_yoga$/, "").split("_").map((w, i) => (i === 0 || w !== "raja" ? w[0].toUpperCase() + w.slice(1) : w)).join(" ") + " yoga";
+function yogaFactors(found) {
+  if (!found) return [];
+  let keys = found.yogas.filter((k) => !/^dharidhra_yoga_\d/.test(k));
+  if (keys.some((k) => /^dhana_yoga/.test(k))) keys = [...keys.filter((k) => !/^dhana_yoga/.test(k)), "dhana_yoga"];
+  if (keys.some((k) => NAABHASA.includes(k))) keys = keys.filter((k) => !SANKHYA.includes(k));
+  const kema = keys.includes("kemadruma_yoga");
+  const out = [];
+  for (const k of [...keys, ...Object.keys(found.raja || {})]) {
+    for (const [topic, sign] of yogaEffects(k)) {
+      if (kema && sign > 0 && CHANDRA_YOGAS.includes(k)) continue;
+      out.push({ topic, score: 0.4 * sign, text: `Yoga: ${yogaName(k)} (${sign > 0 ? "good" : "bad"} for this topic).` });
+    }
+  }
+  return out;
 }
 
 // Verdicts for every topic. chart: with judged (conditions.js) and areas (vargaread.js).
@@ -264,6 +287,12 @@ export function topicVerdicts(chart, tables, opts = {}) {
     af.filter((f) => f.score).forEach((f) => (f.score > 0 ? plus : minus).push(f.text + "."));
     // Argala on the main bhava (argala.js, PVR ch. 10): unobstructed benefic or malefic intervention, at most ±0.75.
     (AG.factors[topic] || []).forEach((f) => { total += f.score; (f.score > 0 ? plus : minus).push(f.text + "."); });
+    // The yogas found (yogas.js, PVR ch. 11): each adds +0.4 or -0.4 to the topics its result speaks of
+    // (readings.js YOGA_EFFECT), at most ±1 a topic. Following the book, the Sankhya yogas count only when no other
+    // Naabhasa yoga is present, and Kemadruma takes away the good of the other Chandra yogas.
+    const yf = yogaFactors(chart.found).filter((f) => f.topic === topic);
+    total += Math.max(-1, Math.min(1, yf.reduce((a, f) => a + f.score, 0)));
+    yf.forEach((f) => (f.score > 0 ? plus : minus).push(f.text));
     if (opts.raw) { out.set(topic, total); continue; }
     const raw = total;
     total = (zOf(topic, raw) - 0.5 * meanZ) / (CAL._k || 1);

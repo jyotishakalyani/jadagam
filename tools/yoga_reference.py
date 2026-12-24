@@ -21,6 +21,16 @@ YOGAS = ["vesi_yoga", "vosi_yoga", "ubhayachara_yoga", "nipuna_yoga", "sunaphaa_
          "guru_mangala_yoga", "amala_yoga", "parvata_yoga", "kaahala_yoga", "kahala_yoga", "lakshmi_yoga",
          "saraswathi_yoga"] + [f"dhana_yoga_{n}" for n in range(118, 129)] + \
         ["dharidhra_yoga"] + [f"dharidhra_yoga_{n}" for n in range(144, 154)]
+# The rest of PVR's chapter 11 (yogas.js bookYogaChecks). Matsya and Koorma with method 2, PVR's rule.
+BOOK = ["rajju", "musala", "nala", "maalaa", "sarpa", "gadaa", "sakata", "vihanga", "sringaataka", "hala", "vajra", "yava",
+        "kamala", "vaapi", "yoopa", "sara", "sakti", "danda", "naukaa", "koota", "chatra", "chaapa", "ardha_chandra", "chakra",
+        "samudra", "veenaa", "daama", "paasa", "kedaara", "soola", "yuga", "gola", "chaamara", "sankha", "bheri", "mridanga",
+        "sreenaatha", "matsya", "koorma", "khadga", "kusuma", "kalaanidhi", "kalpadruma", "lagnaadhi", "hari", "hara", "brahma",
+        "vishnu", "siva", "trilochana", "gouri", "chandikaa", "saarada", "bhaarathi", "amsaavatara", "devendra", "indra", "ravi",
+        "bhaaskara", "kulavardhana", "vasumathi", "gandharva", "go", "vidyut", "chapa", "pushkala", "makuta", "jaya", "harsha",
+        "sarala", "vimala"]
+BOOK = [k + "_yoga" for k in BOOK]
+METHOD2 = {"matsya_yoga", "koorma_yoga"}
 RAJA = ["dharma_karmadhipati_raja_yoga", "vipareetha_raja_yoga", "neecha_bhanga_raja_yoga"]
 
 FIXED = [  # the charts of tools/reference.py
@@ -71,6 +81,13 @@ def main():
                 if getattr(yoga, key + "_from_jd_place")(jd=jd, place=place, divisional_chart_factor=1):
                     present.append(key)
             except Exception as e:  # get_yoga_details also treats an error as "not present"
+                print("error", key, date, e, file=sys.stderr)
+        for key in BOOK:
+            try:
+                kw = {"method": 2} if key in METHOD2 else {}
+                if getattr(yoga, key + "_from_jd_place")(jd=jd, place=place, divisional_chart_factor=1, **kw):
+                    present.append(key)
+            except Exception as e:
                 print("error", key, date, e, file=sys.stderr)
         # Raja yogas: PyJHora's raja_yoga functions on the rasi chart (Lagna first). Its wrapper
         # get_raja_yoga_details is not used: it builds the Lagna from drik.ascendant()[1], which is the degree

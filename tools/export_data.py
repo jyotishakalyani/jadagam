@@ -57,7 +57,13 @@ YOGA_KEYS = ["vesi_yoga", "vosi_yoga", "ubhayachara_yoga", "nipuna_yoga", "sunap
              "sasa_yoga", "maalavya_yoga", "hamsa_yoga", "subha_yoga", "asubha_yoga", "gaja_kesari_yoga",
              "guru_mangala_yoga", "amala_yoga", "parvata_yoga", "kaahala_yoga", "kahala_yoga", "lakshmi_yoga",
              "saraswathi_yoga"] + [f"dhana_yoga_{n}" for n in range(118, 129)] + \
-            ["dharidhra_yoga"] + [f"dharidhra_yoga_{n}" for n in range(144, 154)]
+            ["dharidhra_yoga"] + [f"dharidhra_yoga_{n}" for n in range(144, 154)] + \
+            [k + "_yoga" for k in (  # the rest of PVR's chapter 11 (yogas.js BOOK_YOGA_KEYS)
+                "rajju musala nala maalaa sarpa gadaa sakata vihanga sringaataka hala vajra yava kamala vaapi yoopa sara "
+                "sakti danda naukaa koota chatra chaapa ardha_chandra chakra samudra veenaa daama paasa kedaara soola yuga "
+                "gola chaamara sankha bheri mridanga sreenaatha matsya koorma khadga kusuma kalaanidhi kalpadruma lagnaadhi "
+                "hari hara brahma vishnu siva trilochana gouri chandikaa saarada bhaarathi amsaavatara devendra indra ravi "
+                "bhaaskara kulavardhana vasumathi gandharva go vidyut chapa pushkala makuta jaya harsha sarala vimala").split()]
 YOGA_NAMES = {"nipuna_yoga": "Budha-Aditya (Nipuna) Yoga", "gaja_kesari_yoga": "Gaja Kesari Yoga",
               "guru_mangala_yoga": "Guru Mangala Yoga", "vesi_yoga": "Vesi Yoga"}
 # Rule texts corrected where they misspell a rasi or describe more than PyJHora's code checks.
@@ -97,6 +103,15 @@ def yoga_texts():
     # PyJHora's text for the combined Dharidhra yoga describes its method 1; its default (method 2) is any of
     # B.V. Raman's #144-#153.
     yogas["dharidhra_yoga"][1] = "One of B.V. Raman's Dharidhra yoga combinations (#144 to #153) is present."
+    # PyJHora's text for Sakata yoga is B.V. Raman's (Chandra 6/8/12 from Guru); its code, and the site, check PVR's
+    # Naabhasa Sakata yoga, so the rule and result here follow PVR ch. 11 (in our own words).
+    yogas["sakata_yoga"][1] = "All the planets occupy the 1st and 7th houses from the Lagna."
+    yogas["sakata_yoga"][2] = ("Illness and a hard working life, with little support from friends or family; the book's "
+                               "image is of one who lives by pulling a cart. Sakata means a cart.")
+    yogas["hara_yoga"][1] = "Benefics occupy the 4th, 9th and 8th houses counted from the 7th lord."
+    for k, v in yogas.items():
+        v[1] = re.sub(r"^\]", "", re.sub(r"exchange35", "exchange", v[1]))
+        v[2] = re.sub(r"(^|\. )Person ", r"\1The person ", v[2])
     from jhora import utils
     utils.set_language("en")
     rs = utils.resource_strings

@@ -15,7 +15,10 @@
    "asubha_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "soola_yoga",
+   "brahma_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -74,7 +77,9 @@
    "kaahala_yoga",
    "kahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "paasa_yoga",
+   "bheri_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -129,7 +134,9 @@
   "yogas": [
    "vesi_yoga",
    "nipuna_yoga",
-   "anaphaa_yoga"
+   "anaphaa_yoga",
+   "paasa_yoga",
+   "chaamara_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -187,7 +194,12 @@
    "guru_mangala_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "kedaara_yoga",
+   "sankha_yoga",
+   "mridanga_yoga",
+   "trilochana_yoga",
+   "bhaarathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -240,7 +252,13 @@
    "sasa_yoga",
    "guru_mangala_yoga",
    "amala_yoga",
-   "kaahala_yoga"
+   "kaahala_yoga",
+   "kedaara_yoga",
+   "sankha_yoga",
+   "mridanga_yoga",
+   "gouri_yoga",
+   "bhaarathi_yoga",
+   "vimala_yoga"
   ],
   "raja": {
    "dharma_karmadhipati_raja_yoga": [
@@ -302,7 +320,9 @@
   "yogas": [
    "vosi_yoga",
    "subha_yoga",
-   "gaja_kesari_yoga"
+   "gaja_kesari_yoga",
+   "kedaara_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -359,7 +379,9 @@
    "sunaphaa_yoga",
    "amala_yoga",
    "kaahala_yoga",
-   "kahala_yoga"
+   "kahala_yoga",
+   "veenaa_yoga",
+   "sarala_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -417,7 +439,10 @@
    "anaphaa_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "sarpa_yoga",
+   "paasa_yoga",
+   "bheri_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -472,7 +497,10 @@
    "kaahala_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "sarpa_yoga",
+   "kedaara_yoga",
+   "kalaanidhi_yoga"
   ],
   "raja": {
    "neecha_bhanga_raja_yoga": [
@@ -540,7 +568,8 @@
    "subha_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_147",
-   "dharidhra_yoga_148"
+   "dharidhra_yoga_148",
+   "kedaara_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -615,7 +644,10 @@
    "sunaphaa_yoga",
    "gaja_kesari_yoga",
    "guru_mangala_yoga",
-   "kahala_yoga"
+   "kahala_yoga",
+   "sarpa_yoga",
+   "kedaara_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -683,7 +715,8 @@
    "anaphaa_yoga",
    "amala_yoga",
    "parvata_yoga",
-   "saraswathi_yoga"
+   "saraswathi_yoga",
+   "daama_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -738,7 +771,9 @@
    "kaahala_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_151"
+   "dharidhra_yoga_151",
+   "kedaara_yoga",
+   "sankha_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -809,7 +844,10 @@
    "gaja_kesari_yoga",
    "amala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_147"
+   "dharidhra_yoga_147",
+   "daama_yoga",
+   "trilochana_yoga",
+   "pushkala_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -867,7 +905,10 @@
    "nipuna_yoga",
    "subha_yoga",
    "gaja_kesari_yoga",
-   "amala_yoga"
+   "amala_yoga",
+   "paasa_yoga",
+   "bheri_yoga",
+   "hara_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -928,7 +969,9 @@
    "parvata_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_148"
+   "dharidhra_yoga_148",
+   "paasa_yoga",
+   "sankha_yoga"
   ],
   "raja": {
    "dharma_karmadhipati_raja_yoga": [
@@ -999,7 +1042,9 @@
    "parvata_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "paasa_yoga",
+   "vimala_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1060,7 +1105,12 @@
    "maalavya_yoga",
    "asubha_yoga",
    "kahala_yoga",
-   "lakshmi_yoga"
+   "lakshmi_yoga",
+   "sarpa_yoga",
+   "sara_yoga",
+   "soola_yoga",
+   "sankha_yoga",
+   "kalaanidhi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1117,7 +1167,10 @@
    "amala_yoga",
    "saraswathi_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "yava_yoga",
+   "paasa_yoga",
+   "bheri_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1173,7 +1226,10 @@
    "kahala_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "kedaara_yoga",
+   "trilochana_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1236,7 +1292,11 @@
    "saraswathi_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_150"
+   "dharidhra_yoga_150",
+   "paasa_yoga",
+   "kalpadruma_yoga",
+   "trilochana_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1297,7 +1357,10 @@
    "amala_yoga",
    "kaahala_yoga",
    "kahala_yoga",
-   "saraswathi_yoga"
+   "saraswathi_yoga",
+   "veenaa_yoga",
+   "sankha_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1353,7 +1416,9 @@
    "kaahala_yoga",
    "kahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_150"
+   "dharidhra_yoga_150",
+   "kedaara_yoga",
+   "hara_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1406,7 +1471,8 @@
    "nipuna_yoga",
    "sunaphaa_yoga",
    "amala_yoga",
-   "kaahala_yoga"
+   "kaahala_yoga",
+   "paasa_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1468,7 +1534,10 @@
    "kaahala_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "sarpa_yoga",
+   "paasa_yoga",
+   "mridanga_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1527,7 +1596,9 @@
    "asubha_yoga",
    "guru_mangala_yoga",
    "amala_yoga",
-   "parvata_yoga"
+   "parvata_yoga",
+   "paasa_yoga",
+   "sankha_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1580,7 +1651,9 @@
    "parvata_yoga",
    "kahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "paasa_yoga",
+   "khadga_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1641,7 +1714,9 @@
    "maalavya_yoga",
    "amala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_151"
+   "dharidhra_yoga_151",
+   "sarpa_yoga",
+   "paasa_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1700,7 +1775,10 @@
    "dharidhra_yoga",
    "dharidhra_yoga_149",
    "dharidhra_yoga_151",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "sarpa_yoga",
+   "paasa_yoga",
+   "pushkala_yoga"
   ],
   "raja": {
    "neecha_bhanga_raja_yoga": [
@@ -1762,7 +1840,8 @@
    "gaja_kesari_yoga",
    "amala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_147"
+   "dharidhra_yoga_147",
+   "daama_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -1824,7 +1903,9 @@
    "anaphaa_yoga",
    "amala_yoga",
    "parvata_yoga",
-   "kaahala_yoga"
+   "kaahala_yoga",
+   "daama_yoga",
+   "chaamara_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1881,7 +1962,8 @@
    "subha_yoga",
    "gaja_kesari_yoga",
    "kaahala_yoga",
-   "kahala_yoga"
+   "kahala_yoga",
+   "veenaa_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -1936,7 +2018,9 @@
    "guru_mangala_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_151"
+   "dharidhra_yoga_151",
+   "kedaara_yoga",
+   "sankha_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -2005,7 +2089,9 @@
    "ubhayachara_yoga",
    "anaphaa_yoga",
    "bhadra_yoga",
-   "amala_yoga"
+   "amala_yoga",
+   "paasa_yoga",
+   "harsha_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2064,7 +2150,9 @@
    "sasa_yoga",
    "asubha_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_151"
+   "dharidhra_yoga_151",
+   "daama_yoga",
+   "bhaarathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2125,7 +2213,10 @@
    "sunaphaa_yoga",
    "sasa_yoga",
    "subha_yoga",
-   "kahala_yoga"
+   "kahala_yoga",
+   "veenaa_yoga",
+   "bheri_yoga",
+   "amsaavatara_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2185,7 +2276,10 @@
    "subha_yoga",
    "kahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "kedaara_yoga",
+   "sankha_yoga",
+   "mridanga_yoga"
   ],
   "raja": {
    "dharma_karmadhipati_raja_yoga": [
@@ -2249,7 +2343,9 @@
    "dharidhra_yoga",
    "dharidhra_yoga_148",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "kedaara_yoga",
+   "bheri_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -2319,7 +2415,9 @@
    "subha_yoga",
    "parvata_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "paasa_yoga",
+   "harsha_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2374,7 +2472,10 @@
    "asubha_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "sarpa_yoga",
+   "daama_yoga",
+   "mridanga_yoga"
   ],
   "raja": {
    "neecha_bhanga_raja_yoga": [
@@ -2439,7 +2540,8 @@
    "amala_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_151",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "paasa_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -2503,7 +2605,13 @@
    "ruchaka_yoga",
    "asubha_yoga",
    "kaahala_yoga",
-   "saraswathi_yoga"
+   "saraswathi_yoga",
+   "kedaara_yoga",
+   "sankha_yoga",
+   "mridanga_yoga",
+   "hari_yoga",
+   "vishnu_yoga",
+   "bhaarathi_yoga"
   ],
   "raja": {
    "dharma_karmadhipati_raja_yoga": [
@@ -2563,7 +2671,9 @@
    "vosi_yoga",
    "sasa_yoga",
    "guru_mangala_yoga",
-   "kaahala_yoga"
+   "kaahala_yoga",
+   "sarpa_yoga",
+   "kedaara_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2630,7 +2740,9 @@
    "dharidhra_yoga",
    "dharidhra_yoga_149",
    "dharidhra_yoga_150",
-   "dharidhra_yoga_151"
+   "dharidhra_yoga_151",
+   "daama_yoga",
+   "bhaarathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2690,7 +2802,8 @@
    "anaphaa_yoga",
    "duradhara_yoga",
    "subha_yoga",
-   "amala_yoga"
+   "amala_yoga",
+   "veenaa_yoga"
   ],
   "raja": {
    "dharma_karmadhipati_raja_yoga": [
@@ -2758,7 +2871,10 @@
    "kaahala_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "sarpa_yoga",
+   "paasa_yoga",
+   "kalpadruma_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2821,7 +2937,10 @@
    "dharidhra_yoga",
    "dharidhra_yoga_148",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_151"
+   "dharidhra_yoga_151",
+   "naukaa_yoga",
+   "veenaa_yoga",
+   "bheri_yoga"
   ],
   "raja": {
    "vipareetha_raja_yoga": [
@@ -2889,7 +3008,11 @@
    "amala_yoga",
    "kahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "daama_yoga",
+   "brahma_yoga",
+   "vasumathi_yoga",
+   "sarala_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -2945,7 +3068,11 @@
    "sunaphaa_yoga",
    "asubha_yoga",
    "guru_mangala_yoga",
-   "kaahala_yoga"
+   "kaahala_yoga",
+   "paasa_yoga",
+   "sankha_yoga",
+   "bheri_yoga",
+   "brahma_yoga"
   ],
   "raja": {
    "dharma_karmadhipati_raja_yoga": [
@@ -3005,7 +3132,10 @@
    "anaphaa_yoga",
    "kaahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "daama_yoga",
+   "sankha_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3064,7 +3194,10 @@
    "vosi_yoga",
    "ubhayachara_yoga",
    "subha_yoga",
-   "kahala_yoga"
+   "kahala_yoga",
+   "daama_yoga",
+   "sankha_yoga",
+   "trilochana_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3120,7 +3253,12 @@
    "kaahala_yoga",
    "saraswathi_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "kedaara_yoga",
+   "chaamara_yoga",
+   "kalpadruma_yoga",
+   "gouri_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {
    "neecha_bhanga_raja_yoga": [
@@ -3191,7 +3329,8 @@
    "kaahala_yoga",
    "kahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_150"
+   "dharidhra_yoga_150",
+   "paasa_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3252,7 +3391,12 @@
    "maalavya_yoga",
    "subha_yoga",
    "guru_mangala_yoga",
-   "kaahala_yoga"
+   "kaahala_yoga",
+   "paasa_yoga",
+   "sankha_yoga",
+   "mridanga_yoga",
+   "bhaarathi_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3306,7 +3450,9 @@
    "anaphaa_yoga",
    "subha_yoga",
    "asubha_yoga",
-   "saraswathi_yoga"
+   "saraswathi_yoga",
+   "paasa_yoga",
+   "hara_yoga"
   ],
   "raja": {
    "neecha_bhanga_raja_yoga": [
@@ -3371,7 +3517,9 @@
    "nipuna_yoga",
    "amala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_147"
+   "dharidhra_yoga_147",
+   "paasa_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3427,7 +3575,9 @@
    "asubha_yoga",
    "kahala_yoga",
    "dharidhra_yoga",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "paasa_yoga",
+   "mridanga_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3486,7 +3636,11 @@
    "amala_yoga",
    "dharidhra_yoga",
    "dharidhra_yoga_149",
-   "dharidhra_yoga_152"
+   "dharidhra_yoga_152",
+   "paasa_yoga",
+   "bheri_yoga",
+   "kalpadruma_yoga",
+   "bhaarathi_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3551,7 +3705,11 @@
    "kahala_yoga",
    "dhana_yoga_123",
    "dharidhra_yoga",
-   "dharidhra_yoga_149"
+   "dharidhra_yoga_149",
+   "paasa_yoga",
+   "sankha_yoga",
+   "bheri_yoga",
+   "mridanga_yoga"
   ],
   "raja": {},
   "doshas": {
@@ -3610,7 +3768,9 @@
    "vosi_yoga",
    "sunaphaa_yoga",
    "asubha_yoga",
-   "amala_yoga"
+   "amala_yoga",
+   "veenaa_yoga",
+   "vasumathi_yoga"
   ],
   "raja": {},
   "doshas": {

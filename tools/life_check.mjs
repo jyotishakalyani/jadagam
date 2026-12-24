@@ -8,14 +8,14 @@
 // (1 - (1 - k/9)^2 for k grahas in the set): a hit only counts for much when that chance is low.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=34";
-import { findYogas } from "../yogas.js?v=34";
-import { combustRetro, periodOutlook } from "../readings.js?v=34";
-import { judgeGrahas } from "../conditions.js?v=34";
-import { topicVerdicts } from "../verdicts.js?v=34";
-import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=34";
-import { vargaReadings } from "../vargaread.js?v=34";
-import { argalaOn } from "../argala.js?v=34";
+import { Engine } from "../engine.js?v=35";
+import { findYogas } from "../yogas.js?v=35";
+import { combustRetro, periodOutlook } from "../readings.js?v=35";
+import { judgeGrahas } from "../conditions.js?v=35";
+import { topicVerdicts } from "../verdicts.js?v=35";
+import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=35";
+import { vargaReadings } from "../vargaread.js?v=35";
+import { argalaOn } from "../argala.js?v=35";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));

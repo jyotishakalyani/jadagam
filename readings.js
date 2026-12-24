@@ -24,7 +24,42 @@ const YOGA_TOPIC = {
   saraswathi_yoga: "Education", dharma_karmadhipati_raja_yoga: "Career", vipareetha_raja_yoga: "Career",
   neecha_bhanga_raja_yoga: "Career",
 };
-const yogaTopic = (k) => YOGA_TOPIC[k] || (/^dhana|^dharidhra/.test(k) ? "Wealth" : "Other");
+// What each yoga's result (PVR ch. 11, PyJHora's texts) does to the topics of "Predictions by topic": + good, - bad.
+// verdicts.js weighs these; the first topic is also the fallback topic of the yoga's sentence.
+export const YOGA_EFFECT = {
+  vesi_yoga: "Personality+", vosi_yoga: "Personality+", ubhayachara_yoga: "Personality+ Career+", nipuna_yoga: "Education+",
+  sunaphaa_yoga: "Wealth+ Career+", anaphaa_yoga: "Personality+ Health+", duradhara_yoga: "Wealth+ Vehicles+",
+  kemadruma_yoga: "Wealth- Personality-", chandra_mangala_yoga: "Wealth+", adhi_yoga: "Career+", ruchaka_yoga: "Personality+ Enemies+",
+  bhadra_yoga: "Personality+ Education+", sasa_yoga: "Personality+", maalavya_yoga: "Personality+ Health+ Vehicles+",
+  hamsa_yoga: "Personality+ Other+", subha_yoga: "Personality+ Appearance+", asubha_yoga: "Personality-",
+  gaja_kesari_yoga: "Career+ Wealth+", guru_mangala_yoga: "Personality+", amala_yoga: "Career+", parvata_yoga: "Personality+",
+  kaahala_yoga: "Career+", kahala_yoga: "Career+", lakshmi_yoga: "Wealth+ Children+", saraswathi_yoga: "Education+",
+  dharma_karmadhipati_raja_yoga: "Career+", vipareetha_raja_yoga: "Career+", neecha_bhanga_raja_yoga: "Career+",
+  // Naabhasa yogas (felt in all dasas)
+  rajju_yoga: "Travel+", musala_yoga: "Career+ Children+", nala_yoga: "Wealth+ Health-", maalaa_yoga: "Vehicles+ Marriage+",
+  sarpa_yoga: "Personality- Wealth-", gadaa_yoga: "Wealth+", sakata_yoga: "Health- Wealth-", vihanga_yoga: "Travel+ Personality-",
+  sringaataka_yoga: "Wealth+ Marriage+", hala_yoga: "Wealth-", vajra_yoga: "Enemies+", yava_yoga: "Children+ Wealth+",
+  kamala_yoga: "Career+ Health+", vaapi_yoga: "Wealth+", yoopa_yoga: "Other+ Marriage+", sara_yoga: "Personality-",
+  sakti_yoga: "Wealth- Career-", danda_yoga: "Marriage- Children-", naukaa_yoga: "Wealth+ Personality-",
+  koota_yoga: "Wealth- Personality-", chatra_yoga: "Career+ Health+", chaapa_yoga: "Personality-", ardha_chandra_yoga: "Career+",
+  chakra_yoga: "Career+", samudra_yoga: "Wealth+", veenaa_yoga: "Wealth+ Career+", daama_yoga: "Wealth+ Children+",
+  paasa_yoga: "Enemies-", kedaara_yoga: "Wealth+", soola_yoga: "Wealth-", yuga_yoga: "Wealth- Children-", gola_yoga: "Wealth- Education-",
+  // Other popular yogas
+  chaamara_yoga: "Career+ Education+", sankha_yoga: "Wealth+ Marriage+ Children+", bheri_yoga: "Wealth+ Marriage+ Children+",
+  mridanga_yoga: "Career+", sreenaatha_yoga: "Career+ Wealth+", matsya_yoga: "Other+ Education+", koorma_yoga: "Career+",
+  khadga_yoga: "Wealth+ Education+", kusuma_yoga: "Career+", kalaanidhi_yoga: "Education+ Health+", kalpadruma_yoga: "Career+ Wealth+",
+  lagnaadhi_yoga: "Career+ Education+", hari_yoga: "Wealth+ Children+", hara_yoga: "Wealth+ Children+",
+  brahma_yoga: "Wealth+ Children+ Education+", vishnu_yoga: "Career+ Health+", siva_yoga: "Career+ Enemies+",
+  trilochana_yoga: "Wealth+ Enemies+", gouri_yoga: "Parents+ Marriage+", chandikaa_yoga: "Wealth+ Enemies+",
+  saarada_yoga: "Education+ Marriage+ Children+", bhaarathi_yoga: "Education+", amsaavatara_yoga: "Career+",
+  devendra_yoga: "Career+ Appearance+", indra_yoga: "Career+", ravi_yoga: "Education+ Career+", bhaaskara_yoga: "Wealth+ Education+",
+  kulavardhana_yoga: "Children+ Wealth+", vasumathi_yoga: "Wealth+", gandharva_yoga: "Education+ Career+", go_yoga: "Wealth+ Parents+",
+  vidyut_yoga: "Wealth+", chapa_yoga: "Career+ Wealth+", pushkala_yoga: "Wealth+ Career+", makuta_yoga: "Career+",
+  jaya_yoga: "Enemies+ Health+", harsha_yoga: "Health+ Enemies+", sarala_yoga: "Health+ Enemies+", vimala_yoga: "Wealth+ Personality+",
+};
+export const yogaEffects = (k) => (YOGA_EFFECT[k] || (/^dhana/.test(k) ? "Wealth+" : /^dharidhra/.test(k) ? "Wealth-" : ""))
+  .split(" ").filter(Boolean).map((t) => [t.slice(0, -1), t.endsWith("+") ? 1 : -1]);
+const yogaTopic = (k) => YOGA_TOPIC[k] || yogaEffects(k)[0]?.[0] || "Other";
 const DOSHA_TOPIC = { kala_sarpa: "Other", manglik: "Marriage", pitru: "Parents", guru_chandal: "Other",
   ganda_moola: "Parents", kalathra: "Marriage", ghata: "Other", shrapit: "Other" };
 const DOSHA_ORDER = ["kala_sarpa", "manglik", "pitru", "guru_chandal", "ganda_moola", "kalathra", "ghata", "shrapit"];
