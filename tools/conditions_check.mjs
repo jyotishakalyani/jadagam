@@ -6,15 +6,15 @@
 // conditions.js is the site's own synthesis of Parashari rules, so there is no PyJHora reference to compare with.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=30";
-import { findYogas } from "../yogas.js?v=30";
-import { combustRetro } from "../readings.js?v=30";
-import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=30";
-import { natalItems, byTopic } from "../topics.js?v=30";
-import { topicVerdicts } from "../verdicts.js?v=30";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=30";
-import { vargaReadings } from "../vargaread.js?v=30";
-import { periodOutlook } from "../readings.js?v=30";
+import { Engine } from "../engine.js?v=31";
+import { findYogas } from "../yogas.js?v=31";
+import { combustRetro } from "../readings.js?v=31";
+import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=31";
+import { natalItems, byTopic } from "../topics.js?v=31";
+import { topicVerdicts } from "../verdicts.js?v=31";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=31";
+import { vargaReadings } from "../vargaread.js?v=31";
+import { periodOutlook } from "../readings.js?v=31";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();

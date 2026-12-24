@@ -24,12 +24,12 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature, as used here:
 // a lord of a trikona (1, 5, 9) is a functional benefic; a graha owning the 3rd, 6th, 8th, 11th or 12th and no
 // trikona is a functional malefic; a kendra lord alone is neutral; Rahu and Ketu are treated as functional malefics.
-import { vargaSign } from "./vargas.js?v=30";
-import { KARAKAS } from "./karakas.js?v=30";
-import { BHAVA_KARAKA } from "./conditions.js?v=30";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=30";
-import { argalaReadings } from "./argala.js?v=30";
-import { signOwner } from "./yogas.js?v=30";
+import { vargaSign } from "./vargas.js?v=31";
+import { KARAKAS } from "./karakas.js?v=31";
+import { BHAVA_KARAKA } from "./conditions.js?v=31";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=31";
+import { argalaReadings } from "./argala.js?v=31";
+import { signOwner } from "./yogas.js?v=31";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -111,6 +111,28 @@ const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation
   Travel: "mishaps and losses on journeys, or an unwanted life away from home", Personality: "poor vitality, and setbacks brought on by one's own conduct",
   Appearance: "injury or illness that marks the body", Other: "serious obstacles on the spiritual path" };
 const band = (t) => BANDS.find(([min]) => t >= min || (min === -Infinity));
+
+// The verdict said in words that fit each topic (a nature is not "very difficult"; a person's health is "delicate"):
+// [strong, good, mixed, weak, challenging, leaning up, leaning down]. The generic BANDS words stay for any other topic.
+const WORDS = {
+  Personality: ["a strong, well-balanced nature", "a good nature, with a few rough edges", "a mixed nature, with strengths and faults side by side", "a nature with faults that need watching", "a nature that needs much self-discipline", "the strengths", "the faults"],
+  Appearance: ["a fine, attractive appearance", "a pleasing appearance, with small flaws", "an ordinary appearance", "a plain appearance, or marks on the body", "a frail build, or marks of injury or illness", "the attractive side", "the plain side"],
+  Health: ["robust health", "good health, with minor complaints", "average health", "delicate health; care is needed", "poor health; much care is needed", "good health", "delicate health"],
+  Education: ["an excellent education", "a good education, with some hurdles", "an average education", "an education with obstacles", "an education with serious obstacles", "success", "obstacles"],
+  Wealth: ["abundant wealth", "comfortable wealth, with occasional losses", "moderate wealth", "limited wealth; money needs care", "financial strain; money needs great care", "comfort", "strain"],
+  Career: ["a distinguished career", "a good career, with minor setbacks", "an ordinary career", "a career with obstacles", "a career with serious setbacks", "success", "struggle"],
+  Business: ["great success in business", "success in business, with minor losses", "moderate success in business", "struggle in business", "heavy risk in business", "success", "struggle"],
+  Parents: ["blessed in the parents", "good support from the parents, with minor worries", "mixed fortune with the parents", "worries about the parents", "serious worries about the parents", "support", "worry"],
+  Siblings: ["close, helpful brothers and sisters", "good ties with brothers and sisters, with minor friction", "mixed ties with brothers and sisters", "strained ties with brothers and sisters", "serious trouble with, or for, brothers and sisters", "good ties", "strain"],
+  Housing: ["a fine home and property", "a good home and property, with minor troubles", "a modest home and property", "troubles over home and property", "serious troubles over home and property", "comfort", "trouble"],
+  Vehicles: ["good vehicles and comforts", "good vehicles, with minor troubles", "ordinary vehicles and comforts", "troubles through vehicles", "serious risk through vehicles; drive with care", "comfort", "trouble"],
+  Marriage: ["a happy marriage", "a good marriage, with minor friction", "a mixed married life", "a strained married life", "serious trouble in marriage", "harmony", "strain"],
+  Children: ["blessed with children", "good fortune with children, with minor worries", "mixed fortune with children", "worries or delays over children", "serious worry or long delay over children", "joy", "worry"],
+  Enemies: ["victory over enemies; few open foes", "enemies are overcome, with some trouble", "some enemies, held in check", "troublesome enemies", "strong enemies; disputes need great care", "victory", "trouble from enemies"],
+  Travel: ["fortunate journeys", "good journeys, with minor troubles", "mixed results from travel", "troubles on journeys", "serious troubles on journeys", "good journeys", "trouble"],
+  Other: ["strong spiritual progress", "good spiritual progress, with some obstacles", "steady but slow spiritual progress", "obstacles on the spiritual path", "serious obstacles on the spiritual path", "progress", "obstacles"],
+};
+const KEYS = ["strong", "good", "mixed", "weak", "challenging"];
 
 // Tone of a sentence: +1 favourable, -1 unfavourable, 0 neutral or unclear. Simple word lists.
 const POS = /\b(happy|happiness|fortunate|fortune|devoted|charming|beautiful|rich|wealthy|affluent|prosper\w*|gains?|success\w*|famous|fame|respected|honour\w*|advantage\w*|comforts?|comfortable|blessed|favours?|favourable|legacy|aristocratic|long-lived|long life|harmon\w*|helpful|benefit\w*|good health|well-to-do|lucky|durable|smooth|excellent|learned|distinction|influential|esteem|love|loving|affection\w*|good|peace\w*|joy\w*|cordial)\b/gi;
@@ -284,7 +306,9 @@ export function topicVerdicts(chart, tables, opts = {}) {
     if (serious.length && total >= BANDS[0][0]) total = BANDS[0][0] - 0.01;
     const [, key, label0] = band(total);
     const lean = key === "mixed" ? (total >= 0.15 ? 1 : total <= -0.15 ? -1 : 0) : key === "strong" || key === "good" ? 1 : -1;
-    const label = key === "mixed" && lean ? `mixed, leaning ${lean > 0 ? "favourable" : "difficult"}` : label0;
+    const W = WORDS[topic];
+    const label = W ? (key === "mixed" && lean ? `${W[2]}, leaning towards ${lean > 0 ? W[5] : W[6]}` : W[KEYS.indexOf(key)])
+      : key === "mixed" && lean ? `mixed, leaning ${lean > 0 ? "favourable" : "difficult"}` : label0;
     const top = (a, n) => a.slice(0, n).map((t) => t.replace(/\.$/, "")).join("; ");
     let text = `Verdict: ${label} (graded score ${fmt(total)}; 0 is an ordinary chart).`;
     if (plus.length) text += ` For it: ${top(plus, 3)}.`;
