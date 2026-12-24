@@ -1,8 +1,8 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=9";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=9";
-import { genderize } from "./gender.js?v=9";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=9";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=10";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=10";
+import { genderize } from "./gender.js?v=10";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=10";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -25,8 +25,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=9").then((r) => r.json()),
-      fetch("data/predictions.json?v=9").then((r) => r.json()),
+      fetch("data/tables.json?v=10").then((r) => r.json()),
+      fetch("data/predictions.json?v=10").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -654,7 +654,7 @@ function drawPredictions() {
     const p = document.createElement("p"); p.className = "note"; p.textContent = pr.caution; f.append(p);
     const g = document.createElement("p"); g.className = "note sexnote";
     g.textContent = sex === "M" ? "Readings for a male chart: sentences meant only for a female are hidden, and “wife or husband” reads “wife”."
-      : sex === "F" ? "Readings for a female chart: sentences meant only for a male are hidden; wife/husband and he/she are adjusted, as the original texts are written for a male."
+      : sex === "F" ? "Readings for a female chart: sentences meant only for a male are hidden, and wife/husband, he/she and man/woman are adjusted, as the original texts are written for a male."
       : "Sex not specified: readings are shown as written (mostly worded for a male). Choose Male or Female above to adjust them.";
     f.append(g); return f;
   };
@@ -669,8 +669,8 @@ function drawPredictions() {
     TOPIC_NAMES.forEach((name) => {
       const list = groups.get(name); if (!list.length) return;
       const det = document.createElement("details"); det.className = "topic";
-      const sum = document.createElement("summary"); sum.innerHTML = "<b></b> <span class=\"count\"></span>";
-      sum.querySelector("b").textContent = name; sum.querySelector(".count").textContent = `${list.length}`;
+      const sum = document.createElement("summary"); sum.innerHTML = "<b></b>";
+      sum.querySelector("b").textContent = name;
       const ul = document.createElement("ul");
       list.forEach((e) => {
         const li = document.createElement("li"); li.textContent = e.text + " ";
@@ -678,7 +678,7 @@ function drawPredictions() {
         li.append(src); ul.append(li);
       });
       det.append(sum, ul); f.append(det); dets.push(det);
-      const b = document.createElement("button"); b.type = "button"; b.textContent = `${name} ${list.length}`;
+      const b = document.createElement("button"); b.type = "button"; b.textContent = name;
       b.onclick = () => { det.open = true; det.scrollIntoView({ behavior: "smooth", block: "start" }); };
       nav.append(b);
     });
