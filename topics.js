@@ -1,0 +1,68 @@
+// "By topic": regroups the natal readings (Janma rasi, grahas in bhavas, bhava lords) sentence by sentence.
+// A sentence goes into every topic whose keywords it contains. A sentence with no keyword goes to the topic
+// of the bhava (or the Janma rasi heading) it came from; if that gives none, to "Other".
+// Dasa texts stay in their own tab, because they describe periods rather than the birth chart.
+
+export const TOPICS = [
+  ["Personality", /\b(temperament|nature|natured|character|disposition|mind|minded|mental|intelligen\w*|clever|wise|wisdom|honest\w*|truthful|proud|pride|courag\w*|bold|brave|generous|kind|cruel|selfish|liberal|religious|spiritual|pious|devot\w*|philosoph\w*|moral\w*|charitable|appearance|handsome|beautiful|attractive|complexion|stature|tall|short|physique|personality|speech|speaker|eloquen\w*|witty|tempered|habits?|popular|respected|esteem|fame|famous|reputation|renown\w*|sensual|emotional|ambitio\w*|self-respect\w*|dignified|arrogan\w*|jealous|lazy|industrious|cunning|talkative|sober|cheerful|happy-go-lucky|fickle|stubborn|obstinate|independent|sympath\w*|artistic|music|poetry|fine arts)\b/i],
+  ["Education", /\b(educat\w*|learning|learned|scholar\w*|studies|study|studious|degree|school|college|university|knowledge|academic|literature|literary|sciences?|scientific|mathemat\w*|shastras?|vedas?|languages?|research)\b/i],
+  ["Health", /\b(health\w*|disease\w*|diseased|illness\w*|ill-health|sick\w*|ailments?|fevers?|pains?|eyes?|eyesight|injur\w*|wounds?|accidents?|surgery|surgical|operation|diabet\w*|asthma|cancer|ulcers?|piles|rheumati\w*|bilious\w*|bile|consumption|tuberculosis|longevity|long-lived|short-lived|long life|short life|constitution|digestion|digestive|stomach|abdomen|heart|blood|skin|teeth|kidneys?|liver|lungs?|nervous|chronic|vitality|poison\w*|fractures?|paralysis|insanity|venereal|uterus|genitals?|generative|excretory|headaches?|death)\b/i],
+  ["Wealth", /\b(wealth\w*|rich|riches|money|monetary|financ\w*|fortunes?|prosper\w*|poor|poverty|debts?|loans?|inherit\w*|legac\w*|treasures?|gold|jewel\w*|ornaments?|gains?|income|savings?|earn\w*|luxur\w*|affluen\w*|wealthy|precious stones|pearls|losses|loss of money|expenditure|expenses|extravagan\w*)\b/i],
+  ["Career", /\b(careers?|professions?|professional|occupations?|jobs?|employ\w*|service|office|officers?|post|authority|government|rulers?|king|kings|minister|administrat\w*|politic\w*|rank|promotions?|appointments?|lawyer|doctor|physician|engineer|judge|military|army|police|educationist|diplomat|teacher|commander|leader|leadership|work|works|working|status|honours?|title)\b/i],
+  ["Parents", /\b(father|fathers|mother|mothers|parents?|paternal|maternal)\b/i],
+  ["Siblings", /\b(brothers?|sisters?|siblings?|co-?borns?)\b/i],
+  ["Enemies", /\b(enem\w*|foes?|rivals?|opponents?|adversar\w*|competitors?|litigations?|lawsuits?|court|thie\w*|theft|robbers?|secret enemies|open enemies)\b/i],
+  ["Business", /\b(business\w*|trade|trades|trading|traders?|merchant\w*|commerc\w*|speculat\w*|shops?|industr\w*|enterprises?|enterprising|agricultur\w*|cultivation|partnership|contracts?)\b/i],
+  ["Housing", /\b(home|homes|residence|dwelling|landed|lands|land|propert\w*|buildings?|mansions?|estates?|domestic|own house|new house|house property|houses and lands)\b/i],
+  ["Vehicles", /\b(vehicles?|conveyances?|cars?|carriages?|horses?|elephants?|motor|cattle)\b/i],
+  ["Travel", /\b(travel\w*|journeys?|voyages?|abroad|foreign|pilgrim\w*|wander\w*|distant|far off|far-off|overseas|tours?|touring|exile)\b/i],
+  // Not in the requested list, but these bhavas fill much of the text; kept so nothing is lost.
+  ["Marriage", /\b(wife|wives|husbands?|marriage\w*|married|marry|marries|spouse|marital|conjugal|wedding|lovers?|love affairs)\b/i],
+  ["Children", /\b(child|children|sons?|daughters?|progeny|offspring|grandsons?|grandchildren)\b/i],
+];
+export const TOPIC_NAMES = [...TOPICS.map(([n]) => n), "Other"];
+
+// Topic of each bhava, used when a sentence has no keyword.
+const BHAVA_TOPIC = { 1: "Personality", 2: "Wealth", 3: "Siblings", 4: "Housing", 5: "Children", 6: "Enemies",
+  7: "Marriage", 8: "Health", 9: "Other", 10: "Career", 11: "Wealth", 12: "Travel" };
+// Topic of each Janma rasi heading.
+const HEADING_TOPIC = { "Mental Tendencies": "Personality", "Physical Tendencies": "Personality", "General Tendencies": "Personality",
+  "Specific Characteristics": "Personality", "Mental Qualities": "Personality", "Physical Attributes": "Personality",
+  "General State of Health": "Health", "Education and Profession": "Career", "Wealth and Inheritance": "Wealth",
+  "Marriage and Married Life": "Marriage", "Travel and Journeys": "Travel", "Lucky Stone": "Other" };
+
+const sentences = (t) => String(t || "").replace(/\s+/g, " ").trim().split(/(?<=[.;!?])\s+(?=[A-Z(])/).map((s) => s.trim()).filter((s) => s.length > 3);
+
+// items: [{ text, source, fallback }] where fallback is a topic name. adjust(text) applies the Sex option.
+// Returns Map topic -> [{ text, sources[] }], in TOPIC_NAMES order, duplicates merged.
+export function byTopic(items, adjust = (t) => t) {
+  const out = new Map(TOPIC_NAMES.map((n) => [n, new Map()]));
+  for (const it of items) {
+    for (const s of sentences(adjust(it.text))) {
+      let hits = TOPICS.filter(([, re]) => re.test(s)).map(([n]) => n);
+      if (!hits.length) hits = [it.fallback || "Other"];
+      for (const h of hits) {
+        const m = out.get(h), key = s.toLowerCase();
+        if (m.has(key)) { const e = m.get(key); if (!e.sources.includes(it.source)) e.sources.push(it.source); }
+        else m.set(key, { text: s, sources: [it.source] });
+      }
+    }
+  }
+  return new Map([...out].map(([k, m]) => [k, [...m.values()]]));
+}
+
+// The natal readings of a chart as items for byTopic.
+export function natalItems(chart) {
+  const pr = chart.predictions, items = [];
+  pr.janma.forEach((j, n) => j.sections.forEach((s) =>
+    items.push({ text: s.text, source: `Janma rasi${n ? " (2)" : ""}: ${s.heading}`, fallback: HEADING_TOPIC[s.heading] || "Personality" })));
+  chart.planets.forEach((p, i) => {
+    const t = pr.planetsInHouses[i];
+    if (t) items.push({ text: t.text, source: `${p.name} in H${p.house}`, fallback: BHAVA_TOPIC[p.house] });
+  });
+  pr.lords.forEach((l, h) => {
+    const m = /\((\w+)\) in house (\d+)/.exec(l.heading);
+    items.push({ text: l.text, source: m ? `Lord of H${h + 1} (${m[1]}) in H${m[2]}` : l.heading, fallback: BHAVA_TOPIC[h + 1] });
+  });
+  return items;
+}

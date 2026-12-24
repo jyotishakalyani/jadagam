@@ -1,7 +1,8 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=8";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=8";
-import { genderize } from "./gender.js?v=8";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=9";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=9";
+import { genderize } from "./gender.js?v=9";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=9";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -24,8 +25,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=8").then((r) => r.json()),
-      fetch("data/predictions.json?v=8").then((r) => r.json()),
+      fetch("data/tables.json?v=9").then((r) => r.json()),
+      fetch("data/predictions.json?v=9").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -657,7 +658,38 @@ function drawPredictions() {
       : "Sex not specified: readings are shown as written (mostly worded for a male). Choose Male or Female above to adjust them.";
     f.append(g); return f;
   };
+  // "By topic": every natal reading sentence regrouped under the topic it talks about.
+  const topicView = () => {
+    const f = document.createDocumentFragment(), groups = byTopic(natalItems(chart), adj);
+    const intro = document.createElement("p"); intro.className = "note";
+    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, regrouped sentence by sentence. A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
+    const nav = document.createElement("div"); nav.className = "topicnav no-print no-export";
+    f.append(intro, nav);
+    const dets = [];
+    TOPIC_NAMES.forEach((name) => {
+      const list = groups.get(name); if (!list.length) return;
+      const det = document.createElement("details"); det.className = "topic";
+      const sum = document.createElement("summary"); sum.innerHTML = "<b></b> <span class=\"count\"></span>";
+      sum.querySelector("b").textContent = name; sum.querySelector(".count").textContent = `${list.length}`;
+      const ul = document.createElement("ul");
+      list.forEach((e) => {
+        const li = document.createElement("li"); li.textContent = e.text + " ";
+        const src = document.createElement("span"); src.className = "src"; src.textContent = e.sources.join(" · ");
+        li.append(src); ul.append(li);
+      });
+      det.append(sum, ul); f.append(det); dets.push(det);
+      const b = document.createElement("button"); b.type = "button"; b.textContent = `${name} ${list.length}`;
+      b.onclick = () => { det.open = true; det.scrollIntoView({ behavior: "smooth", block: "start" }); };
+      nav.append(b);
+    });
+    const all = document.createElement("button"); all.type = "button"; all.className = "all"; all.textContent = "Open all";
+    all.onclick = () => { const open = !dets.every((d) => d.open); dets.forEach((d) => (d.open = open)); all.textContent = open ? "Close all" : "Open all"; };
+    nav.prepend(all);
+    if (dets[0]) dets[0].open = true;
+    return f;
+  };
   const tabs = [
+    ["By topic", topicView],
     ...pr.janma.map((j, n) => [n === 0 ? "Janma rasi (B.V. Raman)" : "Janma rasi (2)", () => {
       const f = document.createDocumentFragment(); const s = document.createElement("p"); s.className = "note";
       s.textContent = `Chandra in ${chart.planets[1].rasi}. ${j.source}`; f.append(s, section(j.sections)); return f;
@@ -724,6 +756,7 @@ const exportDoc = () => exportView(() => {
   out.hidden = false;
   out.querySelectorAll(".no-export, #pills, #ptabs").forEach((n) => n.remove());
   out.querySelector("#pbody").replaceChildren(allPredictions());
+  out.querySelectorAll("#pbody .no-export").forEach((n) => n.remove());
   out.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
   out.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
   const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");

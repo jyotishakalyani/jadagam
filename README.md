@@ -13,6 +13,7 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 - **Rasi chakra:** each graha in its rasi with its degree, its dignity (Uchcha, Neecha, Swakshetra, Mitra, Shatru) and a retrograde mark. Each rasi is tinted by tattva (Mesha fire, Vrishabha earth, Mithuna air, Kataka water, repeating) and labelled with its bhava number and purushartha (Dharma, Artha, Kama, Moksha, counted from Lagna).
 - **Interactive drishti:** tap a graha to light up the bhavas it aspects, or tap a rasi to see which grahas aspect it. Every graha aspects the 7th house from itself. Shani also aspects the 3rd and 10th, Mangal the 4th and 8th, and Guru the 5th and 9th.
 - **Navamsa (D9) chart** with vargottama grahas marked, and a **nakshatra pada chakra**: the rasi chart with each rasi's 9 padas, showing which nakshatra pada every graha and the Lagna occupy.
+- **Predictions by topic:** the natal readings regrouped sentence by sentence under Personality, Education, Health, Wealth, Career, Parents, Siblings, Enemies, Business, Housing, Vehicles, Travel, Marriage, Children and Other, using keywords and the bhava each reading comes from. See `topics.js`.
 - **Sex option:** readings are adjusted for a male or female chart (sentences meant only for the other sex are hidden; for a female chart wife/husband and he/she are swapped, as PyJHora's texts are written for a male). See `gender.js`.
 - **Nakshatra lords:** the pada chakra's centre table lists each body's nakshatra, pada and Vimsottari nakshatra lord.
 - **Drishti wheel:** a circular view of which graha aspects which bhava, with each graha's strength shown as a ring.
@@ -40,7 +41,7 @@ node tools/compare.mjs
 
 ## Notes
 
-- When you change `app.js`, `engine.js`, `strength.js` or `gender.js`, raise the `?v=` number in `index.html` and in the imports at the top of `app.js`, so visitors never load a mix of old and new files.
+- When you change `app.js`, `engine.js`, `strength.js`, `gender.js` or `topics.js`, raise the `?v=` number in `index.html` and in the imports at the top of `app.js`, so visitors never load a mix of old and new files.
 
 - The city list gives each place's current standard time zone, with no daylight-saving history. For births during daylight saving time, add 1 hour to the time zone field.
 - Rahu and Ketu are given only the 7th aspect. Ketu is Rahu + 180°, using PyJHora's default true node.

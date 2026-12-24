@@ -67,6 +67,16 @@
   .dlbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .dlbar button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   .dlbar .note { flex-basis: 100%; }
+  .topicnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .topicnav button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 14px; border: 1px solid #d9d5ea; background: #f6f4fb; color: #3b3560; cursor: pointer; }
+  .topicnav button.all { background: #3b3560; color: #fff; border-color: #3b3560; }
+  details.topic { border: 1px solid #e4e1d8; border-radius: 8px; margin: 8px 0; padding: 0 12px; background: #fff; }
+  details.topic > summary { cursor: pointer; padding: 10px 0; font-size: 16px; }
+  details.topic > summary .count { font-size: 12px; color: #8a86a3; background: #f1eff7; border-radius: 10px; padding: 1px 8px; margin-left: 4px; }
+  details.topic ul { margin: 0 0 12px; padding-left: 20px; }
+  details.topic li { margin: 5px 0; line-height: 1.5; }
+  details.topic .src { font-size: 11.5px; color: #8a86a3; white-space: nowrap; }
+  @media print { details.topic { break-inside: auto; } details.topic li { break-inside: avoid; } }
   h3.ptitle { margin: 22px 0 6px; padding-top: 10px; border-top: 1px solid #e4e1d8; font-size: 16px; }
   .printonly { display: none; }
   @media print {
@@ -252,6 +262,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="app.js?v=9"></script>
 </body>
 </html>
