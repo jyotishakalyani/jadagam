@@ -1,10 +1,10 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=15";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=15";
-import { genderize } from "./gender.js?v=15";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=15";
-import { findYogas } from "./yogas.js?v=15";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=15";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=16";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=16";
+import { genderize } from "./gender.js?v=16";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=16";
+import { findYogas } from "./yogas.js?v=16";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=16";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -17,6 +17,7 @@ const DIG_COLOR = { Uchcha: "#1b6b2d", Neecha: "#c92a2a", Swakshetra: "#2442a0",
 const LAGNA_RED = "#b42318";
 
 let engine = null, chart = null, yogaTexts = null;
+let topicNow = null; // the topic tab chosen in "Predictions by topic"; kept when the chart is redrawn
 let pinned = null, preview = null; // selection: {graha: id} | {sign: n}
 const sel = () => preview || pinned;
 const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th");
@@ -27,9 +28,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=15").then((r) => r.json()),
-      fetch("data/predictions.json?v=15").then((r) => r.json()),
-      fetch("data/yogas.json?v=15").then((r) => r.json()),
+      fetch("data/tables.json?v=16").then((r) => r.json()),
+      fetch("data/predictions.json?v=16").then((r) => r.json()),
+      fetch("data/yogas.json?v=16").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -797,30 +798,34 @@ function drawPredictions() {
     const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const intro = document.createElement("p"); intro.className = "note";
-    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, and the readings for combust and retrograde grahas, regrouped sentence by sentence. A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
-    const nav = document.createElement("div"); nav.className = "topicnav no-print no-export";
-    f.append(intro, nav);
-    const dets = [];
-    TOPIC_NAMES.forEach((name) => {
-      const list = groups.get(name); if (!list.length) return;
-      const det = document.createElement("details"); det.className = "topic";
-      const sum = document.createElement("summary"); sum.innerHTML = "<b></b>";
-      sum.querySelector("b").textContent = name;
+    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, and the readings for combust and retrograde grahas, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
+    // One topic at a time, chosen from a row of tabs; the download and the printout show every topic.
+    const nav = document.createElement("div"); nav.className = "tabs topictabs no-export"; nav.setAttribute("role", "tablist");
+    const panels = document.createElement("div"); panels.className = "tpanels";
+    f.append(intro, nav, panels);
+    const shown = TOPIC_NAMES.filter((name) => groups.get(name).length);
+    if (!shown.includes(topicNow)) topicNow = shown[0];
+    shown.forEach((name) => {
+      const list = groups.get(name);
+      const panel = document.createElement("div"); panel.className = "tpanel"; panel.setAttribute("role", "tabpanel");
+      const h = document.createElement("h3"); h.className = "thead"; h.textContent = name;
       const ul = document.createElement("ul");
       list.forEach((e) => {
         const li = document.createElement("li"); li.textContent = e.text + " ";
         const src = document.createElement("span"); src.className = "src"; src.textContent = e.sources.join(" · ");
         li.append(src); ul.append(li);
       });
-      det.append(sum, ul); f.append(det); dets.push(det);
-      const b = document.createElement("button"); b.type = "button"; b.textContent = name;
-      b.onclick = () => { det.open = true; det.scrollIntoView({ behavior: "smooth", block: "start" }); };
-      nav.append(b);
+      panel.append(h, ul); panels.append(panel);
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
+      b.append(name + " "); const n = document.createElement("span"); n.className = "count"; n.textContent = list.length; b.append(n);
+      const pick = () => {
+        topicNow = name;
+        [...nav.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
+        [...panels.children].forEach((c) => c.classList.toggle("on", c === panel));
+      };
+      b.onclick = pick; nav.append(b);
+      if (name === topicNow) pick();
     });
-    const all = document.createElement("button"); all.type = "button"; all.className = "all"; all.textContent = "Open all";
-    all.onclick = () => { const open = !dets.every((d) => d.open); dets.forEach((d) => (d.open = open)); all.textContent = open ? "Close all" : "Open all"; };
-    nav.prepend(all);
-    if (dets[0]) dets[0].open = true;
     return f;
   };
   const tabs = [
@@ -969,6 +974,7 @@ const exportDoc = () => exportView(() => {
   out.querySelector("#pbody").replaceChildren(allPredictions());
   out.querySelectorAll("#pbody .no-export").forEach((n) => n.remove());
   out.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+  out.querySelectorAll(".tpanels").forEach((d) => d.classList.add("showall"));
   out.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
   const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
   const head = document.createElement("div");

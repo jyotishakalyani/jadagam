@@ -82,16 +82,19 @@
   .dlbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .dlbar button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   .dlbar .note { flex-basis: 100%; }
-  .topicnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
-  .topicnav button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 14px; border: 1px solid #d9d5ea; background: #f6f4fb; color: #3b3560; cursor: pointer; }
-  .topicnav button.all { background: #3b3560; color: #fff; border-color: #3b3560; }
-  details.topic { border: 1px solid #e4e1d8; border-radius: 8px; margin: 8px 0; padding: 0 12px; background: #fff; }
-  details.topic > summary { cursor: pointer; padding: 10px 0; font-size: 16px; }
-  details.topic ul { margin: 0 0 12px; padding-left: 20px; }
-  details.topic li { margin: 5px 0; line-height: 1.5; }
-  details.topic .src { font-size: 11.5px; color: #8a86a3; white-space: nowrap; }
+  .topictabs { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 4px; }
+  .topictabs button { font-size: 13.5px; padding: 7px 11px; }
+  @media (max-width: 700px) { .tabs.topictabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; } .tabs.topictabs button { white-space: nowrap; flex: none; } }
+  .topictabs .count { font-size: 11px; color: #8a86a3; margin-left: 2px; }
+  .topictabs button.on .count { color: #3b3270; }
+  .tpanels:not(.showall) .tpanel:not(.on), .tpanels:not(.showall) .thead { display: none; }
+  .thead { font-size: 16px; margin: 16px 0 4px; color: #3b3560; }
+  .tpanel ul { margin: 0 0 12px; padding-left: 20px; }
+  .tpanel li { margin: 5px 0; line-height: 1.5; }
+  .tpanel .src { font-size: 11.5px; color: #8a86a3; white-space: nowrap; }
+  @media print { .topictabs { display: none !important; } .tpanels .tpanel, .tpanels .thead { display: block !important; } .tpanel li { break-inside: avoid; } }
   @media print {
-    details.panel > summary::before { display: none; } details.topic { break-inside: auto; } details.topic li { break-inside: avoid; } }
+    details.panel > summary::before { display: none; } }
   h3.ysub { font-size: 15px; margin: 18px 0 6px; color: #3b3560; }
   .yoga { border-left: 3px solid #c8bfe8; padding: 2px 0 2px 12px; margin: 10px 0; }
   .yoga.dosha { border-left-color: #e8b4a8; }
@@ -302,6 +305,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=15"></script>
+<script type="module" src="app.js?v=16"></script>
 </body>
 </html>
