@@ -1,22 +1,23 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=39";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=40";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=39";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=39";
-import { genderize } from "./gender.js?v=39";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=39";
-import { findYogas } from "./yogas.js?v=39";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=39";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=39";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=39";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=39";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=39";
-import { judgeGrahas } from "./conditions.js?v=39";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=39";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=39";
-import { argalaReadings } from "./argala.js?v=39";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=39";
-import { AREAS } from "./vargaread.js?v=39";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=39";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=40";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=40";
+import { genderize } from "./gender.js?v=40";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=40";
+import { findYogas } from "./yogas.js?v=40";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=40";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=40";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=40";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=40";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=40";
+import { judgeGrahas } from "./conditions.js?v=40";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=40";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=40";
+import { argalaReadings } from "./argala.js?v=40";
+import { avasthaReadings, AGE, SAYANAADI, MOODS } from "./avasthas.js?v=40";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=40";
+import { AREAS } from "./vargaread.js?v=40";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=40";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -44,9 +45,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=39").then((r) => r.json()),
-      fetch("data/predictions.json?v=39").then((r) => r.json()),
-      fetch("data/yogas.json?v=39").then((r) => r.json()),
+      fetch("data/tables.json?v=40").then((r) => r.json()),
+      fetch("data/predictions.json?v=40").then((r) => r.json()),
+      fetch("data/yogas.json?v=40").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -137,6 +138,7 @@ $("#f").addEventListener("submit", async (e) => {
     chart.av = chartAshtakavarga(chart); // BAV, SAV, sodhana and pindas (ashtakavarga.js)
     chart.fa = functionalAnalysis(chart, engine.tables); // functional nature, yogakaraka, yogada, baadhakas (PVR ch. 13)
     chart.faRead = functionalReadings(chart, engine.tables, chart.fa);
+    chart.avasthas = avasthaReadings(chart, engine.tables); // age, alertness, mood and Sayanaadi states (PVR ch. 15)
     chart.relatives = relativeLagnas(chart, engine.tables);
     chart.areaBaadhakas = areaBaadhakas(chart, AREAS);
     chart.avAreas = areaSav(chart, RASIS, (n) => bhavaArudhas(chart, engine.tables, n).A[0]); // each area by the SAV of the D1 and its varga (PVR §12.5)
@@ -170,7 +172,7 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawAvasthas(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -888,7 +890,7 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items, ...rajaTopicItems(chart), ...ashtakavargaItems(chart.av, chart.avAreas, RASIS), ...functionalItems(chart.faRead, chart.relatives, chart.areaBaadhakas)];
+    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items, ...rajaTopicItems(chart), ...ashtakavargaItems(chart.av, chart.avAreas, RASIS), ...functionalItems(chart.faRead, chart.relatives, chart.areaBaadhakas), ...chart.avasthas.items];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const V = topicVerdicts(chart, engine.tables); // one weighed verdict, and remedies, per topic
     const intro = document.createElement("p"); intro.className = "note";
@@ -1345,6 +1347,27 @@ function drawFunctional() {
   sec("Baadhakas in the divisional charts", chart.areaBaadhakas);
   sec("Family members", chart.relatives);
   $("#fread").replaceChildren(f);
+}
+// ------------------------------------------------------------------ avasthas (PVR ch. 15, avasthas.js)
+function drawAvasthas() {
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const head = mk("tr");
+  ["Graha", "Bhava", "Age", "Alertness", "Mood", "Activity (Sayanaadi)"].forEach((x) => head.append(mk("th", "", x)));
+  const rows = [head];
+  chart.avasthas.list.forEach((x) => {
+    const tr = mk("tr"), b = mk("b", "", x.name); b.style.color = chart.planets[x.id].color; const c0 = mk("td"); c0.append(b); tr.append(c0);
+    tr.append(td(`H${x.house}`), td(`${AGE[x.age][0]} (${AGE[x.age][1]})`), td(x.alert), td(x.moods.map((k) => `${k} (${MOODS[k].split(" (")[0]})`).join(", ")),
+      td(x.sayana ? `${x.sayana}. ${SAYANAADI[x.sayana - 1]}` : "–"));
+    if (x.moods.some((k) => k === "Kshudhita" || k === "Kshobhita")) tr.children[4].style.color = "#8a2b2b";
+    rows.push(tr);
+  });
+  $("#avstable").replaceChildren(...rows);
+  const ul = mk("ul"), adj = (t) => genderize(t, chart.input.sex || "").text;
+  chart.avasthas.items.filter((i) => !/ is \S+ \(.*by age/.test(i.text)).forEach((i) => ul.append(mk("li", "", adj(i.text))));
+  const f = document.createDocumentFragment();
+  if (ul.children.length) { f.append(mk("h3", "ysub", "Readings from the avasthas")); f.append(ul); }
+  else f.append(mk("p", "", "None of Parasara's special results of the activity states, and no ashamed or agitated graha in H5 or H7, applies to this chart."));
+  $("#avsread").replaceChildren(f);
 }
 // A note for a dasa period: the functional nature of its lords, a yogakaraka or yogada, and a baadhaka of the Lagna.
 function functionalNote(mi, bi) {

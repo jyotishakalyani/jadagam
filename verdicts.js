@@ -13,6 +13,7 @@
 //    the 3rd, 6th and 11th), averaged over the bhavas.
 // Every topic also weighs the functional analysis of P.V.R. Narasimha Rao, ch. 13 (functional.js): the yogakaraka, the
 // functional nature of the grahas in the main bhava, the yogadas and the baadhaka of the main bhava (details below).
+// And the avasthas (states) of the grahas of ch. 15 (avasthas.js).
 // The same five bands as the area readings: favourable (2.5 and up), favourable with minor setbacks (0.75),
 // mixed, difficult (-0.75 and below), very difficult (-2.5 and below).
 //
@@ -26,15 +27,16 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
 // (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
 // are treated as functional malefics here.
-import { vargaSign } from "./vargas.js?v=39";
-import { KARAKAS } from "./karakas.js?v=39";
-import { BHAVA_KARAKA } from "./conditions.js?v=39";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=39";
-import { argalaReadings } from "./argala.js?v=39";
-import { signOwner } from "./yogas.js?v=39";
-import { yogaEffects } from "./readings.js?v=39";
-import { advancedRajaYogas } from "./rajayogas.js?v=39";
-import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=39";
+import { vargaSign } from "./vargas.js?v=40";
+import { KARAKAS } from "./karakas.js?v=40";
+import { BHAVA_KARAKA } from "./conditions.js?v=40";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=40";
+import { argalaReadings } from "./argala.js?v=40";
+import { signOwner } from "./yogas.js?v=40";
+import { yogaEffects } from "./readings.js?v=40";
+import { advancedRajaYogas } from "./rajayogas.js?v=40";
+import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=40";
+import { avasthaReadings } from "./avasthas.js?v=40";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -102,7 +104,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[1.47,1.65], "Health":[2.74,2.28], "Wealth":[3.87,2.01], "Career":[4.04,2.67], "Business":[2.2,2.72], "Parents":[1.97,2.14], "Siblings":[3.33,2.09], "Housing":[1.41,3.51], "Vehicles":[2.47,3.72], "Marriage":[2.05,2.78], "Children":[2.3,2.71], "Other":[1.65,2.09], "Personality":[1.14,1.91], "Appearance":[0.45,1.82], "Enemies":[0.94,1.59], "Travel":[0.73,1.35], "_k":0.84}; // topic -> [median, sd]
+export const CAL = {"Education":[1.39,1.66], "Health":[2.68,2.3], "Wealth":[3.86,2.02], "Career":[3.97,2.7], "Business":[2.24,2.75], "Parents":[1.86,2.16], "Siblings":[3.33,2.1], "Housing":[1.41,3.52], "Vehicles":[2.39,3.73], "Marriage":[2.04,2.78], "Children":[2.21,2.72], "Other":[1.55,2.11], "Personality":[1.09,1.94], "Appearance":[0.43,1.85], "Enemies":[0.91,1.59], "Travel":[0.81,1.35], "_k":0.84}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -323,6 +325,17 @@ export function topicVerdicts(chart, tables, opts = {}) {
       if (bad.length) ff.push({ score: -0.25, text: `D1: ${list(bad.map((id) => NAMES[id]))}, the baadhaka${bad.length > 1 ? "s" : ""} of H${main} (${RASI[ms]}, ${["movable", "fixed", "dual"][ms % 3]}), ${bad.every((id) => inMain.includes(id)) ? `${bad.length > 1 ? "sit" : "sits"} in it` : `${bad.length > 1 ? "join" : "joins"} its lord ${NAMES[ml]}`}: obstructions in its periods (PVR ch. 13).` });
       total += Math.max(-0.75, Math.min(0.75, ff.reduce((a, f) => a + f.score, 0)));
       ff.forEach((f) => (f.score > 0 ? plus : minus).push(f.text));
+    }
+    // The avasthas (avasthas.js, PVR ch. 15), at most ±0.5 a topic: Parasara's special results of the activity
+    // (Sayanaadi) states for the main bhava (a benefic in Sayana +0.25; a malefic in Bhojana −0.4; a Raja yoga +0.3 for
+    // Career and Business; and the book's other cases), starved or agitated grahas in the main bhava −0.15 each, an
+    // ashamed graha in H5 for Children and an agitated one in H7 for Marriage −0.3, and the main lord's age (youth
+    // +0.1, dead −0.1; the book warns not to overrate age).
+    {
+      const AV = chart.avasthas || (chart.avasthas = avasthaReadings(chart, tables));
+      const vf = AV.factors(topic, houses[0], lordOf(houses[0]));
+      total += Math.max(-0.5, Math.min(0.5, vf.reduce((a, f) => a + f.score, 0)));
+      vf.forEach((f) => (f.score > 0 ? plus : minus).push(f.text));
     }
     // The yogas found (yogas.js, PVR ch. 11): each adds +0.4 or -0.4 to the topics its result speaks of
     // (readings.js YOGA_EFFECT), at most ±1 a topic. Following the book, the Sankhya yogas count only when no other
