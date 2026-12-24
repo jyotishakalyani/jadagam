@@ -28,10 +28,11 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH17 | Ronald Reagan | Health comes out mixed, leaning difficult, for a man who survived being shot and lived to 93. | Not yet looked into. |
 | SH18 | Ronald Reagan | Enemies comes out favourable with minor setbacks; expected mixed (an assassination attempt). Arguably right — he survived and won his elections by landslides — but kept as recorded. | The expectation may be too cautious; check against more lives before changing either. |
 | SH19 | Ronald Reagan | The dasa when he became President (Shani–Shani, January 1981) has no link to the 10th, 1st or 11th, Surya or the AmK by these simple rules. | As SH9: timing needs sharper rules. |
+| SH20 | all three | The marriage window misses the date of the first marriage in every life: Sri Aurobindo 1901 (window Surya–Surya, 1896), Gandhi 1883 (main 1889–1892, early 1879–1882), Reagan 1940 (main 1935–1936, early 1926–1927). Births before 1970 are read with lower ages (main window 18–32, early possibility from 12, against 21–36 and 15 for later births), since people married younger then; Gandhi married at 13. | The window takes the first clearly favourable period linked to marriage, which often comes too early; as SH13, timing needs sharper rules (the Dara karaka's and 7th lord's own sub-periods, Guru's transit over the 7th, or Vimshottari pratyantardasas). |
 | SH10 | all | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
-Last run 2026-12-24: topics and flags 19/31 as expected; events 14/18 hit (13.5 expected by luck).
+Last run 2026-12-24: topics and flags 19/34 as expected; events 14/18 hit (13.5 expected by luck).
 
 | Id | Status | What the run found |
 |---|---|---|
@@ -54,4 +55,5 @@ Last run 2026-12-24: topics and flags 19/31 as expected; events 14/18 hit (13.5 
 | SH17 | open | Ronald Reagan Health: mixed-, expected strong/good/mixed+/mixed |
 | SH18 | open | Ronald Reagan Enemies: good, expected mixed/mixed+/mixed- |
 | SH19 | open | Ronald Reagan becomes President: Shani–Shani |
+| SH20 | open | Sri Aurobindo married 1901: main Surya–Surya 1896–1896, early none; Mohandas Gandhi married 1883: main Shukra–Guru 1889–1892, early Shukra–Shukra 1879–1882; Ronald Reagan married 1940: main Chandra–Shukra 1935–1936, early Surya–Shukra 1926–1927 |
 <!-- status:end -->

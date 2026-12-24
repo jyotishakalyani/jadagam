@@ -1,18 +1,18 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=33";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=33";
-import { genderize } from "./gender.js?v=33";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=33";
-import { findYogas } from "./yogas.js?v=33";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=33";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=33";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=33";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=33";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=33";
-import { judgeGrahas } from "./conditions.js?v=33";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=33";
-import { arudhaReadings } from "./arudhas.js?v=33";
-import { argalaReadings } from "./argala.js?v=33";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=34";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=34";
+import { genderize } from "./gender.js?v=34";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=34";
+import { findYogas } from "./yogas.js?v=34";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=34";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=34";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=34";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=34";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=34";
+import { judgeGrahas } from "./conditions.js?v=34";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=34";
+import { arudhaReadings } from "./arudhas.js?v=34";
+import { argalaReadings } from "./argala.js?v=34";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -40,9 +40,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=33").then((r) => r.json()),
-      fetch("data/predictions.json?v=33").then((r) => r.json()),
-      fetch("data/yogas.json?v=33").then((r) => r.json()),
+      fetch("data/tables.json?v=34").then((r) => r.json()),
+      fetch("data/predictions.json?v=34").then((r) => r.json()),
+      fetch("data/yogas.json?v=34").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);

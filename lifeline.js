@@ -24,7 +24,8 @@ const LIFE = {
   marriage: {
     // No marriage is predicted after age 50 (the user's rule): later periods speak of married life and the spouse.
     // The main window is the usual 21-36; from 15 (the user's rule) a strong period is named as an early possibility.
-    event: { what: "marriage", early: 15, from: 21, to: 36, late: 44, cap: 50 },
+    // Births before 1970 married younger (the user's rule): their windows are set lower.
+    event: { what: "marriage", early: 15, from: 21, to: 36, late: 44, cap: 50, older: { before: 1970, early: 12, from: 18, to: 32, late: 40 } },
     stages: [
       [0, 15, null],
       [15, 50, { good: "harmony and support in partnership; for the unmarried, a time of proposals and commitment", mixed: "ups and downs in relationships, with understanding needed on both sides", hard: "strain or distance in partnership; differences with the spouse need patience" }],
@@ -186,7 +187,7 @@ export function lifeStory(ctx) {
   // The main event.
   let event = null;
   if (L.event) {
-    const E = L.event;
+    const E0 = L.event, E = E0.older && +chart.input.date.slice(0, 4) < E0.older.before ? { ...E0, ...E0.older } : E0;
     const pick = (to) => periods.filter((p) => p.active && p.a0 < to && p.a1 > E.from && p.tone > -0.3);
     let cand = pick(E.to), late = false;
     if (!cand.length) { cand = pick(E.late); late = true; }
@@ -206,7 +207,7 @@ export function lifeStory(ctx) {
         ? `${cap(E.what)} was indicated in ${when}${late ? ", later than usual" : ""}.${early}${nw && ageNow < E.late ? ` If it did not happen ${early ? "in either period" : "then"}, the next strong window is ${nw}.` : ""}`
         : p.status === "now" ? `${cap(E.what)} is indicated now, in ${when}${late ? ", later than usual" : ""}.${early}`
         : `${cap(E.what)} is indicated in ${when}${late ? ", later than usual" : ""}.${early}`;
-      event = { text, why, period: p };
+      event = { text, why, period: p, early: ep || null };
     } else {
       event = { text: `The charts give no clear window for ${E.what}; it may come late, after delays, or need extra effort.`, why: [] };
     }

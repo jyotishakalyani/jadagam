@@ -8,14 +8,14 @@
 // (1 - (1 - k/9)^2 for k grahas in the set): a hit only counts for much when that chance is low.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=33";
-import { findYogas } from "../yogas.js?v=33";
-import { combustRetro, periodOutlook } from "../readings.js?v=33";
-import { judgeGrahas } from "../conditions.js?v=33";
-import { topicVerdicts } from "../verdicts.js?v=33";
-import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=33";
-import { vargaReadings } from "../vargaread.js?v=33";
-import { argalaOn } from "../argala.js?v=33";
+import { Engine } from "../engine.js?v=34";
+import { findYogas } from "../yogas.js?v=34";
+import { combustRetro, periodOutlook } from "../readings.js?v=34";
+import { judgeGrahas } from "../conditions.js?v=34";
+import { topicVerdicts } from "../verdicts.js?v=34";
+import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=34";
+import { vargaReadings } from "../vargaread.js?v=34";
+import { argalaOn } from "../argala.js?v=34";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -66,6 +66,17 @@ for (const L of read("./life_charts.json").charts) {
     events++; if (ok) hits++; luck += chance;
     out.push(`${ok ? "HIT " : "MISS"}  ${e.date} ${e.what}: ${m?.name}–${b?.name}; grahas for it: ${[...set].map((id) => NAMES[id]).join(", ")} (chance by luck ${Math.round(chance * 100)}%)${e.sh ? ` [${e.sh}]` : ""}`);
     note(e.sh, ok, `${L.name} ${e.what}: ${m?.name}–${b?.name}`);
+  }
+  // SH20: the marriage window (the main one, or the early possibility) must hold the date of the first marriage.
+  // Births before 1970 use lower windows (lifeline.js, LIFE.marriage.event.older): people married younger then.
+  const wed = L.events.find((e) => /marriage/.test(e.what));
+  const ev = c.areas.find((a) => a.key === "marriage")?.life?.event;
+  if (wed && ev) {
+    const inP = (q) => q && q.b.start_date.slice(0, 10) <= wed.date && wed.date < q.b.end_date.slice(0, 10);
+    const ok = inP(ev.period) || inP(ev.early), pr = (q) => q ? `${q.maha.name}–${q.b.name} ${q.b.start_date.slice(0, 4)}–${q.b.end_date.slice(0, 4)}` : "none";
+    total++; if (ok) pass++;
+    out.push(`${ok ? "PASS" : "FAIL"}  marriage timing ${wed.date}: main ${pr(ev.period)}, early ${pr(ev.early)} [SH20]`);
+    note("SH20", ok, `${L.name} married ${wed.date.slice(0, 4)}: main ${pr(ev.period)}, early ${pr(ev.early)}`);
   }
   // SH10: no dates after death in the timing texts of a chart whose native has died.
   const dy = +L.died.slice(0, 4);
