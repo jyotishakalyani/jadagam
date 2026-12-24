@@ -17,7 +17,7 @@
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { lifeStory } from "./lifeline.js?v=24";
+import { lifeStory } from "./lifeline.js?v=27";
 import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -221,6 +221,33 @@ export function vargaReadings(chart, tables) {
       childSex = { lines };
     }
 
+    // Number of children (an indication): the 5th bhava in the rasi chart and the D7. Benefics in it count +1,
+    // benefics aspecting it +0.5, malefics in it -0.5 and aspecting it -0.25; its lord strong (exalted, own or
+    // friend's rasi) +1 or weak (enemy's or debilitated) -1, in a kendra or trikona +0.5, in 6/8/12 -1; Guru, the
+    // karaka of children, strong +0.5 or weak -0.5 (D1). The site's synthesis of the usual rules.
+    let childCount = null;
+    if (A.childSex) {
+      let sc = 0;
+      const lines = [];
+      [D1, chartOf(7)].forEach((C) => {
+        const nm = C.n === 1 ? "Rasi chart" : "D7", inH = NAMES.map((_, id) => id).filter((id) => C.house(id) === 5);
+        const asp = aspecting(C, 5).filter((id) => !inH.includes(id)), lord = C.lordOf(5), [lw, ls] = dig(lord, C.signs[lord]);
+        let v = 0;
+        inH.forEach((id) => (v += benefic.has(id) ? 1 : -0.5));
+        asp.forEach((id) => (v += benefic.has(id) ? 0.5 : -0.25));
+        v += ls > 0.4 ? 1 : ls < 0 ? -1 : 0;
+        const lp = placeScore(C.house(lord)); v += lp > 0.6 ? 0.5 : lp < 0 ? -1 : 0;
+        sc += v;
+        lines.push(`${nm}: in H5 ${inH.length ? list(inH.map((id) => `${NAMES[id]}${benefic.has(id) ? " (benefic)" : " (malefic)"}`)) : "no graha"}; aspected by ${asp.length ? list(asp.map((id) => NAMES[id])) : "none"}; the 5th lord ${NAMES[lord]} is ${lw} in H${C.house(lord)} — score ${v >= 0 ? "+" : ""}${v.toFixed(2)}.`);
+      });
+      const [, gs] = dig(4, D1.signs[4]); const g = gs > 0.4 ? 0.5 : gs < 0 ? -0.5 : 0; sc += g;
+      lines.push(`Guru, the karaka of children, is ${dig(4, D1.signs[4])[0]} in the rasi chart${g ? ` (${g > 0 ? "+" : ""}${g})` : ""}.`);
+      const n = sc >= 3 ? "three or more children" : sc >= 1.25 ? "two or three children" : sc >= -1.25 ? "one or two children" : "one child, or children after delay and effort";
+      lines.push(`Total ${sc >= 0 ? "+" : ""}${sc.toFixed(2)}: the charts indicate ${n}. (3 or more: three or more; 1.25 or more: two or three; −1.25 or more: one or two; lower: one, or after delay.)`);
+      lines.push("An indication only: family planning, health and choice decide the actual number today.");
+      childCount = { lines, n, text: `The charts indicate ${n}.` };
+    }
+
     // Diet (ch. 3, grahas and tastes): avoid the taste of a graha whose troubles are indicated. The book times
     // this with Shoola dasa, which the site does not calculate, so only the rule and its examples are shown.
     const diet = A.diet ? [
@@ -279,8 +306,8 @@ export function vargaReadings(chart, tables) {
     const gTransit = transits.find((t) => t.id === 4);
     if (gTransit) timing += ` Guru's transit through ${gTransit.rasi} (${gTransit.start_date ? "from " + gTransit.start_date : "now"}) supports ${A.houses.length > 1 ? "these bhavas" : "this bhava"}.`;
     const life = lifeStory({ chart, A, karakas, D1, C: chartOf(A.vargas[0][0]), dig: (id, sg) => dig(id, sg), aspecting, benefic, combust, placeScore, total });
-    return { ...A, life, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex, diet, abroad,
-      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}${abroad && abroad.text ? " " + abroad.text : ""}${life && life.event ? " " + life.event.text : ""}` };
+    return { ...A, life, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex, childCount, diet, abroad,
+      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}${abroad && abroad.text ? " " + abroad.text : ""}${life && life.event ? " " + life.event.text : ""}${childCount ? " " + childCount.text : ""}` };
   });
 }
 

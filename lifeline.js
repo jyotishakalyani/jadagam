@@ -97,6 +97,29 @@ const LIFE = {
   },
 };
 
+
+// Short words for one bhukti, by area: [good, mixed, hard].
+const SHORT = {
+  marriage: ["harmony with the partner; for the unmarried, proposals or commitment", "give and take in the relationship", "friction or distance with the partner"],
+  career: [[23, ["good progress in studies and training", "searching for the right direction", "uncertainty about the line of work"]],
+    [62, ["progress, recognition or a step up at work", "steady work with some pressure", "setbacks, a change of job or trouble with superiors"]],
+    [200, ["respect for past work and a useful role", "stepping back with some duties", "less activity and some disappointment"]]],
+  wealth: ["gains and savings", "income and spending in balance", "heavy expenses or losses; avoid risky money moves"],
+  children: [[45, ["good news about children (a birth, or their success)", "both joy and worry about children", "worry or delay concerning children"]],
+    [200, ["good news from the children (their success, marriage or grandchildren)", "the children needing some support", "concern about the children's affairs"]]],
+  education: [[25, ["success in studies and exams", "average progress in studies", "obstacles or breaks in studies"]],
+    [200, ["new skills, qualifications or teaching others", "learning on the job", "little time for further learning"]]],
+  property: ["property gains or a better home", "home matters needing attention", "disputes, debts or repairs at home"],
+  vehicles: ["a new vehicle or more comforts", "ordinary comforts", "expenses on vehicles, fewer comforts"],
+  parents: [[45, ["support and blessings from the parents", "mixed times for or with the parents", "worry about the parents or distance from them"]],
+    [200, ["blessings from the parents and the family line", "the parents needing more care", "concern for the parents' wellbeing"]]],
+  siblings: ["help from siblings; efforts succeed", "ordinary relations with siblings", "differences with siblings; efforts stall"],
+  spiritual: ["pilgrimage, worship or a good teacher", "occasional spiritual interest", "doubts or no time for spiritual life"],
+  health: ["good vitality", "fair health; some care needed", "take care of health; rest and timely advice"],
+};
+// The short words for this area at a given age (an entry is either one triple or a list of [up to age, triple]).
+const shortAt = (key, age, i) => { const e = SHORT[key]; const t = Array.isArray(e[0]) ? (e.find(([u]) => age < u) || e[e.length - 1])[1] : e; return t[i]; };
+const STAGE_NAME = (a, b) => (a === 0 && b >= 200 ? "Throughout life" : a === 0 ? `Up to age ${b}` : b >= 200 ? `From age ${a}` : `Ages ${a}–${b}`);
 const fmtAge = (a) => Math.max(0, Math.floor(a));
 const range = (a, b) => (fmtAge(a) === fmtAge(b) ? `age ${fmtAge(a)}` : `ages ${fmtAge(a)}–${fmtAge(b)}`);
 const year = (d) => d.slice(0, 4);
@@ -185,52 +208,73 @@ export function lifeStory(ctx) {
     return n ? `the ${n.maha.name}–${n.b.name} period (${range(n.a0, n.a1)}, from ${year(n.b.start_date)})` : "";
   }
 
-  // One sentence per mahadasa.
+  // The general prediction: what good, mixed and hard periods bring at each stage of life (said once here, so the
+  // period lines below only add what is specific to each period).
+  const general = L.stages.filter(([, , ph]) => ph).map(([a, b, ph]) =>
+    `${STAGE_NAME(a, b)}: good periods bring ${ph.good}; mixed periods bring ${ph.mixed}; hard periods bring ${ph.hard}.`);
+
   const tense = { past: "was", now: "is", coming: "will be" };
+  const whyOf = (p) => [...new Set([...link[p.maha.lord].why.map((w) => `${p.maha.name} ${w}`), ...(p.b.lord !== p.maha.lord ? link[p.b.lord].why.map((w) => `${p.b.name} ${w}`) : [])])];
+  const evP = event && event.period;
+  // One line per bhukti.
+  const bhuktiLine = (p) => {
+    const tone = toneOf(p.tone), active = !!phraseAt((p.a0 + p.a1) / 2, tone);
+    let t = `${p.maha.name}–${p.b.name} · ${p.b.start_date.slice(0, 7)} to ${p.b.end_date.slice(0, 7)} · ${range(p.a0, p.a1)}: `;
+    if (!active) return { tone: "none", text: t + "not yet active at this age.", status: p.status };
+    if (p.active) t += `${cap(shortAt(A.key, (p.a0 + p.a1) / 2, ["good", "mixed", "hard"].indexOf(tone)))}, through ${whyOf(p).slice(0, 3).join("; ")}.`;
+    else t += `quiet for this area (${tone === "good" ? "a pleasant background" : tone === "hard" ? "some background strain" : "no major change"}).`;
+    if (evP === p) t += ` ★ ${cap(L.event.what)} is indicated here.`;
+    if (p.status === "now") t += " (running now)";
+    return { tone: p.active ? tone : "quiet", text: t, status: p.status };
+  };
+  // One line per mahadasa, with only what is specific to it.
   const mahaLine = (m) => {
     const ps = periods.filter((p) => p.maha === m);
     if (!ps.length) return null;
     const a0 = ps[0].a0, a1 = ps[ps.length - 1].a1;
     const status = m.end <= nowJd ? "past" : m.start <= nowJd ? "now" : "coming";
     const activeM = link[m.lord].s >= 1.5, actives = ps.filter((p) => p.active);
-    const avg = ps.reduce((s, p) => s + p.tone, 0) / ps.length;
-    const mid = (a0 + a1) / 2, phrase = phraseAt(mid, toneOf(avg));
-    if (!phrase) return null;
+    const avg = ps.reduce((s2, p) => s2 + p.tone, 0) / ps.length, tone = toneOf(avg);
+    const mid = (a0 + a1) / 2;
+    if (!phraseAt(mid, tone) && !ps.some((p) => phraseAt((p.a0 + p.a1) / 2, "good"))) return null;
     const y0 = m.start < chart.jd ? `birth (${chart.input.date.slice(0, 4)})` : year(m.start_date);
-    let t = `${cap(range(a0, a1))} (${m.name} mahadasa, ${y0}–${year(m.end_date)}): this ${tense[status]} a period of ${phrase}`;
-    t += activeM ? `, and ${A.what} ${status === "past" ? "were" : status === "now" ? "are" : "will be"} in focus throughout (${m.name}: ${link[m.lord].why.join(", ")}).`
-      : actives.length ? "." : `; ${A.what} ${status === "past" ? "stayed" : status === "now" ? "stay" : "will stay"} mostly in the background.`;
-    // highlight the best and the hardest active bhukti
+    const head = `${cap(range(a0, a1))} · ${m.name} mahadasa · ${y0}–${year(m.end_date)}`;
+    const bits = [];
+    bits.push(`On the whole this ${tense[status]} a ${tone} period for ${A.what}`);
+    if (activeM) bits[0] += `, in focus throughout because ${m.name} is ${link[m.lord].why.join(", ")}`;
+    else if (!actives.length) bits[0] += `, which ${status === "past" ? "stayed" : status === "now" ? "stay" : "will stay"} in the background`;
+    else bits[0] += `; the matters come up in the ${list(actives.map((p) => p.b.name))} bhukti${actives.length > 1 ? "s" : ""}`;
+    bits[0] += ".";
     const best = actives.filter((p) => p.tone >= 1.3).sort((x, y) => y.tone - x.tone)[0];
     const worst = actives.filter((p) => p.tone <= -0.2).sort((x, y) => x.tone - y.tone)[0];
-    const hl = (p, good) => {
-      const ph = phraseAt((p.a0 + p.a1) / 2, good ? "good" : "hard");
-      if (!ph) return "";
-      const w = `The ${p.b.name} bhukti (${range(p.a0, p.a1)}, ${year(p.b.start_date)}–${year(p.b.end_date)}) ${tense[p.status]}`;
-      return ph === phrase ? ` ${w} the ${good ? "high point" : "hardest stretch"}.` : ` ${w} ${good ? "the high point, bringing" : "the hardest stretch, with"} ${ph}.`;
-    };
-    if (best) t += hl(best, true);
-    if (worst && worst !== best) t += hl(worst, false);
-    return { status, text: t, a0, a1, maha: m.name, from: year(m.start_date), to: year(m.end_date), tone: toneOf(avg), focus: activeM };
+    if (best) bits.push(`High point: the ${best.b.name} bhukti (${range(best.a0, best.a1)}) — ${shortAt(A.key, (best.a0 + best.a1) / 2, 0)}.`);
+    if (worst && worst !== best) bits.push(`Hardest stretch: the ${worst.b.name} bhukti (${range(worst.a0, worst.a1)}) — ${shortAt(A.key, (worst.a0 + worst.a1) / 2, 2)}.`);
+    if (evP && evP.maha === m) bits.push(`★ ${cap(L.event.what)} falls in this mahadasa, in the ${evP.b.name} bhukti.`);
+    // the stage of life changes inside this mahadasa
+    const st = L.stages.find(([sa, , ph], i) => sa > a0 + 0.5 && sa < a1 - 0.5 && ph && i > 0 && L.stages[i - 1][2]);
+    if (st) bits.push(`From age ${st[0]} the area turns to a new stage of life (see the general reading).`);
+    return { status, head, text: `${head}: ${bits.join(" ")}`, bits, a0, a1, maha: m.name, from: year(m.start_date), to: year(m.end_date), tone, focus: activeM,
+      bhuktis: ps.map(bhuktiLine) };
   };
   const lines = chart.dasha.mahas.map(mahaLine).filter(Boolean);
   const byMaha = Object.fromEntries(lines.map((l) => [l.from + l.maha, l]));
 
-  // Now: the running bhukti and the next ones in this mahadasa.
+  // Now: the running bhukti and the next linked ones.
   const cur = periods.find((p) => p.status === "now");
   let present = "";
   if (cur) {
-    const ph = phraseAt(ageNow, toneOf(cur.tone));
-    present = `Now (age ${fmtAge(ageNow)}, ${cur.maha.name}–${cur.b.name} until ${cur.b.end_date}): ${ph ? "this is a period of " + ph : "these matters are not yet active at this age"}${cur.active ? `. The period is directly linked to ${A.what} (${[...new Set([...link[cur.maha.lord].why.map((w) => cur.maha.name + " " + w), ...(cur.b.lord !== cur.maha.lord ? link[cur.b.lord].why.map((w) => cur.b.name + " " + w) : [])])].join("; ")}), so expect events in this area now` : `; the period is not directly linked to ${A.what}, so expect no major change in this area just now`}.`;
+    const tone = toneOf(cur.tone), ph = phraseAt(ageNow, tone);
+    present = !ph ? `Now (age ${fmtAge(ageNow)}): these matters are not yet active at this age.`
+      : cur.active ? `Now (age ${fmtAge(ageNow)}, ${cur.maha.name}–${cur.b.name} until ${cur.b.end_date}): a ${tone} period that is directly linked to ${A.what} (${whyOf(cur).join("; ")}). Expect ${ph}.`
+      : `Now (age ${fmtAge(ageNow)}, ${cur.maha.name}–${cur.b.name} until ${cur.b.end_date}): the period is not directly linked to ${A.what}, so no major change in this area just now; the background is ${tone}.`;
     const next = periods.filter((p) => p.status === "coming" && p.active && p.a0 < ageNow + 8).slice(0, 2);
     next.forEach((p) => {
-      const ph2 = phraseAt((p.a0 + p.a1) / 2, toneOf(p.tone));
-      if (ph2) present += ` ${p === next[0] ? "Next" : "After that"}, the ${p.maha.name}–${p.b.name} period (${range(p.a0, p.a1)}, from ${p.b.start_date}) will bring ${ph2}.`;
+      if (phraseAt((p.a0 + p.a1) / 2, toneOf(p.tone))) present += ` ${p === next[0] ? "Next" : "After that"}, the ${p.maha.name}–${p.b.name} period (${range(p.a0, p.a1)}, from ${p.b.start_date}) brings ${shortAt(A.key, (p.a0 + p.a1) / 2, ["good", "mixed", "hard"].indexOf(toneOf(p.tone)))}.`;
     });
   }
 
   return {
-    age: fmtAge(ageNow), event, byMaha,
+    age: fmtAge(ageNow), event, byMaha, general,
     past: lines.filter((l) => l.status === "past"),
     now: lines.filter((l) => l.status === "now"),
     future: lines.filter((l) => l.status === "coming"),
@@ -238,4 +282,5 @@ export function lifeStory(ctx) {
   };
 }
 
+const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 function cap(s) { return s[0].toUpperCase() + s.slice(1); }

@@ -98,6 +98,13 @@
   table.timeline td.tcell { cursor: pointer; text-align: center; font-size: 12px; font-weight: 600; white-space: nowrap; }
   table.timeline tr.nowrow td.pk { background: #fff3d6; } table.timeline td.pk { white-space: nowrap; font-size: 12px; }
   .tlout { margin-top: 8px; }
+  details.work { margin-top: 12px; border-top: 1px solid #eadfcc; padding-top: 8px; } details.work > summary { cursor: pointer; font-weight: 600; color: #7a3a1d; }
+  .life details.maha { margin: 6px 0; padding: 6px 10px; border-radius: 6px; background: #fff; border: 1px solid #eadfcc; border-left-width: 5px; }
+  .life details.maha.t-good { border-left-color: #2b7a3d; } .life details.maha.t-mixed { border-left-color: #c9a722; } .life details.maha.t-hard { border-left-color: #a51d1d; }
+  .life details.maha > summary { cursor: pointer; } .life details.nowmaha { background: #fffdf5; }
+  .bhuktis { margin: 4px 0 2px; padding-left: 18px; font-size: 13.5px; } .bhuktis li { margin: 3px 0; }
+  .bhuktis li.b-good::marker { color: #2b7a3d; } .bhuktis li.b-hard::marker { color: #a51d1d; } .bhuktis li.b-mixed::marker { color: #c9a722; }
+  .bhuktis li.b-quiet, .bhuktis li.b-none { color: #777; } .bhuktis li.bnow { font-weight: 600; background: #fff3d6; }
   .lean { font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 12px; }
   .areatop .charts { font-size: 12.5px; color: var(--muted); }
   .areasum { font-size: 15px; line-height: 1.55; margin: 6px 0 !important; }
@@ -353,6 +360,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=24"></script>
+<script type="module" src="app.js?v=27"></script>
 </body>
 </html>

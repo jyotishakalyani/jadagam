@@ -1,13 +1,13 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=24";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=24";
-import { genderize } from "./gender.js?v=24";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=24";
-import { findYogas } from "./yogas.js?v=24";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=24";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=24";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=24";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=24";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=27";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=27";
+import { genderize } from "./gender.js?v=27";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=27";
+import { findYogas } from "./yogas.js?v=27";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=27";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=27";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=27";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=27";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -35,9 +35,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=24").then((r) => r.json()),
-      fetch("data/predictions.json?v=24").then((r) => r.json()),
-      fetch("data/yogas.json?v=24").then((r) => r.json()),
+      fetch("data/tables.json?v=27").then((r) => r.json()),
+      fetch("data/predictions.json?v=27").then((r) => r.json()),
+      fetch("data/yogas.json?v=27").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1005,18 +1005,35 @@ function drawAreas() {
     if (a.life) {
       const lb = mk("div", "life");
       lb.append(mk("h4", "", `Your life in this area (age ${a.life.age} now)`));
-      if (a.life.event) lb.append(mk("p", "lifeevent", a.life.event.text));
-      const part = (title, ls, cls) => { if (!ls.length) return; lb.append(mk("h5", "", title)); const ul = mk("ul", "lifelist " + cls); ls.forEach((l) => ul.append(mk("li", "t-" + l.tone, l.text))); lb.append(ul); };
-      part("Earlier", a.life.past, "past");
+      lb.append(mk("h5", "", "In general"));
+      const gl = mk("ul", "lifelist"); a.life.general.forEach((t) => gl.append(mk("li", "", t))); lb.append(gl);
+      if (a.life.event) lb.append(mk("p", "lifeevent", "★ " + a.life.event.text));
+      if (a.childCount) lb.append(mk("p", "lifeevent", a.childCount.text));
       if (a.life.present) { lb.append(mk("h5", "", "Now")); lb.append(mk("p", "lifenow", a.life.present)); }
-      part("This mahadasa", a.life.now, "now");
-      part("Coming years", a.life.future, "coming");
-      lb.append(mk("p", "muted", "Predicted from the Vimsottari dasa periods: each period gives the results of the bhavas its lords own, occupy or signify, as strong as those lords are in the rasi chart and the divisional chart. Ages are counted from birth; the main event is placed in the earliest strong period of the usual age window. Read with the birth time in mind: an error of a few minutes can shift the dates."));
+      const part = (title, ls) => {
+        if (!ls.length) return;
+        lb.append(mk("h5", "", title));
+        ls.forEach((l) => {
+          const d = mk("details", "maha t-" + l.tone + (l.status === "now" ? " nowmaha" : ""));
+          if (l.status === "now") d.open = true;
+          const sm = mk("summary"); sm.append(mk("b", "", l.head), document.createTextNode(" — " + l.bits.join(" ")));
+          const ul = mk("ul", "bhuktis");
+          l.bhuktis.forEach((b) => ul.append(mk("li", "b-" + b.tone + (b.status === "now" ? " bnow" : ""), b.text)));
+          d.append(sm, mk("p", "muted", "Bhukti by bhukti:"), ul);
+          lb.append(d);
+        });
+      };
+      part("Earlier", a.life.past);
+      part("This mahadasa", a.life.now);
+      part("Coming years", a.life.future);
+      lb.append(mk("p", "muted", "Tap a mahadasa to see every bhukti in it. Predicted from the Vimsottari dasa periods: each period gives the results of the bhavas its lords own, occupy or signify, as strong as those lords are in the rasi chart and the divisional chart. A bhukti whose lords are not linked to this area is quiet for it. Ages are counted from birth; the main event (★) is placed in the earliest strong period of the usual age window. A few minutes' error in the birth time can shift the dates."));
       panel.append(lb);
     }
-    if (!a.agree) panel.append(mk("p", "muted", "The rasi chart and the divisional chart point in different directions here, so the result is less certain."));
     if (a.note) panel.append(mk("p", "muted", a.note));
-    const step = (title, lines) => { panel.append(mk("h4", "", title)); const ul = mk("ul", "steps"); lines.forEach((t) => ul.append(mk("li", "", t))); panel.append(ul); };
+    // The working: every step, closed by default for those who want to dig further.
+    const work = mk("details", "work"); work.append(mk("summary", "", "How this was worked out (the chart factors, step by step)"));
+    if (!a.agree) work.append(mk("p", "muted", "The rasi chart and the divisional chart point in different directions here, so the result is less certain."));
+    const step = (title, lines) => { work.append(mk("h4", "", title)); const ul = mk("ul", "steps"); lines.forEach((t) => ul.append(mk("li", "", t))); work.append(ul); };
     step("1. The promise in the rasi chart (D1)", [...a.d1.flatMap((h) => h.lines), ...a.kar.map((t) => "Karaka: " + t)]);
     a.vargas.forEach((v, i) => step(`${i + 2}. The ${v.name}`, [...v.lines, ...v.houses.flatMap((h) => h.lines), ...v.carried]));
     let k = a.vargas.length + 2;
@@ -1024,6 +1041,7 @@ function drawAreas() {
     if (a.direction) step(`${k++}. Direction (P.V.R. Narasimha Rao)`, a.direction.lines);
     if (a.abroad) step(`${k++}. Living abroad (P.V.R. Narasimha Rao)`, a.abroad.lines);
     if (a.diet) step(`${k++}. Tastes and diet (P.V.R. Narasimha Rao)`, a.diet);
+    if (a.childCount) step(`${k++}. Number of children — an indication only`, a.childCount.lines);
     if (a.childSex) step(`${k++}. Sex of the first child — an indication only (P.V.R. Narasimha Rao)`, a.childSex.lines);
     step(`${k}. Dasa periods (now and the coming year)`, a.dasa.length ? a.dasa.map((b) => `${b.maha}–${b.bhukti}, ${b.start_date} to ${b.end_date}${b.status === "now" ? " (running now)" : ""}: ${b.active ? "brings these matters up — " + b.why.join("; ") : "not directly linked to these bhavas"}.`) : ["No dasa period in this window."]);
     step(`${k + 1}. Transits of Guru and Shani (now and the coming year)`, a.transits.length ? a.transits.map((t) => `${t.name} in ${t.rasi} (H${t.fromLagna} from Lagna), ${t.start_date ? "from " + t.start_date : "now"}${t.end_date ? " to " + t.end_date : ""}: ${t.fromLagna === t.on[0] ? "over" : "aspects"} ${t.on.map((h) => "H" + h).join(", ")} — ${t.id === 4 ? "support" : "pressure and responsibility; steady effort pays"}.`) : ["Neither Guru nor Shani transits or aspects these bhavas in this window."]);
@@ -1031,7 +1049,8 @@ function drawAreas() {
     const ul = mk("ul", "steps");
     a.factors.forEach((x) => { const li = mk("li", x.score > 0 ? "plus" : x.score < 0 ? "minus" : "zero", `${x.score > 0 ? "+" : x.score < 0 ? "−" : "·"}${Math.abs(x.score).toFixed(2)}  ${x.text}`); ul.append(li); });
     det.append(ul, mk("p", "muted", "Scores per bhava read: the rasi chart counts fully and the divisional chart at 0.7. Overall 2.5 or more = strong support, 0.75 or more = supported, above −0.75 = mixed, above −2.5 = needs effort, lower = challenging."));
-    panel.append(det);
+    work.append(det);
+    panel.append(work);
     panels.append(panel);
     const b = mk("button", "", a.name); b.type = "button"; b.setAttribute("role", "tab");
     const dot = mk("span", "dot"); dot.style.background = color; b.prepend(dot);
