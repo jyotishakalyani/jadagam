@@ -449,6 +449,12 @@ export function findYogas(chart, tables) {
 }
 
 // The stronger of two grahas in the rasi chart (house.stronger_planet_from_planet_positions), for other modules.
+// The lord of a sign in a chart given as signs and degrees (Vrischika and Kumbha: the stronger co-lord, by PyJHora's
+// house.house_owner_from_planet_positions). L: [sign, deg] of the Lagna; P: [sign, deg] for each graha 0-8.
+export function signOwner(tables, L, P, sign) {
+  S = tables.house_strengths_of_planets;
+  return owner([["L", L], ...P.map((x, id) => [id, x])], sign);
+}
 export function strongerPlanet(chart, tables, p1, p2) {
   S = tables.house_strengths_of_planets;
   const pp = [["L", [chart.lagna.sign, chart.lagna.deg]], ...chart.planets.map((p) => [p.id, [p.sign, p.deg]])];

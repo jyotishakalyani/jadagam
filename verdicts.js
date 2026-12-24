@@ -27,6 +27,8 @@
 import { vargaSign } from "./vargas.js?v=30";
 import { KARAKAS } from "./karakas.js?v=30";
 import { BHAVA_KARAKA } from "./conditions.js?v=30";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=30";
+import { signOwner } from "./yogas.js?v=30";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -94,7 +96,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[1.01,1.56], "Health":[2.62,2.15], "Wealth":[3.11,1.93], "Career":[2.19,2.6], "Business":[2.19,2.6], "Parents":[1.64,2.09], "Siblings":[3.35,2.04], "Housing":[1.35,3.54], "Vehicles":[2.4,3.68], "Marriage":[2.04,2.72], "Children":[1.74,2.67], "Other":[1.4,2.04], "Personality":[0.5,1.71], "Appearance":[0.5,1.71], "Enemies":[0.66,1.62], "Travel":[0.57,1.3], "_k":0.85}; // topic -> [median, sd]
+export const CAL = {"Education":[0.93,1.56], "Health":[2.62,2.15], "Wealth":[3.13,1.94], "Career":[2.47,2.66], "Business":[2,2.64], "Parents":[1.64,2.09], "Siblings":[3.35,2.04], "Housing":[1.35,3.54], "Vehicles":[2.54,3.71], "Marriage":[1.74,2.82], "Children":[1.74,2.67], "Other":[1.62,2.07], "Personality":[0.5,1.71], "Appearance":[0.5,1.71], "Enemies":[0.82,1.57], "Travel":[0.57,1.3], "_k":0.85}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -146,6 +148,7 @@ export function topicVerdicts(chart, tables, opts = {}) {
   const maha = runningMaha(chart), marakas = [lordOf(2), lordOf(7)];
   const marakaDasa = maha && marakas.includes(maha.lord);
   const topics = [...new Set([...Object.keys(TOPIC_AREA), ...Object.keys(TOPIC_HOUSES)])];
+  const AR = chart.arudhas || (chart.arudhas = arudhaReadings(chart, tables));
   // The chart's own average: topics share lords and karakas, so they rise and fall together; half of the chart-wide
   // tone is taken out, so that every chart shows its stronger and weaker areas (see CAL above).
   const zOf = (t, r) => (r - (CAL[t] || [0, 1])[0]) / (CAL[t] || [0, 1])[1];
@@ -230,6 +233,11 @@ export function topicVerdicts(chart, tables, opts = {}) {
       (sc > 0 ? plus : minus).push(`D1: ${NAMES[id]} (${role}) is ${list(bits)}.`);
     }
     total += Math.max(-1.25, Math.min(1.25, extra)); // the influences together count at most ±1.25
+    // The arudha padas (arudhas.js, PVR ch. 9): how the world sees the matter — the UL for marriage, the 3rd, 6th,
+    // 11th and 12th from AL, A10 and A5 in the D10, the arudhas of the D24 and D16, the darapada. At most ±1.
+    const af = AR.factors[topic] || [];
+    total += Math.max(-1, Math.min(1, af.reduce((a, f) => a + f.score, 0)));
+    af.filter((f) => f.score).forEach((f) => (f.score > 0 ? plus : minus).push(f.text + "."));
     if (opts.raw) { out.set(topic, total); continue; }
     const raw = total;
     total = (zOf(topic, raw) - 0.5 * meanZ) / (CAL._k || 1);
@@ -267,6 +275,7 @@ export function topicVerdicts(chart, tables, opts = {}) {
       const g = J[lordOf(6)];
       if (g.verdict === "strong" && [1, 4, 7, 10].includes(g.house) && !g.owns.includes(1)) serious.push(`The 6th lord ${NAMES[lordOf(6)]} is strong in H${g.house}, a kendra: enemies are powerful`);
     }
+    (AR.serious[topic] || []).forEach((t) => serious.push(t));
     // A serious affliction keeps the verdict from the top band, and the bottom band always counts as serious.
     if (serious.length && total >= BANDS[0][0]) total = BANDS[0][0] - 0.01;
     const [, key, label0] = band(total);
@@ -303,6 +312,12 @@ export function topicVerdicts(chart, tables, opts = {}) {
         else if (nat === "benefic") gem = `do not wear its gem (${r.gem}) while the ${maha.name} dasa runs: ${NAMES[id]} is a maraka for this chart`;
         else gem = `do not wear its gem (${r.gem}): ${NAMES[id]} is a functional ${nat === "malefic" ? "malefic" : "neutral"} for this chart`;
         remedies.push(`${NAMES[id]} (${why}, a functional ${nat}): ${list([...parts, gem])}.`);
+      }
+      // Fasting on the weekday of the upapada lord (marriage) or of the rajyapada (A10) lord (career), PVR §34.3.
+      if (topic === "Marriage" || topic === "Career" || topic === "Business") {
+        const D1 = bhavaArudhas(chart, tables, 1), pad = topic === "Marriage" ? D1.A[11] : D1.A[9];
+        const pl = signOwner(tables, [L, chart.lagna.lon % 30], chart.planets.map((p) => [p.sign, p.lon % 30]), pad);
+        remedies.push(`Fast on ${REMEDY[pl].day}s, the day of ${NAMES[pl]}, lord of the ${topic === "Marriage" ? "upapada (UL)" : "rajyapada (A10)"} in ${RASI[pad]}: the book's fast for troubles in ${topic === "Marriage" ? "marriage" : "career"}.`);
       }
       // Worship of the Lagna lord of the area's divisional chart.
       const lag = vargaSign(varga, L, chart.lagna.lon % 30), wl = tables.house_owners[lag];

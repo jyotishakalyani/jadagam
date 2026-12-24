@@ -44,7 +44,7 @@ export function byTopic(items, adjust = (t) => t) {
   const out = new Map(TOPIC_NAMES.map((n) => [n, new Map()]));
   for (const it of items) {
     for (const s of sentences(adjust(it.text))) {
-      let hits = TOPICS.filter(([, re]) => re.test(s)).map(([n]) => n);
+      let hits = it.topic ? [it.topic] : TOPICS.filter(([, re]) => re.test(s)).map(([n]) => n); // it.topic: fixed topic
       if (!hits.length) hits = [it.fallback || "Other"];
       for (const h of hits) {
         const m = out.get(h), key = s.toLowerCase();

@@ -24,7 +24,7 @@
         "Siblings": { "cat": ["mixed-", "weak", "challenging"], "why": "brother sentenced to death, then the Andamans" },
         "Housing": { "cat": ["mixed-", "weak", "challenging"], "why": "no settled home from age 7; rented rooms and exile" },
         "Travel": { "cat": ["strong", "good", "mixed+"], "why": "14 years in England; life away from home" },
-        "Enemies": { "cat": ["mixed-", "weak", "challenging"], "why": "prosecuted by the British, a year in jail" },
+        "Enemies": { "cat": ["mixed-", "weak", "challenging"], "why": "prosecuted by the British, a year in jail", "sh": "SH14" },
         "Marriage": { "cat": ["weak", "challenging"], "why": "separated after 1910, never met again, wife died 1918", "sh": "SH4" },
         "Parents": { "cat": ["mixed", "mixed-", "weak", "challenging"], "why": "mother insane; parted from both parents at 7; father died while he was abroad", "sh": "SH1" },
         "Other": { "cat": ["strong"], "why": "one of the great yogis of his age", "sh": "SH5" },

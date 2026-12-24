@@ -13,7 +13,7 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH1 | Sri Aurobindo | Parents comes out favourable, with minor setbacks. In life his mother was insane, and he was parted from both parents at 7 and lost his father while abroad. | The exalted 9th lord Guru in the Lagna outweighs Chandra, the karaka of the mother, afflicted by Shani in H6. The karakas of the parents weigh too little against the bhava lords. |
 | SH2 | Sri Aurobindo | No serious or caution flag for Enemies, though he was arrested and spent a year in jail. | The Lagna lord Chandra with the 8th lord Shani in H6 is not a flag: the rules fire only for a graha that is outright weak, and Chandra scores moderate. |
 | SH3 | Sri Aurobindo | No flag for Parents, though his mother was insane. | Same as SH2: Chandra, the karaka of the mother, is afflicted in a dusthana but scores moderate. |
-| SH4 | Sri Aurobindo | Marriage only mixed, leaning difficult; in life the couple were apart after 1910 and never met again. | The 7th lord Shani in H6 and Mangal aspecting H7 are outweighed by the Dara karaka Surya exalted in the D9. |
+| SH4 | Sri Aurobindo | (Fixed by the arudha padas: Ketu in the 2nd and Rahu in the 8th from the upapada.) Marriage was only mixed, leaning difficult; in life the couple were apart after 1910 and never met again. | The 7th lord Shani in H6 and Mangal aspecting H7 are outweighed by the Dara karaka Surya exalted in the D9. |
 | SH5 | Sri Aurobindo | Spiritual life (Other) only favourable, with minor setbacks, for one of the great yogis of his age. | The grading is relative (about 1 chart in 10 reaches favourable), and no rule looks for the classical marks of renunciation (Ketu, the 12th, Shani-Chandra links). |
 | SH6 | Sri Aurobindo | Career difficult; misses his world fame as leader and philosopher. | Career reads the D10 and the 10th lord (debilitated Mangal) only; fame and status (Surya in its own rasi, yogas) are not weighed. |
 | SH7 | Mohandas Gandhi | Parents favourable; he lost his father at 16 and his mother at 21, while abroad. | As SH1: the parents' karakas and the timing of the loss are not weighed. |
@@ -22,6 +22,7 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH11 | Mohandas Gandhi | The dasa at his father's death (Shukra–Mangal) has no link to the 9th, 10th or 3rd or to Surya. | As SH9. |
 | SH12 | Mohandas Gandhi | The dasa at his six-year prison sentence (Mangal–Chandra, 1922) has no link to the 6th, 8th or 12th or to Shani. | As SH9; imprisonment may need the 12th from the arudha or the 22nd drekkana. |
 | SH13 | both | The timing test proves little: the hits (9 of 12) are no more than luck would give (8.8), because each event's set of grahas covers half the chart or more. | Timing needs sharper rules — the sub-period of the most specific graha, transits of Shani and Guru, or other dasa systems — before hits mean anything. |
+| SH14 | Sri Aurobindo | After the arudha padas were added, Enemies moved from mixed, leaning difficult, to mixed: Mangal in the 3rd from AL reads as victory over rivals. Partly true (he was acquitted and evaded later cases), but the year in jail is not weighed. | The arudha shows how the struggle looked to the world (he won); the jail itself (Chandra and the 8th lord Shani in H6) is not yet a flag — see SH2. |
 | SH10 | both | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
@@ -32,14 +33,15 @@ Last run 2026-12-24: topics and flags 16/24 as expected; events 9/12 hit (8.8 ex
 | SH1 | open | Sri Aurobindo Parents: good, expected mixed/mixed-/weak/challenging |
 | SH2 | open | Sri Aurobindo Enemies flag: none |
 | SH3 | open | Sri Aurobindo Parents flag: none |
-| SH4 | open | Sri Aurobindo Marriage: mixed-, expected weak/challenging |
+| SH4 | fixed | Sri Aurobindo Marriage: weak, expected weak/challenging |
 | SH5 | open | Sri Aurobindo Other: good, expected strong |
 | SH6 | open | Sri Aurobindo Career: weak, expected mixed/mixed+/good/strong |
 | SH7 | open | Mohandas Gandhi Parents: strong, expected mixed/mixed-/weak/challenging |
-| SH8 | open | Mohandas Gandhi Other: good, expected strong |
+| SH8 | open | Mohandas Gandhi Other: mixed+, expected strong |
 | SH9 | open | Mohandas Gandhi mother's death: Shukra–Guru |
 | SH10 | open | Sri Aurobindo: timing texts quote 2027, 2026, after death in 1950; Mohandas Gandhi: timing texts quote 2026, 2027, after death in 1948 |
 | SH11 | open | Mohandas Gandhi father's death: Shukra–Mangal |
 | SH12 | open | Mohandas Gandhi six-year prison sentence: Mangal–Chandra |
 | SH13 | open | 9 of 12 hits against 8.8 by luck |
+| SH14 | open | Sri Aurobindo Enemies: mixed, expected mixed-/weak/challenging |
 <!-- status:end -->

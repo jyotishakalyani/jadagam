@@ -11,6 +11,7 @@ import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./kara
 import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=30";
 import { judgeGrahas } from "./conditions.js?v=30";
 import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=30";
+import { arudhaReadings } from "./arudhas.js?v=30";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -876,7 +877,7 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira)];
+    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const V = topicVerdicts(chart, engine.tables); // one weighed verdict, and remedies, per topic
     const intro = document.createElement("p"); intro.className = "note";
