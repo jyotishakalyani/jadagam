@@ -1,8 +1,8 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=11";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=11";
-import { genderize } from "./gender.js?v=11";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=11";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=13";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=13";
+import { genderize } from "./gender.js?v=13";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=13";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -25,8 +25,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=11").then((r) => r.json()),
-      fetch("data/predictions.json?v=11").then((r) => r.json()),
+      fetch("data/tables.json?v=13").then((r) => r.json()),
+      fetch("data/predictions.json?v=13").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -178,7 +178,132 @@ for (const id of ["#d9", "#padas"]) {
   $(id).addEventListener("pointerleave", () => setPreview(null));
 }
 
+
+// ------------------------------------------------------------------ North Indian chart
+// Fixed bhavas: H1 is the top diamond, then counter-clockwise. Each bhava shows its rasi number (1 = Mesha).
+let chartStyle = localStorage.getItem("jadagam-style") === "N" ? "N" : "S";
+function northHouses(W) {
+  const u = W / 4, h = W / 2;
+  const P = { TL: [0, 0], TR: [W, 0], BR: [W, W], BL: [0, W], T: [h, 0], R: [W, h], B: [h, W], L: [0, h], C: [h, h],
+    q1: [u, u], q2: [3 * u, u], q3: [3 * u, 3 * u], q4: [u, 3 * u] };
+  // [corner points, centre of the text block, max text width, max text height, rasi-number position]
+  const k = W / 680;
+  const H = [
+    [["T", "q2", "C", "q1"], [340, 150], 190, 200, [340, 312]],
+    [["TL", "T", "q1"], [170, 62], 150, 95, [170, 148]],
+    [["TL", "q1", "L"], [62, 170], 100, 150, [148, 170]],
+    [["L", "q1", "C", "q4"], [150, 340], 190, 200, [312, 340]],
+    [["L", "q4", "BL"], [62, 510], 100, 150, [148, 510]],
+    [["BL", "q4", "B"], [170, 610], 150, 95, [170, 532]],
+    [["B", "q4", "C", "q3"], [340, 530], 190, 200, [340, 368]],
+    [["B", "q3", "BR"], [510, 610], 150, 95, [510, 532]],
+    [["BR", "q3", "R"], [618, 510], 100, 150, [532, 510]],
+    [["R", "q3", "C", "q2"], [530, 340], 190, 200, [368, 340]],
+    [["R", "q2", "TR"], [618, 170], 100, 150, [532, 170]],
+    [["TR", "q2", "T"], [510, 62], 150, 95, [510, 148]],
+  ];
+  return H.map(([pts, c, mw, mh, num], i) => ({ house: i + 1, points: pts.map((n) => P[n].join(",")).join(" "),
+    pts: pts.map((n) => P[n]), cx: c[0] * k, cy: c[1] * k, maxW: mw * k, maxH: mh * k, nx: num[0] * k, ny: num[1] * k }));
+}
+// rowsOf(sign) -> [{ label, extra, extraColor, color, id }]; hl from highlight() (or null); opts.signHit: rasis are tappable.
+function drawNorth(svg, W, lagnaSign, rowsOf, hl, opts = {}) {
+  const k = opts.k || 1;
+  const houses = northHouses(W);
+  for (const hs of houses) {
+    const sign = (lagnaSign + hs.house - 1) % 12, r = chart.rasis[sign];
+    const dim = hl && !hl.focus.has(sign);
+    const g = el("g", Object.assign({ opacity: dim ? 0.32 : 1 }, opts.signHit ? { class: "hit", "data-sign": sign } : {}));
+    g.append(el("polygon", { points: hs.points, fill: ELEM_FILL[r.element], stroke: "#8b8f99", "stroke-width": 1.2 }));
+    const num = el("text", { x: hs.nx, y: hs.ny + 5 * k, "font-size": 15 * k, "font-weight": 700, "text-anchor": "middle", fill: "#55516a" }, String(sign + 1));
+    num.append(el("title", {}, `${RASIS[sign]} · bhava ${hs.house}`));
+    g.append(num);
+    const rows = rowsOf(sign);
+    if (rows.length) {
+      const longest = Math.max(...rows.map((rw) => (rw.label + (rw.extra ? "  " + rw.extra : "")).length));
+      const lh0 = hs.maxH / rows.length;
+      const fs = Math.min(14 * k, lh0 * 0.8, hs.maxW / (longest * 0.56));
+      const lh = Math.min(fs * 1.3, lh0);
+      const y0 = hs.cy - ((rows.length - 1) * lh) / 2;
+      rows.forEach((rw, i) => {
+        const ty = y0 + i * lh + fs * 0.35;
+        const on = hl && rw.id !== undefined && hl.grahas.has(rw.id);
+        const t = el("text", { x: hs.cx, y: ty, "font-size": fs, "text-anchor": "middle" });
+        const a = el("tspan", { "font-weight": 700, fill: rw.color }, rw.label); t.append(a);
+        if (rw.extra) t.append(el("tspan", { fill: rw.extraColor || "#222", "font-size": fs * 0.88, dx: fs * 0.3 }, rw.extra));
+        if (on) g.append(el("rect", { x: hs.cx - (longest * fs * 0.56) / 2 - 4, y: ty - fs * 0.95, width: longest * fs * 0.56 + 8, height: fs * 1.3, rx: 4, fill: rw.color, opacity: 0.18 }));
+        const tg = el("g", rw.id !== undefined ? { "data-graha": rw.id, class: "hit" } : {});
+        tg.append(t); g.append(tg);
+      });
+    }
+    svg.append(g);
+  }
+  if (hl) for (const hs of houses) {
+    const sign = (lagnaSign + hs.house - 1) % 12;
+    if (!hl.focus.has(sign)) continue;
+    const isSource = hl.s.graha !== undefined ? chart.planets[hl.s.graha].sign === sign : sign === hl.s.sign;
+    const color = hl.s.graha !== undefined ? chart.planets[hl.s.graha].color : "#2d2a3e";
+    svg.append(el("polygon", { points: hs.points, fill: "none", stroke: color, "stroke-width": isSource ? 5 : 3,
+      "stroke-dasharray": isSource ? "none" : "7 4", "stroke-linejoin": "round", "pointer-events": "none" }));
+    (hl.marks.get(sign) || []).forEach((m, i) => {
+      const bw = Math.max(34, m.label.length * 7.2) * k, bh = 17 * k;
+      const dx = hs.nx - hs.cx, dy = hs.ny - hs.cy, len = Math.hypot(dx, dy) || 1;
+      const bx = hs.nx - (dx / len) * 26 * k - bw / 2, by = hs.ny - (dy / len) * 26 * k - bh / 2 + i * (bh + 3);
+      svg.append(el("rect", { x: bx, y: by, width: bw, height: bh, rx: bh / 2, fill: m.color, "pointer-events": "none" }));
+      svg.append(el("text", { x: bx + bw / 2, y: by + bh * 0.72, "font-size": 11 * k, fill: "#fff", "font-weight": 700, "text-anchor": "middle", "pointer-events": "none" }, m.label));
+    });
+  }
+}
+function setChartStyle(st) {
+  chartStyle = st === "N" ? "N" : "S";
+  localStorage.setItem("jadagam-style", chartStyle);
+  document.querySelectorAll(".stylebtn button").forEach((b) => b.classList.toggle("on", b.dataset.style === chartStyle));
+  if (chart) { drawChakra(); drawD9(); }
+}
+document.querySelectorAll(".stylebtn button").forEach((b) => (b.onclick = () => setChartStyle(b.dataset.style)));
+setChartStyle(chartStyle);
+
+function drawChakraNorth() {
+  const host = $("#chakra"), compact = host.clientWidth < 560, k = compact ? 1.5 : 1;
+  const W = 680, i = chart.input;
+  const cap = [
+    [`${(i.name || "Rasi Chakra") + (i.sex === "M" ? " (M)" : i.sex === "F" ? " (F)" : "")} · ${i.date} ${i.time}`, 700],
+    [i.place, 400],
+    [`Lagna ${chart.lagna.rasi} ${chart.lagna.dms} · ${chart.lagna.nakshatra} pada ${chart.lagna.pada}`, 400],
+    [`${i.ayanamsa} ${i.ayanamsa_value.toFixed(4)}° · numbers are rasis (1 = Mesha)`, 400],
+  ];
+  const cfs = compact ? 22 : 14, clh = cfs * 1.45;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W + 16 + cap.length * clh}`, role: "img", "aria-label": "Rasi chakra, North Indian style" });
+  const hl = highlight();
+  drawNorth(svg, W, chart.lagna.sign, (sign) => {
+    const rows = [];
+    if (sign === chart.lagna.sign) rows.push({ label: compact ? "Lg" : "Lagna", extra: compact ? chart.lagna.dms.replace(/\d+″$/, "") : chart.lagna.dms, color: LAGNA_RED });
+    chart.planets.filter((p) => p.sign === sign).sort((a, b) => a.deg - b.deg).forEach((p) => rows.push({
+      label: (compact ? p.short : p.name) + (p.retro ? "ᴿ" : ""), id: p.id, color: p.color,
+      extra: p.dms.replace(/\d+″$/, "") + (p.dignity_short ? " " + p.dignity_short : ""),
+    }));
+    return rows;
+  }, hl, { signHit: true, k });
+  cap.forEach(([t, w], n) => svg.append(el("text", { x: W / 2, y: W + 8 + (n + 1) * clh - cfs * 0.3, "font-size": cfs, "font-weight": w, "text-anchor": "middle", fill: n ? "#55516a" : "#333" }, t)));
+  host.replaceChildren(svg);
+}
+function drawD9North() {
+  const host = $("#d9"), s = sel(), W = 680;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W + 40}`, role: "img", "aria-label": "Navamsa chart, North Indian style" });
+  const d9Lagna = navamsaOf(chart.lagna.lon), vargottama = [];
+  const hl = s && s.graha !== undefined ? { s, focus: new Set(Array.from({ length: 12 }, (_, n) => n)), marks: new Map(), grahas: new Set([s.graha]) } : null;
+  drawNorth(svg, W, d9Lagna, (sign) => bodies().filter((b) => navamsaOf(b.lon) === sign).map((b) => {
+    const varg = b.sign === sign; if (varg) vargottama.push(b.name);
+    return { label: b.name + (b.retro ? "ᴿ" : ""), extra: varg ? "Vg" : "", extraColor: "#1b6b2d", color: b.color, id: b.id === "L" ? undefined : b.id };
+  }), hl ? Object.assign(hl, { focus: new Set(Array.from({ length: 12 }, (_, n) => n)) }) : null, { k: 1 });
+  // no outline in D9: just highlight the graha's row
+  svg.querySelectorAll("polygon[fill='none']").forEach((p) => p.remove());
+  svg.append(el("text", { x: W / 2, y: W + 28, "font-size": 14, "text-anchor": "middle", fill: "#333" },
+    `Navamsa Lagna ${RASIS[d9Lagna]} · Vargottama: ${vargottama.length ? vargottama.join(", ") : "none"}`));
+  host.replaceChildren(svg);
+}
+
 function drawChakra() {
+  if (chartStyle === "N") return drawChakraNorth();
   const host = $("#chakra");
   const compact = host.clientWidth < 560;
   const S = 170, W = S * 4, k = compact ? 1.8 : 1; // bigger text on phones
@@ -408,6 +533,7 @@ function chakraFrame(svg, S, signLabel) {
   svg.append(el("rect", { x: S, y: S, width: 2 * S, height: 2 * S, fill: "#fff", stroke: "#8b8f99" }));
 }
 function drawD9() {
+  if (chartStyle === "N") return drawD9North();
   const host = $("#d9"), s = sel(), S = 170, W = S * 4;
   const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Navamsa chart" });
   chakraFrame(svg, S, (sign) => RASIS[sign]);

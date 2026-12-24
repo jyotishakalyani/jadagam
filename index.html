@@ -64,6 +64,14 @@
   .vargas > .card { margin: 0; min-width: 0; }
   #d9 svg, #padas svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
   #d9 .hit, #padas .hit { cursor: pointer; }
+  .cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .cardhead h2 { margin-bottom: 0; }
+  .stylebtn { display: inline-flex; align-items: center; gap: 0; font-size: 13px; }
+  .stylebtn span { color: #8a86a3; margin-right: 8px; }
+  .stylebtn button { font: inherit; padding: 5px 12px; border: 1px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; margin: 0; }
+  .stylebtn button:first-of-type { border-radius: 14px 0 0 14px; }
+  .stylebtn button:last-of-type { border-radius: 0 14px 14px 0; border-left: 0; }
+  .stylebtn button.on { background: var(--accent); color: #fff; }
   .dlbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .dlbar button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   .dlbar .note { flex-basis: 100%; }
@@ -185,7 +193,9 @@
       <span class="note">The page file opens in any browser, even offline. For a PDF, choose “Save as PDF” as the printer.</span>
     </div>
     <div class="card">
-      <h2>Rasi Chakra</h2>
+      <div class="cardhead"><h2>Rasi Chakra</h2>
+        <div class="stylebtn no-export" role="group" aria-label="Chart style"><span>Chart style</span>
+          <button type="button" data-style="S">South Indian</button><button type="button" data-style="N">North Indian</button></div></div>
       <div class="chakra-layout">
         <div>
           <div class="pills" id="pills"></div>
@@ -202,7 +212,7 @@
       <div class="card">
         <h2>Navamsa (D9)</h2>
         <div id="d9"></div>
-        <p class="note">Each rasi is split into 9 navamsas of 3°20′. A graha's navamsa is the rasi shown here. Vg = vargottama: the same rasi in both the rasi chart and the navamsa. Red diagonal = navamsa Lagna.</p>
+        <p class="note">Each rasi is split into 9 navamsas of 3°20′. A graha's navamsa is the rasi shown here. Vg = vargottama: the same rasi in both the rasi chart and the navamsa. South Indian: red diagonal = navamsa Lagna. North Indian: the top diamond is the navamsa Lagna and the numbers are rasis (1 = Mesha). Change the style above the Rasi Chakra.</p>
       </div>
       <div class="card">
         <h2>Nakshatra pada chakra</h2>
@@ -265,6 +275,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=11"></script>
+<script type="module" src="app.js?v=13"></script>
 </body>
 </html>
