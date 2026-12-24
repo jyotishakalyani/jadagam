@@ -59,6 +59,13 @@
   table.agrid .a { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 11.5px; align-items: center; justify-content: center; }
   table.agrid .me { font-size: 11px; font-weight: 700; }
   table.agrid tr.sel td, table.agrid td.sel, table.agrid th.sel { background: #efeafc; }
+  table.avgrid td { cursor: default; font-variant-numeric: tabular-nums; }
+  table.avgrid tr.sav td { font-weight: 700; color: #fff; }
+  table.avgrid tr.lg td { color: var(--muted); }
+  table.avgrid td.occ { box-shadow: inset 0 -3px 0 #3b3560; }
+  table.avpt { margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.avpt th, table.avpt td { padding: 4px 8px; border: 1px solid #eeebe3; text-align: right; }
+  table.avpt th:first-child { text-align: left; }
   table.agrid tfoot td { font-size: 11.5px; color: var(--muted); cursor: default; }
   .vargas { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-bottom: 16px; align-items: start; }
   .vargas > .card { margin: 0; min-width: 0; }
@@ -325,6 +332,15 @@
       <p class="note">Each graha starts at 100%. Deductions by placement, best to worst: exalted 0, moolatrikona −10, own house −20, great friend's house −30, friend's −40, neutral's −55, enemy's −70, debilitated −90; combust (within 3° of Surya) a further −10. Retrograde and planetary war are shown but not scored, as the book advises. The book does not cover Rahu and Ketu. Tap a row to show the graha on the chakra.</p>
     </details>
 
+    <details class="card panel"><summary><h2>Ashtakavarga <span class="note">— bindus of each graha per bhava, and their sum (PyJHora's rules)</span></h2></summary>
+      <div class="tabs subtabs no-export" id="avtabs" role="tablist"><button type="button" class="on" data-av="bav" role="tab" aria-selected="true">Bindus</button><button type="button" data-av="sodhita" role="tab" aria-selected="false">After sodhana</button></div>
+      <div class="gridwrap"><table class="agrid avgrid" id="avgrid"></table></div>
+      <p class="note rkey"><span style="background:#2b8a3e"></span>SAV 28 or more: strong <span style="background:#d69e00"></span>25–27 middling <span style="background:#c92a2a"></span>under 25: weak · in a graha's row, the darker the cell the more bindus (4 of 8 is the middle)</p>
+      <div id="avpinda"></div>
+      <div class="pred full" id="avread"></div>
+      <p class="note">Binna ashtakavarga (BAV): each of Surya to Shani, and the Lagna, gets a bindu (benefic point) in a rasi from each of the eight givers (the seven grahas and the Lagna) that has that rasi among its benefic places, counted from where the giver sits. A graha's row has at most 8 bindus in a rasi. Sarvashtakavarga (SAV): the seven grahas' rows added up, 337 bindus in all, about 28 a rasi. After sodhana: the reduced BAV, first by trikona sodhana (each set of three trine rasis is reduced by its lowest value) and then by ekadhipatya sodhana (the two rasis of one lord are reduced by whether they are occupied); the sodhya pinda of a graha is its rasi pinda plus its graha pinda, the reduced bindus weighed by rasi and graha multipliers. Computed as in PyJHora (its default settings), checked against it on 60 charts; the readings below are this site's summary of the usual rules.</p>
+    </details>
+
     <details class="card panel"><summary><h2>Yogas and doshas <span class="note">— classical combinations in the rasi chart (PyJHora's rules)</span></h2></summary>
       <div class="pred full" id="yogas"></div>
     </details>
@@ -374,6 +390,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=36"></script>
+<script type="module" src="app.js?v=37"></script>
 </body>
 </html>

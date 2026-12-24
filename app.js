@@ -1,19 +1,20 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=36";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=37";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=36";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=36";
-import { genderize } from "./gender.js?v=36";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=36";
-import { findYogas } from "./yogas.js?v=36";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=36";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=36";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=36";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=36";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=36";
-import { judgeGrahas } from "./conditions.js?v=36";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=36";
-import { arudhaReadings } from "./arudhas.js?v=36";
-import { argalaReadings } from "./argala.js?v=36";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=37";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=37";
+import { genderize } from "./gender.js?v=37";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=37";
+import { findYogas } from "./yogas.js?v=37";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=37";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=37";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=37";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=37";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=37";
+import { judgeGrahas } from "./conditions.js?v=37";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=37";
+import { arudhaReadings } from "./arudhas.js?v=37";
+import { argalaReadings } from "./argala.js?v=37";
+import { chartAshtakavarga, savReadings, transitBindus, SAV_STRONG, SAV_WEAK } from "./ashtakavarga.js?v=37";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -41,9 +42,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=36").then((r) => r.json()),
-      fetch("data/predictions.json?v=36").then((r) => r.json()),
-      fetch("data/yogas.json?v=36").then((r) => r.json()),
+      fetch("data/tables.json?v=37").then((r) => r.json()),
+      fetch("data/predictions.json?v=37").then((r) => r.json()),
+      fetch("data/yogas.json?v=37").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -131,6 +132,7 @@ $("#f").addEventListener("submit", async (e) => {
     chart.combustRetro = combustRetro(chart);
     chart.judged = judgeGrahas(chart, engine.tables); // strength verdict per graha, for the "If ..." sentences (conditions.js)
     chart.outlook = periodOutlook(chart, engine);
+    chart.av = chartAshtakavarga(chart); // BAV, SAV, sodhana and pindas (ashtakavarga.js)
     chart.chara = charaKarakas(chart.planets.map((p) => ((p.lon % 30) + 30) % 30)); // Surya..Rahu by degrees in rasi
     chart.sthira = sthiraKarakas(chart, engine.tables); // father, mother, younger siblings, maternal relatives, husband, wife, elder siblings
     chart.areas = vargaReadings(chart, engine.tables); // readings from the divisional charts, by area of life
@@ -161,7 +163,7 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawAshtakavarga(); drawYogas(); drawTables(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -1177,12 +1179,77 @@ function drawOutlook() {
     const d = mk("div", "oitem " + t.status);
     const h = mk("h4", "", `${t.name} in ${t.rasi} · ${t.fromMoon}${({ 1: "st", 2: "nd", 3: "rd" }[t.fromMoon] || "th")} from Janma rasi (H${t.fromLagna} from Lagna) `);
     h.append(tag(t.status));
-    d.append(h, mk("p", "dates", `${t.start_date ? "From " + t.start_date : "Since before " + O.from} ${t.end_date ? "to " + t.end_date : "until after " + O.to}`), mk("p", "", t.text));
+    const tb = transitBindus(chart.av, t.id, t.sign);
+    d.append(h, mk("p", "dates", `${t.start_date ? "From " + t.start_date : "Since before " + O.from} ${t.end_date ? "to " + t.end_date : "until after " + O.to}`), mk("p", "", t.text),
+      mk("p", "note", tb.text));
     tl.append(d);
   });
   f.append(tl);
-  f.append(mk("p", "note", "Transit readings are this site's short summary of the usual classical rules (favourable from the Janma rasi: Guru in the 2nd, 5th, 7th, 9th and 11th; Shani, Rahu and Ketu in the 3rd, 6th and 11th; Shani in the 12th, 1st and 2nd is Sade Sati). They ignore finer rules such as vedha and ashtakavarga."));
+  f.append(mk("p", "note", "Transit readings are this site's short summary of the usual classical rules (favourable from the Janma rasi: Guru in the 2nd, 5th, 7th, 9th and 11th; Shani, Rahu and Ketu in the 3rd, 6th and 11th; Shani in the 12th, 1st and 2nd is Sade Sati). Each is then weighed by its ashtakavarga bindus: a graha moving through a rasi where its own BAV has 5 or more bindus gives good results, and one with 3 or fewer poor results, whatever the usual reading; Rahu and Ketu, which have no BAV, are weighed by the SAV of the rasi (28 or more strong, under 25 weak). Finer rules such as vedha are not applied."));
   box.replaceChildren(f);
+}
+
+// ------------------------------------------------------------------ ashtakavarga
+let avView = "bav";
+document.querySelectorAll("#avtabs button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll("#avtabs button").forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
+  avView = b.dataset.av; drawAshtakavarga();
+}));
+const savColor = (v) => (v >= SAV_STRONG ? "#2b8a3e" : v < SAV_WEAK ? "#c92a2a" : "#d69e00");
+function drawAshtakavarga() {
+  const av = chart.av, t = $("#avgrid"), rows = avView === "bav" ? av.bav : av.sodhita;
+  const bh = Array.from({ length: 12 }, (_, i) => (av.lagna + i) % 12);
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  t.innerHTML = "";
+  const head = mk("thead"), hr = mk("tr");
+  hr.append(mk("th", "gh", "Graha"));
+  bh.forEach((sg, i) => { const th = mk("th", "", `H${i + 1}`); th.append(mk("small", "", RASIS[sg])); hr.append(th); });
+  hr.append(mk("th", "", "Total"));
+  head.append(hr); t.append(head);
+  const body = mk("tbody");
+  const names = [...chart.planets.slice(0, 7).map((p) => [p.name, p.color, p.sign]), ["Lagna", LAGNA_RED, av.lagna]];
+  rows.forEach((row, g) => {
+    const tr = mk("tr", g === 7 ? "lg" : "");
+    const th = mk("td", "gh"); const b = mk("b", "", names[g][0]); b.style.color = names[g][1]; th.append(b); tr.append(th);
+    bh.forEach((sg, i) => {
+      const v = row[sg], here = names[g][2] === sg, td = mk("td", here ? "occ" : "", String(v)), a = v / 8 * 0.42;
+      td.style.background = `rgba(59,53,96,${a.toFixed(3)})`;
+      if (a > 0.25) td.style.color = "#fff";
+      td.title = `${names[g][0]}: ${v} bindu${v === 1 ? "" : "s"} in H${i + 1} ${RASIS[sg]}${here ? ` (${names[g][0]} is here)` : ""}`;
+      tr.append(td);
+    });
+    tr.append(mk("td", "", String(row.reduce((x, y) => x + y, 0))));
+    body.append(tr);
+  });
+  if (avView === "bav") {
+    const tr = mk("tr", "sav"), th = mk("td", "gh", "SAV");
+    th.style.color = "inherit"; tr.append(th);
+    bh.forEach((sg, i) => { const v = av.sav[sg], td = mk("td", "", String(v)); td.style.background = savColor(v); td.title = `SAV ${v} in H${i + 1} ${RASIS[sg]}`; tr.append(td); });
+    const tot = mk("td", "", String(av.sav.reduce((x, y) => x + y, 0))); tot.style.background = "#3b3560"; tr.append(tot);
+    body.append(tr);
+  }
+  t.append(body);
+  const pb = $("#avpinda");
+  if (avView === "sodhita") {
+    const pt = mk("table", "avpt"), r0 = mk("tr");
+    ["", ...names.map((n) => n[0])].forEach((x) => r0.append(mk("th", "", x)));
+    pt.append(r0);
+    [["Rasi pinda", av.rasi], ["Graha pinda", av.graha], ["Sodhya pinda", av.sodhya]].forEach(([n, v]) => {
+      const tr = mk("tr"); tr.append(mk("th", "", n)); v.forEach((x) => tr.append(mk("td", "", String(x)))); pt.append(tr);
+    });
+    const w = mk("div", "gridwrap"); w.append(pt);
+    pb.replaceChildren(w, mk("p", "note", "The sodhya pinda is used for longevity and for timing (the ashtakavarga dasas): the higher it is, the more the graha can give. PyJHora also computes it for the Lagna, the same way."));
+  } else pb.replaceChildren();
+  const R = savReadings(av, RASIS), f = document.createDocumentFragment();
+  const list = (lv) => R.rows.filter((r) => r.level === lv).map((r) => `H${r.house} (${r.bindus})`).join(", ") || "none";
+  f.append(mk("h3", "ysub", "Reading the SAV"));
+  f.append(mk("p", "muted", `Strong (28 or more): ${list("strong")}. Weak (under 25): ${list("weak")}.`));
+  const ul = mk("ul");
+  [...R.items.filter((x) => x.good), ...R.items.filter((x) => !x.good)].forEach((x) => { const li = mk("li", "", x.text); if (!x.good) li.style.color = "#8a2b2b"; ul.append(li); });
+  if (ul.children.length) f.append(ul);
+  const ub = mk("ul"); R.balance.forEach((x) => ub.append(mk("li", "", x))); f.append(ub);
+  f.append(mk("p", "note", "Transits are weighed by these bindus under The last 6 months and the coming year."));
+  $("#avread").replaceChildren(f);
 }
 
 // ------------------------------------------------------------------ download & print

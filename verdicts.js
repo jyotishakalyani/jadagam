@@ -24,14 +24,14 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature, as used here:
 // a lord of a trikona (1, 5, 9) is a functional benefic; a graha owning the 3rd, 6th, 8th, 11th or 12th and no
 // trikona is a functional malefic; a kendra lord alone is neutral; Rahu and Ketu are treated as functional malefics.
-import { vargaSign } from "./vargas.js?v=36";
-import { KARAKAS } from "./karakas.js?v=36";
-import { BHAVA_KARAKA } from "./conditions.js?v=36";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=36";
-import { argalaReadings } from "./argala.js?v=36";
-import { signOwner } from "./yogas.js?v=36";
-import { yogaEffects } from "./readings.js?v=36";
-import { advancedRajaYogas } from "./rajayogas.js?v=36";
+import { vargaSign } from "./vargas.js?v=37";
+import { KARAKAS } from "./karakas.js?v=37";
+import { BHAVA_KARAKA } from "./conditions.js?v=37";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=37";
+import { argalaReadings } from "./argala.js?v=37";
+import { signOwner } from "./yogas.js?v=37";
+import { yogaEffects } from "./readings.js?v=37";
+import { advancedRajaYogas } from "./rajayogas.js?v=37";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
