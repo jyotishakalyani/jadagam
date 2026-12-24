@@ -133,6 +133,16 @@ export class Engine {
         dms: dms(lagnaLon - lagnaSign * 30), nakshatra: lnk.nakshatra, pada: lnk.pada },
       planets, rasis,
     };
+    // Hora Lagna and Ghatika Lagna (drik.special_ascendant, PyJHora's defaults): Surya's longitude plus 0.5° (HL)
+    // or 1.25° (GL) for every minute from sunrise to birth. Sunrise: the centre of Surya's disc on the true horizon
+    // (Hindu rising), searched from local midnight of the birth date, as drik.sunrise does.
+    const mid = swe.julday(y, mo, d, 0);
+    const rise = swe.rise_trans(mid - tz / 24, 0, "", 2, 1 | 128 | 256 | 512, [lon, lat, 0], 0, 0);
+    if (rise) {
+      const mins = ((hh + mi / 60 + ss / 3600) - ((rise[0] - mid) * 24 + tz)) * 60, sun = planets[0].lon;
+      const sl = (rate) => { const l = norm(sun + mins * rate); return { lon: l, sign: Math.floor(l / 30), house: houseOf(Math.floor(l / 30)) }; };
+      chart.hl = sl(0.5); chart.gl = sl(1.25); chart.sunrise_mins = mins;
+    }
     chart.dasha = this.vimsottari(chart);
     chart.predictions = this.predictions(chart);
     return chart;

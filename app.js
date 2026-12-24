@@ -1,18 +1,19 @@
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=36";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=35";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=35";
-import { genderize } from "./gender.js?v=35";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=35";
-import { findYogas } from "./yogas.js?v=35";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=35";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=35";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=35";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=35";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=35";
-import { judgeGrahas } from "./conditions.js?v=35";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=35";
-import { arudhaReadings } from "./arudhas.js?v=35";
-import { argalaReadings } from "./argala.js?v=35";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=36";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=36";
+import { genderize } from "./gender.js?v=36";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=36";
+import { findYogas } from "./yogas.js?v=36";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=36";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=36";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=36";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=36";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=36";
+import { judgeGrahas } from "./conditions.js?v=36";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=36";
+import { arudhaReadings } from "./arudhas.js?v=36";
+import { argalaReadings } from "./argala.js?v=36";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -40,9 +41,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=35").then((r) => r.json()),
-      fetch("data/predictions.json?v=35").then((r) => r.json()),
-      fetch("data/yogas.json?v=35").then((r) => r.json()),
+      fetch("data/tables.json?v=36").then((r) => r.json()),
+      fetch("data/predictions.json?v=36").then((r) => r.json()),
+      fetch("data/yogas.json?v=36").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -878,7 +879,7 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items];
+    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items, ...rajaTopicItems(chart)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const V = topicVerdicts(chart, engine.tables); // one weighed verdict, and remedies, per topic
     const intro = document.createElement("p"); intro.className = "note";
@@ -992,6 +993,22 @@ function drawYogas() {
   f.append(mk("h3", "ysub", `Raja yogas (${Y.raja.length})`));
   if (!Y.raja.length) f.append(mk("p", "muted", "No Dharma Karmadhipati, Vipareetha or Neecha Bhanga Raja yoga: no lord of a kendra is associated (together in one rasi, or exchanging rasis) with a lord of a trikona in the way these yogas need."));
   Y.raja.forEach((r) => f.append(card(r.name, [r.rule], r.result, `Formed by ${r.pairs.join("; ")} (a kendra lord and a trikona lord that are together or exchange rasis).`)));
+  // The further Raja yogas and the Raja sambandha yogas of PVR §11.7.3 and §11.8 (rajayogas.js), with today's reading.
+  const RY = chart.rajaAdv || (chart.rajaAdv = advancedRajaYogas(chart, engine.tables));
+  const ryCard = (y) => card(y.name, [y.rule], y.result + (y.partial ? " Only one of the two conditions holds here, so the results come in part." : ""),
+    y.grahas.length ? `Formed by ${y.grahas.join(", ")}; these grahas are ${y.strength === "moderate" ? "of moderate strength" : y.strength} in this chart, so the yoga works in that measure.` : "");
+  const raj = RY.items.filter((y) => y.group === "raja"), sam = RY.items.filter((y) => y.group === "sambandha");
+  f.append(mk("h3", "ysub", `More Raja yogas (${raj.length})`));
+  f.append(mk("p", "note", `From ${PVR11}, §11.7.3, as the book gives them (PyJHora does not have them). Karakas are the chara karakas (eight, Rahu included); HL is the Hora Lagna and GL the Ghatika Lagna, the points that move from Surya at sunrise by half a rasi and by 1¼ rasis for every hour since sunrise (2 and 5 ghatis to a rasi).`));
+  if (!raj.length) f.append(mk("p", "muted", "None of these is present."));
+  raj.forEach((y) => f.append(ryCard(y)));
+  f.append(mk("p", RY.alA7.apart ? "muted" : "note", RY.alA7.text));
+  if (RY.modern.raja) f.append(mk("p", "note", RY.modern.raja));
+  f.append(mk("h3", "ysub", `Raja sambandha yogas (${sam.length})`));
+  f.append(mk("p", "note", `From ${PVR11}, §11.8: yogas of association with those in power — ministers, advisers and the like.`));
+  if (!sam.length) f.append(mk("p", "muted", "None of these is present."));
+  sam.forEach((y) => f.append(ryCard(y)));
+  if (RY.modern.sambandha) f.append(mk("p", "note", RY.modern.sambandha));
   const present = Y.doshas.filter((d) => d.present), absent = Y.doshas.filter((d) => !d.present);
   f.append(mk("h3", "ysub", `Doshas (${present.length} of ${Y.doshas.length})`));
   present.forEach((d) => {
@@ -1013,6 +1030,12 @@ function drawYogas() {
   f.append(mk("p", "note", "Combustion here uses the classical limits from Surya (Chandra 12°, Mangal 17°, Budha 14° or 12° when retrograde, Guru 11°, Shukra 10° or 8° when retrograde, Shani 15°). The Graha condition table above uses its book's own, tighter 3° rule for its score. These combust and retrograde readings are this site's short summary of the classical view, not PyJHora texts."));
   f.append(mk("p", "muted", "Also checked, not present: " + Y.absent.join(", ") + "."));
   box.replaceChildren(f);
+}
+
+// The Career readings of the further Raja and Raja sambandha yogas: what they mean today, in the person's field.
+function rajaTopicItems(chart) {
+  const RY = chart.rajaAdv || (chart.rajaAdv = advancedRajaYogas(chart, engine.tables));
+  return ["raja", "sambandha"].filter((g) => RY.modern[g]).map((g) => ({ topic: "Career", source: PVR11 + (g === "raja" ? ", §11.7" : ", §11.8"), text: RY.modern[g] }));
 }
 
 // ------------------------------------------------------------------ readings from the divisional charts

@@ -50,7 +50,7 @@ Last run 2026-12-24: topics and flags 21/34 as expected; events 14/18 hit (13.5 
 | SH12 | open | Mohandas Gandhi six-year prison sentence: Mangal–Chandra |
 | SH13 | open | 14 of 18 hits against 13.5 by luck |
 | SH14 | open | Sri Aurobindo Enemies: mixed, expected mixed-/weak/challenging |
-| SH15 | open | Ronald Reagan Wealth: weak, expected strong/good/mixed+ |
+| SH15 | open | Ronald Reagan Wealth: challenging, expected strong/good/mixed+ |
 | SH16 | open | Ronald Reagan Children: weak, expected mixed/mixed-/mixed+ |
 | SH17 | open | Ronald Reagan Health: mixed-, expected strong/good/mixed+/mixed |
 | SH18 | fixed | Ronald Reagan Enemies: mixed+, expected mixed/mixed+/mixed- |
