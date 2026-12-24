@@ -82,9 +82,13 @@
   .dlbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .dlbar button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   .dlbar .note { flex-basis: 100%; }
+  .vtabs button, .subtabs button { font-size: 13.5px; padding: 6px 10px; }
+  .vname { margin: 0 0 6px; font-size: 13px; color: #3b3560; }
+  .vchart { max-width: 560px; margin: 0 auto 8px; }
+  @media print { .vtabs, .subtabs, .vname { display: none !important; } .vchart { break-inside: avoid; } }
   .topictabs { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 4px; }
   .topictabs button { font-size: 13.5px; padding: 7px 11px; }
-  @media (max-width: 700px) { .tabs.topictabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; } .tabs.topictabs button { white-space: nowrap; flex: none; } }
+  @media (max-width: 700px) { .tabs.topictabs, .tabs.vtabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; } .tabs.topictabs button, .tabs.vtabs button { white-space: nowrap; flex: none; } }
   .topictabs .count { font-size: 11px; color: #8a86a3; margin-left: 2px; }
   .topictabs button.on .count { color: #3b3270; }
   .tpanels:not(.showall) .tpanel:not(.on), .tpanels:not(.showall) .thead { display: none; }
@@ -242,9 +246,11 @@
     </div>
 
     <div class="vargas">
-      <details class="card panel"><summary><h2>Navamsa (D9)</h2></summary>
+      <details class="card panel"><summary><h2>Divisional charts <span class="note">— the 20 vargas, D1 to D60</span></h2></summary>
+        <div class="tabs vtabs no-export" id="vtabs" role="tablist"></div>
+        <p class="vname no-export" id="vname"></p>
         <div id="d9"></div>
-        <p class="note">Each rasi is split into 9 navamsas of 3°20′. A graha's navamsa is the rasi shown here. Vg = vargottama: the same rasi in both the rasi chart and the navamsa. South Indian: red diagonal = navamsa Lagna. North Indian: the top diamond is the navamsa Lagna and the numbers are rasis (1 = Mesha). Change the style above the Rasi Chakra.</p>
+        <p class="note">Each rasi is divided into equal parts (9 for the Navamsa, 10 for the Dasamsa, and so on), and each part is given a rasi by the classical rule for that chart; a graha is placed in the rasi of the part it falls in. Calculated with PyJHora's default method for each chart (Parasara's rules; for the Hora, PyJHora's Parasara method with parivritti and even-sign reversal). Vg = vargottama: the same rasi in the rasi chart and the Navamsa. South Indian: red diagonal = the chart's Lagna. North Indian: the top diamond is the chart's Lagna and the numbers are rasis (1 = Mesha). Change the style above the Rasi Chakra.</p>
       </details>
       <details class="card panel"><summary><h2>Nakshatra pada chakra</h2></summary>
         <div class="gridwrap"><div id="padas"></div></div>
@@ -252,13 +258,24 @@
       </details>
     </div>
 
-    <details class="card panel"><summary><h2>Drishti wheel <span class="note">— which graha sees which bhava, and how strong it is</span></h2></summary>
+    <details class="card panel" open><summary><h2>Drishti <span class="note">— which graha sees which bhava: as a wheel, or as a grid</span></h2></summary>
+      <div class="tabs subtabs no-export" id="dtabs" role="tablist"><button type="button" class="on" data-panel="dwheel" role="tab" aria-selected="true">Wheel</button><button type="button" data-panel="dgrid" role="tab" aria-selected="false">Grid</button></div>
+      <div class="tpanels">
+        <div class="tpanel on" data-name="dwheel">
+          <h3 class="thead">Drishti wheel</h3>
       <div class="wheel-layout">
         <div id="wheel"></div>
         <div class="note">
           <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by tattva; the H label is coloured by purushartha. Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th).</p>
           <p><b>Strength.</b> The ring round each graha fills to its condition score from the Graha condition grid below (green 70%+, amber 45–69%, red under 45%), and its curves are thicker the stronger it is. Rahu and Ketu, not scored by the book, have dashed curves.</p>
           <p>Tap a graha to see only its aspects, or tap a bhava to see who aspects it. The chakra, grid and tables follow the same selection.</p>
+        </div>
+      </div>
+        </div>
+        <div class="tpanel" data-name="dgrid">
+          <h3 class="thead">Drishti grid</h3>
+      <div class="gridwrap"><table class="agrid" id="agrid"></table></div>
+      <p class="note">Numbers are counted from the graha's own bhava as 1. Every graha aspects the 7th; Shani also the 3rd and 10th, Mangal the 4th and 8th, Guru the 5th and 9th. Striped cell = the graha's own bhava. Tap a row or a column to show it on the chakra.</p>
         </div>
       </div>
     </details>
@@ -273,12 +290,6 @@
     <details class="card panel"><summary><h2>Yogas and doshas <span class="note">— classical combinations in the rasi chart (PyJHora's rules)</span></h2></summary>
       <div class="pred full" id="yogas"></div>
     </details>
-
-    <div class="card">
-      <h2>Drishti grid <span class="note">— which bhava each graha aspects</span></h2>
-      <div class="gridwrap"><table class="agrid" id="agrid"></table></div>
-      <p class="note">Numbers are counted from the graha's own bhava as 1. Every graha aspects the 7th; Shani also the 3rd and 10th, Mangal the 4th and 8th, Guru the 5th and 9th. Striped cell = the graha's own bhava. Tap a row or a column to show it on the chakra.</p>
-    </div>
 
     <details class="card panel"><summary><h2>Graha positions</h2></summary>
       <div class="gridwrap"><table id="ptable"></table></div>
@@ -310,6 +321,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=17"></script>
+<script type="module" src="app.js?v=18"></script>
 </body>
 </html>

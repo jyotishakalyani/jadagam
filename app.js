@@ -1,10 +1,11 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=17";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=17";
-import { genderize } from "./gender.js?v=17";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=17";
-import { findYogas } from "./yogas.js?v=17";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=17";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=18";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=18";
+import { genderize } from "./gender.js?v=18";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=18";
+import { findYogas } from "./yogas.js?v=18";
+import { vargaSign, VARGAS } from "./vargas.js?v=18";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=18";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -17,6 +18,7 @@ const DIG_COLOR = { Uchcha: "#1b6b2d", Neecha: "#c92a2a", Swakshetra: "#2442a0",
 const LAGNA_RED = "#b42318";
 
 let engine = null, chart = null, yogaTexts = null;
+let vargaNow = 9; // the divisional chart shown (Navamsa first)
 let topicNow = null; // the topic tab chosen in "Predictions by topic"; kept when the chart is redrawn
 let pinned = null, preview = null; // selection: {graha: id} | {sign: n}
 const sel = () => preview || pinned;
@@ -30,9 +32,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=17").then((r) => r.json()),
-      fetch("data/predictions.json?v=17").then((r) => r.json()),
-      fetch("data/yogas.json?v=17").then((r) => r.json()),
+      fetch("data/tables.json?v=18").then((r) => r.json()),
+      fetch("data/predictions.json?v=18").then((r) => r.json()),
+      fetch("data/yogas.json?v=18").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -145,7 +147,7 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawOutlook(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -281,6 +283,11 @@ function setChartStyle(st) {
   if (chart) { drawChakra(); drawD9(); }
 }
 document.querySelectorAll(".stylebtn button").forEach((b) => (b.onclick = () => setChartStyle(b.dataset.style)));
+// Drishti panel: Wheel and Grid tabs, one at a time (the saved page and printout show both).
+document.querySelectorAll("#dtabs button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll("#dtabs button").forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
+  b.closest("details").querySelectorAll(".tpanel").forEach((p) => p.classList.toggle("on", p.dataset.name === b.dataset.panel));
+}));
 setChartStyle(chartStyle);
 
 function drawChakraNorth() {
@@ -307,19 +314,20 @@ function drawChakraNorth() {
   cap.forEach(([t, w], n) => svg.append(el("text", { x: W / 2, y: W + 8 + (n + 1) * clh - cfs * 0.3, "font-size": cfs, "font-weight": w, "text-anchor": "middle", fill: n ? "#55516a" : "#333" }, t)));
   host.replaceChildren(svg);
 }
-function drawD9North() {
-  const host = $("#d9"), s = sel(), W = 680;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${W + 40}`, role: "img", "aria-label": "Navamsa chart, North Indian style" });
-  const d9Lagna = navamsaOf(chart.lagna.lon), vargottama = [];
+function drawD9North(n = vargaNow, host = $("#d9")) {
+  const s = sel(), W = 680, [, vname] = VARGAS.find(([k]) => k === n);
+  const vs = (b) => vargaSign(n, b.sign, b.lon % 30);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W + 40}`, role: "img", "aria-label": `D${n} ${vname} chart, North Indian style` });
+  const d9Lagna = vs(bodies()[0]), vargottama = [];
   const hl = s && s.graha !== undefined ? { s, focus: new Set(Array.from({ length: 12 }, (_, n) => n)), marks: new Map(), grahas: new Set([s.graha]) } : null;
-  drawNorth(svg, W, d9Lagna, (sign) => bodies().filter((b) => navamsaOf(b.lon) === sign).map((b) => {
-    const varg = b.sign === sign; if (varg) vargottama.push(b.name);
+  drawNorth(svg, W, d9Lagna, (sign) => bodies().filter((b) => vs(b) === sign).map((b) => {
+    const varg = n === 9 && b.sign === sign; if (varg) vargottama.push(b.name);
     return { label: b.name + (b.retro ? "ᴿ" : ""), extra: varg ? "Vg" : "", extraColor: "#1b6b2d", color: b.color, id: b.id === "L" ? undefined : b.id };
   }), hl ? Object.assign(hl, { focus: new Set(Array.from({ length: 12 }, (_, n) => n)) }) : null, { k: 1 });
-  // no outline in D9: just highlight the graha's row
+  // no outline in a varga: just highlight the graha's row
   svg.querySelectorAll("polygon[fill='none']").forEach((p) => p.remove());
   svg.append(el("text", { x: W / 2, y: W + 28, "font-size": 14, "text-anchor": "middle", fill: "#333" },
-    `Navamsa Lagna ${RASIS[d9Lagna]} · Vargottama: ${vargottama.length ? vargottama.join(", ") : "none"}`));
+    `D${n} ${vname} · Lagna ${RASIS[d9Lagna]}` + (n === 9 ? ` · Vargottama: ${vargottama.length ? vargottama.join(", ") : "none"}` : "")));
   host.replaceChildren(svg);
 }
 
@@ -553,20 +561,22 @@ function chakraFrame(svg, S, signLabel) {
   }
   svg.append(el("rect", { x: S, y: S, width: 2 * S, height: 2 * S, fill: "#fff", stroke: "#8b8f99" }));
 }
-function drawD9() {
-  if (chartStyle === "N") return drawD9North();
-  const host = $("#d9"), s = sel(), S = 170, W = S * 4;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Navamsa chart" });
+// A divisional chart (vargas.js: PyJHora's default method for each). Vg (vargottama) is shown in the Navamsa.
+function drawD9(n = vargaNow, host = $("#d9")) {
+  if (chartStyle === "N") return drawD9North(n, host);
+  const s = sel(), S = 170, W = S * 4, [, vname] = VARGAS.find(([k]) => k === n);
+  const vs = (b) => vargaSign(n, b.sign, b.lon % 30);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": `D${n} ${vname} chart` });
   chakraFrame(svg, S, (sign) => RASIS[sign]);
-  const d9Lagna = navamsaOf(chart.lagna.lon);
+  const d9Lagna = vs(bodies()[0]);
   const vargottama = [];
   for (let sign = 0; sign < 12; sign++) {
     const [row, col] = POS[sign], x = col * S, y = row * S;
     if (sign === d9Lagna) svg.append(el("line", { x1: x + S - 40, y1: y, x2: x + S, y2: y + 40, stroke: LAGNA_RED, "stroke-width": 2.5 }));
-    const here = bodies().filter((b) => navamsaOf(b.lon) === sign);
+    const here = bodies().filter((b) => vs(b) === sign);
     const lh = Math.min(30, (S - 36) / Math.max(here.length, 1)), fs = Math.min(20, lh * 0.78);
     here.forEach((b, i) => {
-      const ty = y + 34 + i * lh + fs * 0.9, varg = b.sign === sign;
+      const ty = y + 34 + i * lh + fs * 0.9, varg = n === 9 && b.sign === sign;
       if (varg) vargottama.push(b.name);
       const on = s && s.graha === b.id;
       const g = el("g", b.id === "L" ? {} : { "data-graha": b.id, class: "hit" });
@@ -580,11 +590,42 @@ function drawD9() {
       svg.append(g);
     });
   }
-  const cx = 2 * S, lines = [["Navamsa (D9)", 22, 700], [`Lagna in ${RASIS[d9Lagna]}`, 16, 600],
-    ["Vargottama (Vg):", 14, 600], [vargottama.length ? vargottama.join(", ") : "none", 14, 400],
-    ["Each 3°20′ pada of the rasi", 12.5, 400], ["chart is one navamsa", 12.5, 400]];
-  lines.forEach(([t, f, w], n) => svg.append(el("text", { x: cx, y: S + 92 + n * 32, "font-size": f, "font-weight": w, "text-anchor": "middle", fill: "#333" }, t)));
+  // Centre: the chart's name and Lagna (what it is read for is shown above the chart and in the saved page).
+  const lines = [[`D${n} ${vname}`, 24, 700], [`Lagna in ${RASIS[d9Lagna]}`, 17, 600]];
+  if (n === 9) lines.push(["Vargottama (Vg):", 15, 600], [vargottama.length ? vargottama.join(", ") : "none", 15, 400]);
+  const top = S + (2 * S - lines.length * 34) / 2 + 24;
+  lines.forEach(([t, f, w], i) => svg.append(el("text", { x: 2 * S, y: top + i * 34, "font-size": f, "font-weight": w, "text-anchor": "middle", fill: "#333" }, t)));
   host.replaceChildren(svg);
+}
+// On phones a tab row scrolls sideways: bring the chosen tab into view (without moving the page).
+function centreTab(bar) {
+  const on = bar.querySelector(".on");
+  if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+}
+$("#vtabs").closest("details").addEventListener("toggle", () => centreTab($("#vtabs")));
+// Tabs for the divisional charts: one chart at a time on screen.
+function drawVargaTabs() {
+  const bar = $("#vtabs"); bar.replaceChildren();
+  VARGAS.forEach(([n, name, about]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "D" + n; b.title = `${name}: ${about}`;
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", n === vargaNow);
+    b.classList.toggle("on", n === vargaNow);
+    b.onclick = () => { vargaNow = n; drawVargaTabs(); drawD9(); };
+    bar.append(b);
+  });
+  centreTab(bar);
+  const [, name, about] = VARGAS.find(([k]) => k === vargaNow);
+  $("#vname").textContent = `D${vargaNow} ${name}: read for ${about}.`;
+}
+// Every divisional chart, one after another, for the saved page and the printout.
+function allVargas() {
+  const f = document.createDocumentFragment();
+  VARGAS.forEach(([n, name, about]) => {
+    const h = document.createElement("h3"); h.className = "thead vhead"; h.textContent = `D${n} ${name} — ${about}`;
+    const d = document.createElement("div"); d.className = "vchart"; drawD9(n, d);
+    f.append(h, d);
+  });
+  return f;
 }
 // Vimsottari lord of each nakshatra: Ketu, Shukra, Surya, Chandra, Mangal, Rahu, Guru, Shani, Budha, repeating.
 const NK_LORD = [8, 5, 0, 1, 2, 7, 4, 6, 3];
@@ -987,6 +1028,7 @@ const exportDoc = () => exportView(() => {
   out.querySelectorAll("#pbody .no-export").forEach((n) => n.remove());
   out.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
   out.querySelectorAll(".tpanels").forEach((d) => d.classList.add("showall"));
+  out.querySelector("#d9").replaceChildren(allVargas());
   out.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
   const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
   const head = document.createElement("div");
@@ -1026,6 +1068,7 @@ addEventListener("beforeprint", () => {
   if (!chart || document.querySelector("iframe.printframe")?.contentDocument?.hasFocus()) return;
   printKeep = [pinned, preview]; pinned = preview = null; refreshSelection();
   $("#pbody").replaceChildren(allPredictions());
+  $("#d9").replaceChildren(allVargas());
   $("#out").querySelectorAll("details").forEach((d) => { if (!d.open) { d.open = true; d.dataset.printOpened = "1"; } });
   const h = $("#printhead"); h.hidden = false;
   h.querySelector("h1").textContent = `Jadagam: ${chart.input.name || "Birth chart"}`;
@@ -1035,7 +1078,7 @@ addEventListener("afterprint", () => {
   if (!chart || !printKeep) return;
   $("#printhead").hidden = true;
   $("#out").querySelectorAll("details[data-print-opened]").forEach((d) => { d.open = false; delete d.dataset.printOpened; });
-  [pinned, preview] = printKeep; printKeep = null; refreshSelection(); drawPredictions();
+  [pinned, preview] = printKeep; printKeep = null; refreshSelection(); drawPredictions(); drawD9();
 });
 
 start();

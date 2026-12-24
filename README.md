@@ -12,15 +12,15 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 
 - **Rasi chakra:** each graha in its rasi with its degree, its dignity (Uchcha, Neecha, Swakshetra, Mitra, Shatru) and a retrograde mark. Each rasi is tinted by tattva (Mesha fire, Vrishabha earth, Mithuna air, Kataka water, repeating) and labelled with its bhava number and purushartha (Dharma, Artha, Kama, Moksha, counted from Lagna).
 - **Interactive drishti:** tap a graha to light up the bhavas it aspects, or tap a rasi to see which grahas aspect it. Every graha aspects the 7th house from itself. Shani also aspects the 3rd and 10th, Mangal the 4th and 8th, and Guru the 5th and 9th.
-- **Navamsa (D9) chart** with vargottama grahas marked, and a **nakshatra pada chakra**: the rasi chart with each rasi's 9 padas, showing which nakshatra pada every graha and the Lagna occupy.
-- **Chart style:** the Rasi Chakra and the Navamsa can be shown South Indian (fixed rasis) or North Indian (fixed bhavas, H1 in the top diamond, rasi numbers 1 = Mesha). The choice is remembered in the browser and used for downloads and prints.
+- **Divisional charts:** all 20 vargas PyJHora calculates up to D60 (D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D16, D20, D24, D27, D30, D40, D45, D60), one at a time in tabs, with PyJHora's default method for each and vargottama grahas marked in the Navamsa. The download and printout show all 20. See `vargas.js`.
+- A **nakshatra pada chakra**: the rasi chart with each rasi's 9 padas, showing which nakshatra pada every graha and the Lagna occupy.
+- **Chart style:** the Rasi Chakra and the divisional charts can be shown South Indian (fixed rasis) or North Indian (fixed bhavas, H1 in the top diamond, rasi numbers 1 = Mesha). The choice is remembered in the browser and used for downloads and prints.
 - **Yogas and doshas:** the classical yogas of the rasi chart (D1), found with PyJHora's own rules and shown with its texts: Ravi yogas (Vesi, Vosi, Ubhayachara, Budha-Aditya), Chandra yogas (Sunapha, Anapha, Duradhara, Kemadruma, Chandra-Mangala, Adhi), the five Pancha Mahapurusha yogas, Gaja Kesari, Guru-Mangala, Amala, Parvata, Kaahala and Kahala, Lakshmi, Saraswathi, Subha and Asubha, the eleven Dhana yogas (B.V. Raman #118–128) and the Dharidhra yogas (#144–153); the Dharma Karmadhipati, Vipareetha and Neecha Bhanga Raja yogas, with the grahas that form them; and the doshas: Kala Sarpa, Manglik (with its exceptions), Pitru, Guru Chandala, Ganda Moola, Kalathra, Ghata and Shrapit. See `yogas.js`.
 - **Combust and retrograde grahas:** short readings for each combust (asta, within the classical limits from Surya) or retrograde (vakri) graha. These are the site's own summary of the classical view, not PyJHora texts.
 - **Predictions by topic:** the natal readings, yogas, doshas and combust/retrograde readings regrouped sentence by sentence under Appearance, Personality (character traits), Education, Health, Wealth, Career, Parents, Siblings, Enemies, Business, Housing, Vehicles, Travel, Marriage, Children and Other, using keywords and the bhava each reading comes from. Shown one topic at a time, in tabs; the download and printout list every topic. See `topics.js`.
 - **Sex option:** readings are adjusted for a male or female chart (sentences meant only for the other sex are hidden; for a female chart wife/husband and he/she are swapped, as PyJHora's texts are written for a male). See `gender.js`.
 - **Nakshatra lords:** the pada chakra's centre table lists each body's nakshatra, pada and Vimsottari nakshatra lord.
-- **Drishti wheel:** a circular view of which graha aspects which bhava, with each graha's strength shown as a ring.
-- **Drishti grid:** the 9 grahas by the 12 bhavas, showing each aspect at a glance.
+- **Drishti panel**, with two tabs: the **wheel** (shown first), a circular view of which graha aspects which bhava with each graha's strength as a ring, and the **grid**, the 9 grahas by the 12 bhavas. The download and printout show both.
 - **Tables** of graha positions and bhavas.
 - **Graha condition:** each graha's placement (exalted, moolatrikona, own house, friend's, neutral's or enemy's house, debilitated) by the rules of Shri K.N. Rao's *Learn Hindu Astrology Easily*, Lesson 2, scored from 100% with deductions for weaker placements.
 - **The last 6 months and the coming year:** the Vimsottari bhuktis running in that time, with PyJHora's readings, and the transits (gochara) of Shani, Guru, Rahu and Ketu counted from the Janma rasi, with short readings by the usual classical rules (Sade Sati, Ashtama Shani and so on). See `readings.js`.
@@ -31,12 +31,13 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 | File | Purpose |
 |---|---|
 | `engine.js` | Chart engine: a JavaScript port of the parts of [PyJHora](https://pypi.org/project/PyJHora/) this site uses, with the same Swiss Ephemeris settings |
+| `vargas.js` | Divisional charts D2–D60: a port of PyJHora's varga functions in `charts.py`, default method for each |
 | `yogas.js` | Yogas, Raja yogas and doshas: a line-by-line port of PyJHora's `yoga.py`, `raja_yoga.py` and `dosha.py` for the rasi chart |
 | `readings.js` | Turns the yogas, doshas, combust/retrograde grahas and the period outlook into readings |
 | `app.js`, `index.html` | The page: chakra, drishti grid, tables, predictions |
 | `vendor/swisseph-wasm/` | [swisseph-wasm](https://github.com/prolaxu/swisseph-wasm) 1.1.0: Swiss Ephemeris 2.10.03 compiled to WebAssembly, with its data files for 1800–2400 |
 | `data/` | PyJHora's prediction and yoga texts, dignity tables and city list, exported by `tools/export_data.py` |
-| `tools/` | `reference.py` computes test charts with PyJHora and `compare.mjs` checks this engine against them; `yoga_reference.py` and `yoga_compare.mjs` do the same for the yogas and doshas |
+| `tools/` | `reference.py` computes test charts with PyJHora and `compare.mjs` checks this engine against them; `yoga_reference.py` and `yoga_compare.mjs` do the same for the yogas and doshas, and `varga_reference.py` and `varga_compare.mjs` for the divisional charts |
 
 **Checked against PyJHora 5.0.8.5:** 8 charts across 6 ayanamsas, both hemispheres and several time zones. All positions agree to within 0.001″, and all 720 dasa and bhukti dates are identical. To repeat the check:
 
@@ -52,9 +53,16 @@ python tools/yoga_reference.py       # writes tools/yoga_reference.json; add a n
 node tools/yoga_compare.mjs
 ```
 
+**Divisional charts checked against PyJHora 5.0.8.5:** the same 60 charts, 19 vargas each, the Lagna and all 9 grahas (11,400 checks): no differences. A run on 1,508 random charts (286,520 checks) also gave no differences. To repeat:
+
+```
+python tools/varga_reference.py      # writes tools/varga_reference.json
+node tools/varga_compare.mjs
+```
+
 ## Notes
 
-- When you change `app.js`, `engine.js`, `strength.js`, `gender.js`, `topics.js`, `yogas.js` or `readings.js` (or a file in `data/`), raise the `?v=` number in `index.html` and in the imports at the top of `app.js`, so visitors never load a mix of old and new files.
+- When you change `app.js`, `engine.js`, `strength.js`, `gender.js`, `topics.js`, `yogas.js`, `readings.js` or `vargas.js` (or a file in `data/`), raise the `?v=` number in `index.html` and in the imports at the top of `app.js`, so visitors never load a mix of old and new files.
 
 - The city list gives each place's current standard time zone, with no daylight-saving history. For births during daylight saving time, add 1 hour to the time zone field.
 - Rahu and Ketu are given only the 7th aspect. Ketu is Rahu + 180°, using PyJHora's default true node.
