@@ -1,8 +1,8 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=10";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=10";
-import { genderize } from "./gender.js?v=10";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=10";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=11";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=11";
+import { genderize } from "./gender.js?v=11";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=11";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -25,8 +25,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=10").then((r) => r.json()),
-      fetch("data/predictions.json?v=10").then((r) => r.json()),
+      fetch("data/tables.json?v=11").then((r) => r.json()),
+      fetch("data/predictions.json?v=11").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -662,7 +662,7 @@ function drawPredictions() {
   const topicView = () => {
     const f = document.createDocumentFragment(), groups = byTopic(natalItems(chart), adj);
     const intro = document.createElement("p"); intro.className = "note";
-    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, regrouped sentence by sentence. A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
+    intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings below, regrouped sentence by sentence. A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
     const nav = document.createElement("div"); nav.className = "topicnav no-print no-export";
     f.append(intro, nav);
     const dets = [];
@@ -689,7 +689,6 @@ function drawPredictions() {
     return f;
   };
   const tabs = [
-    ["By topic", topicView],
     ...pr.janma.map((j, n) => [n === 0 ? "Janma rasi (B.V. Raman)" : "Janma rasi (2)", () => {
       const f = document.createDocumentFragment(); const s = document.createElement("p"); s.className = "note";
       s.textContent = `Chandra in ${chart.planets[1].rasi}. ${j.source}`; f.append(s, section(j.sections)); return f;
@@ -717,6 +716,7 @@ function drawPredictions() {
     }],
   ];
   predTabs = tabs; predCaution = caution;
+  $("#topics").replaceChildren(caution(), topicView());
   const bar = $("#ptabs"); bar.innerHTML = "";
   tabs.forEach(([name, fn], i) => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = name;
