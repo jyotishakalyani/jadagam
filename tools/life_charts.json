@@ -1,0 +1,86 @@
+{
+  "about": "Charts of people whose lives are known, to test the predictions (not the arithmetic). tools/life_check.mjs reads this file. Each chart: the birth data (time zone = local mean time of the birth place), the date of death, the facts of the life with sources, what each topic verdict should be (cat: strong, good, mixed+, mixed, mixed-, weak, challenging), where a serious or caution flag is expected, and dated events with the houses and karakas whose dasa periods should be running then. 'sh' links a check to an entry in tools/life_shortcomings.md.",
+  "charts": [
+    {
+      "name": "Sri Aurobindo",
+      "input": { "name": "Sri Aurobindo", "date": "1872-08-15", "time": "05:17:00", "place": "Calcutta", "lat": 22.5, "lon": 88.3333, "tz": 5.8889, "ayanamsa": "LAHIRI", "sex": "M" },
+      "died": "1950-12-05",
+      "facts": [
+        "Sent to England at 7 (1879) with his brothers; 14 years abroad; classical scholar at King's College, Cambridge; passed the ICS but failed the riding test.",
+        "Mother Swarnalata mentally ill from his infancy; separated from both parents from age 7; father Krishna Dhan Ghose died in 1892-93 while he was abroad.",
+        "Baroda state service and Baroda College 1893-1906; left it for the national movement.",
+        "Married Mrinalini Bose in April 1901; apart after 1910 and never met again; she died in December 1918 (influenza).",
+        "No children.",
+        "Brother Barindra sentenced to death in the Alipore bomb case (May 1909), commuted to transportation to the Andamans.",
+        "Arrested 2 May 1908 in the Alipore bomb case; a year in jail as an undertrial; acquitted 6 May 1909.",
+        "Withdrew to Pondicherry on 4 April 1910 and stayed for the rest of his life; ashram founded 1926; one of the great yogis and philosophers (The Life Divine, Savitri).",
+        "Died 5 December 1950 at Pondicherry after a fortnight of kidney trouble."
+      ],
+      "sources": ["https://www.Wikipedia.org/wiki/Aurobindo", "https://www.sriaurobindoashram.org/exhibitions/a-life-sketch/page01.html", "https://en.wikipedia.org/wiki/Barindra_Kumar_Ghosh", "https://www.mapsofindia.com/on-this-day/?p=179"],
+      "topics": {
+        "Education": { "cat": ["strong", "good"], "why": "brilliant scholar at Cambridge; only the ICS riding test failed" },
+        "Health": { "cat": ["strong", "good", "mixed+"], "why": "robust; lived to 78" },
+        "Children": { "cat": ["weak", "challenging"], "why": "no children" },
+        "Siblings": { "cat": ["mixed-", "weak", "challenging"], "why": "brother sentenced to death, then the Andamans" },
+        "Housing": { "cat": ["mixed-", "weak", "challenging"], "why": "no settled home from age 7; rented rooms and exile" },
+        "Travel": { "cat": ["strong", "good", "mixed+"], "why": "14 years in England; life away from home" },
+        "Enemies": { "cat": ["mixed-", "weak", "challenging"], "why": "prosecuted by the British, a year in jail" },
+        "Marriage": { "cat": ["weak", "challenging"], "why": "separated after 1910, never met again, wife died 1918", "sh": "SH4" },
+        "Parents": { "cat": ["mixed", "mixed-", "weak", "challenging"], "why": "mother insane; parted from both parents at 7; father died while he was abroad", "sh": "SH1" },
+        "Other": { "cat": ["strong"], "why": "one of the great yogis of his age", "sh": "SH5" },
+        "Career": { "cat": ["mixed", "mixed+", "good", "strong"], "why": "left worldly service, but world fame as leader and philosopher", "sh": "SH6" }
+      },
+      "flags": {
+        "Enemies": { "level": ["serious", "caution"], "why": "arrest and a year in jail (lagna lord Chandra with the 8th lord Shani in H6)", "sh": "SH2" },
+        "Parents": { "level": ["serious", "caution"], "why": "mother's insanity (Chandra, karaka of the mother, with Shani in H6)", "sh": "SH3" }
+      },
+      "events": [
+        { "date": "1901-04-30", "what": "marriage", "houses": [7, 2], "karakas": ["DK", 5] },
+        { "date": "1892-12-15", "what": "father's death", "houses": [9, 10, 3], "karakas": [0] },
+        { "date": "1908-05-02", "what": "arrest (Alipore bomb case)", "houses": [6, 8, 12], "karakas": [6] },
+        { "date": "1910-04-04", "what": "withdrawal to Pondicherry", "houses": [12, 9], "karakas": [8] },
+        { "date": "1918-12-17", "what": "wife's death", "houses": [7, 2, 8], "karakas": ["DK", 5] },
+        { "date": "1950-12-05", "what": "death", "houses": [2, 7, 6, 8], "karakas": [] }
+      ]
+    },
+    {
+      "name": "Mohandas Gandhi",
+      "input": { "name": "Mohandas Gandhi", "date": "1869-10-02", "time": "07:20:00", "place": "Porbandar", "lat": 21.6167, "lon": 69.8167, "tz": 4.6544, "ayanamsa": "LAHIRI", "sex": "M" },
+      "died": "1948-01-30",
+      "facts": [
+        "Married Kasturba at 13 (1883); married 61 years, until her death in detention at the Aga Khan Palace on 22 February 1944; strains (vow of celibacy 1906) but a lifelong partnership.",
+        "Father Karamchand died in 1885, when he was 16; mother Putlibai died in 1891 while he was studying in London.",
+        "First child died soon after birth (1885); four sons; the eldest, Harilal, estranged.",
+        "An ordinary student; called to the bar in London 1891; failed practice in Bombay, then 21 years in South Africa (1893-1914).",
+        "Leader of the Indian freedom movement, 'Father of the Nation'; jailed many times (South Africa from 1908; six-year sentence 1922; Aga Khan Palace 1942-44).",
+        "Lived in voluntary poverty in ashrams.",
+        "Long fasts; good health into old age.",
+        "Assassinated by Nathuram Godse at a prayer meeting in Delhi on 30 January 1948."
+      ],
+      "sources": ["https://gandhismriti.gov.in/more/chronology-mahatma-gandhi", "https://www.history.com/topics/independence/mahatma-gandhi", "https://castle.eiu.edu/wow/classes/fa04/mgtimeline.html"],
+      "topics": {
+        "Marriage": { "cat": ["strong", "good", "mixed+"], "why": "61-year partnership despite strains" },
+        "Children": { "cat": ["mixed", "mixed-", "weak"], "why": "first child died; four sons; eldest estranged" },
+        "Career": { "cat": ["strong", "good"], "why": "Father of the Nation" },
+        "Enemies": { "cat": ["mixed-", "weak", "challenging"], "why": "jailed many times; assassinated" },
+        "Health": { "cat": ["strong", "good", "mixed+"], "why": "good health to 78 despite long fasts" },
+        "Travel": { "cat": ["strong", "good", "mixed+"], "why": "London, 21 years in South Africa" },
+        "Education": { "cat": ["mixed", "mixed+", "mixed-", "good"], "why": "ordinary student, became a barrister" },
+        "Housing": { "cat": ["mixed", "mixed-", "weak"], "why": "lived in ashrams, no home of his own" },
+        "Parents": { "cat": ["mixed", "mixed-", "weak", "challenging"], "why": "lost his father at 16 and his mother at 21, while abroad", "sh": "SH7" },
+        "Other": { "cat": ["strong"], "why": "the Mahatma", "sh": "SH8" }
+      },
+      "flags": {
+        "Enemies": { "level": ["serious"], "why": "repeated imprisonment and assassination" }
+      },
+      "events": [
+        { "date": "1883-05-15", "what": "marriage", "houses": [7, 2], "karakas": ["DK", 5] },
+        { "date": "1885-11-16", "what": "father's death", "houses": [9, 10, 3], "karakas": [0], "sh": "SH11" },
+        { "date": "1891-06-12", "what": "mother's death", "houses": [4, 5, 10], "karakas": [1], "sh": "SH9" },
+        { "date": "1922-03-18", "what": "six-year prison sentence", "houses": [6, 8, 12], "karakas": [6], "sh": "SH12" },
+        { "date": "1944-02-22", "what": "wife's death", "houses": [7, 2, 8], "karakas": ["DK", 5] },
+        { "date": "1948-01-30", "what": "death (assassinated)", "houses": [2, 7, 6, 8], "karakas": [] }
+      ]
+    }
+  ]
+}
