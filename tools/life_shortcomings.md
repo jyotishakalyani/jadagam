@@ -23,10 +23,15 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH12 | Mohandas Gandhi | The dasa at his six-year prison sentence (Mangal–Chandra, 1922) has no link to the 6th, 8th or 12th or to Shani. | As SH9; imprisonment may need the 12th from the arudha or the 22nd drekkana. |
 | SH13 | both | The timing test proves little: the hits (9 of 12) are no more than luck would give (8.8), because each event's set of grahas covers half the chart or more. | Timing needs sharper rules — the sub-period of the most specific graha, transits of Shani and Guru, or other dasa systems — before hits mean anything. |
 | SH14 | Sri Aurobindo | After the arudha padas were added, Enemies moved from mixed, leaning difficult, to mixed: Mangal in the 3rd from AL reads as victory over rivals. Partly true (he was acquitted and evaded later cases), but the year in jail is not weighed. | The arudha shows how the struggle looked to the world (he won); the jail itself (Chandra and the 8th lord Shani in H6) is not yet a flag — see SH2. |
-| SH10 | both | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
+| SH15 | Ronald Reagan | Wealth comes out difficult for a wealthy film star and politician. | Not yet looked into. |
+| SH16 | Ronald Reagan | Children comes out difficult; in life one child died at birth and some relations were strained, but he raised four children — expected mixed. | Not yet looked into. |
+| SH17 | Ronald Reagan | Health comes out mixed, leaning difficult, for a man who survived being shot and lived to 93. | Not yet looked into. |
+| SH18 | Ronald Reagan | Enemies comes out favourable with minor setbacks; expected mixed (an assassination attempt). Arguably right — he survived and won his elections by landslides — but kept as recorded. | The expectation may be too cautious; check against more lives before changing either. |
+| SH19 | Ronald Reagan | The dasa when he became President (Shani–Shani, January 1981) has no link to the 10th, 1st or 11th, Surya or the AmK by these simple rules. | As SH9: timing needs sharper rules. |
+| SH10 | all | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
-Last run 2026-12-24: topics and flags 16/24 as expected; events 9/12 hit (8.8 expected by luck).
+Last run 2026-12-24: topics and flags 19/31 as expected; events 14/18 hit (13.5 expected by luck).
 
 | Id | Status | What the run found |
 |---|---|---|
@@ -36,12 +41,17 @@ Last run 2026-12-24: topics and flags 16/24 as expected; events 9/12 hit (8.8 ex
 | SH4 | fixed | Sri Aurobindo Marriage: weak, expected weak/challenging |
 | SH5 | open | Sri Aurobindo Other: good, expected strong |
 | SH6 | open | Sri Aurobindo Career: weak, expected mixed/mixed+/good/strong |
-| SH7 | open | Mohandas Gandhi Parents: strong, expected mixed/mixed-/weak/challenging |
+| SH7 | open | Mohandas Gandhi Parents: good, expected mixed/mixed-/weak/challenging |
 | SH8 | open | Mohandas Gandhi Other: mixed+, expected strong |
 | SH9 | open | Mohandas Gandhi mother's death: Shukra–Guru |
-| SH10 | open | Sri Aurobindo: timing texts quote 2027, 2026, after death in 1950; Mohandas Gandhi: timing texts quote 2026, 2027, after death in 1948 |
+| SH10 | open | Sri Aurobindo: timing texts quote 2027, 2026, after death in 1950; Mohandas Gandhi: timing texts quote 2026, 2027, after death in 1948; Ronald Reagan: timing texts quote 2027, 2026, after death in 2004 |
 | SH11 | open | Mohandas Gandhi father's death: Shukra–Mangal |
 | SH12 | open | Mohandas Gandhi six-year prison sentence: Mangal–Chandra |
-| SH13 | open | 9 of 12 hits against 8.8 by luck |
+| SH13 | open | 14 of 18 hits against 13.5 by luck |
 | SH14 | open | Sri Aurobindo Enemies: mixed, expected mixed-/weak/challenging |
+| SH15 | open | Ronald Reagan Wealth: weak, expected strong/good/mixed+ |
+| SH16 | open | Ronald Reagan Children: weak, expected mixed/mixed-/mixed+ |
+| SH17 | open | Ronald Reagan Health: mixed-, expected strong/good/mixed+/mixed |
+| SH18 | open | Ronald Reagan Enemies: good, expected mixed/mixed+/mixed- |
+| SH19 | open | Ronald Reagan becomes President: Shani–Shani |
 <!-- status:end -->

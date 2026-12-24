@@ -3,7 +3,17 @@
   "charts": [
     {
       "name": "Sri Aurobindo",
-      "input": { "name": "Sri Aurobindo", "date": "1872-08-15", "time": "05:17:00", "place": "Calcutta", "lat": 22.5, "lon": 88.3333, "tz": 5.8889, "ayanamsa": "LAHIRI", "sex": "M" },
+      "input": {
+        "name": "Sri Aurobindo",
+        "date": "1872-08-15",
+        "time": "05:17:00",
+        "place": "Calcutta",
+        "lat": 22.5,
+        "lon": 88.3333,
+        "tz": 5.8889,
+        "ayanamsa": "LAHIRI",
+        "sex": "M"
+      },
       "died": "1950-12-05",
       "facts": [
         "Sent to England at 7 (1879) with his brothers; 14 years abroad; classical scholar at King's College, Cambridge; passed the ICS but failed the riding test.",
@@ -16,36 +26,209 @@
         "Withdrew to Pondicherry on 4 April 1910 and stayed for the rest of his life; ashram founded 1926; one of the great yogis and philosophers (The Life Divine, Savitri).",
         "Died 5 December 1950 at Pondicherry after a fortnight of kidney trouble."
       ],
-      "sources": ["https://www.Wikipedia.org/wiki/Aurobindo", "https://www.sriaurobindoashram.org/exhibitions/a-life-sketch/page01.html", "https://en.wikipedia.org/wiki/Barindra_Kumar_Ghosh", "https://www.mapsofindia.com/on-this-day/?p=179"],
+      "sources": [
+        "https://www.Wikipedia.org/wiki/Aurobindo",
+        "https://www.sriaurobindoashram.org/exhibitions/a-life-sketch/page01.html",
+        "https://en.wikipedia.org/wiki/Barindra_Kumar_Ghosh",
+        "https://www.mapsofindia.com/on-this-day/?p=179"
+      ],
       "topics": {
-        "Education": { "cat": ["strong", "good"], "why": "brilliant scholar at Cambridge; only the ICS riding test failed" },
-        "Health": { "cat": ["strong", "good", "mixed+"], "why": "robust; lived to 78" },
-        "Children": { "cat": ["weak", "challenging"], "why": "no children" },
-        "Siblings": { "cat": ["mixed-", "weak", "challenging"], "why": "brother sentenced to death, then the Andamans" },
-        "Housing": { "cat": ["mixed-", "weak", "challenging"], "why": "no settled home from age 7; rented rooms and exile" },
-        "Travel": { "cat": ["strong", "good", "mixed+"], "why": "14 years in England; life away from home" },
-        "Enemies": { "cat": ["mixed-", "weak", "challenging"], "why": "prosecuted by the British, a year in jail", "sh": "SH14" },
-        "Marriage": { "cat": ["weak", "challenging"], "why": "separated after 1910, never met again, wife died 1918", "sh": "SH4" },
-        "Parents": { "cat": ["mixed", "mixed-", "weak", "challenging"], "why": "mother insane; parted from both parents at 7; father died while he was abroad", "sh": "SH1" },
-        "Other": { "cat": ["strong"], "why": "one of the great yogis of his age", "sh": "SH5" },
-        "Career": { "cat": ["mixed", "mixed+", "good", "strong"], "why": "left worldly service, but world fame as leader and philosopher", "sh": "SH6" }
+        "Education": {
+          "cat": [
+            "strong",
+            "good"
+          ],
+          "why": "brilliant scholar at Cambridge; only the ICS riding test failed"
+        },
+        "Health": {
+          "cat": [
+            "strong",
+            "good",
+            "mixed+"
+          ],
+          "why": "robust; lived to 78"
+        },
+        "Children": {
+          "cat": [
+            "weak",
+            "challenging"
+          ],
+          "why": "no children"
+        },
+        "Siblings": {
+          "cat": [
+            "mixed-",
+            "weak",
+            "challenging"
+          ],
+          "why": "brother sentenced to death, then the Andamans"
+        },
+        "Housing": {
+          "cat": [
+            "mixed-",
+            "weak",
+            "challenging"
+          ],
+          "why": "no settled home from age 7; rented rooms and exile"
+        },
+        "Travel": {
+          "cat": [
+            "strong",
+            "good",
+            "mixed+"
+          ],
+          "why": "14 years in England; life away from home"
+        },
+        "Enemies": {
+          "cat": [
+            "mixed-",
+            "weak",
+            "challenging"
+          ],
+          "why": "prosecuted by the British, a year in jail",
+          "sh": "SH14"
+        },
+        "Marriage": {
+          "cat": [
+            "weak",
+            "challenging"
+          ],
+          "why": "separated after 1910, never met again, wife died 1918",
+          "sh": "SH4"
+        },
+        "Parents": {
+          "cat": [
+            "mixed",
+            "mixed-",
+            "weak",
+            "challenging"
+          ],
+          "why": "mother insane; parted from both parents at 7; father died while he was abroad",
+          "sh": "SH1"
+        },
+        "Other": {
+          "cat": [
+            "strong"
+          ],
+          "why": "one of the great yogis of his age",
+          "sh": "SH5"
+        },
+        "Career": {
+          "cat": [
+            "mixed",
+            "mixed+",
+            "good",
+            "strong"
+          ],
+          "why": "left worldly service, but world fame as leader and philosopher",
+          "sh": "SH6"
+        }
       },
       "flags": {
-        "Enemies": { "level": ["serious", "caution"], "why": "arrest and a year in jail (lagna lord Chandra with the 8th lord Shani in H6)", "sh": "SH2" },
-        "Parents": { "level": ["serious", "caution"], "why": "mother's insanity (Chandra, karaka of the mother, with Shani in H6)", "sh": "SH3" }
+        "Enemies": {
+          "level": [
+            "serious",
+            "caution"
+          ],
+          "why": "arrest and a year in jail (lagna lord Chandra with the 8th lord Shani in H6)",
+          "sh": "SH2"
+        },
+        "Parents": {
+          "level": [
+            "serious",
+            "caution"
+          ],
+          "why": "mother's insanity (Chandra, karaka of the mother, with Shani in H6)",
+          "sh": "SH3"
+        }
       },
       "events": [
-        { "date": "1901-04-30", "what": "marriage", "houses": [7, 2], "karakas": ["DK", 5] },
-        { "date": "1892-12-15", "what": "father's death", "houses": [9, 10, 3], "karakas": [0] },
-        { "date": "1908-05-02", "what": "arrest (Alipore bomb case)", "houses": [6, 8, 12], "karakas": [6] },
-        { "date": "1910-04-04", "what": "withdrawal to Pondicherry", "houses": [12, 9], "karakas": [8] },
-        { "date": "1918-12-17", "what": "wife's death", "houses": [7, 2, 8], "karakas": ["DK", 5] },
-        { "date": "1950-12-05", "what": "death", "houses": [2, 7, 6, 8], "karakas": [] }
+        {
+          "date": "1901-04-30",
+          "what": "marriage",
+          "houses": [
+            7,
+            2
+          ],
+          "karakas": [
+            "DK",
+            5
+          ]
+        },
+        {
+          "date": "1892-12-15",
+          "what": "father's death",
+          "houses": [
+            9,
+            10,
+            3
+          ],
+          "karakas": [
+            0
+          ]
+        },
+        {
+          "date": "1908-05-02",
+          "what": "arrest (Alipore bomb case)",
+          "houses": [
+            6,
+            8,
+            12
+          ],
+          "karakas": [
+            6
+          ]
+        },
+        {
+          "date": "1910-04-04",
+          "what": "withdrawal to Pondicherry",
+          "houses": [
+            12,
+            9
+          ],
+          "karakas": [
+            8
+          ]
+        },
+        {
+          "date": "1918-12-17",
+          "what": "wife's death",
+          "houses": [
+            7,
+            2,
+            8
+          ],
+          "karakas": [
+            "DK",
+            5
+          ]
+        },
+        {
+          "date": "1950-12-05",
+          "what": "death",
+          "houses": [
+            2,
+            7,
+            6,
+            8
+          ],
+          "karakas": []
+        }
       ]
     },
     {
       "name": "Mohandas Gandhi",
-      "input": { "name": "Mohandas Gandhi", "date": "1869-10-02", "time": "07:20:00", "place": "Porbandar", "lat": 21.6167, "lon": 69.8167, "tz": 4.6544, "ayanamsa": "LAHIRI", "sex": "M" },
+      "input": {
+        "name": "Mohandas Gandhi",
+        "date": "1869-10-02",
+        "time": "07:20:00",
+        "place": "Porbandar",
+        "lat": 21.6167,
+        "lon": 69.8167,
+        "tz": 4.6544,
+        "ayanamsa": "LAHIRI",
+        "sex": "M"
+      },
       "died": "1948-01-30",
       "facts": [
         "Married Kasturba at 13 (1883); married 61 years, until her death in detention at the Aga Khan Palace on 22 February 1944; strains (vow of celibacy 1906) but a lifelong partnership.",
@@ -57,29 +240,350 @@
         "Long fasts; good health into old age.",
         "Assassinated by Nathuram Godse at a prayer meeting in Delhi on 30 January 1948."
       ],
-      "sources": ["https://gandhismriti.gov.in/more/chronology-mahatma-gandhi", "https://www.history.com/topics/independence/mahatma-gandhi", "https://castle.eiu.edu/wow/classes/fa04/mgtimeline.html"],
+      "sources": [
+        "https://gandhismriti.gov.in/more/chronology-mahatma-gandhi",
+        "https://www.history.com/topics/independence/mahatma-gandhi",
+        "https://castle.eiu.edu/wow/classes/fa04/mgtimeline.html"
+      ],
       "topics": {
-        "Marriage": { "cat": ["strong", "good", "mixed+"], "why": "61-year partnership despite strains" },
-        "Children": { "cat": ["mixed", "mixed-", "weak"], "why": "first child died; four sons; eldest estranged" },
-        "Career": { "cat": ["strong", "good"], "why": "Father of the Nation" },
-        "Enemies": { "cat": ["mixed-", "weak", "challenging"], "why": "jailed many times; assassinated" },
-        "Health": { "cat": ["strong", "good", "mixed+"], "why": "good health to 78 despite long fasts" },
-        "Travel": { "cat": ["strong", "good", "mixed+"], "why": "London, 21 years in South Africa" },
-        "Education": { "cat": ["mixed", "mixed+", "mixed-", "good"], "why": "ordinary student, became a barrister" },
-        "Housing": { "cat": ["mixed", "mixed-", "weak"], "why": "lived in ashrams, no home of his own" },
-        "Parents": { "cat": ["mixed", "mixed-", "weak", "challenging"], "why": "lost his father at 16 and his mother at 21, while abroad", "sh": "SH7" },
-        "Other": { "cat": ["strong"], "why": "the Mahatma", "sh": "SH8" }
+        "Marriage": {
+          "cat": [
+            "strong",
+            "good",
+            "mixed+"
+          ],
+          "why": "61-year partnership despite strains"
+        },
+        "Children": {
+          "cat": [
+            "mixed",
+            "mixed-",
+            "weak"
+          ],
+          "why": "first child died; four sons; eldest estranged"
+        },
+        "Career": {
+          "cat": [
+            "strong",
+            "good"
+          ],
+          "why": "Father of the Nation"
+        },
+        "Enemies": {
+          "cat": [
+            "mixed-",
+            "weak",
+            "challenging"
+          ],
+          "why": "jailed many times; assassinated"
+        },
+        "Health": {
+          "cat": [
+            "strong",
+            "good",
+            "mixed+"
+          ],
+          "why": "good health to 78 despite long fasts"
+        },
+        "Travel": {
+          "cat": [
+            "strong",
+            "good",
+            "mixed+"
+          ],
+          "why": "London, 21 years in South Africa"
+        },
+        "Education": {
+          "cat": [
+            "mixed",
+            "mixed+",
+            "mixed-",
+            "good"
+          ],
+          "why": "ordinary student, became a barrister"
+        },
+        "Housing": {
+          "cat": [
+            "mixed",
+            "mixed-",
+            "weak"
+          ],
+          "why": "lived in ashrams, no home of his own"
+        },
+        "Parents": {
+          "cat": [
+            "mixed",
+            "mixed-",
+            "weak",
+            "challenging"
+          ],
+          "why": "lost his father at 16 and his mother at 21, while abroad",
+          "sh": "SH7"
+        },
+        "Other": {
+          "cat": [
+            "strong"
+          ],
+          "why": "the Mahatma",
+          "sh": "SH8"
+        }
       },
       "flags": {
-        "Enemies": { "level": ["serious"], "why": "repeated imprisonment and assassination" }
+        "Enemies": {
+          "level": [
+            "serious"
+          ],
+          "why": "repeated imprisonment and assassination"
+        }
       },
       "events": [
-        { "date": "1883-05-15", "what": "marriage", "houses": [7, 2], "karakas": ["DK", 5] },
-        { "date": "1885-11-16", "what": "father's death", "houses": [9, 10, 3], "karakas": [0], "sh": "SH11" },
-        { "date": "1891-06-12", "what": "mother's death", "houses": [4, 5, 10], "karakas": [1], "sh": "SH9" },
-        { "date": "1922-03-18", "what": "six-year prison sentence", "houses": [6, 8, 12], "karakas": [6], "sh": "SH12" },
-        { "date": "1944-02-22", "what": "wife's death", "houses": [7, 2, 8], "karakas": ["DK", 5] },
-        { "date": "1948-01-30", "what": "death (assassinated)", "houses": [2, 7, 6, 8], "karakas": [] }
+        {
+          "date": "1883-05-15",
+          "what": "marriage",
+          "houses": [
+            7,
+            2
+          ],
+          "karakas": [
+            "DK",
+            5
+          ]
+        },
+        {
+          "date": "1885-11-16",
+          "what": "father's death",
+          "houses": [
+            9,
+            10,
+            3
+          ],
+          "karakas": [
+            0
+          ],
+          "sh": "SH11"
+        },
+        {
+          "date": "1891-06-12",
+          "what": "mother's death",
+          "houses": [
+            4,
+            5,
+            10
+          ],
+          "karakas": [
+            1
+          ],
+          "sh": "SH9"
+        },
+        {
+          "date": "1922-03-18",
+          "what": "six-year prison sentence",
+          "houses": [
+            6,
+            8,
+            12
+          ],
+          "karakas": [
+            6
+          ],
+          "sh": "SH12"
+        },
+        {
+          "date": "1944-02-22",
+          "what": "wife's death",
+          "houses": [
+            7,
+            2,
+            8
+          ],
+          "karakas": [
+            "DK",
+            5
+          ]
+        },
+        {
+          "date": "1948-01-30",
+          "what": "death (assassinated)",
+          "houses": [
+            2,
+            7,
+            6,
+            8
+          ],
+          "karakas": []
+        }
+      ]
+    },
+    {
+      "name": "Ronald Reagan",
+      "input": {
+        "name": "Ronald Reagan",
+        "date": "1911-02-06",
+        "time": "02:04:00",
+        "place": "Tampico, Illinois",
+        "lat": 41.6333,
+        "lon": -89.7833,
+        "tz": -6,
+        "ayanamsa": "LAHIRI",
+        "sex": "M"
+      },
+      "died": "2004-06-05",
+      "facts": [
+        "Hollywood actor from 1937; president of the Screen Actors Guild.",
+        "Married Jane Wyman on 26 January 1940; divorced 1948. Married Nancy Davis on 4 March 1952, a close marriage to his death.",
+        "Children: Maureen and the adopted Michael with Wyman (a third child died within a day, 1947); Patti (1952) and Ron (1958) with Nancy; strained relations with some of them.",
+        "Governor of California from 1967; President of the United States 1981-1989.",
+        "Shot and wounded in an assassination attempt on 30 March 1981; recovered.",
+        "Alzheimer's disease in his last years; died 5 June 2004, aged 93.",
+        "P.V.R. Narasimha Rao's Example 36 (ch. 10): the only argala on Shani is Shukra's (the 11th from Shani) — an actor, entertainer and showman; Surya has no argala on Shani — politics came late."
+      ],
+      "sources": [
+        "https://encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/wyman-jane-1914",
+        "https://reaganlibrary.gov/reagans-pre-presidential-biographical-sketch-timeline-1911-1980",
+        "https://www.aol.com/ronald-reagans-children-maureen-michael-130000977.html",
+        "PVR, Vedic Astrology: An Integrated Approach, ch. 10, Example 36"
+      ],
+      "topics": {
+        "Career": {
+          "cat": [
+            "strong",
+            "good"
+          ],
+          "why": "film star, then Governor and President"
+        },
+        "Wealth": {
+          "cat": [
+            "strong",
+            "good",
+            "mixed+"
+          ],
+          "why": "wealthy",
+          "sh": "SH15"
+        },
+        "Marriage": {
+          "cat": [
+            "mixed",
+            "mixed+",
+            "mixed-"
+          ],
+          "why": "a divorce, then a long close second marriage"
+        },
+        "Children": {
+          "cat": [
+            "mixed",
+            "mixed-",
+            "mixed+"
+          ],
+          "why": "a child died at birth; strained relations with some children",
+          "sh": "SH16"
+        },
+        "Health": {
+          "cat": [
+            "strong",
+            "good",
+            "mixed+",
+            "mixed"
+          ],
+          "why": "survived being shot; lived to 93, Alzheimer's at the end",
+          "sh": "SH17"
+        },
+        "Enemies": {
+          "cat": [
+            "mixed",
+            "mixed+",
+            "mixed-"
+          ],
+          "why": "an assassination attempt survived; won elections",
+          "sh": "SH18"
+        }
+      },
+      "argala": [
+        {
+          "graha": 6,
+          "has": [
+            5
+          ],
+          "not": [
+            0
+          ],
+          "why": "PVR Example 36: Shukra alone has argala on Shani; Surya has none"
+        }
+      ],
+      "events": [
+        {
+          "date": "1940-01-26",
+          "what": "first marriage",
+          "houses": [
+            7,
+            2
+          ],
+          "karakas": [
+            "DK",
+            5
+          ]
+        },
+        {
+          "date": "1948-06-28",
+          "what": "divorce",
+          "houses": [
+            7,
+            2,
+            8
+          ],
+          "karakas": [
+            "DK",
+            5
+          ]
+        },
+        {
+          "date": "1952-03-04",
+          "what": "second marriage",
+          "houses": [
+            7,
+            2
+          ],
+          "karakas": [
+            "DK",
+            5
+          ]
+        },
+        {
+          "date": "1981-01-20",
+          "what": "becomes President",
+          "houses": [
+            10,
+            1,
+            11
+          ],
+          "karakas": [
+            0,
+            "AmK"
+          ],
+          "sh": "SH19"
+        },
+        {
+          "date": "1981-03-30",
+          "what": "shot and wounded",
+          "houses": [
+            6,
+            8,
+            1
+          ],
+          "karakas": [
+            2
+          ]
+        },
+        {
+          "date": "2004-06-05",
+          "what": "death",
+          "houses": [
+            2,
+            7,
+            6,
+            8
+          ],
+          "karakas": []
+        }
       ]
     }
   ]

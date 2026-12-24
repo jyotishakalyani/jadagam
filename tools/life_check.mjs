@@ -15,6 +15,7 @@ import { judgeGrahas } from "../conditions.js?v=30";
 import { topicVerdicts } from "../verdicts.js?v=30";
 import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=30";
 import { vargaReadings } from "../vargaread.js?v=30";
+import { argalaOn } from "../argala.js?v=30";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -45,6 +46,13 @@ for (const L of read("./life_charts.json").charts) {
     total++; if (ok) pass++;
     out.push(`${ok ? "PASS" : "FAIL"}  ${t} flag: ${v.level || "none"} (expected ${e.level.join("/")}) — ${e.why}${e.sh ? ` [${e.sh}]` : ""}`);
     note(e.sh, ok, `${L.name} ${t} flag: ${v.level || "none"}`);
+  }
+  for (const e of L.argala || []) {
+    const A = argalaOn(c.planets[e.graha].sign, c.planets.map((p) => p.sign), c.judged, [e.graha]).filter((a) => !a.obstructed);
+    const who = [...new Set(A.flatMap((a) => a.by))], ok = e.has.every((id) => who.includes(id)) && (e.not || []).every((id) => !who.includes(id));
+    total++; if (ok) pass++;
+    out.push(`${ok ? "PASS" : "FAIL"}  argala on ${NAMES[e.graha]}: ${who.map((id) => NAMES[id]).join(", ") || "none"} — ${e.why}${e.sh ? ` [${e.sh}]` : ""}`);
+    note(e.sh, ok, `${L.name} argala on ${NAMES[e.graha]}: ${who.map((id) => NAMES[id]).join(", ") || "none"}`);
   }
   const lordOf = (h) => tables.house_owners[(c.lagna.sign + h - 1) % 12];
   for (const e of L.events) {

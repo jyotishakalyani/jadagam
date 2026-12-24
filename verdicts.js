@@ -28,6 +28,7 @@ import { vargaSign } from "./vargas.js?v=30";
 import { KARAKAS } from "./karakas.js?v=30";
 import { BHAVA_KARAKA } from "./conditions.js?v=30";
 import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=30";
+import { argalaReadings } from "./argala.js?v=30";
 import { signOwner } from "./yogas.js?v=30";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -96,7 +97,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[0.93,1.56], "Health":[2.62,2.15], "Wealth":[3.13,1.94], "Career":[2.47,2.66], "Business":[2,2.64], "Parents":[1.64,2.09], "Siblings":[3.35,2.04], "Housing":[1.35,3.54], "Vehicles":[2.54,3.71], "Marriage":[1.74,2.82], "Children":[1.74,2.67], "Other":[1.62,2.07], "Personality":[0.5,1.71], "Appearance":[0.5,1.71], "Enemies":[0.82,1.57], "Travel":[0.57,1.3], "_k":0.85}; // topic -> [median, sd]
+export const CAL = {"Education":[0.92,1.53], "Health":[2.59,2.19], "Wealth":[3.19,1.97], "Career":[2.45,2.61], "Business":[2.01,2.68], "Parents":[1.72,2.15], "Siblings":[3.26,2.06], "Housing":[1.14,3.5], "Vehicles":[2.26,3.68], "Marriage":[1.76,2.83], "Children":[1.69,2.65], "Other":[1.59,2.08], "Personality":[0.17,1.74], "Appearance":[0.5,1.71], "Enemies":[0.94,1.59], "Travel":[0.65,1.32], "_k":0.85}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -149,6 +150,7 @@ export function topicVerdicts(chart, tables, opts = {}) {
   const marakaDasa = maha && marakas.includes(maha.lord);
   const topics = [...new Set([...Object.keys(TOPIC_AREA), ...Object.keys(TOPIC_HOUSES)])];
   const AR = chart.arudhas || (chart.arudhas = arudhaReadings(chart, tables));
+  const AG = chart.argalas || (chart.argalas = argalaReadings(chart, tables));
   // The chart's own average: topics share lords and karakas, so they rise and fall together; half of the chart-wide
   // tone is taken out, so that every chart shows its stronger and weaker areas (see CAL above).
   const zOf = (t, r) => (r - (CAL[t] || [0, 1])[0]) / (CAL[t] || [0, 1])[1];
@@ -238,6 +240,8 @@ export function topicVerdicts(chart, tables, opts = {}) {
     const af = AR.factors[topic] || [];
     total += Math.max(-1, Math.min(1, af.reduce((a, f) => a + f.score, 0)));
     af.filter((f) => f.score).forEach((f) => (f.score > 0 ? plus : minus).push(f.text + "."));
+    // Argala on the main bhava (argala.js, PVR ch. 10): unobstructed benefic or malefic intervention, at most ±0.75.
+    (AG.factors[topic] || []).forEach((f) => { total += f.score; (f.score > 0 ? plus : minus).push(f.text + "."); });
     if (opts.raw) { out.set(topic, total); continue; }
     const raw = total;
     total = (zOf(topic, raw) - 0.5 * meanZ) / (CAL._k || 1);
