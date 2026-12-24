@@ -43,7 +43,7 @@ Last run 2026-12-24: topics and flags 21/34 as expected; events 14/18 hit (13.5 
 | SH5 | fixed | Sri Aurobindo Other: strong, expected strong |
 | SH6 | open | Sri Aurobindo Career: weak, expected mixed/mixed+/good/strong |
 | SH7 | open | Mohandas Gandhi Parents: good, expected mixed/mixed-/weak/challenging |
-| SH8 | open | Mohandas Gandhi Other: mixed+, expected strong |
+| SH8 | open | Mohandas Gandhi Other: good, expected strong |
 | SH9 | open | Mohandas Gandhi mother's death: Shukra–Guru |
 | SH10 | open | Sri Aurobindo: timing texts quote 2027, 2026, after death in 1950; Mohandas Gandhi: timing texts quote 2026, 2027, after death in 1948; Ronald Reagan: timing texts quote 2027, 2026, after death in 2004 |
 | SH11 | open | Mohandas Gandhi father's death: Shukra–Mangal |

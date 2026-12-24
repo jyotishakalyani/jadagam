@@ -11,6 +11,8 @@
 //    each bhava's lord (its strength score from conditions.js; for a dusthana the sign is turned round, as a weak
 //    lord of the 6th, 8th or 12th is good) and the grahas in the bhava (benefic +0.5, malefic -0.5, but +0.5 in
 //    the 3rd, 6th and 11th), averaged over the bhavas.
+// Every topic also weighs the functional analysis of P.V.R. Narasimha Rao, ch. 13 (functional.js): the yogakaraka, the
+// functional nature of the grahas in the main bhava, the yogadas and the baadhaka of the main bhava (details below).
 // The same five bands as the area readings: favourable (2.5 and up), favourable with minor setbacks (0.75),
 // mixed, difficult (-0.75 and below), very difficult (-2.5 and below).
 //
@@ -24,15 +26,15 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
 // (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
 // are treated as functional malefics here.
-import { vargaSign } from "./vargas.js?v=38";
-import { KARAKAS } from "./karakas.js?v=38";
-import { BHAVA_KARAKA } from "./conditions.js?v=38";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=38";
-import { argalaReadings } from "./argala.js?v=38";
-import { signOwner } from "./yogas.js?v=38";
-import { yogaEffects } from "./readings.js?v=38";
-import { advancedRajaYogas } from "./rajayogas.js?v=38";
-import { functionalNature } from "./functional.js?v=38";
+import { vargaSign } from "./vargas.js?v=39";
+import { KARAKAS } from "./karakas.js?v=39";
+import { BHAVA_KARAKA } from "./conditions.js?v=39";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=39";
+import { argalaReadings } from "./argala.js?v=39";
+import { signOwner } from "./yogas.js?v=39";
+import { yogaEffects } from "./readings.js?v=39";
+import { advancedRajaYogas } from "./rajayogas.js?v=39";
+import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=39";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -100,7 +102,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[1.39,1.61], "Health":[2.74,2.23], "Wealth":[3.71,2.01], "Career":[3.45,2.63], "Business":[2.01,2.68], "Parents":[1.72,2.14], "Siblings":[3.26,2.06], "Housing":[1.14,3.5], "Vehicles":[2.39,3.72], "Marriage":[2.02,2.78], "Children":[2.09,2.68], "Other":[1.59,2.1], "Personality":[1.14,1.85], "Appearance":[0.54,1.77], "Enemies":[0.94,1.59], "Travel":[0.65,1.32], "_k":0.84}; // topic -> [median, sd]
+export const CAL = {"Education":[1.47,1.65], "Health":[2.74,2.28], "Wealth":[3.87,2.01], "Career":[4.04,2.67], "Business":[2.2,2.72], "Parents":[1.97,2.14], "Siblings":[3.33,2.09], "Housing":[1.41,3.51], "Vehicles":[2.47,3.72], "Marriage":[2.05,2.78], "Children":[2.3,2.71], "Other":[1.65,2.09], "Personality":[1.14,1.91], "Appearance":[0.45,1.82], "Enemies":[0.94,1.59], "Travel":[0.73,1.35], "_k":0.84}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -285,6 +287,43 @@ export function topicVerdicts(chart, tables, opts = {}) {
     af.filter((f) => f.score).forEach((f) => (f.score > 0 ? plus : minus).push(f.text + "."));
     // Argala on the main bhava (argala.js, PVR ch. 10): unobstructed benefic or malefic intervention, at most ±0.75.
     (AG.factors[topic] || []).forEach((f) => { total += f.score; (f.score > 0 ? plus : minus).push(f.text + "."); });
+    // Functional nature, yogakaraka, yogada and baadhakas (functional.js, PVR ch. 13), at most ±0.75 a topic:
+    //  - the yogakaraka linked to the topic (lord of one of its bhavas, or in or aspecting its main bhava): +0.3,
+    //    half when it is weak;
+    //  - each graha in the main bhava by its functional nature: in a kendra or trikona a functional benefic +0.2 and a
+    //    functional malefic −0.2 (nothing when it is strong); in the 3rd, 6th, 8th or 12th a functional malefic +0.2,
+    //    as it spoils the bad side of that bhava;
+    //  - a yogada for money (Lagna and Hora Lagna) +0.4 for Wealth; for power (Lagna and Ghatika Lagna) +0.4 for Career
+    //    and +0.25 for Business;
+    //  - a baadhaka of the main bhava (Table 31) sitting in it or joining its lord: −0.25 (Rahu and Ketu together once).
+    {
+      const FA = chart.fa || (chart.fa = functionalAnalysis(chart, tables)), main = houses[0], ms = (L + main - 1) % 12;
+      const inMain = chart.planets.filter((p) => p.house === main).map((p) => p.id);
+      const aspMain = chart.planets.filter((p) => p.house !== main && (ASPECTS[p.id] || [7]).some((k) => ((p.house + k - 2) % 12) + 1 === main)).map((p) => p.id);
+      const ff = [];
+      for (const f of FA.filter((x) => x.yogakaraka)) {
+        const how = houses.filter((h) => lordOf(h) === f.id).map((h) => `rules H${h}`);
+        if (inMain.includes(f.id)) how.push(`sits in H${main}`); else if (aspMain.includes(f.id)) how.push(`aspects H${main}`);
+        if (!how.length) continue;
+        const weak = J[f.id].verdict === "weak";
+        ff.push({ score: weak ? 0.15 : 0.3, text: `D1: ${f.name}, the yogakaraka for ${RASI[L]} Lagna, ${list(how)}${weak ? ", though weak" : ""} (PVR ch. 13).` });
+      }
+      const kt = [1, 4, 7, 10, 5, 9].includes(main);
+      for (const id of inMain) {
+        const f = FA[id];
+        if (!f.nature || f.yogakaraka) continue;
+        if (kt && f.nature === "benefic") ff.push({ score: 0.2, text: `D1: ${f.name}, a functional benefic for ${RASI[L]} Lagna, sits in H${main}, a ${[5, 9].includes(main) ? "trikona" : "kendra"} (PVR ch. 13).` });
+        else if (kt && f.nature === "malefic" && J[id].verdict !== "strong") ff.push({ score: -0.2, text: `D1: ${f.name}, a functional malefic for ${RASI[L]} Lagna, sits in H${main}, a ${[5, 9].includes(main) ? "trikona" : "kendra"} (PVR ch. 13).` });
+        else if (!kt && [3, 6, 8, 12].includes(main) && f.nature === "malefic") ff.push({ score: 0.2, text: `D1: ${f.name}, a functional malefic, sits in H${main} and spoils the bad side of that bhava (PVR ch. 13).` });
+      }
+      if (topic === "Wealth") { const y = FA.filter((f) => f.yogadaMoney); if (y.length) ff.push({ score: 0.4, text: `D1: ${list(y.map((f) => f.name))} ${y.length > 1 ? "are yogadas" : "is a yogada"} for money, linked to both the Lagna and the Hora Lagna (PVR ch. 13).` }); }
+      if (topic === "Career" || topic === "Business") { const y = FA.filter((f) => f.yogadaPower); if (y.length) ff.push({ score: topic === "Career" ? 0.4 : 0.25, text: `D1: ${list(y.map((f) => f.name))} ${y.length > 1 ? "are yogadas" : "is a yogada"} for power and status, linked to both the Lagna and the Ghatika Lagna (PVR ch. 13).` }); }
+      const b = baadhaka(ms), ml = lordOf(main);
+      const bad = b.lords.filter((id) => id !== ml && (inMain.includes(id) || J[ml].withIt.includes(id)));
+      if (bad.length) ff.push({ score: -0.25, text: `D1: ${list(bad.map((id) => NAMES[id]))}, the baadhaka${bad.length > 1 ? "s" : ""} of H${main} (${RASI[ms]}, ${["movable", "fixed", "dual"][ms % 3]}), ${bad.every((id) => inMain.includes(id)) ? `${bad.length > 1 ? "sit" : "sits"} in it` : `${bad.length > 1 ? "join" : "joins"} its lord ${NAMES[ml]}`}: obstructions in its periods (PVR ch. 13).` });
+      total += Math.max(-0.75, Math.min(0.75, ff.reduce((a, f) => a + f.score, 0)));
+      ff.forEach((f) => (f.score > 0 ? plus : minus).push(f.text));
+    }
     // The yogas found (yogas.js, PVR ch. 11): each adds +0.4 or -0.4 to the topics its result speaks of
     // (readings.js YOGA_EFFECT), at most ±1 a topic. Following the book, the Sankhya yogas count only when no other
     // Naabhasa yoga is present, and Kemadruma takes away the good of the other Chandra yogas.
