@@ -64,6 +64,13 @@
   .vargas > .card { margin: 0; min-width: 0; }
   #d9 svg, #padas svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
   #d9 .hit, #padas .hit { cursor: pointer; }
+  details.panel > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; }
+  details.panel > summary::-webkit-details-marker { display: none; }
+  details.panel > summary::before { content: "▸"; color: var(--accent); font-size: 18px; transition: transform .15s; display: inline-block; }
+  details.panel[open] > summary::before { transform: rotate(90deg); }
+  details.panel > summary h2 { margin: 0; display: inline; }
+  details.panel:not([open]) { padding-top: 14px; padding-bottom: 14px; }
+  details.panel[open] > summary { margin-bottom: 12px; }
   .cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
   .cardhead h2 { margin-bottom: 0; }
   .stylebtn { display: inline-flex; align-items: center; gap: 0; font-size: 13px; }
@@ -83,7 +90,8 @@
   details.topic ul { margin: 0 0 12px; padding-left: 20px; }
   details.topic li { margin: 5px 0; line-height: 1.5; }
   details.topic .src { font-size: 11.5px; color: #8a86a3; white-space: nowrap; }
-  @media print { details.topic { break-inside: auto; } details.topic li { break-inside: avoid; } }
+  @media print {
+    details.panel > summary::before { display: none; } details.topic { break-inside: auto; } details.topic li { break-inside: avoid; } }
   h3.ptitle { margin: 22px 0 6px; padding-top: 10px; border-top: 1px solid #e4e1d8; font-size: 16px; }
   .printonly { display: none; }
   @media print {
@@ -209,20 +217,17 @@
     </div>
 
     <div class="vargas">
-      <div class="card">
-        <h2>Navamsa (D9)</h2>
+      <details class="card panel"><summary><h2>Navamsa (D9)</h2></summary>
         <div id="d9"></div>
         <p class="note">Each rasi is split into 9 navamsas of 3°20′. A graha's navamsa is the rasi shown here. Vg = vargottama: the same rasi in both the rasi chart and the navamsa. South Indian: red diagonal = navamsa Lagna. North Indian: the top diamond is the navamsa Lagna and the numbers are rasis (1 = Mesha). Change the style above the Rasi Chakra.</p>
-      </div>
-      <div class="card">
-        <h2>Nakshatra pada chakra</h2>
+      </details>
+      <details class="card panel"><summary><h2>Nakshatra pada chakra</h2></summary>
         <div class="gridwrap"><div id="padas"></div></div>
         <p class="note">The rasi chart again, with each rasi's 9 padas (2¼ nakshatras) as small boxes, read left to right, top to bottom. Every graha and the Lagna (Lg) sits in its own pada; the centre lists them. Each pada is also one navamsa, so this links the two charts.</p>
-      </div>
+      </details>
     </div>
 
-    <div class="card">
-      <h2>Drishti wheel <span class="note">— which graha sees which bhava, and how strong it is</span></h2>
+    <details class="card panel"><summary><h2>Drishti wheel <span class="note">— which graha sees which bhava, and how strong it is</span></h2></summary>
       <div class="wheel-layout">
         <div id="wheel"></div>
         <div class="note">
@@ -231,15 +236,14 @@
           <p>Tap a graha to see only its aspects, or tap a bhava to see who aspects it. The chakra, grid and tables follow the same selection.</p>
         </div>
       </div>
-    </div>
+    </details>
 
-    <div class="card">
-      <h2>Graha condition <span class="note">— how well placed each graha is (Learn Hindu Astrology Easily, Lesson 2)</span></h2>
+    <details class="card panel"><summary><h2>Graha condition <span class="note">— how well placed each graha is (Learn Hindu Astrology Easily, Lesson 2)</span></h2></summary>
       <div class="rings" id="srings"></div>
       <p class="note rkey"><span style="background:#2b8a3e"></span>70–100% well placed <span style="background:#d69e00"></span>45–69% middling <span style="background:#c92a2a"></span>below 45% weak</p>
       <div class="gridwrap"><table class="sgrid" id="sgrid"></table></div>
       <p class="note">Each graha starts at 100%. Deductions by placement, best to worst: exalted 0, moolatrikona −10, own house −20, great friend's house −30, friend's −40, neutral's −55, enemy's −70, debilitated −90; combust (within 3° of Surya) a further −10. Retrograde and planetary war are shown but not scored, as the book advises. The book does not cover Rahu and Ketu. Tap a row to show the graha on the chakra.</p>
-    </div>
+    </details>
 
     <div class="card">
       <h2>Drishti grid <span class="note">— which bhava each graha aspects</span></h2>
@@ -247,14 +251,12 @@
       <p class="note">Numbers are counted from the graha's own bhava as 1. Every graha aspects the 7th; Shani also the 3rd and 10th, Mangal the 4th and 8th, Guru the 5th and 9th. Striped cell = the graha's own bhava. Tap a row or a column to show it on the chakra.</p>
     </div>
 
-    <div class="card">
-      <h2>Graha positions</h2>
+    <details class="card panel"><summary><h2>Graha positions</h2></summary>
       <div class="gridwrap"><table id="ptable"></table></div>
-    </div>
-    <div class="card">
-      <h2>Bhavas from Lagna</h2>
+    </details>
+    <details class="card panel"><summary><h2>Bhavas from Lagna</h2></summary>
       <div class="gridwrap"><table id="htable"></table></div>
-    </div>
+    </details>
     <div class="card">
       <h2>Predictions by topic <span class="note">— PyJHora's readings regrouped by area of life</span></h2>
       <div class="pred" id="topics"></div>
@@ -275,6 +277,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=13"></script>
+<script type="module" src="app.js?v=14"></script>
 </body>
 </html>

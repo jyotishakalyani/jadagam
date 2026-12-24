@@ -1,8 +1,8 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=13";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=13";
-import { genderize } from "./gender.js?v=13";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=13";
+import { Engine, PLANETS, RASIS, NAKSHATRAS, navamsaOf } from "./engine.js?v=14";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=14";
+import { genderize } from "./gender.js?v=14";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=14";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -25,8 +25,8 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts] = await Promise.all([
-      fetch("data/tables.json?v=13").then((r) => r.json()),
-      fetch("data/predictions.json?v=13").then((r) => r.json()),
+      fetch("data/tables.json?v=14").then((r) => r.json()),
+      fetch("data/predictions.json?v=14").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
