@@ -1,13 +1,13 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=22";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=22";
-import { genderize } from "./gender.js?v=22";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=22";
-import { findYogas } from "./yogas.js?v=22";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=22";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=22";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=22";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=22";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=24";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=24";
+import { genderize } from "./gender.js?v=24";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=24";
+import { findYogas } from "./yogas.js?v=24";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=24";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=24";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=24";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=24";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -35,9 +35,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=22").then((r) => r.json()),
-      fetch("data/predictions.json?v=22").then((r) => r.json()),
-      fetch("data/yogas.json?v=22").then((r) => r.json()),
+      fetch("data/tables.json?v=24").then((r) => r.json()),
+      fetch("data/predictions.json?v=24").then((r) => r.json()),
+      fetch("data/yogas.json?v=24").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -152,7 +152,7 @@ $("#sample").onclick = () => {
 let resizeT;
 addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => chart && drawChakra(), 150); });
 
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawAreas(); drawOutlook(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawYogas(); drawTables(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -1002,6 +1002,18 @@ function drawAreas() {
     const badge = mk("span", "lean", label); badge.style.color = color; badge.style.background = bg;
     top.append(badge, mk("span", "charts", `Read from D1 + ${a.vargas.map((v) => "D" + v.n).join(" + ")}, with the dasa and transits · confidence ${a.confidence}`));
     panel.append(top, mk("p", "areasum", a.summary));
+    if (a.life) {
+      const lb = mk("div", "life");
+      lb.append(mk("h4", "", `Your life in this area (age ${a.life.age} now)`));
+      if (a.life.event) lb.append(mk("p", "lifeevent", a.life.event.text));
+      const part = (title, ls, cls) => { if (!ls.length) return; lb.append(mk("h5", "", title)); const ul = mk("ul", "lifelist " + cls); ls.forEach((l) => ul.append(mk("li", "t-" + l.tone, l.text))); lb.append(ul); };
+      part("Earlier", a.life.past, "past");
+      if (a.life.present) { lb.append(mk("h5", "", "Now")); lb.append(mk("p", "lifenow", a.life.present)); }
+      part("This mahadasa", a.life.now, "now");
+      part("Coming years", a.life.future, "coming");
+      lb.append(mk("p", "muted", "Predicted from the Vimsottari dasa periods: each period gives the results of the bhavas its lords own, occupy or signify, as strong as those lords are in the rasi chart and the divisional chart. Ages are counted from birth; the main event is placed in the earliest strong period of the usual age window. Read with the birth time in mind: an error of a few minutes can shift the dates."));
+      panel.append(lb);
+    }
     if (!a.agree) panel.append(mk("p", "muted", "The rasi chart and the divisional chart point in different directions here, so the result is less certain."));
     if (a.note) panel.append(mk("p", "muted", a.note));
     const step = (title, lines) => { panel.append(mk("h4", "", title)); const ul = mk("ul", "steps"); lines.forEach((t) => ul.append(mk("li", "", t))); panel.append(ul); };
@@ -1028,6 +1040,36 @@ function drawAreas() {
     if (a.key === areaNow) pick();
   });
   f.append(mk("p", "note", "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); dignity by rasi from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time."));
+  box.replaceChildren(f);
+}
+
+// ------------------------------------------------------------------ life timeline: every area, mahadasa by mahadasa
+const TONE = { good: ["Good", "#1b6b2d", "#d3f9d8"], mixed: ["Mixed", "#7a6a12", "#fbf6d8"], hard: ["Hard", "#a51d1d", "#ffe3e3"] };
+function drawTimeline() {
+  const box = $("#timeline"), mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const areas = chart.areas.filter((a) => a.life), nowJd = Date.now() / 86400000 + 2440587.5 + chart.input.tz / 24;
+  const f = document.createDocumentFragment();
+  f.append(mk("p", "note", `Each row is a mahadasa with the ages it covers; each column is an area of life. A coloured cell is the prediction for that area in that period (good, mixed or hard); ★ marks a period when the area is in focus throughout. Tap a cell to read the prediction. "—" means the area is not yet active at that age.`));
+  const wrap = mk("div", "gridwrap"), t = mk("table", "timeline"), head = mk("tr");
+  head.append(mk("th", "", "Period"), ...areas.map((a) => mk("th", "", a.name)));
+  t.append(head);
+  const out = mk("p", "lifeevent tlout", "Tap a cell to read the prediction for that area and period.");
+  chart.dasha.mahas.forEach((m) => {
+    const age0 = Math.max(0, (m.start - chart.jd) / 365.2425), age1 = (m.end - chart.jd) / 365.2425;
+    if (age1 <= 0 || age0 > 90) return;
+    const tr = mk("tr", m.start <= nowJd && nowJd < m.end ? "nowrow" : "");
+    tr.append(mk("td", "pk", `${m.name} · ages ${Math.floor(age0)}–${Math.floor(age1)} (${m.start < chart.jd ? "birth" : m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)})${m.start <= nowJd && nowJd < m.end ? " · now" : ""}`));
+    areas.forEach((a) => {
+      const l = a.life.byMaha[m.start_date.slice(0, 4) + m.name];
+      if (!l) { tr.append(mk("td", "muted", "—")); return; }
+      const [label, color, bg] = TONE[l.tone], c = mk("td", "tcell", label + (l.focus ? " ★" : ""));
+      c.style.color = color; c.style.background = bg; c.tabIndex = 0; c.title = l.text;
+      c.onclick = c.onkeydown = (e) => { if (e.type === "keydown" && e.key !== "Enter") return; out.textContent = `${a.name} — ${l.text}`; };
+      tr.append(c);
+    });
+    t.append(tr);
+  });
+  wrap.append(t); f.append(wrap, out);
   box.replaceChildren(f);
 }
 
