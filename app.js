@@ -1,12 +1,13 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=19";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=19";
-import { genderize } from "./gender.js?v=19";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=19";
-import { findYogas } from "./yogas.js?v=19";
-import { vargaSign, VARGAS } from "./vargas.js?v=19";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=19";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=19";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=20";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=20";
+import { genderize } from "./gender.js?v=20";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=20";
+import { findYogas } from "./yogas.js?v=20";
+import { vargaSign, VARGAS } from "./vargas.js?v=20";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=20";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR } from "./pvr.js?v=20";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=20";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -34,9 +35,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=19").then((r) => r.json()),
-      fetch("data/predictions.json?v=19").then((r) => r.json()),
-      fetch("data/yogas.json?v=19").then((r) => r.json()),
+      fetch("data/tables.json?v=20").then((r) => r.json()),
+      fetch("data/predictions.json?v=20").then((r) => r.json()),
+      fetch("data/yogas.json?v=20").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -797,9 +798,9 @@ function drawWheel() {
 const td = (text, cls) => { const c = document.createElement("td"); if (cls) c.className = cls; c.textContent = text; return c; };
 function drawTables() {
   const pt = $("#ptable");
-  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Aspects (bhava)</th></tr>";
+  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Aspects (bhava)</th><th>Cabinet</th><th>Sex</th><th>Tattva</th><th>Deity</th></tr>";
   const lag = document.createElement("tr");
-  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""));
+  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""), td(""), td(""), td(""), td(""));
   lag.firstChild.style.color = LAGNA_RED; pt.append(lag);
   chart.planets.forEach((p) => {
     const tr = document.createElement("tr");
@@ -811,16 +812,17 @@ function drawTables() {
       dg.lastChild.textContent = p.dignity_en + (p.moolatrikona_sign ? " · moolatrikona sign" : "");
     }
     tr.append(n, td(p.rasi), td(p.dms), td(`${p.nakshatra} · ${p.pada}`), td(String(p.house)), dg,
-      td(p.aspects.map((a) => `${ord(a.offset)} → H${a.house} ${RASIS[a.sign]}`).join(", ")));
+      td(p.aspects.map((a) => `${ord(a.offset)} → H${a.house} ${RASIS[a.sign]}`).join(", ")),
+      td(GRAHA_PVR[p.id].cabinet), td(GRAHA_PVR[p.id].sex), td(GRAHA_PVR[p.id].tattva), td(GRAHA_PVR[p.id].deity));
     pt.append(tr);
   });
   const ht = $("#htable");
-  ht.innerHTML = "<tr><th>Bhava</th><th>Rasi</th><th>Tattva</th><th>Purushartha</th><th>Rasi lord</th><th>Grahas in bhava</th><th>Aspected by</th></tr>";
+  ht.innerHTML = "<tr><th>Bhava</th><th>Rasi</th><th>Tattva</th><th>Purushartha</th><th>Guna</th><th>Direction</th><th>Rasi lord</th><th>Grahas in bhava</th><th>Aspected by</th></tr>";
   [...chart.rasis].sort((a, b) => a.house - b.house).forEach((r) => {
     const tr = document.createElement("tr");
     const inH = [...(r.sign === chart.lagna.sign ? ["Lagna"] : []), ...r.grahas];
     tr.append(td(String(r.house)), td(r.name), td(`${r.element} (${ELEM_IN[r.element]})`), td(r.purushartha, "pk pk-" + r.purushartha),
-      td(r.lord), td(inH.join(", ")), td(r.aspected_by.map((a) => `${a.name} (${ord(a.offset)})`).join(", ")));
+      td(GUNA[RASI_GUNA[r.sign]].adj), td(RASI_DIRECTION(r.sign)), td(r.lord), td(inH.join(", ")), td(r.aspected_by.map((a) => `${a.name} (${ord(a.offset)})`).join(", ")));
     ht.append(tr);
   });
 }
@@ -852,7 +854,7 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas)];
+    const items = [...natalItems(chart), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart)];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const intro = document.createElement("p"); intro.className = "note";
     intro.textContent = "The Janma rasi, Grahas in bhavas and Bhava lords readings, the yogas and doshas found in the chart, the readings for combust and retrograde grahas, and the summaries from the divisional charts, regrouped sentence by sentence; pick a topic from the tabs. Appearance gathers what the texts say about looks and build; Personality gathers character traits (temperament, habits, virtues and faults). A sentence goes under every topic it mentions (by keywords such as “brother”, “vehicle”, “abroad”); one with no such word goes under the topic of the bhava or yoga it came from. The small grey label says which reading it came from. Dasa readings stay in their own tab, as they describe periods.";
@@ -990,7 +992,10 @@ function drawAreas() {
     const step = (title, lines) => { panel.append(mk("h4", "", title)); const ul = mk("ul", "steps"); lines.forEach((t) => ul.append(mk("li", "", t))); panel.append(ul); };
     step("1. The promise in the rasi chart (D1)", [...a.d1.flatMap((h) => h.lines), ...a.kar.map((t) => "Karaka: " + t)]);
     a.vargas.forEach((v, i) => step(`${i + 2}. The ${v.name}`, [...v.lines, ...v.houses.flatMap((h) => h.lines), ...v.carried]));
-    const k = a.vargas.length + 2;
+    let k = a.vargas.length + 2;
+    if (a.ind) step(`${k++}. Rasi indications (P.V.R. Narasimha Rao)`, a.ind.lines);
+    if (a.direction) step(`${k++}. Direction (P.V.R. Narasimha Rao)`, a.direction.lines);
+    if (a.childSex) step(`${k++}. Sex of the first child — an indication only (P.V.R. Narasimha Rao)`, a.childSex.lines);
     step(`${k}. Dasa periods (now and the coming year)`, a.dasa.length ? a.dasa.map((b) => `${b.maha}–${b.bhukti}, ${b.start_date} to ${b.end_date}${b.status === "now" ? " (running now)" : ""}: ${b.active ? "brings these matters up — " + b.why.join("; ") : "not directly linked to these bhavas"}.`) : ["No dasa period in this window."]);
     step(`${k + 1}. Transits of Guru and Shani (now and the coming year)`, a.transits.length ? a.transits.map((t) => `${t.name} in ${t.rasi} (H${t.fromLagna} from Lagna), ${t.start_date ? "from " + t.start_date : "now"}${t.end_date ? " to " + t.end_date : ""}: ${t.fromLagna === t.on[0] ? "over" : "aspects"} ${t.on.map((h) => "H" + h).join(", ")} — ${t.id === 4 ? "support" : "pressure and responsibility; steady effort pays"}.`) : ["Neither Guru nor Shani transits or aspects these bhavas in this window."]);
     const det = mk("details", "factors"); det.append(mk("summary", "", `Factors counted (rasi chart ${a.s1 >= 0 ? "+" : ""}${a.s1.toFixed(1)}, divisional ${a.sv >= 0 ? "+" : ""}${a.sv.toFixed(1)}, overall ${a.total >= 0 ? "+" : ""}${a.total.toFixed(1)})`));

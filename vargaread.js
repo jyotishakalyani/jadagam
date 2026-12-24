@@ -17,6 +17,7 @@
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
+import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -38,22 +39,24 @@ const placeWord = (h) => ([1, 4, 7, 10].includes(h) ? (h === 1 ? "the Lagna (a k
 // karakas(sex) gives the significators; vargas: [chart, bhavas read there].
 export const AREAS = [
   { key: "marriage", name: "Marriage", topic: "Marriage", what: "marriage and married life", houses: [7],
-    karakas: (sex) => (sex === "F" ? [5, 4] : [5]), vargas: [[9, [7]]],
+    karakas: (sex) => (sex === "F" ? [5, 4] : [5]), vargas: [[9, [7]]], direction: { h: 7, of: "the spouse (the direction the spouse comes from or is linked with)" },
+    ind: { h: 7, fields: ["looks", "nature"], of: "the spouse's look and nature" },
     note: "For a woman's chart Guru is also read as the karaka of the husband, as is traditional." },
   { key: "career", name: "Career", topic: "Career", what: "career, work and standing", houses: [10],
-    karakas: () => [0, 6, 3, 4], vargas: [[10, [10, 6, 11]]],
+    karakas: () => [0, 6, 3, 4], vargas: [[10, [10, 6, 11]]], ind: { h: 10, fields: ["work", "places"], of: "the kind of work and workplace" },
     note: "Ability, actual employment, income and status are different things; this reads the chart's support for the career as a whole." },
   { key: "wealth", name: "Wealth", topic: "Wealth", what: "wealth and finances", houses: [2, 11],
     karakas: () => [4, 5], vargas: [[2, [2, 11]], [9, [2, 11]]],
     note: "This is not a measure of net worth; it reads the support for earning and keeping wealth." },
   { key: "children", name: "Children", topic: "Children", what: "children and the joy from them", houses: [5],
-    karakas: () => [4], vargas: [[7, [5]], [9, [5]]],
+    karakas: () => [4], vargas: [[7, [5]], [9, [5]]], childSex: true,
     note: "Astrology cannot diagnose fertility, nor say with certainty the number or sex of children." },
   { key: "education", name: "Education", topic: "Education", what: "learning and education", houses: [4, 5, 9],
     karakas: () => [3, 4], vargas: [[24, [4, 5, 9]]],
     note: "The D24 changes rasi every 1¼°, so it is sensitive to the birth time." },
   { key: "property", name: "Property", topic: "Housing", what: "home and property", houses: [4],
-    karakas: () => [2, 1], vargas: [[4, [4]]], note: "" },
+    karakas: () => [2, 1], vargas: [[4, [4]]], direction: { h: 4, of: "home and property" },
+    ind: { h: 4, fields: ["places"], of: "the surroundings of home and property" }, note: "" },
   { key: "vehicles", name: "Vehicles and comforts", topic: "Vehicles", what: "vehicles and comforts", houses: [4],
     karakas: () => [5, 1], vargas: [[16, [4]]], note: "The D16 is not used to predict accidents." },
   { key: "parents", name: "Parents", topic: "Parents", what: "the parents and the family background", houses: [4, 9],
@@ -64,7 +67,7 @@ export const AREAS = [
   { key: "spiritual", name: "Spiritual life", topic: "Other", what: "religious and spiritual life", houses: [5, 9, 12],
     karakas: () => [4, 8], vargas: [[20, [5, 9, 12]], [9, [9]]], note: "No chart alone shows liberation (moksha)." },
   { key: "health", name: "Health and adversity", topic: "Health", what: "resilience in health and in difficult times",
-    houses: [1, 6, 8], karakas: () => [0], vargas: [[6, [1, 6]], [30, [1]]],
+    houses: [1, 6, 8], karakas: () => [0], vargas: [[6, [1, 6]], [30, [1]]], ind: { h: [6, 8], fields: ["body"], of: "the parts of the body to look after", d1only: true },
     note: "Read with caution: astrology does not replace medical advice, and nothing here predicts illness, accidents or death. The D30 changes rasi every few degrees and is sensitive to the birth time." },
 ];
 
@@ -160,6 +163,63 @@ export function vargaReadings(chart, tables) {
       return on.length ? [{ ...t, on }] : [];
     });
 
+    // Direction (P.V.R. Narasimha Rao §2.2.8: each rasi shows a direction): the rasi of the bhava and of its lord,
+    // in the rasi chart and in the area's divisional chart. The direction named most often is the main indication.
+    let direction = null;
+    if (A.direction) {
+      const h = A.direction.h, picks = [];
+      const note = (label, sign) => { picks.push(RASI_DIRECTION(sign)); return `${label} ${RASI[sign]} (${RASI_DIRECTION(sign)})`; };
+      const C = chartOf(A.vargas[0][0]), lordD1 = D1.lordOf(h);
+      const parts = [note(`H${h} of the rasi chart is`, (D1.L + h - 1) % 12), note(`its lord ${NAMES[lordD1]} is in`, D1.signs[lordD1]),
+        note(`in the D${C.n}, H${h} is`, (C.L + h - 1) % 12)];
+      const tally = {}; picks.forEach((d) => (tally[d] = (tally[d] || 0) + 1));
+      const top = Math.max(...Object.values(tally)), main = Object.keys(tally).filter((d) => tally[d] === top);
+      direction = { lines: [parts.join("; ") + "."],
+        main, text: `By P.V.R. Narasimha Rao's rasi directions, ${A.direction.of} point${A.key === "property" ? "" : "s"} mainly to the ${list(main)}.` };
+      direction.lines.push(main.length > 1 ? `No single direction stands out: ${list(main)} are equally indicated.` : `The ${main[0]} is named ${top} of 3 times, so it is the main indication.`);
+      direction.lines.push(`Source: ${PVR_BOOK}, §2.2.8 (Mesha, Simha, Dhanus east; Vrishabha, Kanya, Makara south; Mithuna, Tula, Kumbha west; Kataka, Vrischika, Meena north). Reading the bhava, its lord and the divisional chart together is this site's way of applying it.`);
+    }
+
+    // Rasi indications (P.V.R. Narasimha Rao §2.3): the words the book gives for the rasi of the bhava, in the rasi
+    // chart and in the area's divisional chart (the use for each area is this site's application).
+    let ind = null;
+    if (A.ind) {
+      const FIELD = { looks: "look", nature: "nature", work: "work", places: "places", body: "body" };
+      const hs = [].concat(A.ind.h), C = chartOf(A.vargas[0][0]), lines = [], short = [];
+      const say = (label, sign) => {
+        const r = RASI_IND[sign], bits = A.ind.fields.filter((f) => r[f]).map((f) => `${FIELD[f]}: ${r[f]}`);
+        if (bits.length) {
+          lines.push(`${label} ${RASI[sign]} — ${bits.join("; ")}.`);
+          const sh = `${RASI[sign]} (${A.ind.fields.map((f) => r[f]).filter(Boolean)[0]})`;
+          if (!short.includes(sh)) short.push(sh);
+        }
+      };
+      hs.forEach((h) => say(`H${h} of the rasi chart is`, (D1.L + h - 1) % 12));
+      if (!A.ind.d1only) hs.forEach((h) => say(`In the D${C.n}, H${h} is`, (C.L + h - 1) % 12));
+      lines.push(`Source: ${PVR_BOOK}, §2.3 (indications of the rasis). Using the rasi of H${hs.join(" and H")} for ${A.ind.of} is this site's application.`);
+      ind = { lines, text: `By P.V.R. Narasimha Rao's indications of the rasis, ${A.ind.of}: ${short.join("; ")}.` };
+    }
+
+    // Sex of the first child, by P.V.R. Narasimha Rao §3.2.7: male grahas (Surya, Mangal, Guru) influencing the
+    // bhava of the first child (H5) suggest a son, female grahas (Chandra, Shukra) a daughter. His examples put
+    // Budha (called eunuch) on either side, so eunuch grahas (Budha, Shani) are listed but not counted. Influence
+    // here = in H5, aspecting H5, or lord of H5, in the rasi chart and the D7 (this choice is the site's).
+    let childSex = null;
+    if (A.childSex) {
+      const lines = [], tally = { male: 0, female: 0 };
+      [D1, chartOf(7)].forEach((C) => {
+        const infl = [...new Set([...NAMES.map((_, id) => id).filter((id) => C.house(id) === 5), ...aspecting(C, 5), C.lordOf(5)])].filter((id) => id < 7);
+        const by = (sx) => infl.filter((id) => GRAHA_PVR[id].sex === sx).map((id) => NAMES[id]);
+        const m = by("male"), f = by("female"), e = by("eunuch");
+        tally.male += m.length; tally.female += f.length;
+        lines.push(`${C.n === 1 ? "Rasi chart" : "D7"}: H5 is influenced by ${infl.length ? list(infl.map((id) => NAMES[id])) : "no graha"} — male: ${m.length ? list(m) : "none"}; female: ${f.length ? list(f) : "none"}${e.length ? `; eunuch (not counted): ${list(e)}` : ""}.`);
+      });
+      const lean = tally.male > tally.female ? "a son" : tally.female > tally.male ? "a daughter" : null;
+      lines.push(lean ? `On his indication this leans towards ${lean} as the first child (${tally.male} male against ${tally.female} female influences).` : `The male and female influences are equal (${tally.male} each), so his indication gives no lean.`);
+      lines.push(`Source: ${PVR_BOOK}, §3.2.7. Only an indication: it cannot say the sex of a child with certainty.`);
+      childSex = { lines };
+    }
+
     // Step 11: the synthesis.
     const sum = (w) => factors.filter((f) => (w === "D1" ? f.where === "D1" : f.where !== "D1")).reduce((a, f) => a + f.score, 0);
     // Averaged per bhava read, so an area that reads three bhavas is judged on the same scale as one that reads one.
@@ -184,8 +244,8 @@ export function vargaReadings(chart, tables) {
     else if (nextActive) timing = `The ${nextActive.maha}–${nextActive.bhukti} period from ${nextActive.start_date} brings them up (${nextActive.why.join("; ")}).`;
     const gTransit = transits.find((t) => t.id === 4);
     if (gTransit) timing += ` Guru's transit through ${gTransit.rasi} (${gTransit.start_date ? "from " + gTransit.start_date : "now"}) supports ${A.houses.length > 1 ? "these bhavas" : "this bhava"}.`;
-    return { ...A, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(),
-      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}` };
+    return { ...A, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex,
+      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}` };
   });
 }
 
