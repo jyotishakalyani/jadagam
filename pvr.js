@@ -94,3 +94,38 @@ export const TATTVA_NATURE = {
   "Agni (fire)": "leadership and enterprise", "Bhoo (earth)": "memory and logical ability", "Vaayu (air)": "wandering and a free spirit",
   "Jala (water)": "imaginative and creative work", "Aakaasa (ether)": "wisdom, intelligence and the perceiving of knowledge",
 };
+
+// The mood of a graha by its dignity (ch. 3, the passage on own rasi, moolatrikona, exaltation and debilitation):
+// own rasi is its home (natural and comfortable), moolatrikona its office (formal duty, powerful and duty-minded),
+// exaltation its favourite picnic (excited), debilitation its worst party (unhappy, stuck where it hates to be).
+export const MOOD = {
+  home: "at home: natural and comfortable", office: "at the office: formal, powerful and duty-minded",
+  picnic: "at a favourite picnic: excited", worst: "stuck at the worst party: unhappy",
+};
+export function moods(p, codes) {
+  const m = [];
+  if (p.dignity === codes.exalted) m.push("picnic");
+  if (p.moolatrikona_sign) m.push("office");
+  else if (p.dignity === codes.owner) m.push("home");
+  if (p.dignity === codes.debilitated) m.push("worst");
+  return m;
+}
+
+// Temporary (tatkaala) and compound relationships (ch. 3, Table 8). A graha in the 2nd, 3rd, 4th, 10th, 11th or
+// 12th rasi from another is its temporary friend; anywhere else (the same rasi included) a temporary enemy.
+// Compound codes as in PyJHora: 4 adhimitra, 3 mitra, 2 sama, 1 satru, 0 adhisatru.
+export const COMPOUND = ["adhisatru (bad enemy)", "satru (enemy)", "sama (neutral)", "mitra (friend)", "adhimitra (good friend)"];
+export const TEMP_FRIEND_POS = [1, 2, 3, 9, 10, 11];
+export function relations(signs, natural) {
+  const temp = [], comp = [];
+  for (let p = 0; p < 9; p++) {
+    temp.push([]); comp.push([]);
+    for (let q = 0; q < 9; q++) {
+      if (p === q) { temp[p].push(null); comp[p].push(null); continue; }
+      const tf = TEMP_FRIEND_POS.includes((signs[q] - signs[p] + 12) % 12), n = natural[p][q]; // 3 friend, 2 neutral, 1 enemy
+      temp[p].push(tf);
+      comp[p].push(n === 3 ? (tf ? 4 : 2) : n === 2 ? (tf ? 3 : 1) : (tf ? 2 : 0));
+    }
+  }
+  return { temp, comp };
+}

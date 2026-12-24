@@ -1,13 +1,13 @@
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=21";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=21";
-import { genderize } from "./gender.js?v=21";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=21";
-import { findYogas } from "./yogas.js?v=21";
-import { vargaSign, VARGAS } from "./vargas.js?v=21";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=21";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR } from "./pvr.js?v=21";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=21";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=22";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=22";
+import { genderize } from "./gender.js?v=22";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=22";
+import { findYogas } from "./yogas.js?v=22";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=22";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=22";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=22";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=22";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -35,9 +35,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=21").then((r) => r.json()),
-      fetch("data/predictions.json?v=21").then((r) => r.json()),
-      fetch("data/yogas.json?v=21").then((r) => r.json()),
+      fetch("data/tables.json?v=22").then((r) => r.json()),
+      fetch("data/predictions.json?v=22").then((r) => r.json()),
+      fetch("data/yogas.json?v=22").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -620,7 +620,7 @@ function drawVargaTabs() {
   });
   centreTab(bar);
   const [, name, about] = VARGAS.find(([k]) => k === vargaNow);
-  $("#vname").textContent = `D${vargaNow} ${name}: read for ${about}.`;
+  $("#vname").textContent = `D${vargaNow} ${name}: read for ${about}. It works on the ${PLANE(vargaNow)} plane — ${PLANE_ABOUT[PLANE(vargaNow)]}. (P.V.R. Narasimha Rao, §6.3–6.4)`;
 }
 // Every divisional chart, one after another, for the saved page and the printout.
 function allVargas() {
@@ -798,9 +798,9 @@ function drawWheel() {
 const td = (text, cls) => { const c = document.createElement("td"); if (cls) c.className = cls; c.textContent = text; return c; };
 function drawTables() {
   const pt = $("#ptable");
-  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Aspects (bhava)</th><th>Cabinet</th><th>Sex</th><th>Tattva</th><th>Deity</th><th>Taste</th></tr>";
+  pt.innerHTML = "<tr><th>Graha</th><th>Rasi</th><th>Degree in rasi</th><th>Nakshatra · pada</th><th>Bhava</th><th>Dignity</th><th>Mood</th><th>Aspects (bhava)</th><th>Cabinet</th><th>Sex</th><th>Tattva</th><th>Deity</th><th>Taste</th></tr>";
   const lag = document.createElement("tr");
-  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""), td(""), td(""), td(""), td(""), td(""));
+  lag.append(td("Lagna", "pk"), td(chart.lagna.rasi), td(chart.lagna.dms), td(`${chart.lagna.nakshatra} · ${chart.lagna.pada}`), td("1"), td(""), td(""), td(""), td(""), td(""), td(""), td(""), td(""));
   lag.firstChild.style.color = LAGNA_RED; pt.append(lag);
   chart.planets.forEach((p) => {
     const tr = document.createElement("tr");
@@ -811,10 +811,25 @@ function drawTables() {
       dg.firstChild.textContent = p.dignity;
       dg.lastChild.textContent = p.dignity_en + (p.moolatrikona_sign ? " · moolatrikona sign" : "");
     }
-    tr.append(n, td(p.rasi), td(p.dms), td(`${p.nakshatra} · ${p.pada}`), td(String(p.house)), dg,
+    const md = moods(p, engine.tables.strength_codes).map((k) => MOOD[k]).join("; ");
+    tr.append(n, td(p.rasi), td(p.dms), td(`${p.nakshatra} · ${p.pada}`), td(String(p.house)), dg, td(md),
       td(p.aspects.map((a) => `${ord(a.offset)} → H${a.house} ${RASIS[a.sign]}`).join(", ")),
       td(GRAHA_PVR[p.id].cabinet), td(GRAHA_PVR[p.id].sex), td(GRAHA_PVR[p.id].tattva), td(GRAHA_PVR[p.id].deity), td(GRAHA_PVR[p.id].taste));
     pt.append(tr);
+  });
+  // Compound relationships (natural + temporary), ch. 3 Table 8.
+  const R = relations(chart.planets.map((p) => p.sign), engine.tables.planet_relations), rt = $("#rtable");
+  const head = document.createElement("tr"); head.append(td("Graha → towards", "pk"));
+  chart.planets.forEach((p) => { const h = document.createElement("th"); h.textContent = p.name; head.append(h); });
+  rt.replaceChildren(head);
+  chart.planets.forEach((p, i) => {
+    const tr = document.createElement("tr"), n = td(p.name, "pk"); n.style.color = p.color; tr.append(n);
+    chart.planets.forEach((_, j) => {
+      const c = R.comp[i][j];
+      tr.append(c === null ? td("—") : td(COMPOUND[c].split(" ")[0], "rel r" + c));
+      if (c !== null) tr.lastChild.title = `${p.name} sees ${chart.planets[j].name} as ${COMPOUND[c]} (${R.temp[i][j] ? "temporary friend" : "temporary enemy"})`;
+    });
+    rt.append(tr);
   });
   const ht = $("#htable");
   ht.innerHTML = "<tr><th>Bhava</th><th>Rasi</th><th>Tattva</th><th>Purushartha</th><th>Guna</th><th>Direction</th><th>Rasi lord</th><th>Grahas in bhava</th><th>Aspected by</th></tr>";
@@ -995,6 +1010,7 @@ function drawAreas() {
     let k = a.vargas.length + 2;
     if (a.ind) step(`${k++}. Rasi indications (P.V.R. Narasimha Rao)`, a.ind.lines);
     if (a.direction) step(`${k++}. Direction (P.V.R. Narasimha Rao)`, a.direction.lines);
+    if (a.abroad) step(`${k++}. Living abroad (P.V.R. Narasimha Rao)`, a.abroad.lines);
     if (a.diet) step(`${k++}. Tastes and diet (P.V.R. Narasimha Rao)`, a.diet);
     if (a.childSex) step(`${k++}. Sex of the first child — an indication only (P.V.R. Narasimha Rao)`, a.childSex.lines);
     step(`${k}. Dasa periods (now and the coming year)`, a.dasa.length ? a.dasa.map((b) => `${b.maha}–${b.bhukti}, ${b.start_date} to ${b.end_date}${b.status === "now" ? " (running now)" : ""}: ${b.active ? "brings these matters up — " + b.why.join("; ") : "not directly linked to these bhavas"}.`) : ["No dasa period in this window."]);
@@ -1017,6 +1033,7 @@ function drawAreas() {
 
 // ------------------------------------------------------------------ the last 6 months and the coming year
 function drawOutlook() {
+  const NAMES9 = chart.planets.map((p) => p.name), REL = relations(chart.planets.map((p) => p.sign), engine.tables.planet_relations);
   const O = chart.outlook, sex = chart.input.sex || "", box = $("#outlook");
   const adj = (t) => genderize(t, sex).text;
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -1030,6 +1047,11 @@ function drawOutlook() {
     const h = mk("h4", "", `${b.maha} mahadasa · ${b.bhukti} bhukti `);
     h.append(tag(b.status));
     d.append(h, mk("p", "dates", `${b.start_date} to ${b.end_date}`), mk("p", "", adj(b.text)));
+    const mi = NAMES9.indexOf(b.maha), bi = NAMES9.indexOf(b.bhukti);
+    if (mi >= 0 && bi >= 0 && mi !== bi) {
+      const c = REL.comp[mi][bi], c2 = REL.comp[bi][mi];
+      d.append(mk("p", "note", `In this chart ${b.maha} counts ${b.bhukti} as ${COMPOUND[c]}, and ${b.bhukti} counts ${b.maha} as ${COMPOUND[c2]}. ${c + c2 >= 6 ? "The two lords work together well, which helps the period." : c + c2 <= 2 ? "The two lords are at odds, so the period can bring friction between their matters." : "The two lords are neither close nor hostile."} (Compound relationships after P.V.R. Narasimha Rao; reading them for the dasa and bhukti lords is the site's application.)`));
+    }
     ul.append(d);
   });
   f.append(ul);

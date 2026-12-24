@@ -116,6 +116,7 @@ def main():
         "source": "PyJHora const.py",
         "house_strengths_of_planets": const.house_strengths_of_planets[:9],
         "moola_trikona_of_planets": const.moola_trikona_of_planets[:9],
+        "planet_relations": const.planet_relations,  # natural: 3 friend, 2 neutral, 1 enemy, 5 itself
         "house_owners": list(const._house_owners_list),
         "strength_codes": {"owner": const._OWNER_RULER, "exalted": const._EXALTED_UCCHAM,
                            "friend": const._FRIEND, "neutral": const._NEUTRAL_SAMAM,

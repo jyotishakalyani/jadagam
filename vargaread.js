@@ -56,7 +56,7 @@ export const AREAS = [
     note: "The D24 changes rasi every 1¼°, so it is sensitive to the birth time." },
   { key: "property", name: "Property", topic: "Housing", what: "home and property", houses: [4],
     karakas: () => [2, 1], vargas: [[4, [4]]], direction: { h: 4, of: "home and property" },
-    ind: { h: 4, fields: ["places"], of: "the surroundings of home and property" }, note: "" },
+    ind: { h: 4, fields: ["places"], of: "the surroundings of home and property" }, abroad: true, note: "" },
   { key: "vehicles", name: "Vehicles and comforts", topic: "Vehicles", what: "vehicles and comforts", houses: [4],
     karakas: () => [5, 1], vargas: [[16, [4]]], note: "The D16 is not used to predict accidents." },
   { key: "parents", name: "Parents", topic: "Parents", what: "the parents and the family background", houses: [4, 9],
@@ -229,6 +229,30 @@ export function vargaReadings(chart, tables) {
       `Source: ${PVR_BOOK}, ch. 3 (grahas and tastes). General guidance, not medical advice.`,
     ] : null;
 
+    // Living abroad (P.V.R. Narasimha Rao §6.5): in the D4, the 9th and 12th bhavas and Rahu show foreign residence;
+    // links between them (e.g. the 12th lord with Rahu in the 9th) suggest living abroad, in the periods of Rahu,
+    // the 12th lord or the 9th lord. Links counted here: Rahu in H9 or H12; the 9th or 12th lord in H9 or H12;
+    // the 9th or 12th lord with Rahu, or aspected by Rahu (counting the links this way is the site's).
+    let abroad = null;
+    if (A.abroad) {
+      const C = chartOf(4), l9 = C.lordOf(9), l12 = C.lordOf(12), links = [];
+      const inH = (id, hs) => hs.includes(C.house(id));
+      if (inH(7, [9, 12])) links.push(`Rahu is in H${C.house(7)}`);
+      [[l12, 12], [l9, 9]].forEach(([l, k]) => {
+        if (l === 7) return;
+        if (inH(l, [9, 12])) links.push(`the ${k}th lord ${NAMES[l]} is in H${C.house(l)}`);
+        if (C.house(l) === C.house(7)) links.push(`the ${k}th lord ${NAMES[l]} is with Rahu`);
+        else if (aspecting(C, C.house(l)).includes(7)) links.push(`Rahu aspects the ${k}th lord ${NAMES[l]}`);
+      });
+      const uniq = [...new Set(links)], lords = [...new Set(["Rahu", NAMES[l12], NAMES[l9]])];
+      abroad = { lines: [
+        `In the D4, the 9th lord is ${NAMES[l9]} (in H${C.house(l9)}), the 12th lord is ${NAMES[l12]} (in H${C.house(l12)}) and Rahu is in H${C.house(7)}.`,
+        uniq.length ? `Links to foreign residence: ${list(uniq)}. ${uniq.length >= 2 ? "Several links: living abroad is clearly indicated" : "One link: living abroad is possible"}, most likely in the periods of ${list(lords)}.`
+          : "No direct link between the 9th and 12th bhavas and Rahu: living abroad is not specially indicated in the D4.",
+        `Source: ${PVR_BOOK}, §6.5. Counting the links this way is the site's application of his example.`] };
+      abroad.text = uniq.length >= 2 ? "The D4 also shows clear links to living abroad." : uniq.length ? "The D4 shows one link to living abroad." : "";
+    }
+
     // Step 11: the synthesis.
     const sum = (w) => factors.filter((f) => (w === "D1" ? f.where === "D1" : f.where !== "D1")).reduce((a, f) => a + f.score, 0);
     // Averaged per bhava read, so an area that reads three bhavas is judged on the same scale as one that reads one.
@@ -253,8 +277,8 @@ export function vargaReadings(chart, tables) {
     else if (nextActive) timing = `The ${nextActive.maha}–${nextActive.bhukti} period from ${nextActive.start_date} brings them up (${nextActive.why.join("; ")}).`;
     const gTransit = transits.find((t) => t.id === 4);
     if (gTransit) timing += ` Guru's transit through ${gTransit.rasi} (${gTransit.start_date ? "from " + gTransit.start_date : "now"}) supports ${A.houses.length > 1 ? "these bhavas" : "this bhava"}.`;
-    return { ...A, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex, diet,
-      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}` };
+    return { ...A, d1, kar, vargas, dasa, transits, factors, s1, sv, total, lean, confidence, agree, timing: timing.trim(), direction, ind, childSex, diet, abroad,
+      summary: `${lean[1]}${timing ? " " + timing.trim() : ""}${direction ? " " + direction.text : ""}${ind ? " " + ind.text : ""}${abroad && abroad.text ? " " + abroad.text : ""}` };
   });
 }
 
