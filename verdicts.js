@@ -94,7 +94,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[0.9,1.5], "Health":[2.69,2.09], "Wealth":[2.86,1.9], "Career":[2,2.57], "Business":[2,2.57], "Parents":[1.79,2.03], "Siblings":[3.34,2.01], "Housing":[1.3,3.47], "Vehicles":[2.19,3.64], "Marriage":[2.07,2.78], "Children":[1.81,2.67], "Other":[1.3,2.07], "Personality":[0.24,1.63], "Appearance":[0.24,1.63], "Enemies":[0.65,1.56], "Travel":[0.63,1.26], "_k":0.85}; // topic -> [median, sd]
+export const CAL = {"Education":[1.01,1.56], "Health":[2.62,2.15], "Wealth":[3.11,1.93], "Career":[2.19,2.6], "Business":[2.19,2.6], "Parents":[1.64,2.09], "Siblings":[3.35,2.04], "Housing":[1.35,3.54], "Vehicles":[2.4,3.68], "Marriage":[2.04,2.72], "Children":[1.74,2.67], "Other":[1.4,2.04], "Personality":[0.5,1.71], "Appearance":[0.5,1.71], "Enemies":[0.66,1.62], "Travel":[0.57,1.3], "_k":0.85}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -186,28 +186,41 @@ export function topicVerdicts(chart, tables, opts = {}) {
       source = `Rasi chart: ${houses.map((h) => "H" + h).join(", ")}`;
       kar = [...new Set(houses.map((h) => BHAVA_KARAKA[h]))];
     }
-    // Influences on the key grahas, which the area readings count only by dignity: for each karaka and (in the area
-    // topics) each bhava lord, the grahas joining or aspecting it (benefic +0.25, malefic −0.25, the node pair once, at most ±0.5 for one graha),
-    // the lord of the nakshatra it sits in (a sixth of that lord's strength score, at most ±0.25), and for a karaka
-    // the bhava it sits in (half the placement score). Together they count at most ±1.25 a topic, so one crowded
-    // rasi cannot sink every topic. In the house topics a lord's strength score (at most ±2.5) already holds these.
-    const lords = area ? houses.map(lordOf) : [];
+    // Influences on the key grahas — the karakas and the bhava lords — which the area readings count only by
+    // dignity: who joins or aspects each (benefic or malefic, friend, neutral or enemy of it), the lord of its
+    // nakshatra (friend or enemy, and how strong), and for a karaka the bhava it sits in (details in the loop).
+    // Together they count at most ±1.25 a topic, so one crowded rasi cannot sink every topic.
+    const lords = houses.map(lordOf);
     let extra = 0;
     for (const id of [...new Set([...lords, ...kar])]) {
       const g = J[id], isKar = kar.includes(id), role = [lords.includes(id) && `lord of ${houses.filter((h) => lordOf(h) === id).map((h) => "H" + h).join(" and ")}`, isKar && "karaka"].filter(Boolean).join(", ");
       let sc = 0; const bits = [];
-      const nodes = g.bad.includes(7) && g.bad.includes(8);
-      const ben = g.good, mal = g.bad.filter((o) => !(nodes && o === 8));
-      sc += Math.max(-0.5, Math.min(0.5, 0.25 * ben.length - 0.25 * mal.length)); // a crowd of grahas counts at most ±0.5
-      const how = (o) => `${NAMES[o]} ${g.withIt.includes(o) ? "joining it" : "aspecting it"}`;
-      if (ben.length) bits.push(`helped by ${list(ben.map(how))}`);
-      if (mal.length) bits.push(`afflicted by ${list(g.bad.map(how))}`);
+      const R = (a, b) => tables.planet_relations[a][b], relWord = (r) => (r === 3 ? "a friend" : r === 1 ? "an enemy" : r === 2 ? "a neutral" : "");
+      const full = area || isKar; // in the house topics a lord's strength score already holds the benefic/malefic influences
+      // 1. The grahas joining or aspecting it: a benefic +0.25, a malefic −0.25 (only where not already counted), and
+      //    how each stands towards it (natural relationship): a friend +0.125, a neutral 0, an enemy −0.125.
+      //    Rahu and Ketu together count once. At most ±0.5 for one graha.
+      const all = [...g.withIt, ...g.aspectedBy], infl = all.filter((o) => !(o === 8 && all.includes(7)));
+      let isc = 0;
+      const words = infl.map((o) => {
+        const ben = g.good.includes(o), r = R(o, id);
+        if (full) isc += ben ? 0.25 : -0.25;
+        isc += r === 3 ? 0.125 : r === 1 ? -0.125 : 0;
+        return `${NAMES[o]} ${g.withIt.includes(o) ? "joining" : "aspecting"} it (${[full && (ben ? "a benefic" : "a malefic"), relWord(r)].filter(Boolean).join(" and ")})`;
+      });
+      sc += Math.max(-0.5, Math.min(0.5, isc));
+      if (words.length) bits.push(`influenced by ${list(words)}`);
+      // 2. The lord of its nakshatra: a friend of the graha +0.25, an enemy −0.25, and (where not already counted) a
+      //    sixth of that lord's own strength score, at most ±0.25. (How it stands with the lord of the rasi it sits in
+      //    is its dignity — "in a friend's / an enemy's rasi" — which the area reading and the strength score count.)
       const nl = g.starLord;
       if (nl !== id) {
-        const ns = Math.max(-0.25, Math.min(0.25, J[nl].score / 6));
-        sc += ns;
-        if (Math.abs(ns) >= 0.25) bits.push(`in the nakshatra of ${NAMES[nl]}, which is ${J[nl].verdict === "moderate" ? "of moderate strength" : J[nl].verdict} in H${J[nl].house}`);
+        const r = R(id, nl), rs = r === 3 ? 0.25 : r === 1 ? -0.25 : 0;
+        const ns = full ? Math.max(-0.25, Math.min(0.25, J[nl].score / 6)) : 0;
+        sc += rs + ns;
+        if (rs || Math.abs(ns) >= 0.2) bits.push(`in the nakshatra of ${NAMES[nl]} (${[relWord(r), Math.abs(ns) >= 0.2 && `${J[nl].verdict === "moderate" ? "of moderate strength" : J[nl].verdict} in H${J[nl].house}`].filter(Boolean).join(", ")})`);
       }
+      // 3. For a karaka, the bhava it sits in: half the placement score.
       if (isKar) {
         const ps = placeScore(g.house) / 2; sc += ps;
         if (ps) bits.push(`placed in H${g.house}${ps > 0 ? "" : ", a dusthana"}`);
