@@ -108,10 +108,50 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 //  - sthana bala (or shadbala when ported, -0.75 ... +0.75): up to +/-8;
 //  - each natural benefic joining or aspecting it +4, each malefic -4 (Rahu and Ketu together count once), at most
 //    +/-16 in all; severely afflicted (conditions.js's rule) -5 more. Plain affliction is already in the malefics' points.
-// Rahu and Ketu, which the book leaves out, start from their dignity in the site's tables (exalted 100 ... debilitated 10).
+// Yogas that change a graha's own strength (standard Parashari rules, the site's own points):
+//  - neecha bhanga: a debilitated graha whose debilitation is cancelled by any of: the lord of its rasi, or the graha
+//    exalted there, in a kendra from the Lagna or from Chandra; that lord joining or aspecting it; the graha exalted
+//    there joining it; itself exalted in the navamsa. +35; a neecha bhanga raja yoga (two or more of these, or the
+//    graha in a kendra from the Lagna) +10 more;
+//  - parivartana (two grahas in each other's rasis): each acts from its own rasi, +10 each; not when either is in a
+//    dusthana (dainya parivartana, which brings trouble rather than strength);
+//  - dig bala (directional strength at its best): Guru and Budha in H1, Chandra and Shukra in H4, Shani in H7,
+//    Surya and Mangal in H10, +6;
+//  - pancha mahapurusha yoga (Mangal, Budha, Guru, Shukra or Shani in its own or exaltation rasi in a kendra), +5.
+// Rahu and Ketu, which the book leaves out, start 20 below the dignity scale (exalted 80 ... debilitated 0), so that
+// the other terms can still tell one node from another.
 // PVR (ch. 7): for a lord of only the 6th, 8th or 12th a low real strength is good for its bhava; a note says so.
 export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5 };
-const DIG_START = { 4: 100, 5: 80, 3: 60, 2: 45, 1: 30, 0: 10 };
+const DIG_START = { 4: 80, 5: 60, 3: 40, 2: 25, 1: 10, 0: 0 };
+const KENDRAS = [1, 4, 7, 10], DIG_HOUSE = { 0: 10, 1: 4, 2: 10, 3: 1, 4: 1, 5: 4, 6: 7 };
+const MAHAPURUSHA = { 2: "Ruchaka", 3: "Bhadra", 4: "Hamsa", 5: "Malavya", 6: "Sasa" };
+// Yoga terms for graha j, from the judged grahas (conditions.js judgeGrahas).
+export function strengthYogas(j, judged, R = BOOK_RULES) {
+  const out = [], by = (id) => judged.find((x) => x.id === id), moon = by(1).sign;
+  const kendraOf = (g, from) => KENDRAS.includes(((g.sign - from + 12) % 12) + 1);
+  const inKendra = (g, self) => g.house && (KENDRAS.includes(g.house) || (self !== 1 && g.id !== 1 && kendraOf(g, moon)));
+  if (j.id <= 6 && j.code === 0) {
+    const d = R.lord[j.sign], e = Object.keys(R.exalted).map(Number).find((g) => R.exalted[g].sign === j.sign);
+    const why = [];
+    if (d !== j.id && inKendra(by(d), d)) why.push(`its rasi lord ${NAMES[d]} is in a kendra from the Lagna or Chandra`);
+    if (e !== undefined && e !== j.id && inKendra(by(e), e)) why.push(`${NAMES[e]}, exalted in ${RASI[j.sign]}, is in a kendra from the Lagna or Chandra`);
+    if (j.withIt.includes(d) || j.aspectedBy.includes(d)) why.push(`its rasi lord ${NAMES[d]} ${j.withIt.includes(d) ? "joins" : "aspects"} it`);
+    if (e !== undefined && j.withIt.includes(e)) why.push(`${NAMES[e]}, exalted there, joins it`);
+    if (j.code9 === 4) why.push("it is exalted in the navamsa");
+    if (why.length) {
+      out.push({ label: `neecha bhanga: ${why.join("; ")}`, points: 35 });
+      if (why.length >= 2 || KENDRAS.includes(j.house)) out.push({ label: "neecha bhanga raja yoga", points: 10 });
+    }
+  }
+  if (j.id <= 6) {
+    const h = R.lord[j.sign], o = by(h);
+    if (h !== j.id && h <= 6 && R.lord[o.sign] === j.id && ![6, 8, 12].includes(j.house) && ![6, 8, 12].includes(o.house))
+      out.push({ label: `parivartana with ${NAMES[h]} (each in the other's rasi)`, points: 10 });
+    if (DIG_HOUSE[j.id] === j.house) out.push({ label: `dig bala (at its best in H${j.house})`, points: 6 });
+    if (MAHAPURUSHA[j.id] && KENDRAS.includes(j.house) && [4, 5].includes(j.code)) out.push({ label: `${MAHAPURUSHA[j.id]} mahapurusha yoga`, points: 5 });
+  }
+  return out;
+}
 export function realStrength(book, judged, W = REAL_WEIGHTS) {
   return judged.map((j) => {
     const b = book.find((x) => x.id === j.id), q = { ...(j.part || {}) }, adds = [];
@@ -130,6 +170,7 @@ export function realStrength(book, judged, W = REAL_WEIGHTS) {
     if (ng) add(`helped by ${q.good.join(", ")}`, cap(ng * W.influence / 2));
     if (nb) add(`afflicted by ${q.bad.join(", ")}`, cap((q.influence - ng / 2) * W.influence));
     if (j.severe) add("severely afflicted", -W.severe);
+    adds.push(...strengthYogas(j, judged));
     const score = Math.max(0, Math.min(100, start + adds.reduce((a, d) => a + d.points, 0)));
     const dus = (j.owns || []).filter((h) => [6, 8, 12].includes(h));
     const note = dus.length && j.owns.every((h) => [6, 8, 12].includes(h))

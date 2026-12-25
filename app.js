@@ -1,27 +1,27 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=47";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=48";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=47";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=47";
-import { genderize } from "./gender.js?v=47";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=47";
-import { findYogas } from "./yogas.js?v=47";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=47";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=47";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=47";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=47";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=47";
-import { judgeGrahas } from "./conditions.js?v=47";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=47";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=47";
-import { argalaReadings } from "./argala.js?v=47";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=47";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=47";
-import { AREAS } from "./vargaread.js?v=47";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=47";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=47";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=47";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=47";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=47";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=48";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=48";
+import { genderize } from "./gender.js?v=48";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=48";
+import { findYogas } from "./yogas.js?v=48";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=48";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=48";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=48";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=48";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=48";
+import { judgeGrahas } from "./conditions.js?v=48";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=48";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=48";
+import { argalaReadings } from "./argala.js?v=48";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=48";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=48";
+import { AREAS } from "./vargaread.js?v=48";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=48";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=48";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=48";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=48";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=48";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -49,9 +49,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=47").then((r) => r.json()),
-      fetch("data/predictions.json?v=47").then((r) => r.json()),
-      fetch("data/yogas.json?v=47").then((r) => r.json()),
+      fetch("data/tables.json?v=48").then((r) => r.json()),
+      fetch("data/predictions.json?v=48").then((r) => r.json()),
+      fetch("data/yogas.json?v=48").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
