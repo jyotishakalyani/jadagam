@@ -9,11 +9,14 @@
 //    also act for the lord of the rasi they sit in (half its link).
 //  - Strength of a graha: its dignity in the D1 and (x0.7) in the varga, its placement from the Lagna in both
 //    (kendra/trikona good, 6/8/12 bad, x0.5), benefic +0.5 / malefic -0.5, combust -0.5, and lordship of a dusthana
-//    in the D1 -0.5 (not for health, where the 6th and 8th are the key bhavas).
+//    in the D1 -0.5 (not for health, where the 6th and 8th are the key bhavas), and its shadbala: (ratio to the required
+//    rupas - 1) x 0.5, at most ±0.5 (shadbala.js; how fully it can give its results).
 //  - A bhukti: maha lord counted 0.6, bhukti lord 0.4, plus 0.3 x the area's overall promise.
 //    It is active when either lord is linked (link 1.5 or more).
 //  - The age window of the main event of an area (marriage, first child, career start, home) is from the usual
 //    ages in classical and modern practice; the earliest strong active bhukti in the window is named.
+
+import { balaOf, capacity } from "./shadbala.js?v=51";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const YEAR = 365.2425;
@@ -163,7 +166,7 @@ export function lifeStory(ctx) {
   const strength = NAMES.map((_, id) => {
     const [, d1s] = dig(id, D1.signs[id]), [, vs] = dig(id, C.signs[id]);
     return d1s + 0.7 * vs + 0.5 * placeScore(D1.house(id)) + 0.5 * placeScore(C.house(id))
-      + (benefic.has(id) ? 0.5 : -0.5) + (combust.has(id) ? -0.5 : 0) + (dusthanaLord(id) ? -0.5 : 0);
+      + (benefic.has(id) ? 0.5 : -0.5) + (combust.has(id) ? -0.5 : 0) + (dusthanaLord(id) ? -0.5 : 0) + 0.5 * capacity(balaOf(chart, id));
   });
 
   const phraseAt = (age, tone) => {

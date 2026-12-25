@@ -49,7 +49,7 @@ Last run 2026-12-25: topics and flags 20/34 as expected; events 14/18 hit (13.5 
 | SH11 | open | Mohandas Gandhi father's death: Shukra–Mangal |
 | SH12 | open | Mohandas Gandhi six-year prison sentence: Mangal–Chandra |
 | SH13 | open | 14 of 18 hits against 13.5 by luck |
-| SH14 | open | Sri Aurobindo Enemies: mixed, expected mixed-/weak/challenging |
+| SH14 | open | Sri Aurobindo Enemies: mixed+, expected mixed-/weak/challenging |
 | SH15 | open | Ronald Reagan Wealth: challenging, expected strong/good/mixed+ |
 | SH16 | open | Ronald Reagan Children: weak, expected mixed/mixed-/mixed+ |
 | SH17 | open | Ronald Reagan Health: mixed-, expected strong/good/mixed+/mixed |

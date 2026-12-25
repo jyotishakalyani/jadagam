@@ -17,9 +17,9 @@
 //    the day count (4-column rows use only the tens digit, times 10, for tens and units);
 //  - D2 for saptavargaja bala is the traditional Parasara hora (Simha / Kataka only).
 // Python's round() (half to even on the exact binary value) and numpy's around() are reproduced exactly.
-import { vargaSign } from "./vargas.js?v=50";
-import { relations } from "./pvr.js?v=50";
-import { AYANAMSAS } from "./engine.js?v=50";
+import { vargaSign } from "./vargas.js?v=51";
+import { relations } from "./pvr.js?v=51";
+import { AYANAMSAS } from "./engine.js?v=51";
 
 export const BALA_NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani"];
 export const REQUIRED_RUPAS = [5, 6, 5, 7, 6.5, 5.5, 5]; // const.shad_bala_factors
@@ -310,3 +310,22 @@ export function shadbala(engine, chart, tables = engine.tables) {
       naisargika: naisargika[i], drik: drik[i], total: total[i], rupas: rupas[i], required: REQUIRED_RUPAS[i], ratio: ratio[i] })),
   };
 }
+
+// ------------------------------------------------------------------ using shadbala in the readings (the site's own rules)
+// The shadbala of graha `id` as the conditions saw it (conditions.js judgeGrahas keeps it in part.shadbala), or null
+// (Rahu and Ketu, a chart judged without shadbala, or no sunrise or sunset that day).
+export function balaOf(chart, id) {
+  const J = chart.judged;
+  const j = Array.isArray(J) ? (J[id]?.id === id ? J[id] : J.find((x) => x.id === id)) : null;
+  return j?.part?.shadbala || null;
+}
+// PVR (ch. 15.2): when several grahas take part in a yoga or influence one bhava, the one with the highest shadbala
+// gives the results. Compared by the ratio to the required rupas. Null unless two or more of `ids` have a shadbala.
+export function groupLeader(chart, ids) {
+  const c = [...new Set(ids)].filter((id) => balaOf(chart, id));
+  if (c.length < 2) return null;
+  return c.reduce((a, b) => (balaOf(chart, b).ratio > balaOf(chart, a).ratio ? b : a));
+}
+// How fully a strong or weak lord can give its results: (ratio - 1), between -1 and +1 (times a weight by the caller).
+export const capacity = (sb) => (sb ? Math.max(-1, Math.min(1, sb.ratio - 1)) : 0);
+export const capacityWord = (sb) => `its shadbala is ${sb.rupas.toFixed(2)} rupas, ${Math.round(sb.ratio * 100)}% of the required, so it gives its results ${sb.ratio >= 1.2 ? "fully" : sb.ratio >= 1 ? "adequately" : "only weakly"}`;

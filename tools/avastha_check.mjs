@@ -4,10 +4,10 @@
 //   node tools/avastha_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=50";
-import { findYogas } from "../yogas.js?v=50";
-import { combustRetro } from "../readings.js?v=50";
-import { ageState, AGE, sayanaadiIndex, ghatiAtBirth, avasthaReadings, SAYANAADI, cheshta, nameSound } from "../avasthas.js?v=50";
+import { Engine } from "../engine.js?v=51";
+import { findYogas } from "../yogas.js?v=51";
+import { combustRetro } from "../readings.js?v=51";
+import { ageState, AGE, sayanaadiIndex, ghatiAtBirth, avasthaReadings, SAYANAADI, cheshta, nameSound } from "../avasthas.js?v=51";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();

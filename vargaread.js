@@ -17,8 +17,9 @@
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=50";
-import { lifeStory } from "./lifeline.js?v=50";
+import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=51";
+import { lifeStory } from "./lifeline.js?v=51";
+import { groupLeader } from "./shadbala.js?v=51";
 import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -155,14 +156,19 @@ export function vargaReadings(chart, tables) {
       add(where, w * ds, `${label}: ${NAMES[lord]}, lord of ${nm}, is ${dw}.`);
       if (where === "D1" && combust.has(lord)) add(where, -0.5 * w, `${label}: ${NAMES[lord]}, lord of ${nm}, is combust.`);
       const inside = NAMES.map((_, id) => id).filter((id) => C.house(id) === h);
+      const asp = aspecting(C, h).filter((id) => !inside.includes(id));
+      // Group leader (PVR ch. 15.2): of two or more grahas acting on the bhava in the D1, the one with the highest
+      // shadbala gives the results: it counts 1.5 times, the other grahas (Surya..Shani) 0.75 times.
+      const lead = C.n === 1 ? groupLeader(chart, [...inside, ...asp]) : null;
+      const lw = (id) => (lead === null || id > 6 ? 1 : id === lead ? 1.5 : 0.75);
+      const leads = (id) => (id === lead ? ` — the strongest by shadbala of the grahas acting on ${nm}, it leads the results` : "");
       for (const id of inside) {
         const good = benefic.has(id) || up;
-        add(where, w * (good ? 0.5 : -0.5), `${label}: ${NAMES[id]} sits in ${nm}${benefic.has(id) ? " (a benefic)" : up ? " (a malefic, but helpful in an upachaya bhava)" : " (a malefic)"}.`);
+        add(where, w * lw(id) * (good ? 0.5 : -0.5), `${label}: ${NAMES[id]} sits in ${nm}${benefic.has(id) ? " (a benefic)" : up ? " (a malefic, but helpful in an upachaya bhava)" : " (a malefic)"}${leads(id)}.`);
       }
-      const asp = aspecting(C, h).filter((id) => !inside.includes(id));
       for (const id of asp) {
         const good = benefic.has(id) || up;
-        add(where, w * (good ? 0.25 : -0.25), `${label}: ${NAMES[id]} aspects ${nm}${benefic.has(id) ? " (a benefic)" : up ? " (a malefic, helpful here)" : " (a malefic)"}.`);
+        add(where, w * lw(id) * (good ? 0.25 : -0.25), `${label}: ${NAMES[id]} aspects ${nm}${benefic.has(id) ? " (a benefic)" : up ? " (a malefic, helpful here)" : " (a malefic)"}${leads(id)}.`);
       }
       lines.push(`${nm} is ${RASI[(C.L + h - 1) % 12]}; its lord ${NAMES[lord]} is in H${lh} (${RASI[C.signs[lord]]}), ${dw}.`);
       lines.push(inside.length ? `In it: ${list(inside.map((id) => NAMES[id]))}.` : "No graha in it.");

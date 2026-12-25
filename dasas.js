@@ -7,10 +7,11 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=50";
-import { vargaSign } from "./vargas.js?v=50";
-import { bhavaArudhas } from "./arudhas.js?v=50";
-import { longevity } from "./longevity.js?v=50";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=51";
+import { vargaSign } from "./vargas.js?v=51";
+import { bhavaArudhas } from "./arudhas.js?v=51";
+import { longevity } from "./longevity.js?v=51";
+import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=51";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -215,9 +216,14 @@ function yogaRoles(chart) {
   });
   if (s(2) === s(1)) add(chandra, 2, "Chandra-Mangala");
   [3, 4, 5].forEach((id) => { if ([6, 7, 8].includes(rel(s(1), s(id)))) add(chandra, id, "Adhi"); });
+  // A raja yoga of two or more grahas: the one with the highest shadbala leads it and gives its results (PVR ch. 15.2);
+  // the others are marked "led by" it and count half in their own periods.
   const R = chart.found?.raja || {};
-  for (const [k, pairs] of Object.entries(R)) for (const pr of pairs) for (const id of pr)
-    add(raja, id, k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace(" Raja Yoga", " raja yoga").replace("Vipareetha", "Vipareeta"));
+  for (const [k, pairs] of Object.entries(R)) for (const pr of pairs) {
+    const name = k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace(" Raja Yoga", " raja yoga").replace("Vipareetha", "Vipareeta");
+    const lead = groupLeader(chart, pr);
+    for (const id of pr) add(raja, id, lead !== null && lead !== id ? `${name} (led by ${NAMES[lead]}, the stronger by shadbala)` : name);
+  }
   return { ravi, chandra, raja };
 }
 const HOUSE_WORD = { 1: "self and health", 2: "family and wealth", 3: "courage and initiatives", 4: "home and comforts", 5: "intellect, children and favour",
@@ -264,11 +270,15 @@ export function vimsottariReading(chart, tables, dasha, t = nowJd(chart), lv = l
     // Where the lord stands in the birth chart itself (a period gives the results of its lord as it stands there):
     // a dusthana from the Lagna takes away, a kendra or trikona adds (site's weights).
     const hL = rel(chart.lagna.sign, P[id].sign), natal = [6, 8, 12].includes(hL) ? -0.5 : [1, 4, 5, 7, 9, 10].includes(hL) ? 0.3 : 0;
-    const s = s0 + ln.s + (yogas ? 0.5 : 0) + natal;
+    // Its shadbala (PVR ch. 15.2: strength decides how fully a graha gives its results): (ratio - 1) x 0.4, at most ±0.4.
+    const sb = balaOf(chart, id), cap = 0.4 * capacity(sb);
+    const yb = yogas ? (yogas.every((y) => y.includes("(led by")) ? 0.25 : 0.5) : 0;
+    const s = s0 + ln.s + yb + natal + cap;
     const own = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((hh) => OWNERS[(chart.lagna.sign + hh - 1) % 12] === id || (id === 7 && (chart.lagna.sign + hh - 1) % 12 === 10) || (id === 8 && (chart.lagna.sign + hh - 1) % 12 === 7));
     const text = `${NAMES[id]} is in the ${ord(h)} from ${refName} (${HOUSE_WORD[h]})${ln.bits.length ? "; it is " + list(ln.bits) : ""}`
       + `; in the birth chart it sits in H${hL}${natal < 0 ? ", a dusthana, which takes from the period" : natal > 0 ? ", a kendra or trikona, which adds to it" : ""}`
       + (own.length ? `; from the Lagna it rules ${list(own.map((x) => "H" + x))}` : "")
+      + (sb ? `; ${capacityWord(sb)}` : "")
       + (yogas ? `; it takes part in ${list(yogas)}, whose results come in this ${kind}` : "") + ".";
     return { id, name: NAMES[id], house: h, score: s, tone: toneWord(s), text };
   };
