@@ -118,7 +118,7 @@ export class Engine {
     const rasis = RASIS.map((name, s) => {
       const h = houseOf(s);
       return {
-        sign: s, name, element: ELEMENTS[s % 4], house: h, purushartha: PURUSHARTHA[(h - 1) % 4],
+        sign: s, name, element: ELEMENTS[s % 4], house: h, purushartha: PURUSHARTHA[s % 4],
         lord: PLANETS[owners[s]].name, lord_id: owners[s],
         grahas: planets.filter((p) => p.sign === s).map((p) => p.name),
         aspected_by: planets.filter((p) => p.aspects.some((a) => a.sign === s))

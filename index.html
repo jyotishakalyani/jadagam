@@ -56,6 +56,7 @@
   #detail ul { margin: 6px 0 0; padding-left: 18px; }
   #detail .hint { color: var(--muted); }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin-top: 12px; color: var(--muted); }
+  .legend .ei { vertical-align: -3px; margin-right: 3px; }
   .legend .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid #0002; }
   .gridwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -383,7 +384,7 @@
       <div class="wheel-layout">
         <div id="wheel"></div>
         <div class="note">
-          <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by tattva; the H label is coloured by purushartha. Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th).</p>
+          <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by the rasi's lord; the H label is coloured by the rasi's purushartha (counted from Mesha). Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th).</p>
           <p><b>Strength.</b> The ring round each graha fills to its condition score from the Graha condition grid below (green 70%+, amber 45–69%, red under 45%), and its curves are thicker the stronger it is. Rahu and Ketu, not scored by the book, have dashed curves.</p>
           <p>Tap a graha to see only its aspects, or tap a bhava to see who aspects it. The chakra, grid and tables follow the same selection.</p>
         </div>
@@ -479,6 +480,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=56"></script>
+<script type="module" src="app.js?v=57"></script>
 </body>
 </html>
