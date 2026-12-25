@@ -18,8 +18,8 @@
 //   §26.8 Sarvatobhadra chakra and its vedhas on the janma nakshatra, rasis, name sounds, tithi and weekday.
 // The book stresses that these are aids: results should agree with the dasas before anything is predicted.
 // Scoring the pieces into one tone (the weights below) is this site's own choice.
-import { vargaSign } from "./vargas.js?v=44";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=44";
+import { vargaSign } from "./vargas.js?v=45";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=45";
 
 export const PVR25 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 25-26";
 export const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -63,6 +63,33 @@ export const JANMA = {
   6: [[B, "fear of confinement, worries, journeys abroad"], [B, "weakness, discomfort, unhappiness"], [G, "wealth, health, happiness, all-round success"], [B, "stomach trouble, separation from family"],
     [B, "separation from children, unease, quarrels"], [G, "freedom from illness and enemies, success"], [B, "wandering, quarrels with the spouse, trouble from authorities"], [B, "suffering, loss of status and balance"],
     [B, "illness, suffering, loss of status"], [B, "money lost, bad name, changes in career, sloth"], [G, "wealth, success and gains"], [B, "grief, losses, ill-health and frustration"]],
+};
+// What each result touches, in four areas: m material (money, status, work), h health (body and peace of mind),
+// r relationships (family, spouse, children, enemies), s spiritual. "+" a gain, "-" a loss. Tagging the book's results
+// this way is the site's own step; the 12th house (and Guru's 9th, Shukra's virtuous 10th) is read as a spiritual
+// gain whatever it takes away materially, as moksha is the 12th's own matter.
+const DOM = {
+  0: ["m-h-", "r-h-", "m+h+", "r-m-", "h-r-", "m+h+", "h-", "h-r-", "m-h-", "m+", "m+h+", "m-s+"],
+  1: ["h+", "m-", "m+h+", "h-r-", "m-h-", "m+h+", "m+r+", "m-h-", "h-", "m+", "m+h+", "m-h-s+"],
+  2: ["h-", "m-r-", "m+", "h-", "r-", "m+h+", "r-h-", "h-m-", "m-h-", "m+", "m+", "m-r-h-s+"],
+  3: ["m-r-", "m+", "m-", "m+r+", "r-", "m+", "r-h-", "m+r+", "m-h-", "m+r+", "m+r+", "h-r-m-s+"],
+  4: ["m-h-", "m+r+", "m-", "m-", "m+r+", "h-r-", "h+r+", "h-", "m+r+s+", "m-h-", "m+h+", "m-s+"],
+  5: ["h+r+", "m+r+", "m+", "m+", "m+", "r-m-", "h-r-", "h-r-", "m+r+", "m-s+", "m+", "m+r+s+"],
+  6: ["h-m-", "h-m-", "m+h+", "h-r-", "r-", "h+m+", "r-m-", "h-m-", "h-m-", "m-", "m+", "m-h-s+"],
+};
+DOM[7] = DOM[6]; DOM[8] = DOM[2];
+export const AREAS4 = { m: "material", h: "health", r: "relationships", s: "spiritual" };
+// The domain vector {m,h,r,s} of graha id in house h from the Janma rasi.
+export function domainsOf(id, h) {
+  const o = { m: 0, h: 0, r: 0, s: 0 }, code = DOM[id][h - 1];
+  for (let i = 0; i < code.length; i += 2) o[code[i]] += code[i + 1] === "+" ? 1 : -1;
+  return o;
+}
+export const GAIN_WEIGHT = 1.5; // a gain in any area counts more than a loss (as asked: a gain in one area outweighs)
+const domainScore = (d) => Object.values(d).reduce((a, v) => a + (v > 0 ? GAIN_WEIGHT * v : v), 0);
+const domainWords = (d) => {
+  const g = Object.keys(d).filter((k) => d[k] > 0).map((k) => AREAS4[k]), l = Object.keys(d).filter((k) => d[k] < 0).map((k) => AREAS4[k]);
+  return [g.length ? `a gain in ${list(g)}` : "", l.length ? `a loss in ${list(l)}` : ""].filter(Boolean).join(", ");
 };
 JANMA[7] = JANMA[6]; JANMA[8] = JANMA[2]; // the book: Rahu behaves like Shani, Ketu like Mangal
 
@@ -281,9 +308,12 @@ export function grahaTransit(ctx, sky, id) {
   const latta = lt === null ? [] : [lt === ctx.janmaNak && "janma", lt === ctx.lagnaNak && "lagna"].filter(Boolean);
   const nakAsp = (NAK_ASPECTS[id] || []).map((c) => (nak + c - 1) % 27).map((n) => nrel(ctx.janmaNak, n)).filter((c) => SPECIAL[c]).map((c) => SPECIAL[c][0]);
   const body = bodyPart(id, count);
-  // the tone: Janma rasi table (dropped to 0 if a good transit is obstructed), BAV, SAV, tara, kakshya, latta
+  // the tone: Janma rasi result by area (gains count 1.5, losses 1; a good transit obstructed by vedha loses its
+  // gains), BAV, SAV, tara, kakshya, latta
+  const dom = domainsOf(id, hMoon);
+  if (good > 0 && vedha.length) for (const k in dom) if (dom[k] > 0) dom[k] = 0;
   const parts = {
-    janma: good > 0 && vedha.length ? 0 : good,
+    janma: Math.max(-1.5, Math.min(1.5, domainScore(dom) / 2)),
     bav: bav === null ? 0 : bav >= 6 ? 1.5 : bav >= 5 ? 1 : bav <= 1 ? -1.5 : bav <= 3 ? -1 : 0,
     sav: sav >= 35 ? 1 : sav >= 30 ? 0.5 : sav <= 20 ? -1 : sav < 25 ? -0.5 : 0,
     tara: tara[2] * 0.5,
@@ -293,18 +323,27 @@ export function grahaTransit(ctx, sky, id) {
   const score = Object.values(parts).reduce((a, b) => a + b, 0);
   return { id, name: NAMES[id], lon, sign, deg, nak, pada: padaOf(lon), hMoon, hLagna: rel(ctx.L, sign), hPaaka: rel(ctx.paaka, sign), good, table: JANMA[id][hMoon - 1][1],
     vedha, aspSigns, aspHouses: aspSigns.map((s) => rel(ctx.L, s)), natal, arudhas, bav, sav, kakshya: k, kakshyaLord: kl, rekha, count, tara, special, latta, lattaOn: lt,
-    nakAsp, body, owns: id < 7 ? ctx.owns(id) : [], parts, score };
+    nakAsp, body, owns: id < 7 ? ctx.owns(id) : [], parts, score, dom };
 }
 
 // All nine grahas at one moment, with the dasa lords weighted up (the book: the dasa lord's transit matters most).
 export function skyReading(ctx, sky, dasaLords = []) {
   const g = sky.lon.map((_, id) => grahaTransit(ctx, sky, id));
   let tot = 0, wt = 0;
-  g.forEach((t) => { const w = W[t.id] * (dasaLords[0] === t.id ? 2 : dasaLords[1] === t.id ? 1.5 : 1); tot += w * t.score; wt += w; });
+  const dom = { m: 0, h: 0, r: 0, s: 0 };
+  g.forEach((t) => { const w = W[t.id] * (dasaLords[0] === t.id ? 2 : dasaLords[1] === t.id ? 1.5 : 1); tot += w * t.score; wt += w;
+    const q = 1 + t.parts.bav / 3 + t.parts.sav / 3; // ashtakavarga strengthens or softens what the transit brings
+    for (const k in dom) dom[k] += w * t.dom[k] * (t.dom[k] > 0 ? GAIN_WEIGHT * Math.max(0.3, q) : Math.max(0.3, 2 - q)); });
+  for (const k in dom) dom[k] /= wt;
   const inRekha = g.filter((t) => t.rekha === true).map((t) => t.id), noRekha = g.filter((t) => t.rekha === false).map((t) => t.id);
-  return { grahas: g, score: tot / wt, inRekha, noRekha };
+  return { grahas: g, score: tot / wt, inRekha, noRekha, dom };
 }
-export const toneOf = (s) => (s >= 0.45 ? "good" : s <= -0.45 ? "hard" : "mixed");
+// Tone cuts: the 25th and 75th percentiles of the overall score (and of each area) over the lives of the 60 reference
+// charts, so that "supportive" and "testing" each describe about a quarter of all days (tools/transit_calibrate.mjs).
+// CUTS-BEGIN
+export const TONE_CUT = {score: [-0.491, 0.422], m: [-0.382, 0.189], h: [-0.516, -0.077], r: [-0.295, -0.003], s: [-0.05, 0.208]};
+// CUTS-END
+export const toneOf = (s, k = "score") => (s >= TONE_CUT[k][1] ? "good" : s <= TONE_CUT[k][0] ? "hard" : "mixed");
 
 // ------------------------------------------------------------------ §25.4/25.5 natal divisional charts x transit rasi
 export const AREA_VARGAS = [[9, "marriage and dharma", [7, 1]], [10, "career", [10, 1]], [7, "children", [5, 1]], [4, "home and property", [4, 1]],
@@ -337,7 +376,7 @@ const A_WORD = { 1: "the image in the world", 2: "money as seen by others", 3: "
 export function transitText(t, ctx) {
   const out = [];
   const g = t.good > 0 ? "a good transit" : t.good < 0 ? "a hard transit" : "a mixed one (the book's tables disagree here)";
-  out.push(`${ord(t.hMoon)} from the Janma rasi, ${g}: ${t.table}.`);
+  out.push(`${ord(t.hMoon)} from the Janma rasi, ${g}: ${t.table} (${domainWords(domainsOf(t.id, t.hMoon)) || "no clear gain or loss"}).`);
   if (t.good > 0 && t.vedha.length) out.push(`But ${list(t.vedha.map((j) => NAMES[j]))} in the vedha house ${t.vedha.length > 1 ? "obstruct" : "obstructs"} it, so its good results are held back.`);
   if (t.owns.length) out.push(`In this chart it rules ${list(t.owns.map((h) => "H" + h))}, so the results touch ${list(t.owns.map((h) => HOUSE_WORD[h]))}.`);
   const asp = t.aspHouses.length ? `, aspecting ${list(t.aspHouses.map((h) => "H" + h))}` : "";
@@ -381,7 +420,8 @@ export function transitNow(chart, tables, engine, nowMs = Date.now(), extra = {}
     const p = pindaPoint(ctx.av, g, h), sa = R.grahas[6], gu = R.grahas[4];
     return { ...p, what, shani: p.naks.includes(sa.nak) || sa.sign === p.rasi, guru: p.naks.includes(gu.nak) || gu.sign === p.rasi };
   });
-  return { date: engine.dateOf(jdLocal), lords, sky, reading: R, murthis, sbc, sbcPts, vargas: vargaTransits(chart, sky), pinda, ctx };
+  const due = dueEvents(ctx, sky, R.grahas, extra.dasas || [], sbc);
+  return { date: engine.dateOf(jdLocal), lords, sky, reading: R, murthis, sbc, sbcPts, vargas: vargaTransits(chart, sky), pinda, due, ctx };
 }
 
 // Transit tone across a stretch of time (local JDs a..b), sampled every `step` days: the overall tone and that of the
@@ -400,7 +440,25 @@ export function stretchTone(ctx, engine, a, b, lords, step = 5) {
       vedhaShare: gs.filter((g) => g.good > 0 && g.vedha.length).length / gs.length, badTara: gs.filter((g) => g.tara[2] < 0).length / gs.length,
       signs, houses: signs.map((s) => rel(ctx.moon, s)), bav: gs.map((g) => g.bav), latta: gs.some((g) => g.latta.includes("janma")) };
   });
-  return { score: mean((s) => s.score), lordInfo, samples: samples.length };
+  const dom = Object.fromEntries(["m", "h", "r", "s"].map((k) => [k, mean((s) => s.dom[k])]));
+  return { score: mean((s) => s.score), dom, lordInfo, samples: samples.length };
+}
+
+// The changes that may be due across a stretch (local JDs a..b), sampled every `step` days; dasasAt(jd) gives the
+// dasa set (rasidasas.js dasaSetAt). Each event once, with the dates it holds and its best level.
+export function stretchDues(ctx, engine, a, b, dasasAt, step = 15) {
+  const tz = ctx.chart.input.tz, n = Math.max(1, Math.round((b - a) / step)), seen = new Map(), rank = { "transit only": 0, possible: 1, likely: 2 };
+  for (let i = 0; i <= n; i++) {
+    const jd = a + ((b - a) * i) / n, sky = skyAt(engine, jd - tz / 24, ctx.chart.input.ayanamsa), ds = dasasAt(jd);
+    const lords = ds.filter((d) => /^Vimsottari/.test(d.sys)).map((d) => d.id);
+    const R = skyReading(ctx, sky, lords);
+    for (const e of dueEvents(ctx, sky, R.grahas, ds)) {
+      const k = e.key + "|" + e.what, x = seen.get(k);
+      if (!x) seen.set(k, { ...e, from: jd, to: jd });
+      else { x.to = jd; if (rank[e.level] > rank[x.level]) { x.level = e.level; x.support = e.support; x.hits = e.hits; x.n = e.n; } }
+    }
+  }
+  return [...seen.values()].map((e) => ({ ...e, from_date: engine.dateOf(e.from), to_date: engine.dateOf(e.to) }));
 }
 
 // A short paragraph on the transits during a bhukti.
@@ -414,4 +472,112 @@ export function stretchText(st) {
     return `${role} ${nm} moves through the ${where} from the Janma rasi, ${share}${bw}${l.badTara >= 0.5 ? ", much of the time in bad taras" : ""}${l.latta ? ", and kicks (latta) the janma nakshatra for a while" : ""}.`;
   });
   return parts.join(" ");
+}
+
+// ------------------------------------------------------------------ changes that may be due
+// The book (§25.3, §26.4-26.7): a graha occupying or aspecting a rasi in transit stirs the houses and grahas held there
+// in the birth chart; benefics bring the good side, malefics the hard side; special nakshatras and latta point to the
+// kind of event. A change is offered only as "possible", and as "likely" when the dasas also bring up those houses:
+// every dasa calculation of the site is checked (dasas: from rasidasas.js dasaSetAt). The rules below and the counts
+// that make an event "due" are the site's own reading of those principles.
+const MAL = (id) => !BENEFIC.has(id);
+export function dueEvents(ctx, sky, grahas, dasas = [], sbc = null) {
+  const C = ctx.chart, L = ctx.L, P = C.planets, owners = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
+  const hs = (h) => (L + h - 1) % 12, lord = (h) => owners[hs(h)], lordSign = (h) => P[lord(h)].sign;
+  const sgn = (id) => Math.floor(sky.lon[id] / 30);
+  const on = (id, r) => sgn(id) === r || aspectOffsets(id).some((o) => (sgn(id) + o - 1) % 12 === r);
+  const AR = ctx.arudhas || [];
+  const g = grahas, jn = ctx.janmaNak;
+  const nakCount = (id) => nrel(jn, nakOf(sky.lon[id]));
+  const out = [], age = (sky.jdUt - (C.jd - C.input.tz / 24)) / 365.25, adult = age >= 16;
+  const CH = C.chara || [];
+  // Karakas of each matter: natural ones and the chara karaka (index into C.chara: 1 AmK, 5 PK, 7 DK).
+  const KAR = { marriage: [5, CH[7]], child: [4, CH[5]], "career+": [0, 3, CH[1]], "career-": [0, 3, CH[1]], home: [1, 2], away: [7],
+    health: [0, owners[L]], father: [0], spirit: [8, 4], money: [4], enemies: [2, 6] };
+  const add = (key, what, area, kind, houses, hits) => {
+    if (!hits.length) return;
+    // A dasa supports the change when it brings up its houses: a graha dasa whose lord rules or sits in them or is a
+    // karaka of the matter; a rasi dasa of that house, or of the rasi holding the house's lord or a karaka.
+    const kar = (KAR[key] || []).filter((x) => x !== undefined && x !== null);
+    const keyRasis = new Set([...houses.map(hs), ...houses.map(lordSign), ...kar.map((id) => P[id].sign)]);
+    const sup = dasas.filter((d) => d.houses.some((h) => houses.includes(h)) || (d.id !== undefined && kar.includes(d.id)) || (d.rasi !== undefined && !d.health && keyRasis.has(d.rasi)));
+    const health = dasas.filter((d) => d.health);
+    const n = new Set(sup.map((d) => d.sys.replace(/ (antar)?dasa$| antardasa$/, ""))).size, vim = sup.some((d) => /^Vimsottari/.test(d.sys));
+    // "likely" needs the Vimsottari dasa or antardasa lord among them and three systems in all; "possible" two systems
+    // or Vimsottari alone; otherwise the transit alone points to it.
+    const level = vim && n >= 3 ? "likely" : n >= 2 || vim ? "possible" : "transit only";
+    out.push({ key, what, area, kind, houses, hits, support: sup.map((d) => d.what), level, n, health: health.map((d) => d.what) });
+  };
+  // marriage or a partnership: Guru and Shani both on the 7th house or its lord (the "double transit"), or Guru on
+  // them while the 7th lord or Shukra itself stands in H7, the Lagna or the 7th lord's natal rasi (Example 104).
+  { const h = []; const sk = P[5].sign, ul = AR[11], seven = [hs(7), lordSign(7)];
+    if (on(4, hs(7))) h.push("Guru on natal H7"); if (on(4, lordSign(7))) h.push(`Guru on the 7th lord ${NAMES[lord(7)]}`);
+    if (on(4, sk)) h.push("Guru on natal Shukra"); if (ul !== undefined && on(4, ul)) h.push("Guru on the upapada");
+    const guru = h.length > 0;
+    const shani = seven.some((r) => on(6, r)) ? "Shani also on H7 or its lord (double transit)" : null;
+    const l7 = lord(7) !== 4 && lord(7) !== 6 && [hs(7), L, lordSign(7)].includes(sgn(lord(7))) ? `the 7th lord ${NAMES[lord(7)]} in H7, the Lagna or its natal rasi` : null;
+    const sh = sgn(5) === hs(7) || sgn(5) === lordSign(7) ? "Shukra in H7 or with the 7th lord's natal rasi" : null;
+    [shani, l7, sh].filter(Boolean).forEach((x) => h.push(x));
+    if (adult && age < 50 && guru && (shani || l7 || sh)) add("marriage", "marriage, a partnership or a new relationship", "r", "gain", [7], h); }
+  // a child
+  { const h = [];
+    if (on(4, hs(5))) h.push("Guru on natal H5"); if (on(4, lordSign(5))) h.push(`Guru on the 5th lord ${NAMES[lord(5)]}`);
+    if (lord(5) !== 4 && (on(lord(5), hs(5)) || sgn(lord(5)) === L)) h.push(`the 5th lord ${NAMES[lord(5)]} on H5 or the Lagna`);
+    if (on(4, P[4].sign)) h.push("Guru on its own natal place");
+    if (adult && h.some((x) => x.startsWith("Guru")) && h.some((x) => x.startsWith("the 5th lord"))) add("child", "the birth of a child, or joy through children", "r", "gain", [5], h); }
+  // rise at work
+  { const h = []; const a10 = AR[9];
+    if (on(4, hs(10))) h.push("Guru on natal H10"); if (on(4, lordSign(10))) h.push(`Guru on the 10th lord ${NAMES[lord(10)]}`);
+    if (a10 !== undefined && on(4, a10)) h.push("Guru on A10");
+    if (g[4].special && g[4].special[0] === "Karma") h.push("Guru in the karma nakshatra");
+    if (lord(10) !== 4 && (on(lord(10), hs(10)) || sgn(lord(10)) === L)) h.push(`the 10th lord ${NAMES[lord(10)]} on H10 or the Lagna`);
+    if ((g[4].bav ?? 0) >= 5) h.push(`Guru with ${g[4].bav} rekhas where it moves`);
+    if (adult && h.length >= 3) add("career+", "a rise, recognition or a good opening at work", "m", "gain", [10], h); }
+  // change or strain at work
+  { const h = []; const a10 = AR[9];
+    for (const id of [6, 7]) { if (on(id, hs(10)) && sgn(id) === hs(10)) h.push(`${NAMES[id]} over natal H10`); if (a10 !== undefined && sgn(id) === a10) h.push(`${NAMES[id]} over A10`);
+      if (g[id].special && g[id].special[0] === "Karma") h.push(`${NAMES[id]} in the karma nakshatra`); }
+    if (adult) add("career-", "a change of work, or pressure and setbacks at work", "m", "change", [10], h); }
+  // home
+  { const h = [];
+    if (g[6].hMoon === 4) h.push("Shani 4th from the Janma rasi (kantaka)");
+    for (const id of [6, 7, 8]) if (sgn(id) === hs(4)) h.push(`${NAMES[id]} over natal H4`);
+    add("home", "a change of residence, or strain at home", "r", "change", [4], h); }
+  // living away
+  { const h = [];
+    for (const id of [2, 6, 7, 8]) if (g[id].special && g[id].special[0] === "Desa") h.push(`${NAMES[id]} in the desa nakshatra`);
+    for (const id of [6, 7, 8]) if (g[id].hLagna === 12 || g[id].hMoon === 12) h.push(`${NAMES[id]} in the 12th from the ${g[id].hLagna === 12 ? "Lagna" : "Janma rasi"}`);
+    if (h.length >= 2 || h.some((x) => /desa/.test(x))) add("away", "a move away: abroad, to another region, or out of one's usual world", "m", "change", [12, 9], h); }
+  // health and danger
+  { const h = [];
+    if (g[6].hMoon === 8) h.push("Shani 8th from the Janma rasi (ashtama Shani)");
+    if (g[6].hMoon === 1) h.push("Shani over the Janma rasi (the peak of Sade Sati)");
+    for (const t of g) if (t.latta.length && (MAL(t.id) || t.owns.some((x) => [6, 8].includes(x)))) h.push(`${t.name} kicks the ${t.latta.join(" and ")} nakshatra`);
+    for (const id of [0, 2, 6, 7, 8]) { const c = nakCount(id); if (c === 7 || c === 22) h.push(`${NAMES[id]} in the ${c === 7 ? "naidhana" : "vainaasika"} nakshatra`); }
+    if (sbc) for (const p of sbc) if (/janma nakshatra|Naidhana|Vainaasika/.test(p.label) && p.mal.length >= 2) h.push(`${p.label.split(" (")[0]} under the vedha of ${p.mal.length} malefics in the Sarvatobhadra chakra`);
+    const ayur = dasas.some((d) => d.health);
+    if (h.length >= 2) add("health", h.length >= 4 && ayur ? "a serious strain on health, even a danger to life: the longevity dasas also mark this time for care"
+      : h.length >= 4 ? "a strain on health and vitality (the transits are severe, but no longevity dasa marks this time)" : "a strain on health and vitality; worries", "h", "loss", [1, 8], h); }
+  // father and parents
+  { const h = [];
+    if (on(6, P[0].sign) && sgn(6) === P[0].sign) h.push("Shani over natal Surya");
+    if (sgn(6) === hs(9) || sgn(6) === lordSign(9)) h.push("Shani over H9 or its lord");
+    if (sgn(7) === hs(9) || sgn(8) === hs(9)) h.push("a node over H9");
+    if (h.length >= 2) add("father", "a hard time for the father or a parent", "r", "loss", [9], h); }
+  // inner life
+  { const h = [];
+    for (const id of [4, 6, 8]) if (g[id].hMoon === 12 || g[id].hLagna === 12) h.push(`${NAMES[id]} in the 12th from the ${g[id].hMoon === 12 ? "Janma rasi" : "Lagna"}`);
+    if (sgn(4) === hs(9) || sgn(4) === hs(12) || sgn(4) === hs(5)) h.push("Guru over H5, H9 or H12");
+    if (sgn(8) === L || g[8].hMoon === 1) h.push("Ketu over the Lagna or Janma rasi");
+    if (h.length >= 2) add("spirit", "a turn inwards: retreat, study, spiritual practice or a teacher", "s", "gain", [12, 9], h); }
+  // money
+  { const h = [];
+    if ([2, 11].includes(g[4].hMoon) && (g[4].bav ?? 0) >= 5) h.push(`Guru ${ord(g[4].hMoon)} from the Janma rasi with ${g[4].bav} rekhas`);
+    if (on(4, hs(11)) || on(4, hs(2))) h.push("Guru on natal H2 or H11");
+    if (g[6].hMoon === 11 || g[6].hMoon === 3) h.push(`Shani ${ord(g[6].hMoon)} from the Janma rasi`);
+    if (h.length >= 2) add("money", "gains and better finances", "m", "gain", [2, 11], h); }
+  // litigation and enemies: the 6th lord kicking the janma or lagna nakshatra (§26.7)
+  { const l6 = lord(6), h = g[l6].latta.length ? [`the 6th lord ${NAMES[l6]} kicks the ${g[l6].latta.join(" and ")} nakshatra`] : [];
+    add("enemies", "trouble from enemies, litigation or illness", "r", "loss", [6], h); }
+  return out;
 }

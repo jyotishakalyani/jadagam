@@ -5,12 +5,12 @@
 //   node tools/dasa_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=44";
-import { findYogas, strongerRasi } from "../yogas.js?v=44";
-import { functionalAnalysis } from "../functional.js?v=44";
-import { charaKarakas } from "../karakas.js?v=44";
-import { longevity, pairSpan, combinePairs } from "../longevity.js?v=44";
-import { positions, narayana, narayanaProgression, ashtottari, ashtottariStart, vimsottariChoice, dasaAnalysis } from "../dasas.js?v=44";
+import { Engine } from "../engine.js?v=45";
+import { findYogas, strongerRasi } from "../yogas.js?v=45";
+import { functionalAnalysis } from "../functional.js?v=45";
+import { charaKarakas } from "../karakas.js?v=45";
+import { longevity, pairSpan, combinePairs } from "../longevity.js?v=45";
+import { positions, narayana, narayanaProgression, ashtottari, ashtottariStart, vimsottariChoice, dasaAnalysis } from "../dasas.js?v=45";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();

@@ -7,10 +7,10 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=44";
-import { vargaSign } from "./vargas.js?v=44";
-import { bhavaArudhas } from "./arudhas.js?v=44";
-import { longevity } from "./longevity.js?v=44";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=45";
+import { vargaSign } from "./vargas.js?v=45";
+import { bhavaArudhas } from "./arudhas.js?v=45";
+import { longevity } from "./longevity.js?v=45";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -261,9 +261,13 @@ export function vimsottariReading(chart, tables, dasha, t = nowJd(chart), lv = l
   const nat = natures(chart), roles = yogaRoles(chart), P = chart.planets;
   const level = (id, refSign, refName, yogas, kind) => {
     const [h, s0] = placeFrom(id, refSign, P[id].sign, nat), ln = lordNote(chart, tables, id);
-    const s = s0 + ln.s + (yogas ? 0.5 : 0);
+    // Where the lord stands in the birth chart itself (a period gives the results of its lord as it stands there):
+    // a dusthana from the Lagna takes away, a kendra or trikona adds (site's weights).
+    const hL = rel(chart.lagna.sign, P[id].sign), natal = [6, 8, 12].includes(hL) ? -0.5 : [1, 4, 5, 7, 9, 10].includes(hL) ? 0.3 : 0;
+    const s = s0 + ln.s + (yogas ? 0.5 : 0) + natal;
     const own = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((hh) => OWNERS[(chart.lagna.sign + hh - 1) % 12] === id || (id === 7 && (chart.lagna.sign + hh - 1) % 12 === 10) || (id === 8 && (chart.lagna.sign + hh - 1) % 12 === 7));
     const text = `${NAMES[id]} is in the ${ord(h)} from ${refName} (${HOUSE_WORD[h]})${ln.bits.length ? "; it is " + list(ln.bits) : ""}`
+      + `; in the birth chart it sits in H${hL}${natal < 0 ? ", a dusthana, which takes from the period" : natal > 0 ? ", a kendra or trikona, which adds to it" : ""}`
       + (own.length ? `; from the Lagna it rules ${list(own.map((x) => "H" + x))}` : "")
       + (yogas ? `; it takes part in ${list(yogas)}, whose results come in this ${kind}` : "") + ".";
     return { id, name: NAMES[id], house: h, score: s, tone: toneWord(s), text };
@@ -277,6 +281,14 @@ export function vimsottariReading(chart, tables, dasha, t = nowJd(chart), lv = l
     const [h] = placeFrom(bhukti.lord, P[maha.lord].sign, P[bhukti.lord].sign, nat);
     out.bhukti.fromMaha = `${bhukti.name} is in the ${ord(h)} from the dasa lord ${maha.name}${[6, 8, 12].includes(h) ? ", which strains the period" : [1, 4, 5, 7, 9, 10, 11].includes(h) ? ", which supports the period" : ""}.`;
     out.bhukti.read.score += [6, 8, 12].includes(h) ? -0.3 : [1, 4, 5, 7, 9, 10, 11].includes(h) ? 0.3 : 0;
+    // The Lagna lord and the 8th lord running together while they are joined in a dusthana: the period brings that
+    // house's troubles home to the person (enemies, confinement, illness in H6; sudden reverses in H8; loss in H12).
+    const L = chart.lagna.sign, lord1 = OWNERS[L], lord8 = OWNERS[(L + 7) % 12], pair = [maha.lord, bhukti.lord];
+    const hj = rel(L, P[maha.lord].sign);
+    if (pair.includes(lord1) && pair.includes(lord8) && lord1 !== lord8 && P[maha.lord].sign === P[bhukti.lord].sign && [6, 8, 12].includes(hj)) {
+      out.bhukti.read.score -= 1.3;
+      out.bhukti.fromMaha += ` The Lagna lord and the 8th lord run together here and are joined in H${hj}, a dusthana: ${hj === 6 ? "enemies, litigation, confinement or illness" : hj === 8 ? "sudden reverses and danger" : "losses and confinement"} can come home to the person.`;
+    }
     out.bhukti.read.tone = toneWord(out.bhukti.read.score);
   }
   // Marakas (ch. 14, §16.6.2).
@@ -435,12 +447,27 @@ export function combine(vr, nr, areas, chart, extra = []) {
   }
   votes.push(...extra);
   const w = votes.reduce((a, v) => a + v[2], 0) || 1;
-  const score = votes.reduce((a, v) => a + v[1] * v[2], 0) / w;
+  const avg = votes.reduce((a, v) => a + v[1] * v[2], 0) / w;
   const tones = votes.map((v) => toneWord(v[1]));
   const agree = tones.every((x) => x === tones[0]);
+  // Before calling a period extremely good or bad, every dasa system is looked at together and the strongest
+  // indicator leads, when at least one other system leans the same way (an extreme reading from one system alone
+  // is only noted). The averaging otherwise hides a strong signal, e.g. a Shoola dasa period for care.
+  let score = avg, lead = null;
+  // Only a main dasa (weight 0.6 or more: maha and antar periods, the rasi dasas, the longevity dasas) can lead; the
+  // pratyantardasa and the varga Narayana dasas only confirm.
+  const main = votes.filter((v) => v[2] >= 0.6);
+  const strongest = main.reduce((a, v) => (Math.abs(v[1]) > Math.abs(a[1]) ? v : a), main[0] || ["", 0, 0]);
+  if (Math.abs(strongest[1]) >= 1.5) {
+    const same = votes.filter((v) => v !== strongest && v[2] >= 0.5 && Math.sign(v[1]) === Math.sign(strongest[1]) && Math.abs(v[1]) >= 0.5).map((v) => v[0]);
+    lead = { what: strongest[0], score: strongest[1], confirmedBy: same };
+    if (same.length) score = 0.6 * strongest[1] + 0.4 * avg;
+  }
   const tone = toneWord(score);
   const head = { good: "On the whole a supportive period", mixed: "On the whole a mixed period", hard: "On the whole a testing period" }[tone];
-  const spread = agree ? "all the dasas agree" : tones.includes("good") && tones.includes("hard") ? "the dasas pull in different directions, so both sides show, each in its own matters" : "the dasas mostly agree";
+  let spread = agree ? "all the dasas agree" : tones.includes("good") && tones.includes("hard") ? "the dasas pull in different directions, so both sides show, each in its own matters" : "the dasas mostly agree";
+  if (lead) spread += lead.confirmedBy.length ? `; the strongest indicator, ${lead.what} (${lead.score > 0 ? "very good" : "very hard"}), leads the reading, as ${list(lead.confirmedBy)} lean the same way`
+    : `; ${lead.what} reads ${lead.score > 0 ? "very good" : "very hard"} on its own, but no other dasa confirms it, so it does not decide the reading`;
   const byArea = areas.map((a) => {
     const life = (chart.areas || []).find((x) => x.key === a.key)?.life?.now?.[0];
     const lt = life && ["good", "mixed", "hard"].includes(life.tone) ? life.tone : null;
@@ -449,5 +476,5 @@ export function combine(vr, nr, areas, chart, extra = []) {
     return { key: a.key, what: a.what, n: a.n, narayana: a.tone, vimsottari: lt, tone: both >= 0.5 ? "good" : both <= -0.5 ? "hard" : "mixed",
       agree: !lt || lt === a.tone };
   });
-  return { votes, score, tone, head, spread, byArea };
+  return { votes, score, avg, lead, tone, head, spread, byArea };
 }

@@ -9,11 +9,11 @@
 // The rasi dasa lengths are those of Narayana dasa (yogas.js narayanaLength); the stronger rasi is §15.5.2
 // (yogas.js strongerRasi). Where the book is silent the choices are the site's and are said so below.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=44";
-import { bhavaArudhas } from "./arudhas.js?v=44";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=44";
-import { longevity, EIGHTH } from "./longevity.js?v=44";
-import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures } from "./dasas.js?v=44";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=45";
+import { bhavaArudhas } from "./arudhas.js?v=45";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=45";
+import { longevity, EIGHTH } from "./longevity.js?v=45";
+import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, vimsottariReading, narayanaReading } from "./dasas.js?v=45";
 
 export const PVR19 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 19–24";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -353,4 +353,52 @@ export function rasiDasaAnalysis(chart, tables, engine, nowMs = Date.now(), lv =
     kcNow,
     nsNow: running(ayur.ns.mahas, t), sdNow: running(ayur.sd.mahas, t),
   };
+}
+
+// ------------------------------------------------------------------ every dasa system at one moment
+// The houses (from the Lagna) a graha dasa brings up: those it rules and the one it sits in (Rahu with Kumbha, Ketu with
+// Vrischika as co-lords).
+const OWN = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
+export function grahaHouses(chart, id) {
+  const L = chart.lagna.sign, hs = new Set([rel(L, chart.planets[id].sign)]);
+  for (let r = 0; r < 12; r++) if (OWN[r] === id || (id === 7 && r === 10) || (id === 8 && r === 7)) hs.add(rel(L, r));
+  return [...hs];
+}
+// A graha dasa lord's standing in the birth chart: place from the Lagna, dignity and functional nature (site's weights).
+export function grahaDasaScore(chart, tables, id) {
+  const h = rel(chart.lagna.sign, chart.planets[id].sign), fa = (chart.fa || [])[id] || {};
+  const st = id < 7 ? tables.house_strengths_of_planets[id][chart.planets[id].sign] : 2;
+  return ([1, 4, 5, 7, 9, 10, 11].includes(h) ? 0.5 : [6, 8, 12].includes(h) ? -0.5 : 0) + (st >= 4 ? 0.5 : st === 0 ? -0.5 : 0)
+    + (fa.yogakaraka ? 0.5 : fa.nature === "benefic" ? 0.3 : fa.nature === "malefic" ? -0.3 : 0);
+}
+const V = { good: 1.2, mixed: 0, hard: -1 };
+// Every dasa calculation of the site at local Julian day t: D from dasas.js dasaAnalysis, RD from rasiDasaAnalysis.
+// Each entry: { sys, what, houses (from the Lagna), score, weight, health } — health marks a longevity dasa's period
+// for care. With full = false the costlier readings (Vimsottari, Narayana scores) are skipped: houses only.
+export function dasaSetAt(chart, tables, D, RD, t, full = true) {
+  const out = [], L = chart.lagna.sign, P = chart.planets;
+  const graha = (sys, id, weight, score) => out.push({ sys, what: `${sys} ${NAMES[id]}`, id, houses: grahaHouses(chart, id), score: score ?? grahaDasaScore(chart, tables, id), weight });
+  const rasi = (sys, r, weight, score) => out.push({ sys, what: `${sys} ${RASI[r]}`, rasi: r, houses: [rel(L, r)], score, weight }); // a rasi dasa brings up its own house
+  const vim = D.vim[D.choice.general], m = running(vim.mahas, t), b = m && running(m.bhuktis, t);
+  const vr = full && m ? vimsottariReading(chart, tables, vim, t, D.lv) : null;
+  if (m) graha("Vimsottari mahadasa", m.lord, 1, vr ? vr.maha.read.score : undefined);
+  if (b) graha("Vimsottari antardasa", b.lord, 0.8, vr ? vr.bhukti.read.score : undefined);
+  const nm = running(D.nd.mahas, t);
+  if (nm) { const nr = full ? narayanaReading(chart, tables, D.nd, t) : null; rasi("Narayana dasa", nm.rasi, 1, nr ? nr.score : 0);
+    const na = running(nm.antars || [], t); if (na) rasi("Narayana antardasa", na.rasi, 0.6, nr ? V[nr.aTone] ?? 0 : 0); }
+  const am = running(D.ash.mahas, t);
+  if (am) { graha("Ashtottari dasa", am.lord, 0.6); const aa = running(am.antars, t); if (aa) graha("Ashtottari antardasa", aa.lord, 0.4); }
+  const rd = (sys, mahas, facts, w) => {
+    if (!full) { const m2 = running(mahas, t); if (m2) rasi(sys, m2.rasi, w, 0); return; } // houses only: skip the readings
+    const x = readNow(mahas, t, facts); if (x) rasi(sys, x.maha.rasi, w, V[x.tone]); };
+  rd("Kendradi dasa", RD.kd.mahas, (r) => kendradiFacts(chart, tables, r), 0.5);
+  rd("Sudasa", RD.su.mahas, (r) => sudasaFacts(chart, tables, r), 0.6);
+  rd("Drigdasa", RD.dg.mahas, (r) => drigFacts(chart, tables, r), 0.4);
+  const av = chart.av || chartAshtakavarga(chart);
+  rd("Kalachakra dasa", RD.kc.mahas, (r) => kalachakraFacts(chart, r, av), 0.6);
+  const ns = running(RD.ayur.ns.mahas, t);
+  if (ns && ns.inSpan && ns.why.length) out.push({ sys: "Niryaana Shoola dasa", what: `Niryaana Shoola dasa of ${RASI[ns.rasi]}, ${ns.why.join("; ")}`, rasi: ns.rasi, houses: [1, 8, rel(L, ns.rasi)], score: ns.key ? -2 : -1.2, weight: 0.8, health: true });
+  const sd = running(RD.ayur.sd.mahas, t);
+  if (sd && RD.ayur.marked.includes(sd)) out.push({ sys: "Shoola dasa", what: `Shoola dasa of ${RASI[sd.rasi]}, ${sd.why.join("; ")}${sd.spared ? "; " + sd.spared : ""}`, rasi: sd.rasi, houses: [1, 8, rel(L, sd.rasi)], score: sd.spared ? -0.8 : -1.6, weight: 0.8, health: true });
+  return out;
 }

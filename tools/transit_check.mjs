@@ -6,11 +6,16 @@
 //   node tools/transit_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=44";
-import { chartAshtakavarga } from "../ashtakavarga.js?v=44";
-import { bhavaArudhas } from "../arudhas.js?v=44";
+import { Engine } from "../engine.js?v=45";
+import { chartAshtakavarga } from "../ashtakavarga.js?v=45";
+import { bhavaArudhas } from "../arudhas.js?v=45";
+import { dasaAnalysis } from "../dasas.js?v=45";
+import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=45";
+import { functionalAnalysis } from "../functional.js?v=45";
+import { charaKarakas } from "../karakas.js?v=45";
+import { findYogas } from "../yogas.js?v=45";
 import { NAK, nakOf, lattaOn, sbcVedha, sbcLabel, sbcNatalPoints, sbcHits, skyAt, ingressJd, murthiOf, transitContext, grahaTransit,
-  kakshyaOf, KAKSHYA_LORDS, pindaPoint, vargaTransits, TARAS, SPECIAL, NAK_ASPECTS, bodyPart, transitNow, stretchTone, janmaGood, nameKeys } from "../transits.js?v=44";
+  kakshyaOf, KAKSHYA_LORDS, pindaPoint, vargaTransits, TARAS, SPECIAL, NAK_ASPECTS, bodyPart, transitNow, stretchTone, janmaGood, nameKeys } from "../transits.js?v=45";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
@@ -192,6 +197,21 @@ const labels = (set) => [...set].map(sbcLabel).sort();
   ok("Ex. 117 Nanda+Sunday by Sa, Ra, Ke", true, [6, 7, 8].every((i) => by2("5th-house tithi").includes(i) && by2("the weekday").includes(i)));
   ok("Ex. 117 Dhanishta by Ra and Ke", true, [7, 8].every((i) => by2("Abhisheka").includes(i)));
   ok("Ex. 117 Sg by Ma and Sa", true, [2, 6].every((i) => by2("H5").includes(i)));
+}
+
+// ---------------------------------------------------------------- Sri Aurobindo (life_charts.json): dasas and changes due
+{
+  const a = read("./life_charts.json").charts.find((x) => x.name === "Sri Aurobindo").input, c = mk(a.date, a.time, a.lat, a.lon, a.tz, a.sex, a.name);
+  c.found = findYogas(c, tables); c.fa = functionalAnalysis(c, tables); c.chara = charaKarakas(c.planets.map((p) => ((p.lon % 30) + 30) % 30));
+  const ar = bhavaArudhas(c, tables).A;
+  const at = (ymd) => { const ms = Date.parse(ymd + "T06:00:00Z"), D = dasaAnalysis(c, tables, engine, ms), RD = rasiDasaAnalysis(c, tables, engine, ms, D.lv);
+    const ds = dasaSetAt(c, tables, D, RD, ms / 86400000 + 2440587.5 + a.tz / 24, true); return { D, X: transitNow(c, tables, engine, ms, { arudhas: ar, dasas: ds }) }; };
+  const arrest = at("1908-05-02");
+  ok("Aurobindo arrest 1908: Chandra-Shani antardasa (Lagna lord with the 8th lord in H6) reads hard", "hard", arrest.D.vr.bhukti.read.tone);
+  const due = (r, key) => (r.X.due.find((e) => e.key === key) || {}).level || "none";
+  ok("Aurobindo marriage 1901-04-30: marriage due, likely", "likely", due(at("1901-04-30"), "marriage"));
+  ok("Aurobindo death 1950-12-05: health strain due, likely", "likely", due(at("1950-12-05"), "health"));
+  ok("Aurobindo sent to England 1879 (age 7): no marriage or child due", ["none", "none"], (() => { const r = at("1879-08-16"); return [due(r, "marriage"), due(r, "child")]; })());
 }
 
 // ---------------------------------------------------------------- the whole analysis on the life-check charts
