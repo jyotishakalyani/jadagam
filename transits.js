@@ -18,8 +18,8 @@
 //   §26.8 Sarvatobhadra chakra and its vedhas on the janma nakshatra, rasis, name sounds, tithi and weekday.
 // The book stresses that these are aids: results should agree with the dasas before anything is predicted.
 // Scoring the pieces into one tone (the weights below) is this site's own choice.
-import { vargaSign } from "./vargas.js?v=48";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=48";
+import { vargaSign } from "./vargas.js?v=49";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=49";
 
 export const PVR25 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 25-26";
 export const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];

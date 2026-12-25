@@ -29,7 +29,7 @@
 // (6, 8, 12) is good, as the obstacles of that bhava are overcome easily, and a strong one brings trouble.
 // The Bhava lords reading of H6, H8 and H12 gets a line saying so (dusthanaLine), and a "weak" or "strong"
 // in its conditions says so too.
-import { NAKSHATRAS, navamsaOf } from "./engine.js?v=48";
+import { NAKSHATRAS, navamsaOf } from "./engine.js?v=49";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -72,7 +72,7 @@ export function judgeGrahas(chart, tables, opts = {}) {
   return P.map((p) => {
     const parts = [], reasons = [], part = {}; // part: the same terms by name, for strength.js realStrength
     const code = S[p.id][p.sign], [dw, ds] = DIGNITY[code];
-    parts.push(ds); reasons.push(`${dw} in ${RASI[p.sign]}`); part.dignity = ds;
+    parts.push(ds); reasons.push(`${dw} in ${RASI[p.sign]}`); part.dignity = ds; part.retro = !!p.retro;
     parts.push(placeScore(p.house)); reasons.push(placeWord(p.house)); part.place = placeScore(p.house);
     const nl = STAR_LORD[NAKSHATRAS.indexOf(p.nakshatra) % 9], q = P[nl];
     if (nl !== p.id) {

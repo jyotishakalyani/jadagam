@@ -86,7 +86,7 @@ export function grahaStrength(chart, R = BOOK_RULES) {
       if (q.id >= 2 && q.id <= 6 && q.id !== p.id && sep(p.lon, q.lon) < R.war.within)
         notes.push(`In planetary war with ${q.name} (${fmt(sep(p.lon, q.lon))} apart); the book gives no firm rule.`);
     }
-    if (p.retro) notes.push("Retrograde: the book advises no conclusion without research, so no deduction.");
+    if (p.retro) notes.push("Retrograde: the book advises no conclusion without research, so no deduction here; the real strength adds its cheshta bala.");
     if (c.lord != null && c.lord !== p.id) {
       const h = ((chart.planets.find((q) => q.id === c.lord).sign - p.sign + 12) % 12) + 1;
       const temporal = [2, 3, 4, 10, 11, 12].includes(h) ? "temporal friend" : "temporal enemy";
@@ -117,6 +117,11 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 //    dusthana (dainya parivartana, which brings trouble rather than strength);
 //  - dig bala (directional strength at its best): Guru and Budha in H1, Chandra and Shukra in H4, Shani in H7,
 //    Surya and Mangal in H10, +6;
+//  - retrograde (vakra) Mangal, Budha, Guru, Shukra or Shani: +8. In shadbala (BPHS; PVR ch. 15 lists cheshta bala
+//    among the six sources) a vakra graha gets the full 60 virupas of cheshta bala, motional strength, as it is then
+//    closest to the earth and brightest. Its results tend to come late or after repeated effort (readings.js says so);
+//    the disputed rule that a vakra graha reverses exaltation and debilitation is not used, and the book score itself
+//    takes nothing off, as K.N. Rao advises;
 //  - pancha mahapurusha yoga (Mangal, Budha, Guru, Shukra or Shani in its own or exaltation rasi in a kendra), +5.
 // Rahu and Ketu, which the book leaves out, start 20 below the dignity scale (exalted 80 ... debilitated 0), so that
 // the other terms can still tell one node from another.
@@ -148,6 +153,7 @@ export function strengthYogas(j, judged, R = BOOK_RULES) {
     if (h !== j.id && h <= 6 && R.lord[o.sign] === j.id && ![6, 8, 12].includes(j.house) && ![6, 8, 12].includes(o.house))
       out.push({ label: `parivartana with ${NAMES[h]} (each in the other's rasi)`, points: 10 });
     if (DIG_HOUSE[j.id] === j.house) out.push({ label: `dig bala (at its best in H${j.house})`, points: 6 });
+    if (j.part?.retro && j.id >= 2) out.push({ label: "retrograde: full cheshta bala (strength of motion); results may come late", points: 8 });
     if (MAHAPURUSHA[j.id] && KENDRAS.includes(j.house) && [4, 5].includes(j.code)) out.push({ label: `${MAHAPURUSHA[j.id]} mahapurusha yoga`, points: 5 });
   }
   return out;
