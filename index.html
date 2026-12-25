@@ -100,6 +100,9 @@
   .stylebtn button:first-of-type { border-radius: 14px 0 0 14px; }
   .stylebtn button:last-of-type { border-radius: 0 14px 14px 0; border-left: 0; }
   .stylebtn button.on { background: var(--accent); color: #fff; }
+  #out.basic .detail-only { display: none !important; }
+  .viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .viewbar .note { margin: 0; }
   .dlbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .dlbar button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   .dlbar .note { flex-basis: 100%; }
@@ -287,6 +290,11 @@
 
   <section id="out" hidden>
     <div class="card printonly no-export" id="printhead" hidden><h1></h1><p></p></div>
+    <div class="card viewbar no-export no-print">
+      <div class="stylebtn" role="group" aria-label="How much to show"><span>View</span>
+        <button type="button" data-view="basic">Basic</button><button type="button" data-view="detailed">Detailed</button></div>
+      <span class="note" id="viewnote"></span>
+    </div>
     <div class="card dlbar no-export">
       <span><b>Keep this chart:</b> save it to your device.</span>
       <button type="button" id="dl-html">Download page</button>
@@ -316,13 +324,13 @@
         <div id="d9"></div>
         <p class="note">Each rasi is divided into equal parts (9 for the Navamsa, 10 for the Dasamsa, and so on), and each part is given a rasi by the classical rule for that chart; a graha is placed in the rasi of the part it falls in. Calculated with PyJHora's default method for each chart (Parasara's rules; for the Hora, PyJHora's Parasara method with parivritti and even-sign reversal). Vg = vargottama: the same rasi in the rasi chart and the Navamsa. South Indian: red diagonal = the chart's Lagna. North Indian: the top diamond is the chart's Lagna and the numbers are rasis (1 = Mesha). Change the style above the Rasi Chakra.</p>
       </details>
-      <details class="card panel"><summary><h2>Nakshatra pada chakra</h2></summary>
+      <details class="card panel detail-only"><summary><h2>Nakshatra pada chakra</h2></summary>
         <div class="gridwrap"><div id="padas"></div></div>
         <p class="note">The rasi chart again, with each rasi's 9 padas (2¼ nakshatras) as small boxes, read left to right, top to bottom. Every graha and the Lagna (Lg) sits in its own pada; the centre lists them. Each pada is also one navamsa, so this links the two charts.</p>
       </details>
     </div>
 
-    <details class="card panel" open><summary><h2>Drishti <span class="note">— which graha sees which bhava: as a wheel, or as a grid</span></h2></summary>
+    <details class="card panel detail-only" open><summary><h2>Drishti <span class="note">— which graha sees which bhava: as a wheel, or as a grid</span></h2></summary>
       <div class="tabs subtabs no-export" id="dtabs" role="tablist"><button type="button" class="on" data-panel="dwheel" role="tab" aria-selected="true">Wheel</button><button type="button" data-panel="dgrid" role="tab" aria-selected="false">Grid</button></div>
       <div class="tpanels">
         <div class="tpanel on" data-name="dwheel">
@@ -351,12 +359,12 @@
       <p class="note">Each graha starts at 100%. Deductions by placement, best to worst: exalted 0, moolatrikona −10, own house −20, great friend's house −30, friend's −40, neutral's −55, enemy's −70, debilitated −90; combust (within 3° of Surya) a further −10. Retrograde and planetary war are shown but not scored, as the book advises. The book does not cover Rahu and Ketu. Tap a row to show the graha on the chakra.</p>
     </details>
 
-    <details class="card panel"><summary><h2>Shadbala <span class="note">— the six sources of strength in virupas (60 to a rupa), PyJHora's shad_bala; the ratio is the rupas over the required rupas</span></h2></summary>
+    <details class="card panel detail-only"><summary><h2>Shadbala <span class="note">— the six sources of strength in virupas (60 to a rupa), PyJHora's shad_bala; the ratio is the rupas over the required rupas</span></h2></summary>
       <div class="gridwrap"><table class="sgrid" id="bgrid"></table></div>
       <p class="note">Sthana (position), dig (direction), kaala (time), cheshta (motion), naisargika (natural) and drik (aspects) bala, worked out as PyJHora 5.0.8.5 does (strength.py), quirks included, and checked against it on 60 charts. A ratio of 1 or more means the graha has the strength classically required (Surya 5, Chandra 6, Mangal 5, Budha 7, Guru 6.5, Shukra 5.5, Shani 5 rupas). Per PVR (ch. 15), when several grahas take part in a yoga or influence one bhava, the one with the highest shadbala gives the results. The ratio feeds the real strength above and the strong/weak judgements in the predictions. Tap a row to show the graha on the chakra.</p>
     </details>
 
-    <details class="card panel"><summary><h2>Ashtakavarga <span class="note">— rekhas (benefic points) of each graha per rasi, and their sum (P.V.R. Narasimha Rao, ch. 12)</span></h2></summary>
+    <details class="card panel detail-only"><summary><h2>Ashtakavarga <span class="note">— rekhas (benefic points) of each graha per rasi, and their sum (P.V.R. Narasimha Rao, ch. 12)</span></h2></summary>
       <div class="avbar no-export"><label>Chart <select id="avvarga"></select></label>
         <div class="tabs subtabs" id="avtabs" role="tablist"><button type="button" class="on" data-av="grid" role="tab" aria-selected="true">Grid</button><button type="button" data-av="chakra" role="tab" aria-selected="false">Chakra</button><button type="button" data-av="prastara" role="tab" aria-selected="false">Prastara</button><button type="button" data-av="sodhita" role="tab" aria-selected="false">After sodhana</button></div></div>
       <p class="vname" id="avname"></p>
@@ -366,31 +374,31 @@
       <p class="note">Bhinna ashtakavarga (BAV): each of Surya to Shani, and the Lagna, is benefic in a rasi from each of the eight references (the seven grahas and the Lagna) that has that rasi among its benefic places, counted from where the reference sits; the count, 0 to 8, is the number of rekhas. Prastara (PAV) spreads this out to show which references give the rekhas. Samudaya or sarva ashtakavarga (SAV): the seven grahas' BAVs added up, 337 rekhas in all. After sodhana: the sodhita ashtakavarga (SoAV), reduced first by trikona sodhana (each set of three trine rasis loses its lowest value) and then by ekadhipatya sodhana (the two rasis of one lord, by whether they are occupied); the sodhya pinda of a graha is its rasi pinda plus its graha pinda, the SoAV weighed by the rasimana and grahamana multipliers, and is used in timing. Following Parasara, as the book does, for the three places where Varahamihira differs (Chandra from Chandra, Mangal and Guru; Shukra from Mangal); each rasi is one whole house. As PVR explains (§12.5), all of this applies to the divisional charts too: pick one above. Summarised in our own words from P.V.R. Narasimha Rao, <i>Vedic Astrology: An Integrated Approach</i>, ch. 12; computed as in PyJHora and checked against it on 60 charts and against the book's worked examples (Charts 6 and 7). The book's printed pindas use 5 as Kanya's rasimana, as PyJHora does, though its Table 28 shows 6.</p>
     </details>
 
-    <details class="card panel"><summary><h2>Yogas and doshas <span class="note">— classical combinations in the rasi chart (PyJHora's rules)</span></h2></summary>
+    <details class="card panel detail-only"><summary><h2>Yogas and doshas <span class="note">— classical combinations in the rasi chart (PyJHora's rules)</span></h2></summary>
       <div class="pred full" id="yogas"></div>
     </details>
 
-    <details class="card panel"><summary><h2>Graha positions</h2></summary>
+    <details class="card panel detail-only"><summary><h2>Graha positions</h2></summary>
       <div class="gridwrap"><table id="ptable"></table></div>
       <p class="note">Cabinet, sex, tattva and deity of each graha after P.V.R. Narasimha Rao, <i>Vedic Astrology: An Integrated Approach</i>, §3.2.5–3.2.8, taste from its passage on grahas and tastes (the book gives only the cabinet place for Rahu and Ketu), and mood from its passage on dignity: own rasi is a graha's home, moolatrikona its office, exaltation its favourite picnic and debilitation its worst party. All three good placements are strong, but the mood and so the results differ.</p>
       <p class="note">Chara karakas (PyJHora's 8-karaka method, the book's method): the grahas ranked by how far they have gone in their rasi, Rahu counted backwards from the end of its rasi. The highest is the Atma karaka (AK, the self), then the Amatya karaka (AmK, career and advisers), Bhratri (BK, siblings), Matri (MK, the mother), Pitri (PiK, the father and one's boss), Putra (PK, children and followers), Gnati (GK, rivals) and Dara karaka (DK, the spouse). The chara karaka itself stands for the person; the natural karakas are read by the house counted from them (e.g. the 7th from Shukra for marriage). Sthira karakas (fixed): the stronger of Surya and Shukra for the father, the stronger of Chandra and Mangal for the mother, Mangal for younger siblings, Budha for maternal relatives, Guru for the husband and sons, Shukra for the wife, Shani for elder siblings. After P.V.R. Narasimha Rao, ch. 8, in our words.</p>
     </details>
-    <details class="card panel"><summary><h2>Graha relationships</h2></summary>
+    <details class="card panel detail-only"><summary><h2>Graha relationships</h2></summary>
       <div class="gridwrap"><table id="rtable"></table></div>
       <p class="note">How each graha (row) regards each other graha (column) in this chart. The natural (permanent) relationship is combined with the temporary one: a graha in the 2nd, 3rd, 4th, 10th, 11th or 12th rasi from another is its temporary friend, anywhere else a temporary enemy. Natural friend + temporary friend = adhimitra (good friend); natural neutral + temporary friend = mitra (friend); natural friend + temporary enemy, or natural enemy + temporary friend = sama (neutral); natural neutral + temporary enemy = satru (enemy); natural enemy + temporary enemy = adhisatru (bad enemy). After P.V.R. Narasimha Rao, <i>Vedic Astrology: An Integrated Approach</i>, ch. 3 (Table 8); computed as in PyJHora. Hover or tap a cell for details.</p>
     </details>
-    <details class="card panel"><summary><h2>Functional nature and baadhakas <span class="note">— which grahas do good or harm for this Lagna, and family members (P.V.R. Narasimha Rao, ch. 13)</span></h2></summary>
+    <details class="card panel detail-only"><summary><h2>Functional nature and baadhakas <span class="note">— which grahas do good or harm for this Lagna, and family members (P.V.R. Narasimha Rao, ch. 13)</span></h2></summary>
       <div class="gridwrap"><table id="ftable"></table></div>
       <div class="pred full" id="fread"></div>
       <p class="note">Functional nature (§13.2, Table 30): the lords of trikonas from the Lagna are functional benefics; the lords of the 3rd, 6th and 11th functional malefics; a kendra lord is a functional malefic when a natural benefic and neutral when a natural malefic; the lords of the 2nd, 8th and 12th are neutral; a graha owning a kendra and a trikona is a yogakaraka. Natural nature is like a person's character, functional nature like whether that person does one good or harm. Chandra, left out of the table for Mesha, Tula and Makara, is a functional malefic there when waxing and neutral when waning. A yogada joins, aspects or owns both the Lagna and the Hora Lagna (money) or the Ghatika Lagna (power), and brings good luck whatever its nature. Baadhakas (§13.3, Table 31): for a house in a movable, fixed or dual rasi, the 11th, 9th or 7th from it is its baadhaka sthaana, and its lord brings obstructions to that house in its periods. Family members (§13.4.2): the father's and mother's lagnas are the rasis holding the 9th and 4th lords in the D-12, siblings' the 3rd, 5th (younger) and 11th, 9th lords (elder) in the D-3, children's the 5th, 7th and 9th lords in the D-7, counted backwards in the D-3 and D-7 from an even Lagna. Summarised in our own words; judging each relative's lagna by its occupants and lords is the site's simple reading of the book's Example 45. Rahu and Ketu are not in Table 30.</p>
     </details>
-    <details class="card panel"><summary><h2>Avasthas <span class="note">— the age, alertness, mood and activity of each graha (P.V.R. Narasimha Rao, ch. 15)</span></h2></summary>
+    <details class="card panel detail-only"><summary><h2>Avasthas <span class="note">— the age, alertness, mood and activity of each graha (P.V.R. Narasimha Rao, ch. 15)</span></h2></summary>
       <p class="avsname"><label>First sound of the name (Table 37) <select id="avssound"><option value="">from the name</option></select></label> <span class="note" id="avsguess"></span></p>
       <div class="gridwrap"><table id="avstable"></table></div>
       <div class="pred full" id="avsread"></div>
       <p class="note">Age (§15.4.1, Table 35): in an odd rasi 0–6° is a child (a quarter of the graha's results), 6–12° an adolescent (half), 12–18° a youth (full), 18–24° old (some), 24–30° dead (none); in an even rasi the other way round. Age is one factor only and should not be overrated. Alertness (§15.4.2): awake (full results) when exalted or in its own rasi, dreaming (medium) in a friend's or neutral's rasi, asleep (very little) in an enemy's rasi or debilitated. Mood (§15.4.3): by the rasi — blazing when exalted, at ease in its own rasi, delighted in a great friend's, calm in a friend's, humbled in a neutral's, distressed in an enemy's (by the compound relationship); crippled when joined by malefics, wicked in a malefic's rasi, angry close to Surya; ashamed in H5 with a malefic, proud when exalted or in moolatrikona, starved in an enemy's rasi or with or aspected by enemies or with Shani, thirsty in a watery rasi aspected by an enemy and no benefic, delighted in a friend's rasi with friends and Guru, agitated with Surya and aspected by malefics or enemies. Starved and agitated grahas harm the bhava they sit in. Activity (§15.4.4, the most important): the Sayanaadi state, (nakshatra × graha number × navamsa in the rasi + Chandra's nakshatra + the ghati of birth from sunrise + the Lagna rasi) mod 12, with Parasara's special results for some states and bhavas. How strongly the activity shows (§15.4.4): square the state's number, add the number of the first sound of the person's name (Table 37: 1 for a, k, v…; 2 for i, j, n, m…; 3 for u, g, t, p, y…; 4 for e, r, s…; 5 for o, ch, d, b, l, h), take the remainder by 12, add 5 for Surya and Guru, 2 for Chandra and Mangal or 3 for Budha, Shukra and Shani, and take the remainder by 3: 2 is cheshta (the results come in full), 1 drishti (medium), 0 vicheshta (little). Names in Roman letters do not tell the dental t, d, th and dh from the retroflex ones, so the site takes the dental (and the palatal sh); choose the sound above if that is wrong. The verdicts scale Parasara's special results by it, and take them in full when there is no name. The book gives the activity only for Surya to Shani. These states also count in the verdict of each topic. Summarised in our own words; checked against the book's Example 49 and Exercise 24 (<code>tools/avastha_check.mjs</code>).</p>
     </details>
-    <details class="card panel"><summary><h2>Bhavas from Lagna</h2></summary>
+    <details class="card panel detail-only"><summary><h2>Bhavas from Lagna</h2></summary>
       <div class="gridwrap"><table id="htable"></table></div>
       <p class="note">Guna and direction of each rasi after P.V.R. Narasimha Rao, <i>Vedic Astrology: An Integrated Approach</i>, §2.2.7–2.2.8.</p>
     </details>
@@ -426,6 +434,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=51"></script>
+<script type="module" src="app.js?v=52"></script>
 </body>
 </html>
