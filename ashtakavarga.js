@@ -11,8 +11,8 @@
 //
 // Ids: 0 Surya .. 6 Shani, 7 the Lagna (not Rahu). Rasis: 0 Mesha .. 11 Meena.
 
-import { vargaSign } from "./vargas.js?v=43";
-import { AREAS } from "./vargaread.js?v=43";
+import { vargaSign } from "./vargas.js?v=44";
+import { AREAS } from "./vargaread.js?v=44";
 
 // const.ashtaka_varga_dict[target][giver] = the houses (1..12) counted from the giver where the target gets a bindu.
 export const AV_DICT = [

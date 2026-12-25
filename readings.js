@@ -196,6 +196,7 @@ export function periodOutlook(chart, engine, nowMs = Date.now()) {
   const bhuktis = [];
   chart.dasha.mahas.forEach((m, i) => m.bhuktis.forEach((b, j) => {
     if (b.end > from && b.start < to) bhuktis.push({ maha: m.name, bhukti: b.name, start_date: b.start_date, end_date: b.end_date,
+      start: b.start, end: b.end, lords: [m.lord, b.lord],
       status: status(b.start, b.end), text: chart.predictions.dasha[i].bhuktis[j].text });
   }));
   const moon = chart.planets[1].sign, lagna = chart.lagna.sign, transits = [];
@@ -212,12 +213,12 @@ export function periodOutlook(chart, engine, nowMs = Date.now()) {
     for (const [sign, a, b] of segs) {
       if (b <= from || a >= to) continue;
       const h = rel(moon, sign);
-      transits.push({ id, name: NAMES[id], sign, rasi: RASI[sign], fromMoon: h, fromLagna: rel(lagna, sign),
+      transits.push({ id, name: NAMES[id], sign, rasi: RASI[sign], fromMoon: h, fromLagna: rel(lagna, sign), startJd: a === start ? null : a,
         start_date: a === start ? null : engine.dateOf(a), end_date: b === end + 1 ? null : engine.dateOf(b - 1),
         status: status(a, b), text: GOCHARA[id][h] });
     }
   }
-  return { from: engine.dateOf(from), to: engine.dateOf(to), today: engine.dateOf(now), janma: RASI[moon], bhuktis, transits };
+  return { from: engine.dateOf(from), to: engine.dateOf(to), today: engine.dateOf(now), fromJd: from, toJd: to, nowJd: now, janma: RASI[moon], bhuktis, transits };
 }
 
 // ------------------------------------------------------------------ items for "Predictions by topic"
