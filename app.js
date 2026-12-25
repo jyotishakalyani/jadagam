@@ -1,27 +1,27 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=46";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=47";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=46";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=46";
-import { genderize } from "./gender.js?v=46";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=46";
-import { findYogas } from "./yogas.js?v=46";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=46";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=46";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=46";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=46";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=46";
-import { judgeGrahas } from "./conditions.js?v=46";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=46";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=46";
-import { argalaReadings } from "./argala.js?v=46";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=46";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=46";
-import { AREAS } from "./vargaread.js?v=46";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=46";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=46";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=46";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=46";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=46";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=47";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=47";
+import { genderize } from "./gender.js?v=47";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=47";
+import { findYogas } from "./yogas.js?v=47";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=47";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=47";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=47";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=47";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=47";
+import { judgeGrahas } from "./conditions.js?v=47";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=47";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=47";
+import { argalaReadings } from "./argala.js?v=47";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=47";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=47";
+import { AREAS } from "./vargaread.js?v=47";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=47";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=47";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=47";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=47";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=47";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -49,9 +49,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=46").then((r) => r.json()),
-      fetch("data/predictions.json?v=46").then((r) => r.json()),
-      fetch("data/yogas.json?v=46").then((r) => r.json()),
+      fetch("data/tables.json?v=47").then((r) => r.json()),
+      fetch("data/predictions.json?v=47").then((r) => r.json()),
+      fetch("data/yogas.json?v=47").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -585,8 +585,9 @@ function drawGrid() {
 // ------------------------------------------------------------------ graha condition (book rules)
 function drawStrength() {
   const t = $("#sgrid"), s = sel(), rows = grahaStrength(chart);
-  drawRings(rows, s);
-  t.innerHTML = "<thead><tr><th>Graha</th><th>Rasi · degree</th><th>Condition</th><th>Score</th><th>Why</th><th>What the book says</th></tr></thead>";
+  const real = Object.fromEntries(realStrength(rows, chart.judged || judgeGrahas(chart, engine.tables)).map((r) => [r.id, r]));
+  drawRings(rows, s, real);
+  t.innerHTML = "<thead><tr><th>Graha</th><th>Rasi · degree</th><th>Condition</th><th>Book score</th><th>Real strength</th><th>Why</th><th>What the book says</th></tr></thead>";
   const body = document.createElement("tbody");
   rows.forEach((r) => {
     const p = chart.planets.find((x) => x.id === r.id), tr = document.createElement("tr");
@@ -594,8 +595,18 @@ function drawStrength() {
     tr.onclick = () => setPinned({ graha: p.id });
     const g = td(""); g.innerHTML = "<b></b>"; g.firstChild.textContent = p.name + (p.retro ? " ᴿ" : ""); g.firstChild.style.color = p.color;
     tr.append(g, td(`${p.rasi} ${p.dms}`));
+    const rs = real[p.id], realTd = () => {
+      const c = td("", "score"); if (!rs) return c;
+      c.innerHTML = `<div class="bar"><i style="width:${rs.score}%;background:${scoreColor(rs.score)}"></i></div><b></b> <span class="badge"></span><small></small>`;
+      c.querySelector("b").textContent = rs.score + "%";
+      const bd = c.querySelector(".badge"); bd.textContent = rs.verdict + (rs.severe ? ", severely afflicted" : rs.afflicted ? ", afflicted" : rs.wellDisposed ? ", well disposed" : "");
+      Object.assign(bd.style, rs.afflicted ? { background: "#ffe3e3", color: "#a51d1d" } : rs.verdict === "strong" ? { background: "#d3f9d8", color: "#2b8a3e" } : { background: "#f1f3f5", color: "#495057" });
+      c.querySelector("small").textContent = `from ${rs.start}%${rs.bookCovered ? "" : " (dignity)"}: ` + (rs.adds.map((d) => `${d.points > 0 ? "+" : "−"}${Math.abs(d.points)} ${d.label}`).join(" · ") || "no change");
+      if (rs.note) { const n = document.createElement("div"); n.className = "note"; n.textContent = rs.note; c.append(n); }
+      return c; };
     if (!r.covered) {
-      const c = td("Not covered by this book", "muted"); c.colSpan = 4; tr.append(c); body.append(tr); return;
+      const c = td("Not covered by this book", "muted"); c.colSpan = 2; tr.append(c, realTd());
+      const c2 = td("", "muted"); c2.colSpan = 2; tr.append(c2); body.append(tr); return;
     }
     const C = CONDITIONS[r.key];
     const cond = td(""); cond.innerHTML = '<span class="badge"></span>';
@@ -608,11 +619,12 @@ function drawStrength() {
     const why = td(r.why);
     const book = td(C.result);
     r.notes.forEach((n) => { const d = document.createElement("div"); d.className = "note"; d.textContent = n; book.append(d); });
-    tr.append(cond, sc, why, book); body.append(tr);
+    tr.append(cond, sc, realTd(), why, book); body.append(tr);
   });
   t.append(body);
   const scored = rows.filter((r) => r.covered), avg = Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length);
-  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td colspan="2"></td></tr>`;
+  const ravg = Math.round(scored.reduce((a, r) => a + real[r.id].score, 0) / scored.length);
+  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td class="score"><b>${ravg}%</b></td><td colspan="2"><small>The book score uses the rasi placement and combustion only (K.N. Rao, Lesson 2). The real strength adds the rest of the birth chart: the bhava from the Lagna, the nakshatra lord, the navamsa and vargottama, sthana bala, and the grahas joining or aspecting it, with the affliction rules used by the readings.</small></td></tr>`;
   t.append(foot);
 }
 
@@ -754,14 +766,15 @@ function drawPadas() {
 // ------------------------------------------------------------------ strength rings & drishti wheel
 const scoreColor = (v) => (v >= 70 ? "#2b8a3e" : v >= 45 ? "#d69e00" : "#c92a2a");
 // One ring per graha: the filled arc is its score out of 100%.
-function drawRings(rows, s) {
+function drawRings(rows, s, real = {}) {
   const box = $("#srings"); box.innerHTML = "";
   const R = 34, C = 2 * Math.PI * R;
   rows.filter((r) => r.covered).forEach((r) => {
-    const p = chart.planets.find((x) => x.id === r.id), Cn = CONDITIONS[r.key];
+    const p = chart.planets.find((x) => x.id === r.id), Cn = CONDITIONS[r.key], book = r.score;
+    r = { ...r, score: real[r.id]?.score ?? r.score };
     const b = document.createElement("button");
     b.type = "button"; b.className = "ring" + (s && s.graha === p.id ? " on" : "");
-    b.title = `${p.name}: ${r.score}% · ${Cn.label}. ${r.why}` + (r.deductions.length > 1 ? ` · ${r.deductions.slice(1).map((d) => `−${d.points} ${d.label}`).join(", ")}` : "");
+    b.title = `${p.name}: real strength ${r.score}% (book ${book}%) · ${Cn.label}. ${r.why}` + (r.deductions.length > 1 ? ` · ${r.deductions.slice(1).map((d) => `−${d.points} ${d.label}`).join(", ")}` : "");
     const svg = el("svg", { viewBox: "0 0 84 84", width: 84, height: 84, role: "img", "aria-label": `${p.name} ${r.score} percent` });
     svg.append(el("circle", { cx: 42, cy: 42, r: R, fill: "none", stroke: "#eeebe3", "stroke-width": 8 }));
     if (r.score > 0) svg.append(el("circle", { cx: 42, cy: 42, r: R, fill: "none", stroke: scoreColor(r.score), "stroke-width": 8,
@@ -769,7 +782,7 @@ function drawRings(rows, s) {
     svg.append(el("text", { x: 42, y: 47, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "#2a2733" }, `${r.score}%`));
     const name = document.createElement("div"); name.className = "rn";
     name.innerHTML = "<i></i><span></span>"; name.firstChild.style.background = p.color; name.lastChild.textContent = p.name + (p.retro ? " ᴿ" : "");
-    const cond = document.createElement("div"); cond.className = "rc"; cond.textContent = Cn.label;
+    const cond = document.createElement("div"); cond.className = "rc"; cond.textContent = `${Cn.label} · book ${book}%`;
     b.append(svg, name, cond);
     b.onclick = () => setPinned({ graha: p.id });
     box.append(b);

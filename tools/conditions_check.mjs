@@ -6,15 +6,16 @@
 // conditions.js is the site's own synthesis of Parashari rules, so there is no PyJHora reference to compare with.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=46";
-import { findYogas } from "../yogas.js?v=46";
-import { combustRetro } from "../readings.js?v=46";
-import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=46";
-import { natalItems, byTopic } from "../topics.js?v=46";
-import { topicVerdicts } from "../verdicts.js?v=46";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=46";
-import { vargaReadings } from "../vargaread.js?v=46";
-import { periodOutlook } from "../readings.js?v=46";
+import { Engine } from "../engine.js?v=47";
+import { findYogas } from "../yogas.js?v=47";
+import { combustRetro } from "../readings.js?v=47";
+import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=47";
+import { natalItems, byTopic } from "../topics.js?v=47";
+import { topicVerdicts } from "../verdicts.js?v=47";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=47";
+import { vargaReadings } from "../vargaread.js?v=47";
+import { periodOutlook } from "../readings.js?v=47";
+import { grahaStrength, realStrength } from "../strength.js?v=47";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
@@ -22,6 +23,7 @@ const tables = read("../data/tables.json"), texts = read("../data/predictions.js
 const engine = new Engine(swe, tables, texts);
 const sfx = (h) => h + (h === 1 ? "st" : h === 2 ? "nd" : h === 3 ? "rd" : "th");
 const seen = new Map(), verdicts = { strong: 0, moderate: 0, weak: 0 };
+let realErr = 0, realN = 0;
 let afflicted = 0, grahas = 0, broken = [], errors = 0, vErr = 0; const bands = {};
 for (const ref of read("./varga_reference.json")) {
   const c = engine.chart(ref.input); c.found = findYogas(c, tables); c.combustRetro = combustRetro(c);
@@ -33,6 +35,16 @@ for (const ref of read("./varga_reference.json")) {
     for (const [, v] of topicVerdicts(c, tables)) { bands[v.band] = (bands[v.band] || 0) + 1; if (!v.text || v.remedies.some((r) => /undefined|NaN/.test(r))) vErr++; }
   } catch (err) { vErr++; console.log("VERDICT ERROR", err.message); }
   J.forEach((g) => { verdicts[g.verdict]++; grahas++; if (g.afflicted) afflicted++; });
+  // Real strength (strength.js): starts from the book score, adds the listed points, stays in 0..100; the nodes are
+  // never afflicted by each other.
+  const B = grahaStrength(c);
+  for (const r of realStrength(B, J)) {
+    const b = B[r.id], sum = Math.max(0, Math.min(100, r.start + r.adds.reduce((a, d) => a + d.points, 0)));
+    if ((b.covered && r.start !== b.score) || r.score !== sum || r.score < 0 || r.score > 100
+      || (r.id > 6 && r.adds.some((d) => /afflicted by .*(Rahu|Ketu)/.test(d.label) && d.label.includes(r.id === 7 ? "Ketu" : "Rahu"))))
+      { realErr++; console.log("REAL STRENGTH", ref.input.date, r.id, JSON.stringify(r)); }
+    realN++;
+  }
   const lordOf = (h) => tables.house_owners[(c.lagna.sign + h - 1) % 12];
   const log = (cl, r) => {
     const e = seen.get(cl) || { kept: 0, dropped: 0, ex: "" };
@@ -56,7 +68,8 @@ const cond = [...seen].filter(([cl]) => /\b(if|when|unless)\b/i.test(cl));
 const judged = cond.filter(([, e]) => e.kept || e.dropped);
 console.log(`Grahas judged: ${grahas} (strong ${verdicts.strong}, moderate ${verdicts.moderate}, weak ${verdicts.weak}; afflicted ${afflicted}).`);
 console.log(`Conditional clauses: ${cond.length}. Judged: ${judged.length}. Left as written: ${cond.length - judged.length}. Errors: ${errors}. Broken topic sentences: ${broken.length}.`);
-console.log(`Topic verdicts: ${JSON.stringify(bands)}. Verdict errors: ${vErr}.`);
+console.log(`Real strength: ${realN} grahas, errors: ${realErr}.`);
+console.log(`Topic verdicts: ${JSON.stringify(bands)}. Verdict errors: ${vErr + realErr}.`);
 broken.slice(0, 5).forEach((b) => console.log("  broken:", b));
 if (process.argv[2]) writeFileSync(process.argv[2], cond.map(([cl, e]) => `${cl}\n  [kept ${e.kept}, dropped ${e.dropped}]${e.ex ? " -> " + e.ex : ""}`).join("\n"));
 swe.close();

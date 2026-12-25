@@ -8,7 +8,7 @@
 //   2 SEVEN_NO_PIK — Surya to Shani, seven karakas, no Pitri karaka (K.N. Rao's practice)
 //   3 SEVEN_PK_MK  — Surya to Shani, seven karakas, the Putra karaka is the same graha as the Matri karaka
 //   4 MIXED  — eight karakas when two of Surya..Shani share the same whole degree, else method 3
-import { strongerPlanet } from "./yogas.js?v=46";
+import { strongerPlanet } from "./yogas.js?v=47";
 
 export const KARAKA_METHOD = { EIGHT: 1, SEVEN_NO_PIK: 2, SEVEN_PK_MK: 3, MIXED: 4 };
 

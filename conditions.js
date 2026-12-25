@@ -29,7 +29,7 @@
 // (6, 8, 12) is good, as the obstacles of that bhava are overcome easily, and a strong one brings trouble.
 // The Bhava lords reading of H6, H8 and H12 gets a line saying so (dusthanaLine), and a "weak" or "strong"
 // in its conditions says so too.
-import { NAKSHATRAS, navamsaOf } from "./engine.js?v=46";
+import { NAKSHATRAS, navamsaOf } from "./engine.js?v=47";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -70,27 +70,27 @@ export function judgeGrahas(chart, tables, opts = {}) {
   const lordOf = (h) => owners[(L + h - 1) % 12];
   const lagna9 = navamsaOf(chart.lagna.lon);
   return P.map((p) => {
-    const parts = [], reasons = [];
+    const parts = [], reasons = [], part = {}; // part: the same terms by name, for strength.js realStrength
     const code = S[p.id][p.sign], [dw, ds] = DIGNITY[code];
-    parts.push(ds); reasons.push(`${dw} in ${RASI[p.sign]}`);
-    parts.push(placeScore(p.house)); reasons.push(placeWord(p.house));
+    parts.push(ds); reasons.push(`${dw} in ${RASI[p.sign]}`); part.dignity = ds;
+    parts.push(placeScore(p.house)); reasons.push(placeWord(p.house)); part.place = placeScore(p.house);
     const nl = STAR_LORD[NAKSHATRAS.indexOf(p.nakshatra) % 9], q = P[nl];
     if (nl !== p.id) {
       const [nw, ns] = DIGNITY[S[nl][q.sign]], nd = DUSTHANA.includes(q.house);
-      parts.push(ns / 2 - (nd ? 0.5 : 0));
+      parts.push(ns / 2 - (nd ? 0.5 : 0)); part.star = ns / 2 - (nd ? 0.5 : 0);
       reasons.push(`in ${p.nakshatra}, the nakshatra of ${NAMES[nl]}, which is ${nw}${nd ? ` in H${q.house}` : ""}`);
     } else reasons.push(`in its own nakshatra ${p.nakshatra}`);
     const n9 = navamsaOf(p.lon), code9 = S[p.id][n9];
-    parts.push(DIGNITY[code9][1] / 2); reasons.push(`${DIG9[code9]} in the navamsa`);
-    if (n9 === p.sign) { parts.push(0.75); reasons.push("vargottama"); }
+    parts.push(DIGNITY[code9][1] / 2); reasons.push(`${DIG9[code9]} in the navamsa`); part.navamsa = DIGNITY[code9][1] / 2;
+    if (n9 === p.sign) { parts.push(0.75); reasons.push("vargottama"); part.vargottama = 0.75; }
     const combust = !!chart.combustRetro?.some((c) => c.id === p.id && c.combust);
-    if (combust) { parts.push(-1); reasons.push("combust"); }
+    if (combust) { parts.push(-1); reasons.push("combust"); part.combust = -1; }
     const sb = opts.shadbala?.[p.id], sp = sthanaProxy(p);
     if (sb && Number.isFinite(sb.ratio)) {
-      parts.push(clamp((sb.ratio - 1) * 1.5, -1, 1));
+      parts.push(clamp((sb.ratio - 1) * 1.5, -1, 1)); part.bala = clamp((sb.ratio - 1) * 1.5, -1, 1);
       reasons.push(`shadbala ${sb.rupas?.toFixed?.(2) ?? ""} rupas, ${sb.ratio.toFixed(2)} of the required`);
     } else if (sp) {
-      parts.push(clamp(((sp.total - 82.5) / 67.5) * 0.75, -0.75, 0.75));
+      parts.push(clamp(((sp.total - 82.5) / 67.5) * 0.75, -0.75, 0.75)); part.bala = clamp(((sp.total - 82.5) / 67.5) * 0.75, -0.75, 0.75);
       reasons.push(`sthana bala ${Math.round(sp.total)} virupas (uchcha ${Math.round(sp.uchcha)}, kendradi ${sp.kendradi}, ojayugma ${sp.ojayugma})`);
     }
     const withIt = P.filter((o) => o.id !== p.id && o.sign === p.sign).map((o) => o.id);
@@ -100,6 +100,8 @@ export function judgeGrahas(chart, tables, opts = {}) {
     const good = inf.filter(([id]) => benefics.has(id)), bad = inf.filter(([id]) => !benefics.has(id));
     inf.forEach(([id]) => parts.push(benefics.has(id) ? 0.5 : -0.5));
     if (bad.some(([id]) => id === 7) && bad.some(([id]) => id === 8)) parts.push(0.5); // the node pair counts once
+    part.influence = inf.reduce((a, [id]) => a + (benefics.has(id) ? 0.5 : -0.5), 0) + (bad.some(([id]) => id === 7) && bad.some(([id]) => id === 8) ? 0.5 : 0);
+    part.good = good.map(([id, how]) => `${NAMES[id]} ${how}`); part.bad = bad.map(([id, how]) => `${NAMES[id]} ${how}`);
     const infWords = [good.length ? `helped by ${list(good.map(([id, how]) => `${NAMES[id]} ${how}`))}` : "",
       bad.length ? `afflicted by ${list(bad.map(([id, how]) => `${NAMES[id]} ${how}`))}` : ""].filter(Boolean);
     reasons.push(...infWords);
@@ -123,7 +125,7 @@ export function judgeGrahas(chart, tables, opts = {}) {
     const wellDisposed = !afflicted && (verdict === "strong" || (verdict !== "weak" && good.length > 0 && !bad.length));
     const owns = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((h) => lordOf(h) === p.id);
     return { id: p.id, sign: p.sign, house: p.house, lon: p.lon, n9, h9: ((n9 - lagna9 + 12) % 12) + 1, code, code9,
-      combust, score, verdict, afflicted, severe, wellDisposed, starLord: nl,
+      combust, score, verdict, afflicted, severe, wellDisposed, starLord: nl, part, nak: p.nakshatra,
       withIt, aspectedBy, good: good.map(([id]) => id), bad: bad.map(([id]) => id), owns,
       infWords: infWords.join(" and ") || "with no graha joining or aspecting it",
       reasons: `${reasons.join(", ")}, score ${fmt(score)}`, brief: `${brief.join(", ")}, score ${fmt(score)}` };

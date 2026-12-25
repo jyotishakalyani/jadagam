@@ -96,3 +96,46 @@ export function grahaStrength(chart, R = BOOK_RULES) {
     return { id: p.id, covered: true, key: c.key, why: c.why, deductions, notes, score };
   });
 }
+
+// ------------------------------------------------------------------ real strength: the book's score plus the birth-chart conditions
+// The book's score (above) looks at the rasi placement and combustion only. The real strength starts from it and
+// adds the other conditions of the birth chart that conditions.js judges (judgeGrahas), as points on the same
+// 0-100 scale. The site's own synthesis of standard Parashari rules; the book's score stays as printed.
+// Each conditions.js term (in its own units) times a weight gives points:
+//  - bhava from the Lagna (+1 kendra or trikona, +0.5 2nd or 11th, -1 dusthana): +8, +4, -12;
+//  - nakshatra lord (half its dignity, -0.5 more in a dusthana): x8, so -12 ... +8;
+//  - navamsa (half its dignity there): x10, so -10 debilitated ... +10 exalted; vargottama +8;
+//  - sthana bala (or shadbala when ported, -0.75 ... +0.75): up to +/-8;
+//  - each natural benefic joining or aspecting it +4, each malefic -4 (Rahu and Ketu together count once), at most
+//    +/-16 in all; severely afflicted (conditions.js's rule) -5 more. Plain affliction is already in the malefics' points.
+// Rahu and Ketu, which the book leaves out, start from their dignity in the site's tables (exalted 100 ... debilitated 10).
+// PVR (ch. 7): for a lord of only the 6th, 8th or 12th a low real strength is good for its bhava; a note says so.
+export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5 };
+const DIG_START = { 4: 100, 5: 80, 3: 60, 2: 45, 1: 30, 0: 10 };
+export function realStrength(book, judged, W = REAL_WEIGHTS) {
+  return judged.map((j) => {
+    const b = book.find((x) => x.id === j.id), q = { ...(j.part || {}) }, adds = [];
+    if (j.id > 6 && q.bad) { // Rahu and Ketu always face each other: the other node is not an affliction
+      const other = j.id === 7 ? "Ketu" : "Rahu", n = q.bad.filter((x) => x.startsWith(other)).length;
+      q.bad = q.bad.filter((x) => !x.startsWith(other)); q.influence += n * 0.5;
+    }
+    const start = b && b.covered ? b.score : DIG_START[j.code];
+    const add = (label, pts) => { const v = Math.round(pts); if (v) adds.push({ label, points: v }); };
+    add(`H${j.house} from the Lagna`, q.place * (q.place < 0 ? W.placeDown : W.placeUp));
+    if (q.star !== undefined) add(`nakshatra lord ${NAMES[j.starLord]}`, q.star * W.star);
+    add("navamsa", (q.navamsa || 0) * W.navamsa);
+    if (q.vargottama) add("vargottama", W.vargottama);
+    if (q.bala !== undefined) add(j.id > 6 ? "bala" : "sthana bala", q.bala * W.bala);
+    const cap = (x) => Math.max(-W.cap, Math.min(W.cap, x)), ng = q.good?.length || 0, nb = q.bad?.length || 0;
+    if (ng) add(`helped by ${q.good.join(", ")}`, cap(ng * W.influence / 2));
+    if (nb) add(`afflicted by ${q.bad.join(", ")}`, cap((q.influence - ng / 2) * W.influence));
+    if (j.severe) add("severely afflicted", -W.severe);
+    const score = Math.max(0, Math.min(100, start + adds.reduce((a, d) => a + d.points, 0)));
+    const dus = (j.owns || []).filter((h) => [6, 8, 12].includes(h));
+    const note = dus.length && j.owns.every((h) => [6, 8, 12].includes(h))
+      ? `As lord of only H${dus.join(" and H")}, ${score < 45 ? "its weakness is good" : "its strength can bring trouble"} for ${dus.length > 1 ? "those bhavas" : "that bhava"}: obstacles are ${score < 45 ? "overcome easily" : "harder to overcome"} (PVR ch. 7).`
+      : "";
+    const verdict = score >= 70 ? "strong" : score >= 45 ? "middling" : "weak";
+    return { id: j.id, start, bookCovered: !!(b && b.covered), adds, score, verdict, afflicted: j.afflicted, severe: j.severe, wellDisposed: j.wellDisposed, note };
+  });
+}
