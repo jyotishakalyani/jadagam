@@ -1,28 +1,28 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=52";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=53";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=52";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=52";
-import { genderize } from "./gender.js?v=52";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=52";
-import { findYogas } from "./yogas.js?v=52";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=52";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=52";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=52";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=52";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=52";
-import { judgeGrahas } from "./conditions.js?v=52";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=52";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=52";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=52";
-import { argalaReadings } from "./argala.js?v=52";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=52";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=52";
-import { AREAS } from "./vargaread.js?v=52";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=52";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=52";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=52";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=52";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=52";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=53";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=53";
+import { genderize } from "./gender.js?v=53";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=53";
+import { findYogas } from "./yogas.js?v=53";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=53";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=53";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=53";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=53";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=53";
+import { judgeGrahas } from "./conditions.js?v=53";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=53";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=53";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=53";
+import { argalaReadings } from "./argala.js?v=53";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=53";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=53";
+import { AREAS } from "./vargaread.js?v=53";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=53";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=53";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=53";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=53";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=53";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -50,9 +50,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=52").then((r) => r.json()),
-      fetch("data/predictions.json?v=52").then((r) => r.json()),
-      fetch("data/yogas.json?v=52").then((r) => r.json()),
+      fetch("data/tables.json?v=53").then((r) => r.json()),
+      fetch("data/predictions.json?v=53").then((r) => r.json()),
+      fetch("data/yogas.json?v=53").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1863,10 +1863,10 @@ const exportDoc = () => exportView(() => {
   const head = document.createElement("div");
   head.className = "card";
   head.innerHTML = "<h1></h1><p></p>";
-  head.querySelector("h1").textContent = `Jadagam: ${i.name || "Birth chart"}`;
+  head.querySelector("h1").textContent = `JyotishaKalyani: ${i.name || "Birth chart"}`;
   head.querySelector("p").textContent = exportTitle();
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
-    `<title>Jadagam – ${(i.name || "Birth chart").replace(/[<&]/g, "")}</title><style>${css}\n.ring{cursor:default}</style></head><body><main>` +
+    `<title>JyotishaKalyani – ${(i.name || "Birth chart").replace(/[<&]/g, "")}</title><style>${css}\n.ring{cursor:default}</style></head><body><main>` +
     head.outerHTML + out.innerHTML +
     `<p class="note">Calculated in the browser with Swiss Ephemeris, following PyJHora. Prediction texts are general excerpts; this is a learning project, not professional advice.</p></main></body></html>`;
 });
@@ -1900,7 +1900,7 @@ addEventListener("beforeprint", () => {
   $("#d9").replaceChildren(allVargas());
   $("#out").querySelectorAll("details").forEach((d) => { if (!d.open) { d.open = true; d.dataset.printOpened = "1"; } });
   const h = $("#printhead"); h.hidden = false;
-  h.querySelector("h1").textContent = `Jadagam: ${chart.input.name || "Birth chart"}`;
+  h.querySelector("h1").textContent = `JyotishaKalyani: ${chart.input.name || "Birth chart"}`;
   h.querySelector("p").textContent = exportTitle();
 });
 addEventListener("afterprint", () => {

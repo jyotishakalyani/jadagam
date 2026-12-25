@@ -13,8 +13,8 @@
 // examinations, higher degrees) and A3 there (books and writings); A7 (the people one deals with). Where the book gives
 // a meaning for only some grahas (in UL: Budha, Ketu, Surya, Mangal, Guru, Shani; in A10: Mangal, Guru), the others
 // are given their general significations, said as such.
-import { vargaSign } from "./vargas.js?v=52";
-import { signOwner } from "./yogas.js?v=52";
+import { vargaSign } from "./vargas.js?v=53";
+import { signOwner } from "./yogas.js?v=53";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];

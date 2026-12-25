@@ -1,4 +1,4 @@
-# Jadagam (test site)
+# JyotishaKalyani (beta)
 
 *Pranams to Shri K.N. Rao and Shri P.V.R. Narasimha Rao.*
 
