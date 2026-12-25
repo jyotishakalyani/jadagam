@@ -1,27 +1,27 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=45";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=46";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=45";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=45";
-import { genderize } from "./gender.js?v=45";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=45";
-import { findYogas } from "./yogas.js?v=45";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=45";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=45";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=45";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=45";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=45";
-import { judgeGrahas } from "./conditions.js?v=45";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=45";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=45";
-import { argalaReadings } from "./argala.js?v=45";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=45";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=45";
-import { AREAS } from "./vargaread.js?v=45";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=45";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=45";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=45";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=45";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=45";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=46";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=46";
+import { genderize } from "./gender.js?v=46";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=46";
+import { findYogas } from "./yogas.js?v=46";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=46";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=46";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=46";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=46";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=46";
+import { judgeGrahas } from "./conditions.js?v=46";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=46";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=46";
+import { argalaReadings } from "./argala.js?v=46";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=46";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=46";
+import { AREAS } from "./vargaread.js?v=46";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=46";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=46";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=46";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=46";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=46";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -49,9 +49,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=45").then((r) => r.json()),
-      fetch("data/predictions.json?v=45").then((r) => r.json()),
-      fetch("data/yogas.json?v=45").then((r) => r.json()),
+      fetch("data/tables.json?v=46").then((r) => r.json()),
+      fetch("data/predictions.json?v=46").then((r) => r.json()),
+      fetch("data/yogas.json?v=46").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1327,7 +1327,7 @@ function transitNowView(mk, tag, O) {
   // sodhya pinda points
   const pn = T.pinda.filter((p) => p.shani || p.guru);
   top.append(mk("p", "", `Sodhya pinda points (§25.6, open to research): ${T.pinda.map((p) => `${p.what} ${NAK[p.nak]} / ${RASIS[p.rasi]}`).join("; ")}. ${pn.length ? pn.map((p) => `${p.shani ? "Shani" : ""}${p.shani && p.guru ? " and " : ""}${p.guru ? "Guru" : ""} ${p.shani && p.guru ? "are" : "is"} on the point for ${p.what} now: ${p.shani && !p.guru ? "a time of strain for it" : p.guru && !p.shani ? "a helpful time for it" : "help and strain together"}`).join(". ") + "." : "Neither Shani nor Guru is on any of them now."}`));
-  top.append(mk("p", "note", `Each graha's result from the Janma rasi is read by what it touches: material matters, health, relationships or spiritual life, and a gain in any of them counts half as much again as a loss, so a 12th-house transit that costs money but helps the inner life is not read as plain loss. A change is called "likely" only when three or more dasa systems also bring up its houses; "possible" with one or two. The tone cuts are set so that "supportive" and "testing" each describe about a quarter of the days in the lives of the site's 60 reference charts.`));
+  top.append(mk("p", "note", `Each graha's result from the Janma rasi is read by what it touches: material matters, health, relationships or spiritual life, and a gain in any of them counts half as much again as a loss, and the 12th house (moksha) counts as a spiritual gain only when one is visible in the chart (Guru or Ketu transiting, 5 or more rekhas, transit Guru on the rasi, natal Guru or Ketu there, or the natal 9th or 12th); otherwise it is a loss, in spiritual life too when the graha is weak there. A change is called "likely" only when three or more dasa systems also bring up its houses; "possible" with one or two. The tone cuts are set so that "supportive" and "testing" each describe about a quarter of the days in the lives of the site's 60 reference charts.`));
   top.append(mk("p", "note", `After ${PVR25}, retold in our own words: the results of each graha from the Janma rasi (Tables 53-59; Rahu as Shani, Ketu as Mangal), vedha, the Lagna, paaka lagna, natal grahas and arudha padas, the graha's own BAV and the SAV, kakshyas, murthis, taras and special nakshatras, body parts, latta, nakshatra aspects and the Sarvatobhadra chakra. Weighing these into one tone is this site's own step, and the book insists such transit methods only fine-tune what the dasas show.`));
   f.append(top);
   // coming weeks

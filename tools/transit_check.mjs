@@ -6,16 +6,16 @@
 //   node tools/transit_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=45";
-import { chartAshtakavarga } from "../ashtakavarga.js?v=45";
-import { bhavaArudhas } from "../arudhas.js?v=45";
-import { dasaAnalysis } from "../dasas.js?v=45";
-import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=45";
-import { functionalAnalysis } from "../functional.js?v=45";
-import { charaKarakas } from "../karakas.js?v=45";
-import { findYogas } from "../yogas.js?v=45";
+import { Engine } from "../engine.js?v=46";
+import { chartAshtakavarga } from "../ashtakavarga.js?v=46";
+import { bhavaArudhas } from "../arudhas.js?v=46";
+import { dasaAnalysis } from "../dasas.js?v=46";
+import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=46";
+import { functionalAnalysis } from "../functional.js?v=46";
+import { charaKarakas } from "../karakas.js?v=46";
+import { findYogas } from "../yogas.js?v=46";
 import { NAK, nakOf, lattaOn, sbcVedha, sbcLabel, sbcNatalPoints, sbcHits, skyAt, ingressJd, murthiOf, transitContext, grahaTransit,
-  kakshyaOf, KAKSHYA_LORDS, pindaPoint, vargaTransits, TARAS, SPECIAL, NAK_ASPECTS, bodyPart, transitNow, stretchTone, janmaGood, nameKeys } from "../transits.js?v=45";
+  kakshyaOf, KAKSHYA_LORDS, pindaPoint, twelfthSpirit, vargaTransits, TARAS, SPECIAL, NAK_ASPECTS, bodyPart, transitNow, stretchTone, janmaGood, nameKeys } from "../transits.js?v=46";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
@@ -212,6 +212,16 @@ const labels = (set) => [...set].map(sbcLabel).sort();
   ok("Aurobindo marriage 1901-04-30: marriage due, likely", "likely", due(at("1901-04-30"), "marriage"));
   ok("Aurobindo death 1950-12-05: health strain due, likely", "likely", due(at("1950-12-05"), "health"));
   ok("Aurobindo sent to England 1879 (age 7): no marriage or child due", ["none", "none"], (() => { const r = at("1879-08-16"); return [due(r, "marriage"), due(r, "child")]; })());
+}
+
+// ---------------------------------------------------------------- the 12th house: a spiritual gain only when visible
+{
+  const ctx = transitContext(C.indira, tables), moon12 = (C.indira.planets[1].sign + 11) % 12, guruAway = { lon: Array(9).fill(0).map((_, i) => (i === 4 ? ((moon12 + 1) % 12) * 30 + 5 : 0)) };
+  const P = C.indira.planets, plain = ![4, 8].some((n) => P[n].sign === moon12) && moon12 !== (C.indira.lagna.sign + 11) % 12 && moon12 !== (C.indira.lagna.sign + 8) % 12;
+  ok("Indira: 12th from Chandra holds no natal Guru/Ketu and is not natal H9/H12", true, plain);
+  ok("12th, Shani with 2 rekhas, no support: a loss, spiritual too", [false, true], (() => { const r = twelfthSpirit(ctx, guruAway, 6, moon12, 2, 24); return [r.visible, r.weak]; })());
+  ok("12th, Shani with 5 rekhas: spiritual gain visible", true, twelfthSpirit(ctx, guruAway, 6, moon12, 5, 24).visible);
+  ok("12th, Ketu: spiritual gain visible", true, twelfthSpirit(ctx, guruAway, 8, moon12, null, 24).visible);
 }
 
 // ---------------------------------------------------------------- the whole analysis on the life-check charts

@@ -18,8 +18,8 @@
 //   §26.8 Sarvatobhadra chakra and its vedhas on the janma nakshatra, rasis, name sounds, tithi and weekday.
 // The book stresses that these are aids: results should agree with the dasas before anything is predicted.
 // Scoring the pieces into one tone (the weights below) is this site's own choice.
-import { vargaSign } from "./vargas.js?v=45";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=45";
+import { vargaSign } from "./vargas.js?v=46";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=46";
 
 export const PVR25 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 25-26";
 export const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -66,8 +66,9 @@ export const JANMA = {
 };
 // What each result touches, in four areas: m material (money, status, work), h health (body and peace of mind),
 // r relationships (family, spouse, children, enemies), s spiritual. "+" a gain, "-" a loss. Tagging the book's results
-// this way is the site's own step; the 12th house (and Guru's 9th, Shukra's virtuous 10th) is read as a spiritual
-// gain whatever it takes away materially, as moksha is the 12th's own matter.
+// this way is the site's own step. The 12th house (moksha) is tagged a possible spiritual gain, but grahaTransit keeps
+// it only when the gain is visible in the chart (twelfthSpirit); without it the 12th is a loss, and a spiritual loss
+// too when the graha is weak there. Guru's 9th and Shukra's virtuous 10th stay spiritual gains.
 const DOM = {
   0: ["m-h-", "r-h-", "m+h+", "r-m-", "h-r-", "m+h+", "h-", "h-r-", "m-h-", "m+", "m+h+", "m-s+"],
   1: ["h+", "m-", "m+h+", "h-r-", "m-h-", "m+h+", "m+r+", "m-h-", "h-", "m+", "m+h+", "m-h-s+"],
@@ -311,6 +312,11 @@ export function grahaTransit(ctx, sky, id) {
   // the tone: Janma rasi result by area (gains count 1.5, losses 1; a good transit obstructed by vedha loses its
   // gains), BAV, SAV, tara, kakshya, latta
   const dom = domainsOf(id, hMoon);
+  let spirit12 = null;
+  if (hMoon === 12) { // the 12th: a spiritual gain only when it is visible
+    spirit12 = twelfthSpirit(ctx, sky, id, sign, bav, sav);
+    dom.s = spirit12.visible ? 1 : spirit12.weak ? -1 : 0;
+  }
   if (good > 0 && vedha.length) for (const k in dom) if (dom[k] > 0) dom[k] = 0;
   const parts = {
     janma: Math.max(-1.5, Math.min(1.5, domainScore(dom) / 2)),
@@ -323,7 +329,23 @@ export function grahaTransit(ctx, sky, id) {
   const score = Object.values(parts).reduce((a, b) => a + b, 0);
   return { id, name: NAMES[id], lon, sign, deg, nak, pada: padaOf(lon), hMoon, hLagna: rel(ctx.L, sign), hPaaka: rel(ctx.paaka, sign), good, table: JANMA[id][hMoon - 1][1],
     vedha, aspSigns, aspHouses: aspSigns.map((s) => rel(ctx.L, s)), natal, arudhas, bav, sav, kakshya: k, kakshyaLord: kl, rekha, count, tara, special, latta, lattaOn: lt,
-    nakAsp, body, owns: id < 7 ? ctx.owns(id) : [], parts, score, dom };
+    nakAsp, body, owns: id < 7 ? ctx.owns(id) : [], parts, score, dom, spirit12 };
+}
+
+// Is a spiritual gain visible when graha id moves through the 12th from the Janma rasi (rasi `sign`)? Any of: the
+// graha is Guru or Ketu (the karakas of wisdom and moksha); it has 5 or more rekhas there in its BAV; transit Guru
+// joins or aspects that rasi; the rasi holds natal Guru or Ketu, or is the natal 12th or 9th house. Without any of
+// these the 12th is read as a loss; when the graha is also weak there (3 rekhas or fewer, or for Rahu a rasi under
+// 25 in the SAV) as a spiritual loss as well. (The site's own reading of the 12th as the house of moksha.)
+export function twelfthSpirit(ctx, sky, id, sign, bav, sav) {
+  const why = [], P = ctx.chart.planets, gs = Math.floor(sky.lon[4] / 30);
+  if (id === 4 || id === 8) why.push(`${NAMES[id]} is a karaka of ${id === 4 ? "wisdom" : "moksha"}`);
+  if (bav !== null && bav >= 5) why.push(`${bav} rekhas in its own BAV`);
+  if (id !== 4 && (gs === sign || aspectOffsets(4).some((o) => (gs + o - 1) % 12 === sign))) why.push("transit Guru joins or aspects the rasi");
+  [4, 8].forEach((n) => { if (P[n].sign === sign) why.push(`natal ${NAMES[n]} is in the rasi`); });
+  if (sign === (ctx.L + 11) % 12) why.push("it is the natal 12th house"); if (sign === (ctx.L + 8) % 12) why.push("it is the natal 9th house");
+  const weak = bav !== null ? bav <= 3 : sav < 25;
+  return { visible: why.length > 0, why, weak };
 }
 
 // All nine grahas at one moment, with the dasa lords weighted up (the book: the dasa lord's transit matters most).
@@ -341,7 +363,7 @@ export function skyReading(ctx, sky, dasaLords = []) {
 // Tone cuts: the 25th and 75th percentiles of the overall score (and of each area) over the lives of the 60 reference
 // charts, so that "supportive" and "testing" each describe about a quarter of all days (tools/transit_calibrate.mjs).
 // CUTS-BEGIN
-export const TONE_CUT = {score: [-0.491, 0.422], m: [-0.382, 0.189], h: [-0.516, -0.077], r: [-0.295, -0.003], s: [-0.05, 0.208]};
+export const TONE_CUT = {score: [-0.515, 0.4], m: [-0.382, 0.189], h: [-0.516, -0.077], r: [-0.295, -0.003], s: [-0.05, 0.164]};
 // CUTS-END
 export const toneOf = (s, k = "score") => (s >= TONE_CUT[k][1] ? "good" : s <= TONE_CUT[k][0] ? "hard" : "mixed");
 
@@ -376,7 +398,9 @@ const A_WORD = { 1: "the image in the world", 2: "money as seen by others", 3: "
 export function transitText(t, ctx) {
   const out = [];
   const g = t.good > 0 ? "a good transit" : t.good < 0 ? "a hard transit" : "a mixed one (the book's tables disagree here)";
-  out.push(`${ord(t.hMoon)} from the Janma rasi, ${g}: ${t.table} (${domainWords(domainsOf(t.id, t.hMoon)) || "no clear gain or loss"}).`);
+  out.push(`${ord(t.hMoon)} from the Janma rasi, ${g}: ${t.table} (${domainWords(t.dom) || "no clear gain or loss"}).`);
+  if (t.spirit12) out.push(t.spirit12.visible ? `The 12th is the house of moksha, and a spiritual gain is visible here (${list(t.spirit12.why)}), so it is read as a spiritual gain besides any material cost.`
+    : `The 12th is the house of moksha, but no spiritual gain is visible here, so it is read as a loss${t.spirit12.weak ? ", in spiritual life too, as the graha is weak in this rasi" : ""}.`);
   if (t.good > 0 && t.vedha.length) out.push(`But ${list(t.vedha.map((j) => NAMES[j]))} in the vedha house ${t.vedha.length > 1 ? "obstruct" : "obstructs"} it, so its good results are held back.`);
   if (t.owns.length) out.push(`In this chart it rules ${list(t.owns.map((h) => "H" + h))}, so the results touch ${list(t.owns.map((h) => HOUSE_WORD[h]))}.`);
   const asp = t.aspHouses.length ? `, aspecting ${list(t.aspHouses.map((h) => "H" + h))}` : "";
