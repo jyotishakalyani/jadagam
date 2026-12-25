@@ -25,7 +25,7 @@
 // The book gives the numbers P only for Surya..Shani, so Rahu and Ketu have no activity state here; the age, alertness
 // and mood are given for Surya..Shani only, as the book's rules speak of rasi dignity and friendship.
 // G for a birth before sunrise is counted from the previous sunrise, taken as 24 hours before the day's sunrise.
-import { relations } from "./pvr.js?v=57";
+import { relations } from "./pvr.js?v=58";
 
 export const PVR15 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 15";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
