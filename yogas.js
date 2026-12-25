@@ -117,11 +117,61 @@ function stronger(pp, p1, p2) { // house.stronger_planet_from_planet_positions (
   const lon = (p) => (has([7, 8], p) ? 30 - pp[p + 1][1][1] : pp[p + 1][1][1]); // indexes as if Lagna were first
   return lon(p1) > lon(p2) ? p1 : p2;
 }
-function owner(pp, sign) { // house.house_owner_from_planet_positions
+function owner(pp, sign, duringDasa = false) { // house.house_owner_from_planet_positions
   const pl = pp.slice(0, 10);
-  if (sign === 7) return stronger(pl, 2, 8);
-  if (sign === 10) return stronger(pl, 6, 7);
+  if (sign === 7) return duringDasa ? strongerDuringDasa(pl, 2, 8) : stronger(pl, 2, 8);
+  if (sign === 10) return duringDasa ? strongerDuringDasa(pl, 6, 7) : stronger(pl, 6, 7);
   return OWNERS[sign];
+}
+// stronger_planet_from_planet_positions(check_during_dhasa=True): before rule 5(b), rule 5(a) prefers the co-lord whose
+// rasi gives the longer Narayana dasa (PyJHora measures the dasa of the rasi each co-lord occupies).
+function strongerDuringDasa(pp, p1, p2) {
+  if (p1 === p2) return p1;
+  const sp = strongerNew(hToP(pp), p1, p2);
+  if (sp !== null) return sp;
+  const d1 = narayanaYears(pp, pp[p1 + 1][1][0]), d2 = narayanaYears(pp, pp[p2 + 1][1][0]);
+  if (d1 > d2) return p1; if (d2 > d1) return p2;
+  const lon = (p) => (has([7, 8], p) ? 30 - pp[p + 1][1][1] : pp[p + 1][1][1]);
+  return lon(p1) > lon(p2) ? p1 : p2;
+}
+// narayana._dhasa_duration (PVR §18.2.2): count from the rasi to its lord (backward for an even-footed rasi), less one;
+// 12 when the lord is in the rasi; +1 if the lord is exalted, -1 if debilitated.
+const EVEN_FOOTED = [3, 4, 5, 9, 10, 11];
+// Exaltation rasis of Surya..Shani. PyJHora's strength table marks Budha in Kanya as own rasi; the book counts it as
+// exalted there (Ex. 68: Mithuna dasa of 4 years), so these use the exaltation rasi itself.
+const EXALT_SIGN = [0, 1, 9, 5, 3, 11, 6];
+const exalted = (p, s) => (p < 7 ? EXALT_SIGN[p] === s : S[p][s] === EXALTED);
+function narayanaYears(pp, sign) {
+  const lord = owner(pp, sign), lh = pp[lord + 1][1][0];
+  let n = has(EVEN_FOOTED, sign) ? m12(sign - lh) : m12(lh - sign);
+  if (n <= 0) return 12; // the lord in the rasi: 12 years (only Budha in Kanya could be exalted there; Ex. 68 gives 12)
+  if (exalted(lord, lh)) n += 1; else if (S[lord][lh] === DEBILITATED) n -= 1;
+  return n;
+}
+// house.stronger_rasi_from_planet_positions (PVR §15.5.2). Returns [stronger rasi, rule that decided it].
+// 1 more grahas in it; 2 more of Budha, Guru and its lord in or aspecting it (rasi drishti; for Vrischika and Kumbha
+// both co-lords count, as the book's Exercise 26 does, where PyJHora counts Mangal or Shani only); 3 an exalted
+// graha in it; 4 its lord in a rasi of the other oddity; 5 dual > fixed > movable; 6 its lord (the stronger co-lord)
+// further advanced in its rasi.
+function strongerRasiRule(pp, r1, r2) {
+  if (r1 === r2) return [r1, 0];
+  const hp = hToP(pp), ph = pToH(hp), G = PLANETS;
+  const count = (r) => G.filter((p) => ph[p] === r).length;
+  if (count(r1) !== count(r2)) return [count(r1) > count(r2) ? r1 : r2, 1];
+  const rule2 = (r) => {
+    const lords = r === 7 ? [2, 8] : r === 10 ? [6, 7] : [OWNERS[r]], asp = aspectedPlanetsOfRaasi(hp, r);
+    const who = [3, 4, ...lords]; // as PyJHora, a lord that is Budha or Guru counts twice (Ex. 73: Vi > Pi)
+    return who.filter((x) => ph[x] === r).length + who.filter((x) => has(asp, x)).length;
+  };
+  if (rule2(r1) !== rule2(r2)) return [rule2(r1) > rule2(r2) ? r1 : r2, 2];
+  const ex = (r) => G.some((p) => ph[p] === r && exalted(p, r));
+  if (ex(r1) && !ex(r2)) return [r1, 3]; if (ex(r2) && !ex(r1)) return [r2, 3];
+  const odd = (s) => s % 2 === 0;
+  const other = (r) => odd(r) !== odd(ph[OWNERS[r]]);
+  if (other(r1) && !other(r2)) return [r1, 4]; if (other(r2) && !other(r1)) return [r2, 4];
+  if (modRank(r1) !== modRank(r2)) return [modRank(r1) > modRank(r2) ? r1 : r2, 5];
+  const adv = (r) => { const l = owner(pp, r); return has([7, 8], l) ? 30 - pp[l + 1][1][1] : pp[l + 1][1][1]; };
+  return [adv(r1) > adv(r2) ? r1 : r2, 6];
 }
 
 // ------------------------------------------------------------------ charts.py helpers
@@ -606,3 +656,9 @@ export function strongerPlanet(chart, tables, p1, p2) {
   const pp = [["L", [chart.lagna.sign, chart.lagna.deg]], ...chart.planets.map((p) => [p.id, [p.sign, p.deg]])];
   return stronger(pp, p1, p2);
 }
+
+// For dasas.js. P: [sign, deg in sign] for each graha 0-8 in the chart (rasi or a varga), L: [sign, deg] of its Lagna.
+const ppOf = (L, P) => [["L", L], ...P.map((x, id) => [id, x])];
+export function strongerRasi(tables, L, P, r1, r2) { S = tables.house_strengths_of_planets; return strongerRasiRule(ppOf(L, P), r1, r2); }
+export function dasaOwner(tables, L, P, sign) { S = tables.house_strengths_of_planets; return owner(ppOf(L, P), sign, true); }
+export function narayanaLength(tables, L, P, sign) { S = tables.house_strengths_of_planets; return narayanaYears(ppOf(L, P), sign); }

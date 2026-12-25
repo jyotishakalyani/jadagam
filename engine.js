@@ -172,6 +172,10 @@ export class Engine {
     return startUt + tz / 24;
   }
 
+  // Public for dasas.js: the end of a period of `years` dasa years from startJd (local-time Julian days).
+  dasaEndJd(startJd, tz, years) { return this.#dasaEnd(startJd, tz, years); }
+  dasaStartJd(jdBirth, tz, fractionElapsed, totalYears) { return this.#dasaStart(jdBirth, tz, fractionElapsed, totalYears); }
+
   #dasaEnd(startJd, tz, years) { // drik._get_dhasa_end_jd
     const jdUt = startJd - tz / 24;
     if (years === 0) return startJd;
@@ -181,13 +185,15 @@ export class Engine {
     return this.swe.solcross_ut(target, seed, TROPICAL) + tz / 24;
   }
 
-  vimsottari(chart) {
+  // offset: start from the lord of the 1st (birth star), 4th (kshema), 5th (utpanna) or 8th (adhana) star from
+  // Chandra's star, keeping the same balance (PVR §16.4.1); PyJHora's star_position_from_moon.
+  vimsottari(chart, offset = 1) {
     const swe = this.swe, tz = chart.input.tz, jd = chart.jd, Y = this.tables.vimsottari_years;
     const jdUt = jd - tz / 24;
     const yearLen = swe.solcross_ut(this.#sunTropical(jdUt), jdUt + 300, FLG_SWIEPH) - jdUt; // true tropical year
     const moon = chart.planets[1].lon;
     const nak = Math.floor(moon / ONE_STAR);
-    let lord = VIM_SEQ[(((nak - 2) % 9) + 9) % 9];
+    let lord = VIM_SEQ[(((nak + offset - 1 - 2) % 9) + 9) % 9];
     let start = this.#dasaStart(jd, tz, (moon - nak * ONE_STAR) / ONE_STAR, Y[lord]);
     const sign = (id) => chart.planets[id].sign;
     const mahas = [];
