@@ -17,6 +17,18 @@
   header h1 { margin: 0; font-size: 20px; font-weight: 600; }
   header span { color: #c8c3dc; font-size: 13px; }
   header .test { margin-left: auto; background: #f2d675; color: #4a3b00; border-radius: 10px; padding: 1px 8px; font-size: 11px; font-weight: 700; }
+  .banner { background: linear-gradient(90deg, #241f36, #3a3354 50%, #241f36); border-bottom: 2px solid #c9a227; padding: 8px 16px; }
+  .banner .row { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; gap: 6px; padding: 0 4px; overflow-x: auto; scrollbar-width: thin; }
+  .banner .ganesha, .banner .chakras { flex: none; }
+  .banner .rasis { flex: 1; display: flex; justify-content: space-between; gap: 4px; min-width: 620px; padding: 0 8px; }
+  .banner .rasi { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 46px; }
+  .banner .rasi b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 400 19px/1 "Segoe UI Symbol", "Noto Sans Symbols", "DejaVu Sans", serif;
+    color: #2d2a3e; border: 1.5px solid #c9a227; box-shadow: 0 0 0 2px rgba(201, 162, 39, .18); }
+  .banner .rasi.f b { background: var(--fire); } .banner .rasi.e b { background: var(--earth); }
+  .banner .rasi.a b { background: var(--air); } .banner .rasi.w b { background: var(--water); }
+  .banner .rasi span { font-size: 10.5px; color: #e9e3c9; letter-spacing: .2px; }
+  .banner .sep { flex: none; width: 1px; align-self: stretch; background: linear-gradient(#c9a22700, #c9a227, #c9a22700); margin: 0 4px; }
+  @media print { .banner { display: none; } }
   main { max-width: 1320px; margin: 0 auto; padding: 16px; }
   .card { background: var(--card); border: 1px solid #e4e1d8; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
   h2 { font-size: 16px; margin: 0 0 10px; }
@@ -256,9 +268,35 @@
 </head>
 <body>
 <header>
-  <h1>Jadagam</h1><span>Rasi chakra · Drishti · Predictions — calculated in your browser</span>
-  <span class="test">TEST SITE</span>
+  <h1>JyotishaKalyani</h1><span>Rasi chakra · Drishti · Predictions — calculated in your browser</span>
+  <span class="test" title="Beta version: still being built and checked">BETA</span>
 </header>
+<div class="banner" aria-label="Ganesha, the twelve rasis and the seven chakras">
+  <div class="row">
+    <svg class="ganesha" width="80" height="83" viewBox="0 0 62 64" role="img" aria-label="Ganesha">
+  <title>Ganesha</title>
+  <circle cx="31" cy="30" r="29" fill="#c9a227" opacity=".18"/>
+  <ellipse cx="14" cy="30" rx="11" ry="13" fill="#f4a64a" stroke="#c9741c" stroke-width="1"/>
+  <ellipse cx="48" cy="30" rx="11" ry="13" fill="#f4a64a" stroke="#c9741c" stroke-width="1"/>
+  <ellipse cx="14.5" cy="30" rx="6" ry="8" fill="#f7c27c"/>
+  <ellipse cx="47.5" cy="30" rx="6" ry="8" fill="#f7c27c"/>
+  <path d="M21 14 L24 6 L28 11 L31 3 L34 11 L38 6 L41 14 Z" fill="#f2c230" stroke="#b8860b" stroke-width="1"/>
+  <rect x="20.5" y="13.5" width="21" height="4" rx="1.5" fill="#d9443a" stroke="#b8860b" stroke-width=".8"/>
+  <ellipse cx="31" cy="29" rx="12" ry="12.5" fill="#f08c2e" stroke="#c9741c" stroke-width="1"/>
+  <path d="M31 37 C 32 45, 25 47, 25.5 54 C 26 60, 33.5 61, 35 56.5" fill="none" stroke="#c9741c" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M31 37 C 32 45, 25 47, 25.5 54 C 26 60, 33.5 61, 35 56.5" fill="none" stroke="#f08c2e" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M36.5 38 q 4 3 3 8" fill="none" stroke="#fff6df" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M27.5 33.5 q 3.5 2.5 7 0" fill="none" stroke="#c9741c" stroke-width="1"/>
+  <circle cx="26" cy="27" r="1.6" fill="#2d2a3e"/><circle cx="36" cy="27" r="1.6" fill="#2d2a3e"/>
+  <path d="M31 19.5 v5" stroke="#d9443a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M28 19.5 h6" stroke="#fff6df" stroke-width="1" stroke-linecap="round"/>
+</svg>
+    <span class="sep"></span>
+    <div class="rasis"><div class="rasi f" title="Mesha"><b>♈&#xFE0E;</b><span>Mesha</span></div><div class="rasi e" title="Vrishabha"><b>♉&#xFE0E;</b><span>Vrishabha</span></div><div class="rasi a" title="Mithuna"><b>♊&#xFE0E;</b><span>Mithuna</span></div><div class="rasi w" title="Kataka"><b>♋&#xFE0E;</b><span>Kataka</span></div><div class="rasi f" title="Simha"><b>♌&#xFE0E;</b><span>Simha</span></div><div class="rasi e" title="Kanya"><b>♍&#xFE0E;</b><span>Kanya</span></div><div class="rasi a" title="Tula"><b>♎&#xFE0E;</b><span>Tula</span></div><div class="rasi w" title="Vrischika"><b>♏&#xFE0E;</b><span>Vrischika</span></div><div class="rasi f" title="Dhanus"><b>♐&#xFE0E;</b><span>Dhanus</span></div><div class="rasi e" title="Makara"><b>♑&#xFE0E;</b><span>Makara</span></div><div class="rasi a" title="Kumbha"><b>♒&#xFE0E;</b><span>Kumbha</span></div><div class="rasi w" title="Meena"><b>♓&#xFE0E;</b><span>Meena</span></div></div>
+    <span class="sep"></span>
+    <svg class="chakras" width="58" height="86" viewBox="0 0 44 73.6" role="img" aria-label="The seven chakras, Muladhara to Sahasrara"><line x1="22" y1="6" x2="22" y2="64.2" stroke="#c9a227" stroke-width="1" opacity=".6"/><g><title>Sahasrara</title><ellipse cx="28.20" cy="8.00" rx="2.6" ry="1.5" transform="rotate(0.0 28.20 8.00)" fill="#9c6ade" opacity=".75"/><ellipse cx="27.37" cy="11.10" rx="2.6" ry="1.5" transform="rotate(30.0 27.37 11.10)" fill="#9c6ade" opacity=".75"/><ellipse cx="25.10" cy="13.37" rx="2.6" ry="1.5" transform="rotate(60.0 25.10 13.37)" fill="#9c6ade" opacity=".75"/><ellipse cx="22.00" cy="14.20" rx="2.6" ry="1.5" transform="rotate(90.0 22.00 14.20)" fill="#9c6ade" opacity=".75"/><ellipse cx="18.90" cy="13.37" rx="2.6" ry="1.5" transform="rotate(120.0 18.90 13.37)" fill="#9c6ade" opacity=".75"/><ellipse cx="16.63" cy="11.10" rx="2.6" ry="1.5" transform="rotate(150.0 16.63 11.10)" fill="#9c6ade" opacity=".75"/><ellipse cx="15.80" cy="8.00" rx="2.6" ry="1.5" transform="rotate(180.0 15.80 8.00)" fill="#9c6ade" opacity=".75"/><ellipse cx="16.63" cy="4.90" rx="2.6" ry="1.5" transform="rotate(210.0 16.63 4.90)" fill="#9c6ade" opacity=".75"/><ellipse cx="18.90" cy="2.63" rx="2.6" ry="1.5" transform="rotate(240.0 18.90 2.63)" fill="#9c6ade" opacity=".75"/><ellipse cx="22.00" cy="1.80" rx="2.6" ry="1.5" transform="rotate(270.0 22.00 1.80)" fill="#9c6ade" opacity=".75"/><ellipse cx="25.10" cy="2.63" rx="2.6" ry="1.5" transform="rotate(300.0 25.10 2.63)" fill="#9c6ade" opacity=".75"/><ellipse cx="27.37" cy="4.90" rx="2.6" ry="1.5" transform="rotate(330.0 27.37 4.90)" fill="#9c6ade" opacity=".75"/><circle cx="22" cy="8" r="4.3" fill="#9c6ade" stroke="#f6e7b0" stroke-width=".7"/></g><g><title>Ajna</title><ellipse cx="28.20" cy="17.60" rx="2.6" ry="1.5" transform="rotate(0.0 28.20 17.60)" fill="#5c5fd6" opacity=".75"/><ellipse cx="15.80" cy="17.60" rx="2.6" ry="1.5" transform="rotate(180.0 15.80 17.60)" fill="#5c5fd6" opacity=".75"/><circle cx="22" cy="17.6" r="4.3" fill="#5c5fd6" stroke="#f6e7b0" stroke-width=".7"/></g><g><title>Vishuddha</title><ellipse cx="28.20" cy="27.20" rx="2.6" ry="1.5" transform="rotate(0.0 28.20 27.20)" fill="#3b9ed8" opacity=".75"/><ellipse cx="26.38" cy="31.58" rx="2.6" ry="1.5" transform="rotate(45.0 26.38 31.58)" fill="#3b9ed8" opacity=".75"/><ellipse cx="22.00" cy="33.40" rx="2.6" ry="1.5" transform="rotate(90.0 22.00 33.40)" fill="#3b9ed8" opacity=".75"/><ellipse cx="17.62" cy="31.58" rx="2.6" ry="1.5" transform="rotate(135.0 17.62 31.58)" fill="#3b9ed8" opacity=".75"/><ellipse cx="15.80" cy="27.20" rx="2.6" ry="1.5" transform="rotate(180.0 15.80 27.20)" fill="#3b9ed8" opacity=".75"/><ellipse cx="17.62" cy="22.82" rx="2.6" ry="1.5" transform="rotate(225.0 17.62 22.82)" fill="#3b9ed8" opacity=".75"/><ellipse cx="22.00" cy="21.00" rx="2.6" ry="1.5" transform="rotate(270.0 22.00 21.00)" fill="#3b9ed8" opacity=".75"/><ellipse cx="26.38" cy="22.82" rx="2.6" ry="1.5" transform="rotate(315.0 26.38 22.82)" fill="#3b9ed8" opacity=".75"/><circle cx="22" cy="27.200000000000003" r="4.3" fill="#3b9ed8" stroke="#f6e7b0" stroke-width=".7"/></g><g><title>Anahata</title><ellipse cx="28.20" cy="36.80" rx="2.6" ry="1.5" transform="rotate(0.0 28.20 36.80)" fill="#3fae5a" opacity=".75"/><ellipse cx="25.10" cy="42.17" rx="2.6" ry="1.5" transform="rotate(60.0 25.10 42.17)" fill="#3fae5a" opacity=".75"/><ellipse cx="18.90" cy="42.17" rx="2.6" ry="1.5" transform="rotate(120.0 18.90 42.17)" fill="#3fae5a" opacity=".75"/><ellipse cx="15.80" cy="36.80" rx="2.6" ry="1.5" transform="rotate(180.0 15.80 36.80)" fill="#3fae5a" opacity=".75"/><ellipse cx="18.90" cy="31.43" rx="2.6" ry="1.5" transform="rotate(240.0 18.90 31.43)" fill="#3fae5a" opacity=".75"/><ellipse cx="25.10" cy="31.43" rx="2.6" ry="1.5" transform="rotate(300.0 25.10 31.43)" fill="#3fae5a" opacity=".75"/><circle cx="22" cy="36.800000000000004" r="4.3" fill="#3fae5a" stroke="#f6e7b0" stroke-width=".7"/></g><g><title>Manipura</title><ellipse cx="28.20" cy="46.40" rx="2.6" ry="1.5" transform="rotate(0.0 28.20 46.40)" fill="#f2c230" opacity=".75"/><ellipse cx="23.92" cy="52.30" rx="2.6" ry="1.5" transform="rotate(72.0 23.92 52.30)" fill="#f2c230" opacity=".75"/><ellipse cx="16.98" cy="50.04" rx="2.6" ry="1.5" transform="rotate(144.0 16.98 50.04)" fill="#f2c230" opacity=".75"/><ellipse cx="16.98" cy="42.76" rx="2.6" ry="1.5" transform="rotate(216.0 16.98 42.76)" fill="#f2c230" opacity=".75"/><ellipse cx="23.92" cy="40.50" rx="2.6" ry="1.5" transform="rotate(288.0 23.92 40.50)" fill="#f2c230" opacity=".75"/><circle cx="22" cy="46.400000000000006" r="4.3" fill="#f2c230" stroke="#f6e7b0" stroke-width=".7"/></g><g><title>Svadhishthana</title><ellipse cx="28.20" cy="56.00" rx="2.6" ry="1.5" transform="rotate(0.0 28.20 56.00)" fill="#f08c2e" opacity=".75"/><ellipse cx="25.10" cy="61.37" rx="2.6" ry="1.5" transform="rotate(60.0 25.10 61.37)" fill="#f08c2e" opacity=".75"/><ellipse cx="18.90" cy="61.37" rx="2.6" ry="1.5" transform="rotate(120.0 18.90 61.37)" fill="#f08c2e" opacity=".75"/><ellipse cx="15.80" cy="56.00" rx="2.6" ry="1.5" transform="rotate(180.0 15.80 56.00)" fill="#f08c2e" opacity=".75"/><ellipse cx="18.90" cy="50.63" rx="2.6" ry="1.5" transform="rotate(240.0 18.90 50.63)" fill="#f08c2e" opacity=".75"/><ellipse cx="25.10" cy="50.63" rx="2.6" ry="1.5" transform="rotate(300.0 25.10 50.63)" fill="#f08c2e" opacity=".75"/><circle cx="22" cy="56.00000000000001" r="4.3" fill="#f08c2e" stroke="#f6e7b0" stroke-width=".7"/></g><g><title>Muladhara</title><ellipse cx="28.20" cy="65.60" rx="2.6" ry="1.5" transform="rotate(0.0 28.20 65.60)" fill="#d9443a" opacity=".75"/><ellipse cx="22.00" cy="71.80" rx="2.6" ry="1.5" transform="rotate(90.0 22.00 71.80)" fill="#d9443a" opacity=".75"/><ellipse cx="15.80" cy="65.60" rx="2.6" ry="1.5" transform="rotate(180.0 15.80 65.60)" fill="#d9443a" opacity=".75"/><ellipse cx="22.00" cy="59.40" rx="2.6" ry="1.5" transform="rotate(270.0 22.00 59.40)" fill="#d9443a" opacity=".75"/><circle cx="22" cy="65.60000000000001" r="4.3" fill="#d9443a" stroke="#f6e7b0" stroke-width=".7"/></g></svg>
+  </div>
+</div>
 <main>
   <section class="card no-print">
     <form id="f" autocomplete="off">
