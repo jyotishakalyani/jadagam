@@ -4,7 +4,7 @@
 // caution is kept in what the site shows: these are general tools, not infallible, and must never be used to frighten
 // anyone; they only mark times to take care of health and to do remedies.
 
-import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=42";
+import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=43";
 
 export const PVR14 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 14";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -89,8 +89,12 @@ export function longevity(chart, tables) {
   }
 
   // ---- the method of three pairs (Tables 33 and 34)
+  // When the 8th rasi has two lords and the stronger is the Lagna lord itself (Mesha Lagna: Mangal rules Vrischika too),
+  // the pair takes the other co-lord (the book's Ex. 87 and 92 pair Mangal with Ketu).
+  const e8l = lord(EIGHTH[L]), other = [7, 10].includes(EIGHTH[L]) ? { 2: 8, 8: 2, 6: 7, 7: 6 }[e8l] : null;
+  const pairLord = e8l === lord(L) && other != null ? other : e8l;
   const pairs = [
-    ["the Lagna lord and the 8th lord (Table 32)", sg(lord(L)), sg(lord(EIGHTH[L]))],
+    ["the Lagna lord and the 8th lord (Table 32)", sg(lord(L)), sg(pairLord)],
     ["Chandra and Shani", sg(1), sg(6)],
     ["the Lagna and the Hora Lagna", L, chart.hl?.sign],
   ].map(([what, a, b]) => ({ what, a, b, span: b == null ? null : pairSpan(a, b) }));

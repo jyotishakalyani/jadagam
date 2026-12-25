@@ -96,7 +96,7 @@ node tools/life_check.mjs           # test the predictions on known lives; updat
 
 ## Notes
 
-- When you change `app.js`, `engine.js`, `strength.js`, `gender.js`, `topics.js`, `yogas.js`, `readings.js`, `vargas.js`, `vargaread.js`, `pvr.js`, `karakas.js`, `lifeline.js`, `conditions.js`, `rajayogas.js`, `ashtakavarga.js`, `functional.js`, `avasthas.js`, `dasas.js`, `longevity.js` or `verdicts.js` (or a file in `data/`), raise the `?v=` number in `index.html`, in the imports at the top of `app.js` and in the other modules that carry it (`vargaread.js`, `karakas.js`, `topics.js`, `conditions.js`, `verdicts.js`), so visitors never load a mix of old and new files.
+- When you change `app.js`, `engine.js`, `strength.js`, `gender.js`, `topics.js`, `yogas.js`, `readings.js`, `vargas.js`, `vargaread.js`, `pvr.js`, `karakas.js`, `lifeline.js`, `conditions.js`, `rajayogas.js`, `ashtakavarga.js`, `functional.js`, `avasthas.js`, `dasas.js`, `rasidasas.js`, `longevity.js` or `verdicts.js` (or a file in `data/`), raise the `?v=` number in `index.html`, in the imports at the top of `app.js` and in the other modules that carry it (`vargaread.js`, `karakas.js`, `topics.js`, `conditions.js`, `verdicts.js`), so visitors never load a mix of old and new files.
 
 - The city list gives each place's current standard time zone, with no daylight-saving history. For births during daylight saving time, add 1 hour to the time zone field.
 - Rahu and Ketu are given only the 7th aspect. Ketu is Rahu + 180°, using PyJHora's default true node.

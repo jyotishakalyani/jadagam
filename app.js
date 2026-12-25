@@ -1,25 +1,26 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=42";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=43";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=42";
-import { grahaStrength, CONDITIONS } from "./strength.js?v=42";
-import { genderize } from "./gender.js?v=42";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=42";
-import { findYogas } from "./yogas.js?v=42";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=42";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=42";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=42";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=42";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=42";
-import { judgeGrahas } from "./conditions.js?v=42";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=42";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=42";
-import { argalaReadings } from "./argala.js?v=42";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=42";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=42";
-import { AREAS } from "./vargaread.js?v=42";
-import { dasaAnalysis, PVR16 } from "./dasas.js?v=42";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=42";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=42";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=43";
+import { grahaStrength, CONDITIONS } from "./strength.js?v=43";
+import { genderize } from "./gender.js?v=43";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=43";
+import { findYogas } from "./yogas.js?v=43";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=43";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=43";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=43";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=43";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=43";
+import { judgeGrahas } from "./conditions.js?v=43";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=43";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=43";
+import { argalaReadings } from "./argala.js?v=43";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=43";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=43";
+import { AREAS } from "./vargaread.js?v=43";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=43";
+import { rasiDasaAnalysis, PVR19 } from "./rasidasas.js?v=43";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=43";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=43";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -47,9 +48,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=42").then((r) => r.json()),
-      fetch("data/predictions.json?v=42").then((r) => r.json()),
-      fetch("data/yogas.json?v=42").then((r) => r.json()),
+      fetch("data/tables.json?v=43").then((r) => r.json()),
+      fetch("data/predictions.json?v=43").then((r) => r.json()),
+      fetch("data/yogas.json?v=43").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -148,6 +149,13 @@ $("#f").addEventListener("submit", async (e) => {
     chart.sthira = sthiraKarakas(chart, engine.tables); // father, mother, younger siblings, maternal relatives, husband, wife, elder siblings
     chart.areas = vargaReadings(chart, engine.tables); // readings from the divisional charts, by area of life
     chart.dasas = dasaAnalysis(chart, engine.tables, engine); // Vimsottari variations, Ashtottari, Narayana dasas and their readings (PVR ch. 16-18)
+    chart.rdasas = rasiDasaAnalysis(chart, engine.tables, engine, Date.now(), chart.dasas.lv); // Kendradi, Sudasa, Drig, Shoola dasas, Kalachakra (PVR ch. 19-24)
+    { // Sudasa (money, power, status) and Kalachakra join the combined view of the current period, at less weight.
+      const D = chart.dasas, RD = chart.rdasas, v = (t) => ({ good: 1.2, mixed: 0, hard: -1 }[t]), extra = [];
+      if (RD.suNow) extra.push(["Sudasa (money, power and status)", v(RD.suNow.tone), 0.6]);
+      if (RD.kcNow) extra.push(["Kalachakra dasa (how connected one feels)", v(RD.kcNow.tone), 0.6]);
+      D.combined = combine(D.vr, D.nr, D.areas, chart, extra);
+    }
     pinned = preview = null;
     $("#out").hidden = false;
     renderAll();
@@ -992,6 +1000,7 @@ function drawPredictions() {
     }],
   ];
   if (chart.dasas) tabs.push(["Narayana dasa", () => narayanaTable()], ["Ashtottari dasa", () => ashtottariTable()]);
+  if (chart.rdasas) tabs.push(["Kendradi, Sudasa, Drig", () => kendradiTables()], ["Shoola dasas", () => shoolaTables()], ["Kalachakra dasa", () => kalachakraTable()]);
   predTabs = tabs; predCaution = caution;
   $("#topics").replaceChildren(caution(), topicView());
   const bar = $("#ptabs"); bar.innerHTML = "";
@@ -1229,7 +1238,7 @@ function dasaReadingsView(mk, adj) {
   f.append(mk("h3", "ysub", "This period, all the dasas together"));
   const top = mk("div", "oitem now dcomb t-" + C.tone);
   const h = mk("h4", "", C.head + " "); h.append(toneTag(C.tone));
-  top.append(h, mk("p", "", `Read through Vimsottari (by Rath's tripod) and the Narayana dasa of the rasi chart: ${C.spread}.`));
+  top.append(h, mk("p", "", `Read through Vimsottari (by Rath's tripod) and the Narayana dasa of the rasi chart, with Sudasa and Kalachakra dasa at less weight: ${C.spread}.`));
   const ul = mk("ul", "dvotes");
   C.votes.forEach(([what, sc]) => { const li = mk("li", "", what + ": "); li.append(toneTag(sc >= 1 ? "good" : sc <= -0.5 ? "hard" : "mixed")); ul.append(li); });
   top.append(ul);
@@ -1305,6 +1314,30 @@ function dasaReadingsView(mk, adj) {
     });
     f.append(box);
   }
+  // 4b. Kendradi, Sudasa, Drig and Kalachakra dasas (ch. 19-21, 24)
+  const RD = chart.rdasas;
+  if (RD) {
+    f.append(mk("h3", "ysub", "More dasas: Kendradi, Sudasa, Drig and Kalachakra (ch. 19–21, 24)"));
+    const box = mk("div", "olist");
+    box.append(mk("p", "note", `Each dasa shows its own side of life (${PVR19}): Lagna Kendradi dasa and Sudasa (from Sree Lagna, ${RASIS[RD.su.SL.sign]} ${RD.su.SL.deg.toFixed(1)}°) show material success, money, power and status; Drigdasa shows the growth of spiritual vision; Kalachakra dasa shows how connected one feels to what happens. Below are the book's markers for the rasis running now; a rasi with none of them is simply quiet for that dasa's matters.`));
+    const item = (label, x, extra) => {
+      if (!x) return;
+      const d = mk("div", "oitem now t-" + x.tone), hh = mk("h4", "", `${label}: ${x.maha.name} dasa${x.antar ? ", " + x.antar.name + " antardasa" : ""} `);
+      hh.append(toneTag(x.tone));
+      d.append(hh, mk("p", "dates", `${x.maha.start_date} to ${x.maha.end_date}${x.antar ? `; antardasa ${x.antar.start_date} to ${x.antar.end_date}` : ""}`));
+      const say = (who, F) => (F.good.length || F.bad.length ? `${who}: ${[...F.good, ...F.bad].join("; ")}.` : `${who}: none of the book's markers for this dasa.`);
+      d.append(mk("p", "", say(x.maha.name, x.facts)));
+      if (x.antar && x.antar.rasi !== x.maha.rasi) d.append(mk("p", "", say(`${x.antar.name} (antardasa)`, x.aFacts)));
+      if (extra) d.append(mk("p", "note", extra));
+      box.append(d);
+    };
+    item("Lagna Kendradi dasa", RD.kdNow);
+    item("Sudasa", RD.suNow);
+    item("Drigdasa", RD.dgNow);
+    const K = RD.kcNow, kc = RD.kc;
+    item("Kalachakra dasa", K, K && `Chandra is in a ${kc.savya ? "savya (zodiacal)" : "apasavya (anti-zodiacal)"} star; the deha (body) rasi is ${RASIS[kc.deha]} and the jeeva (life) rasi ${RASIS[kc.jeeva]}: malefics transiting the deha rasi call for care against accidents, benefics in the jeeva rasi cheer the spirit and malefics there dull it.${K.gati ? ` ${K.maha.name} dasa came by a ${K.gati.name}; the book's results for that in a ${kc.savya ? "savya" : "apasavya"} star: ${K.gati.result}.` : ""}`);
+    f.append(box);
+  }
   // 5. Longevity tools (ch. 14)
   const LV = D.lv;
   {
@@ -1314,7 +1347,16 @@ function dasaReadingsView(mk, adj) {
     d.append(mk("p", "", `Marakas: ${LV.marakas.map(describeMaraka).join("; ")}${LV.maybe.length ? `; also possibly ${LV.maybe.map(describeMaraka).join("; ")}` : ""}. Maraka sthanas: ${RASIS[LV.sthanas[0]]} (H2) and ${RASIS[LV.sthanas[1]]} (H7).`),
       mk("p", "", `Rudra: ${chart.planets[LV.rudra].name} (${LV.rudraWhy})${LV.rudras.length > 1 ? `, and also ${chart.planets[LV.rudras[1]].name}, the weaker, which is afflicted` : ""}; the Trishoola rasis are ${LV.trishoola.map((x) => RASIS[x]).join(", ")}.${LV.mahesh != null ? ` Maheswara, who shows the soul's way to liberation: ${chart.planets[LV.mahesh].name} (${LV.maheshWhy}).` : ""}`),
       mk("p", "", `Method of three pairs: ${pr}. Together: ${LV.three.span ? `${LV.three.span} life (${SPAN_YEARS[LV.three.span]}${LV.three.years ? `; Parasara's full span for this case ${LV.three.years} years` : ""}), as ${LV.three.how}` : "not known"}. The eighth lord method (from ${RASIS[LV.eighth.ref]}, the stronger of the Lagna and the 7th; its 8th lord ${chart.planets[LV.eighth.lord].name} is in the ${LV.eighth.house}${({ 1: "st", 2: "nd", 3: "rd" }[LV.eighth.house] || "th")} from it) gives ${LV.eighth.span} life.`),
-      mk("p", "note", `After ${PVR14}, in our own words. The book stresses that these methods are not infallible (in its own exercise one method failed) and that this knowledge must never be used to frighten anyone: an ethical reading only advises care before sensitive periods and suggests remedies. The dasas for timing death (Shoola dasa) are not used here.`));
+      mk("p", "note", `After ${PVR14}, in our own words. The book stresses that these methods are not infallible (in its own exercise one method failed) and that this knowledge must never be used to frighten anyone: an ethical reading only advises care before sensitive periods and suggests remedies.`));
+    const AY = RD && RD.ayur;
+    if (AY) {
+      const ns = RD.nsNow, sd = RD.sdNow;
+      const careNs = AY.ns.mahas.filter((m) => m.key).map((m) => `${m.name} (${m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)})`);
+      const careSd = AY.marked.filter((m) => !m.spared).map((m) => `${m.name} (${m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)})`);
+      d.append(mk("p", "", `The book's ayur dasas (ch. 22–23): Niryaana Shoola dasa runs from ${RASIS[AY.ns.seed]} (the stronger of H2 and H8), now ${ns ? `${ns.name} (${ns.start_date} to ${ns.end_date})${ns.why.length ? ", " + ns.why.join(", ") : ""}` : "past its 96 years"}; Shoola dasa runs from ${RASIS[AY.sd.seed]}, now ${sd ? `${sd.name} (${sd.start_date} to ${sd.end_date})${sd.why.length ? ", " + sd.why.join(", ") : ""}` : "past its 108 years"}.`),
+        mk("p", "", AY.span ? `In the ${AY.span}-life span of the three pairs, the periods that most call for care with health are, by Niryaana Shoola dasa, ${careNs.length ? careNs.join(", ") : "none (no Trishoola dasa falls in the span)"}, and by Shoola dasa ${careSd.length ? careSd.join(", ") : "none"}.` : "The span by three pairs is not known, so no period is singled out."),
+        mk("p", "note", "These dasas are what the book uses to time the end of life. The site shows them only as periods for extra care, check-ups and remedies: the book itself calls its methods the tip of an iceberg, its examples need judgement to choose among several candidates, and none of this can tell anyone when a life will end. See the Shoola dasas tab for all the periods."));
+    }
     f.append(d);
   }
   // 6. Ashtottari
@@ -1343,6 +1385,63 @@ function narayanaTable() {
     m.antars.forEach((a) => body.append(mk("p", a.start <= now && now < a.end ? "bk cur" : "bk", `${a.name}: ${a.start_date} – ${a.end_date}${a.start <= now && now < a.end ? "  ← running now" : ""}`)));
     det.append(body); f.append(det);
   });
+  return f;
+}
+// A rasi dasa as tappable mahadasas with their antardasas; note(m) adds a line to a dasa's heading.
+function rasiDasaList(mahas, now, note = () => "") {
+  const f = document.createDocumentFragment();
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  mahas.forEach((m) => {
+    const cur = m.start <= now && now < m.end;
+    const det = mk("details", "maha" + (cur ? " cur" : "")); det.open = cur;
+    const yrs = m.left != null ? `${m.left.toFixed(2)} of ${m.years} years left at birth` : `${+m.years.toFixed(2)} years`;
+    det.append(mk("summary", "", `${m.name} dasa, ${yrs} (${m.start_date} – ${m.end_date})${m.cycle === 2 ? ", second cycle" : ""}${note(m) ? " · " + note(m) : ""}`));
+    const body = mk("div", "body");
+    m.antars.forEach((a) => body.append(mk("p", a.start <= now && now < a.end ? "bk cur" : "bk", `${a.name}: ${a.start_date} – ${a.end_date}${a.start <= now && now < a.end ? "  ← running now" : ""}`)));
+    det.append(body); f.append(det);
+  });
+  return f;
+}
+function kendradiTables() {
+  const RD = chart.rdasas, f = document.createDocumentFragment(), now = RD.t;
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const dir = (d) => (d === 1 ? "forward" : "backward");
+  f.append(mk("h3", "ysub", "Lagna Kendradi rasi dasa (ch. 19)"),
+    mk("p", "note", `From ${RASIS[RD.kd.seed]}, the stronger of the Lagna and the 7th (rule ${RD.kd.rule} of §15.5.2), going ${dir(RD.kd.dir)}: first the kendras from it, then the panapharas, then the apoklimas. The book ties this order to Lakshmi, so the dasa shows periods of prosperity. Dasa years as in Narayana dasa. The book gives no antardasa rule here; the site uses Narayana dasa's, and a second cycle of the remaining years as in Narayana dasa.`),
+    rasiDasaList(RD.kd.mahas, now));
+  f.append(mk("h3", "ysub", "Sudasa (ch. 20)"),
+    mk("p", "note", `From Sree Lagna (${RASIS[RD.su.SL.sign]} ${RD.su.SL.deg.toFixed(2)}°: the Lagna moved on by as much of the zodiac as Chandra has run of its nakshatra), going ${dir(RD.su.dir)} through the kendras, panapharas and apoklimas from it. Only the part of the first dasa that Sree Lagna has still to cross in its rasi is left at birth. The book counts Sudasa the better dasa for money, power and status: dasas of the rasis holding, opposite or aspecting the hora lagna bring wealth, those of the ghatika lagna power, upachayas from the arudha lagna rising status, and the 8th and 12th from it setbacks. Antardasas and the second cycle as above.`),
+    rasiDasaList(RD.su.mahas, now));
+  f.append(mk("h3", "ysub", "Drigdasa (ch. 21)"),
+    mk("p", "note", "Three groups: the 9th, 10th and 11th houses, each followed by the three rasis it aspects, taken forward from an odd-footed house and backward from an even-footed one. It shows the growth of spiritual vision: the dasas of the arudha lagna (renunciation, where the chart has yogas for it) and of rasis aspecting it (outer activities), of the Lagna and the 7th (inner awakening), of rasis holding or aspecting A5 (mantra practice), of the rasi of A8 (yogic practice) and of the rasi of Ketu (steps toward liberation). Dasa years as in Narayana dasa; antardasas and the second cycle as above."),
+    rasiDasaList(RD.dg.mahas, now));
+  return f;
+}
+function shoolaTables() {
+  const RD = chart.rdasas, AY = RD.ayur, f = document.createDocumentFragment(), now = RD.t;
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  f.append(mk("p", "note", `The book's two ayur (longevity) dasas (${PVR19.replace("ch. 19–24", "ch. 22–23")}), in our own words. The book uses them to time the end of life and warns that what it teaches is only the beginning of the subject. The site marks the rasis its rules single out only as periods for extra care with health, never as a date of death; the longevity span is the method of three pairs (${AY.span || "not known"} life here).`));
+  f.append(mk("h3", "ysub", "Niryaana Shoola dasa (ch. 22)"),
+    mk("p", "note", `From ${RASIS[AY.ns.seed]}, the stronger of H2 and H8 (rule ${AY.ns.rule} of §15.5.2), going ${AY.ns.dir === 1 ? "forward" : "backward"}${chart.planets[6].sign === AY.ns.seed ? " (Shani in it makes it forward)" : ""}; movable rasis 7 years, fixed 8, dual 9. It follows the movement of life (praana): the dasas of the Trishoola rasis (${AY.lv.trishoola.map((r) => RASIS[r]).join(", ")}, the trines from Rudra) and of strong maraka rasis are the sensitive ones, chiefly the Trishoola dasa that falls in the longevity span. Antardasas by Narayana dasa's rule, as the author suggests.`),
+    rasiDasaList(AY.ns.mahas, now, (m) => [m.why.join(", "), m.inSpan && m.why.length ? "in the span" : ""].filter(Boolean).join("; ")));
+  f.append(mk("h3", "ysub", "Shoola dasa (ch. 23)"),
+    mk("p", "note", `From ${RASIS[AY.sd.seed]}, the stronger of the Lagna and the 7th, always forward, 9 years each; 12 antardasas of 9 months from the stronger of the dasa rasi and its 7th. It shows Shiva's steady force and brings illness, suffering and the troubles of relatives. The sensitive dasas, after the author's own findings: the arudha lagna (${RASIS[AY.AL]}) and its trines, and the 3rd and 8th from it when malefics or marakas join or aspect them; a rasi with or aspected by the atma karaka or Guru is usually spared. Short life looks to dasas 1–4, middle to 5–8, long to 9–12.`),
+    rasiDasaList(AY.sd.mahas, now, (m) => [m.why.join(", "), m.spared, m.inSpan && m.why.length ? "in the span" : ""].filter(Boolean).join("; ")));
+  f.append(mk("h3", "ysub", "Shoola dasas of relatives (§23.5)"),
+    mk("p", "note", "For a relative, Shoola dasa starts from the stronger of the house that stands for them and its 7th; its dasas of the trines from the relative's sthira karaka and from the arudha of that house are the times when the relative's health needs care. Shown with the same caution as above."));
+  AY.relatives.forEach((x) => {
+    const hard = x.d.mahas.filter((m) => m.why.length).map((m) => `${m.name} ${m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)}`);
+    f.append(mk("p", "", `${x.name} Shoola dasa (the ${x.who}, from H${x.house}: ${RASIS[x.d.seed]} first): sensitive dasas ${hard.length ? hard.join(", ") : "none"} (trines from ${chart.planets[x.karaka].name} in ${RASIS[chart.planets[x.karaka].sign]} and from A${x.house} in ${RASIS[x.A]}).`));
+  });
+  return f;
+}
+function kalachakraTable() {
+  const RD = chart.rdasas, K = RD.kc, f = document.createDocumentFragment(), now = RD.t;
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const STAR = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"];
+  f.append(mk("p", "note", `Kalachakra dasa (${PVR19.replace("ch. 19–24", "ch. 24")}), which Parasara called the most respected dasa. Chandra is in ${STAR[K.nak]} pada ${K.pada + 1}, a ${K.savya ? "savya (zodiacal)" : "apasavya (anti-zodiacal)"} star; its nine rasis are ${K.seq.map((r) => RASIS[r]).join(", ")} (paramayush ${K.param} years). Chandra had run ${(K.done * 100).toFixed(1)}% of the pada, so that share of the ${K.param} years was over at birth and ${RASIS[K.seq[K.first]]} dasa had ${K.left.toFixed(2)} years left. Years by the rasi's lord: Simha 5, Kataka 21, Mangal's rasis 7, Budha's 9, Guru's 10, Shukra's 16, Shani's 4. Each dasa has nine antardasas from its own rasi onward, in proportion to their years. Deha rasi ${RASIS[K.deha]}, jeeva rasi ${RASIS[K.jeeva]}. The book prefers 360-day years for this nakshatra dasa; the site uses solar years, as for its other dasas.`));
+  f.append(rasiDasaList(K.mahas, now, (m) => (m.gati ? { lion: "lion's leap", monkey: "monkey's leap", frog: "frog's leap" }[m.gati] : "")));
+  f.append(mk("p", "note", "Reading (§24.3): a dasa gives the natural results of its rasi, of the houses and grahas in it in the divisional chart of the matter (D10 for career, D24 for learning and so on) and of its lord; rasis with 30 or more SAV rekhas in that chart give their best. A dasa reached by a leap (lion, monkey or frog) brings the special results the book lists for it."));
   return f;
 }
 function ashtottariTable() {

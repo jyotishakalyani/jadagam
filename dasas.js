@@ -7,10 +7,10 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=42";
-import { vargaSign } from "./vargas.js?v=42";
-import { bhavaArudhas } from "./arudhas.js?v=42";
-import { longevity } from "./longevity.js?v=42";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=43";
+import { vargaSign } from "./vargas.js?v=43";
+import { bhavaArudhas } from "./arudhas.js?v=43";
+import { longevity } from "./longevity.js?v=43";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -27,7 +27,7 @@ const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th"); // n is 1-12 
 const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const EXALTED = 4, OWN = 5, DEBILITATED = 0;
 // Rasi drishti: movable rasis aspect the fixed ones except the next; fixed the movable except the previous; dual the other duals.
-const rasiAspects = (a, b) => {
+export const rasiAspects = (a, b) => {
   if (a === b) return false;
   const t = (s) => s % 3; // 0 movable, 1 fixed, 2 dual
   if (t(a) === 0) return t(b) === 1 && b !== (a + 1) % 12;
@@ -45,13 +45,13 @@ export function positions(chart, n = 1) {
 // ------------------------------------------------------------------ period dates
 // Ends as PyJHora: the real (Sun-return) end of each period, guarded by the average year; sub-periods chained, the
 // last one ending exactly with its parent.
-function endOf(engine, chart, start, years) {
+export function endOf(engine, chart, start, years) {
   if (years <= 0) return start;
   const naive = start + years * chart.dasha.year_length;
   const real = engine.dasaEndJd(start, chart.input.tz, years);
   return Math.abs(real - naive) > 30 ? naive : real;
 }
-function split(engine, chart, start, end, years, parts) { // parts: [[key, weight], ...] summing to 1
+export function split(engine, chart, start, end, years, parts) { // parts: [[key, weight], ...] summing to 1
   const out = [];
   let cursor = start;
   parts.forEach(([key, w], i) => {
@@ -65,9 +65,9 @@ function split(engine, chart, start, end, years, parts) { // parts: [[key, weigh
   });
   return out;
 }
-const dated = (engine, x) => Object.assign(x, { start_date: engine.dateOf(x.start), end_date: engine.dateOf(x.end) });
-const nowJd = (chart, nowMs = Date.now()) => nowMs / 86400000 + 2440587.5 + chart.input.tz / 24;
-const running = (arr, t) => arr.find((x) => x.start <= t && t < x.end) || null;
+export const dated = (engine, x) => Object.assign(x, { start_date: engine.dateOf(x.start), end_date: engine.dateOf(x.end) });
+export const nowJd = (chart, nowMs = Date.now()) => nowMs / 86400000 + 2440587.5 + chart.input.tz / 24;
+export const running = (arr, t) => arr.find((x) => x.start <= t && t < x.end) || null;
 
 // ------------------------------------------------------------------ Narayana dasa (ch. 18)
 // Order of the dasas from the seed (Table 40): movable seed one rasi at a time, fixed every 6th, dual by trines;
@@ -82,7 +82,7 @@ export function narayanaProgression(seed, P) {
 }
 // Antardasas (§18.3): from the rasi holding the lord of the stronger of the dasa rasi and its 7th; forward from an odd
 // rasi, backward from an even one; Shani in that stronger rasi makes it forward, Ketu there reverses it.
-function antarOrder(tables, pos, rasi) {
+export function antarOrder(tables, pos, rasi) {
   const [seed] = strongerRasi(tables, pos.L, pos.P, rasi, (rasi + 6) % 12);
   const start = pos.P[dasaOwner(tables, pos.L, pos.P, seed)][0];
   let dir = start % 2 === 0 ? 1 : -1;
@@ -188,7 +188,7 @@ export function vimsottariChoice(chart, tables, lv = longevity(chart, tables)) {
 
 // ------------------------------------------------------------------ readings of the running periods
 // Natural benefics and malefics as PyJHora finds them for this chart (Chandra by paksha, Budha by association).
-function natures(chart) {
+export function natures(chart) {
   const F = chart.found || {};
   const ben = new Set((F.benefics || [4, 5]).filter((x) => typeof x === "number"));
   return { ben, mal: new Set([0, 1, 2, 3, 4, 5, 6, 7, 8].filter((x) => !ben.has(x))) };
@@ -421,7 +421,8 @@ export function dasaAnalysis(chart, tables, engine, nowMs = Date.now()) {
 }
 
 // The site's own synthesis: the current period seen through all the dasas together.
-function combine(vr, nr, areas, chart) {
+// extra: more votes [label, score, weight] from other dasa systems (app.js adds Sudasa and Kalachakra, rasidasas.js).
+export function combine(vr, nr, areas, chart, extra = []) {
   const votes = [];
   if (vr) {
     votes.push(["Vimsottari mahadasa (from Surya)", vr.maha.read.score, 1]);
@@ -432,6 +433,7 @@ function combine(vr, nr, areas, chart) {
     votes.push(["Narayana dasa (dasa lagna)", nr.score, 1]);
     if (nr.antar) votes.push(["Narayana antardasa", nr.aTone === "good" ? 1 : nr.aTone === "hard" ? -1 : 0, 0.6]);
   }
+  votes.push(...extra);
   const w = votes.reduce((a, v) => a + v[2], 0) || 1;
   const score = votes.reduce((a, v) => a + v[1] * v[2], 0) / w;
   const tones = votes.map((v) => toneWord(v[1]));
