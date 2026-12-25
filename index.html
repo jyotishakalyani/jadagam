@@ -113,8 +113,12 @@
   .stylebtn button:last-of-type { border-radius: 0 14px 14px 0; border-left: 0; }
   .stylebtn button.on { background: var(--accent); color: #fff; }
   #out.basic .detail-only { display: none !important; }
-  .viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-  .viewbar .note { margin: 0; }
+  .viewpick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 13.5px; color: var(--ink); }
+  form .viewpick { grid-column: 1 / -1; }
+  .viewpick label { flex-direction: row; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink); cursor: pointer; }
+  .viewpick input { width: auto; margin: 0; accent-color: var(--accent); }
+  .viewpick .vlabel { font-weight: 600; color: var(--muted); }
+  .viewpick .note { flex-basis: 100%; margin: 0; }
   .dlbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .dlbar button.ghost { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   .dlbar .note { flex-basis: 100%; }
@@ -319,7 +323,9 @@
         </div>
         <p class="note">The city list gives today's standard time zone. For a birth during daylight saving time, add 1 hour here.</p>
       </details>
-      <button type="submit" id="go" disabled>Show Jadagam</button>
+      <div class="viewpick" role="radiogroup" aria-label="How much to show"><span class="vlabel">Show</span><label><input type="radio" name="view" value="basic"> Compact view</label><label><input type="radio" name="view" value="detailed"> Detailed view</label>
+        <span class="note viewnote"></span></div>
+      <button type="submit" id="go" disabled>Calculate</button>
       <button type="button" class="secondary" id="sample" disabled>Example: India 1947</button>
       <div id="status">Loading the ephemeris (about 2.7 MB, first visit only)…</div>
     </form>
@@ -328,10 +334,8 @@
 
   <section id="out" hidden>
     <div class="card printonly no-export" id="printhead" hidden><h1></h1><p></p></div>
-    <div class="card viewbar no-export no-print">
-      <div class="stylebtn" role="group" aria-label="How much to show"><span>View</span>
-        <button type="button" data-view="basic">Basic</button><button type="button" data-view="detailed">Detailed</button></div>
-      <span class="note" id="viewnote"></span>
+    <div class="card viewpick no-export no-print" role="radiogroup" aria-label="How much to show"><span class="vlabel">Show</span><label><input type="radio" name="view2" value="basic"> Compact view</label><label><input type="radio" name="view2" value="detailed"> Detailed view</label>
+      <span class="note viewnote"></span>
     </div>
     <div class="card dlbar no-export">
       <span><b>Keep this chart:</b> save it to your device.</span>
@@ -472,6 +476,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=53"></script>
+<script type="module" src="app.js?v=54"></script>
 </body>
 </html>

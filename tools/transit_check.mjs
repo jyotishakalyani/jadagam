@@ -6,16 +6,16 @@
 //   node tools/transit_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=53";
-import { chartAshtakavarga } from "../ashtakavarga.js?v=53";
-import { bhavaArudhas } from "../arudhas.js?v=53";
-import { dasaAnalysis } from "../dasas.js?v=53";
-import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=53";
-import { functionalAnalysis } from "../functional.js?v=53";
-import { charaKarakas } from "../karakas.js?v=53";
-import { findYogas } from "../yogas.js?v=53";
+import { Engine } from "../engine.js?v=54";
+import { chartAshtakavarga } from "../ashtakavarga.js?v=54";
+import { bhavaArudhas } from "../arudhas.js?v=54";
+import { dasaAnalysis } from "../dasas.js?v=54";
+import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=54";
+import { functionalAnalysis } from "../functional.js?v=54";
+import { charaKarakas } from "../karakas.js?v=54";
+import { findYogas } from "../yogas.js?v=54";
 import { NAK, nakOf, lattaOn, sbcVedha, sbcLabel, sbcNatalPoints, sbcHits, skyAt, ingressJd, murthiOf, transitContext, grahaTransit,
-  kakshyaOf, KAKSHYA_LORDS, pindaPoint, twelfthSpirit, vargaTransits, TARAS, SPECIAL, NAK_ASPECTS, bodyPart, transitNow, stretchTone, janmaGood, nameKeys } from "../transits.js?v=53";
+  kakshyaOf, KAKSHYA_LORDS, pindaPoint, twelfthSpirit, vargaTransits, TARAS, SPECIAL, NAK_ASPECTS, bodyPart, transitNow, stretchTone, janmaGood, nameKeys } from "../transits.js?v=54";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
