@@ -17,13 +17,15 @@
 //   §15.4.4 activity (Sayanaadi, the most important): index = (C × P × A + M + G + L) mod 12 (0 counts as 12), with C
 //           the graha's nakshatra (1–27), P the graha's number (Surya 1 .. Shani 7), A its navamsa within the rasi
 //           (1–9), M Chandra's nakshatra, G the ghati running at birth counted from sunrise (24 minutes each) and L the
-//           Lagna rasi (1–12). Table 36 names the twelve states. How strongly the activity shows (cheshta, drishti or
-//           vicheshta) needs the sound number of the first syllable of the person's name (Table 37), which the site
-//           does not have, so it is left out. Parasara's special results (listed in SPECIAL below) are used.
+//           Lagna rasi (1–12). Table 36 names the twelve states. Parasara's special results (special() below) are
+//           used. How strongly the activity shows: ((index² + N) mod 12 + K) mod 3, with N the number (1–5, Table 37)
+//           of the first sound of the person's name and K 5 for Surya and Guru, 2 for Chandra and Mangal, 3 for Budha,
+//           Shukra and Shani; 1 is drishti (medium results), 2 cheshta (full), 0 vicheshta (little). The verdicts scale
+//           a special result by it (full, 0.6, 0.25); with no name they take it in full.
 // The book gives the numbers P only for Surya..Shani, so Rahu and Ketu have no activity state here; the age, alertness
 // and mood are given for Surya..Shani only, as the book's rules speak of rasi dignity and friendship.
 // G for a birth before sunrise is counted from the previous sunrise, taken as 24 hours before the day's sunrise.
-import { relations } from "./pvr.js?v=40";
+import { relations } from "./pvr.js?v=41";
 
 export const PVR15 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 15";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -45,6 +47,26 @@ export const SAYANAADI = ["Sayana (lying down)", "Upavesana (sitting)", "Netrapa
   "Nrityalipsaa (longing to dance)", "Kautuka (eager, curious)", "Nidraa (asleep)"];
 const sname = (i) => SAYANAADI[i - 1].split(" ")[0];
 
+// Table 37: the number of each first sound of a name, with the sounds in Roman letters.
+export const SOUNDS = [null, "a, aa, k, chh, ḍ (retroflex d), dh (dental), bh, v, w", "i, ee, kh, j, z, ḍh (retroflex dh), n, m, sh (palatal, as in Shiva)",
+  "u, oo, g, jh, t (dental), p, y, ṣh (retroflex sh)", "e, ai, gh, ṭ (retroflex t), th (dental), ph, f, r, s (dental)",
+  "o, au, ch, ṭh (retroflex th), d (dental), b, l, h"];
+// A guess at the Table 37 number from a name in Roman letters: { num, sound, sure }. Indian names in Roman letters
+// mostly write t, d, th, dh and sh for the dental (or palatal) sounds, so those are taken; sure is false for them.
+const ROMAN = [["chh", 1], ["aa", 1], ["ee", 2], ["oo", 3], ["ai", 4], ["au", 5], ["kh", 2], ["gh", 4], ["ch", 5], ["jh", 3],
+  ["th", 4, 0], ["dh", 1, 0], ["bh", 1], ["ph", 4], ["sh", 2, 0], ["a", 1], ["i", 2], ["u", 3], ["e", 4], ["o", 5], ["k", 1], ["q", 1],
+  ["c", 1], ["x", 1], ["v", 1], ["w", 1], ["j", 2], ["z", 2], ["n", 2], ["m", 2], ["g", 3], ["t", 3, 0], ["p", 3], ["y", 3], ["r", 4],
+  ["s", 4], ["f", 4], ["d", 5, 0], ["b", 5], ["l", 5], ["h", 5]];
+export function nameSound(name) {
+  const w = String(name || "").toLowerCase().replace(/[^a-z]/g, " ").trim().split(/\s+/)[0] || "";
+  const hit = ROMAN.find(([k]) => w.startsWith(k));
+  return hit ? { num: hit[1], sound: hit[0], sure: hit[2] !== 0 } : null;
+}
+// How strongly the activity state shows: "Drishti" | "Cheshta" | "Vicheshta".
+const K = [5, 2, 2, 3, 5, 3, 3];
+export const CHESHTA = { Cheshta: ["in full", 1], Drishti: ["in a medium way", 0.6], Vicheshta: ["only a little", 0.25] };
+export const cheshta = (index, num, id) => ["Vicheshta", "Drishti", "Cheshta"][(((index * index + num) % 12) + K[id]) % 3];
+
 // The age state (Table 35) of a graha at deg in rasi sign: index 0..4 into AGE.
 export function ageState(sign, deg) {
   const k = Math.min(4, Math.floor(deg / 6));
@@ -62,8 +84,12 @@ export function sayanaadiIndex(chart, id) {
   return (C * P * A + M + G + L) % 12 || 12;
 }
 
-// Every avastha of Surya..Shani. Returns [{ id, name, age, ageWord, share, alert, moods: [keys], sayana, terms }].
+// The Table 37 number of the chart: chart.input.sound (1..5) when chosen, else a guess from chart.input.name, else null.
+export const chartSound = (chart) => Number(chart.input?.sound) || nameSound(chart.input?.name)?.num || null;
+
+// Every avastha of Surya..Shani. Returns [{ id, name, age, ageWord, share, alert, moods: [keys], sayana, strength, … }].
 export function avasthas(chart, tables) {
+  const sound = chartSound(chart);
   const S = tables.house_strengths_of_planets, codes = tables.strength_codes, nat = tables.planet_relations, owners = tables.house_owners;
   const P = chart.planets, comp = relations(P.map((p) => p.sign), nat).comp;
   const mal = new Set((chart.found?.malefics || [0, 2, 6, 7, 8]).filter((x) => typeof x === "number"));
@@ -92,7 +118,8 @@ export function avasthas(chart, tables) {
     if (d === codes.friend && (w.some(isFriend) || a.some(isFriend)) && id !== 4 && w.includes(4) && !m.includes("Mudita")) m.push("Mudita");
     if (id !== 0 && w.includes(0) && a.some((o) => mal.has(o) || isEnemy(o))) m.push("Kshobhita");
     const sayana = chart.sunrise_mins == null ? null : sayanaadiIndex(chart, id);
-    return { id, name: NAMES[id], house: p.house, sign: p.sign, age, ageWord: AGE[age][0], share: AGE[age][2], alert, moods: m, sayana,
+    const strength = sayana && sound ? cheshta(sayana, sound, id) : null;
+    return { id, name: NAMES[id], house: p.house, sign: p.sign, age, ageWord: AGE[age][0], share: AGE[age][2], alert, moods: m, sayana, strength,
       benefic: ben.has(id), malefic: mal.has(id), withIt: w, aspectedBy: a, dignity: d };
   });
 }
@@ -102,16 +129,18 @@ export function avasthas(chart, tables) {
 function special(x, chart, codes, mal) {
   const out = [], s = x.sayana, h = x.house, nm = x.name, st = s && sname(s);
   if (!s) return out;
+  // The strength of the activity (cheshta, drishti, vicheshta) scales the result, when the name's sound is known.
+  const put = (f) => { if (x.strength) { const [w, k] = CHESHTA[x.strength]; f.score = Math.round(f.score * k * 100) / 100; f.text += ` (${x.strength}: it shows ${w})`; } out.push(f); };
   const own = x.dignity === codes.exalted || x.dignity === codes.owner;
-  if (x.benefic && s === 1) out.push({ house: h, score: 0.25, text: `${nm}, a benefic, is in Sayana avastha in H${h}: the matters of H${h} benefit` });
+  if (x.benefic && s === 1) put({ house: h, score: 0.25, text: `${nm}, a benefic, is in Sayana avastha in H${h}: the matters of H${h} benefit` });
   if (x.malefic && s === 12 && h === 7 && !chart.planets.some((o) => o.id !== x.id && mal.has(o.id) && (o.house === 7 || o.aspects.some((a) => a.house === 7))))
-    out.push({ house: 7, score: 0.25, text: `${nm}, a malefic, is in Nidraa avastha in H7 with no other malefic joining or aspecting H7: auspicious for marriage` });
-  if (x.malefic && s === 9) out.push({ house: h, score: -0.4, text: `${nm}, a malefic, is in Bhojana avastha in H${h}: the matters of H${h} are destroyed` });
-  if (x.malefic && h === 5 && (s === 1 || s === 12)) out.push({ house: 5, score: 0.25, text: `${nm}, a malefic, is in ${st} avastha in H5: auspicious` });
-  if (x.malefic && h === 8 && (s === 1 || s === 12)) out.push({ house: 8, health: true, score: -0.3, text: `${nm}, a malefic, is in ${st} avastha in H8: danger of death through the wrath of rulers or the state` });
-  if (x.malefic && h === 10 && (s === 9 || s === 1)) out.push({ house: 10, score: -0.3, text: `${nm}, a malefic, is in ${st} avastha in H10: miseries in work and standing` });
+    put({ house: 7, score: 0.25, text: `${nm}, a malefic, is in Nidraa avastha in H7 with no other malefic joining or aspecting H7: auspicious for marriage` });
+  if (x.malefic && s === 9) put({ house: h, score: -0.4, text: `${nm}, a malefic, is in Bhojana avastha in H${h}: the matters of H${h} are destroyed` });
+  if (x.malefic && h === 5 && (s === 1 || s === 12)) put({ house: 5, score: 0.25, text: `${nm}, a malefic, is in ${st} avastha in H5: auspicious` });
+  if (x.malefic && h === 8 && (s === 1 || s === 12)) put({ house: 8, health: true, score: -0.3, text: `${nm}, a malefic, is in ${st} avastha in H8: danger of death through the wrath of rulers or the state` });
+  if (x.malefic && h === 10 && (s === 9 || s === 1)) put({ house: 10, score: -0.3, text: `${nm}, a malefic, is in ${st} avastha in H10: miseries in work and standing` });
   if ((x.benefic || own) && [1, 5, 7, 10].includes(h) && [4, 10, 11].includes(s))
-    out.push({ house: 10, raja: true, score: 0.3, text: `${nm}, ${x.benefic ? "a benefic" : "in its own or exaltation rasi"}, is in ${st} avastha in H${h}: a Raja yoga${x.id === 1 && h === 10 && (s === 4 || s === 11) ? " (the book names Chandra in H10 in this state specially)" : ""}` });
+    put({ house: 10, raja: true, score: 0.3, text: `${nm}, ${x.benefic ? "a benefic" : "in its own or exaltation rasi"}, is in ${st} avastha in H${h}: a Raja yoga${x.id === 1 && h === 10 && (s === 4 || s === 11) ? " (the book names Chandra in H10 in this state specially)" : ""}` });
   return out;
 }
 
@@ -128,7 +157,7 @@ export function avasthaReadings(chart, tables) {
     const bits = [`${AGE[x.age][0]} (${AGE[x.age][1]}, ${x.share === 1 ? "full results" : x.share ? (x.share === 0.25 ? "a quarter of its results" : x.age === 3 ? "some of its results" : "half its results") : "no results"} by age)`,
       `${x.alert} (${ALERT[x.alert].split(":")[0]})`, ...x.moods.map((k) => `${k} (${MOODS[k].split(" (")[0]})`)];
     const harm = ["Kshudhita", "Kshobhita"].filter((k) => x.moods.includes(k));
-    add(HOUSE_TOPIC[x.house], `${x.name} in H${x.house} is ${list(bits)}${x.sayana ? `; its activity is ${SAYANAADI[x.sayana - 1]}` : ""}${harm.length ? `. Being ${list(harm.map((k) => MOODS[k]))}, it harms the matters of H${x.house}` : ""}`);
+    add(HOUSE_TOPIC[x.house], `${x.name} in H${x.house} is ${list(bits)}${x.sayana ? `; its activity is ${SAYANAADI[x.sayana - 1]}${x.strength ? `, shown ${CHESHTA[x.strength][0]} (${x.strength})` : ""}` : ""}${harm.length ? `. Being ${list(harm.map((k) => MOODS[k]))}, it harms the matters of H${x.house}` : ""}`);
     if (x.moods.includes("Lajjita")) add("Children", `${x.name} is Lajjita (ashamed) in H5: sorrow or losses through children`);
     if (x.moods.includes("Kshobhita") && x.house === 7) add("Marriage", `${x.name} is Kshobhita (agitated) in H7: this can mean the loss of the spouse`);
     for (const f of special(x, chart, codes, mal)) { spec.push(f); add(f.raja ? "Career" : f.health ? "Health" : HOUSE_TOPIC[f.house], f.text); }

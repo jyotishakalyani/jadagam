@@ -32,7 +32,7 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH10 | all | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
-Last run 2026-12-24: topics and flags 22/34 as expected; events 14/18 hit (13.5 expected by luck).
+Last run 2026-12-25: topics and flags 22/34 as expected; events 14/18 hit (13.5 expected by luck).
 
 | Id | Status | What the run found |
 |---|---|---|
