@@ -6,16 +6,17 @@
 // conditions.js is the site's own synthesis of Parashari rules, so there is no PyJHora reference to compare with.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=49";
-import { findYogas } from "../yogas.js?v=49";
-import { combustRetro } from "../readings.js?v=49";
-import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=49";
-import { natalItems, byTopic } from "../topics.js?v=49";
-import { topicVerdicts } from "../verdicts.js?v=49";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=49";
-import { vargaReadings } from "../vargaread.js?v=49";
-import { periodOutlook } from "../readings.js?v=49";
-import { grahaStrength, realStrength } from "../strength.js?v=49";
+import { Engine } from "../engine.js?v=50";
+import { findYogas } from "../yogas.js?v=50";
+import { combustRetro } from "../readings.js?v=50";
+import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=50";
+import { shadbala } from "../shadbala.js?v=50";
+import { natalItems, byTopic } from "../topics.js?v=50";
+import { topicVerdicts } from "../verdicts.js?v=50";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=50";
+import { vargaReadings } from "../vargaread.js?v=50";
+import { periodOutlook } from "../readings.js?v=50";
+import { grahaStrength, realStrength } from "../strength.js?v=50";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
@@ -27,7 +28,7 @@ let realErr = 0, realN = 0;
 let afflicted = 0, grahas = 0, broken = [], errors = 0, vErr = 0; const bands = {};
 for (const ref of read("./varga_reference.json")) {
   const c = engine.chart(ref.input); c.found = findYogas(c, tables); c.combustRetro = combustRetro(c);
-  const J = (c.judged = judgeGrahas(c, tables));
+  const J = (c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }));
   // The verdicts per topic (verdicts.js) on the area readings.
   try {
     c.outlook = periodOutlook(c, engine); c.chara = charaKarakas(c.planets.map((p) => ((p.lon % 30) + 30) % 30)); c.sthira = sthiraKarakas(c, tables);

@@ -105,7 +105,8 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 //  - bhava from the Lagna (+1 kendra or trikona, +0.5 2nd or 11th, -1 dusthana): +8, +4, -12;
 //  - nakshatra lord (half its dignity, -0.5 more in a dusthana): x8, so -12 ... +8;
 //  - navamsa (half its dignity there): x10, so -10 debilitated ... +10 exalted; vargottama +8;
-//  - sthana bala (or shadbala when ported, -0.75 ... +0.75): up to +/-8;
+//  - shadbala (shadbala.js, PyJHora's shad_bala): (ratio to the required rupas - 1) x 1.5, -1 ... +1, so up to +/-11;
+//    a provisional sthana bala (-0.75 ... +0.75, up to +/-8) only where shadbala cannot be worked out;
 //  - each natural benefic joining or aspecting it +4, each malefic -4 (Rahu and Ketu together count once), at most
 //    +/-16 in all; severely afflicted (conditions.js's rule) -5 more. Plain affliction is already in the malefics' points.
 // Yogas that change a graha's own strength (standard Parashari rules, the site's own points):
@@ -117,9 +118,9 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 //    dusthana (dainya parivartana, which brings trouble rather than strength);
 //  - dig bala (directional strength at its best): Guru and Budha in H1, Chandra and Shukra in H4, Shani in H7,
 //    Surya and Mangal in H10, +6;
-//  - retrograde (vakra) Mangal, Budha, Guru, Shukra or Shani: +8. In shadbala (BPHS; PVR ch. 15 lists cheshta bala
-//    among the six sources) a vakra graha gets the full 60 virupas of cheshta bala, motional strength, as it is then
-//    closest to the earth and brightest. Its results tend to come late or after repeated effort (readings.js says so);
+//  - retrograde (vakra) Mangal, Budha, Guru, Shukra or Shani: its cheshta bala from shadbala.js, 60 virupas = +8
+//    (a flat +8 where shadbala cannot be worked out). In shadbala (BPHS; PVR ch. 15 lists cheshta bala among the six
+//    sources) motional strength is highest for a vakra graha, as it is then closest to the earth and brightest. Its results tend to come late or after repeated effort (readings.js says so);
 //    the disputed rule that a vakra graha reverses exaltation and debilitation is not used, and the book score itself
 //    takes nothing off, as K.N. Rao advises;
 //  - pancha mahapurusha yoga (Mangal, Budha, Guru, Shukra or Shani in its own or exaltation rasi in a kendra), +5.
@@ -153,7 +154,11 @@ export function strengthYogas(j, judged, R = BOOK_RULES) {
     if (h !== j.id && h <= 6 && R.lord[o.sign] === j.id && ![6, 8, 12].includes(j.house) && ![6, 8, 12].includes(o.house))
       out.push({ label: `parivartana with ${NAMES[h]} (each in the other's rasi)`, points: 10 });
     if (DIG_HOUSE[j.id] === j.house) out.push({ label: `dig bala (at its best in H${j.house})`, points: 6 });
-    if (j.part?.retro && j.id >= 2) out.push({ label: "retrograde: full cheshta bala (strength of motion); results may come late", points: 8 });
+    if (j.part?.retro && j.id >= 2) {
+      const ch = j.part.shadbala?.cheshta; // shadbala.js: cheshta bala in virupas; 60 = full strength of motion = +8
+      if (Number.isFinite(ch)) { const v = Math.round(8 * Math.min(60, Math.max(0, ch)) / 60); if (v) out.push({ label: `retrograde: cheshta bala ${Math.round(ch)} virupas (strength of motion); results may come late`, points: v }); }
+      else out.push({ label: "retrograde: full cheshta bala (strength of motion); results may come late", points: 8 });
+    }
     if (MAHAPURUSHA[j.id] && KENDRAS.includes(j.house) && [4, 5].includes(j.code)) out.push({ label: `${MAHAPURUSHA[j.id]} mahapurusha yoga`, points: 5 });
   }
   return out;
@@ -171,7 +176,7 @@ export function realStrength(book, judged, W = REAL_WEIGHTS) {
     if (q.star !== undefined) add(`nakshatra lord ${NAMES[j.starLord]}`, q.star * W.star);
     add("navamsa", (q.navamsa || 0) * W.navamsa);
     if (q.vargottama) add("vargottama", W.vargottama);
-    if (q.bala !== undefined) add(j.id > 6 ? "bala" : "sthana bala", q.bala * W.bala);
+    if (q.bala !== undefined) add(j.id > 6 ? "bala" : q.shadbala ? `shadbala ${q.shadbala.rupas.toFixed(2)} rupas (${Math.round(q.shadbala.ratio * 100)}% of the required)` : "sthana bala", q.bala * W.bala);
     const cap = (x) => Math.max(-W.cap, Math.min(W.cap, x)), ng = q.good?.length || 0, nb = q.bad?.length || 0;
     if (ng) add(`helped by ${q.good.join(", ")}`, cap(ng * W.influence / 2));
     if (nb) add(`afflicted by ${q.bad.join(", ")}`, cap((q.influence - ng / 2) * W.influence));

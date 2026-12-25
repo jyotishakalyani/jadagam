@@ -1,27 +1,28 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=49";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=50";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=49";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=49";
-import { genderize } from "./gender.js?v=49";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=49";
-import { findYogas } from "./yogas.js?v=49";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=49";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=49";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=49";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=49";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=49";
-import { judgeGrahas } from "./conditions.js?v=49";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=49";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=49";
-import { argalaReadings } from "./argala.js?v=49";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=49";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=49";
-import { AREAS } from "./vargaread.js?v=49";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=49";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=49";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=49";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=49";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=49";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=50";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=50";
+import { genderize } from "./gender.js?v=50";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=50";
+import { findYogas } from "./yogas.js?v=50";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=50";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=50";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=50";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=50";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=50";
+import { judgeGrahas } from "./conditions.js?v=50";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=50";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=50";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=50";
+import { argalaReadings } from "./argala.js?v=50";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=50";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=50";
+import { AREAS } from "./vargaread.js?v=50";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=50";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=50";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=50";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=50";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=50";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -49,9 +50,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=49").then((r) => r.json()),
-      fetch("data/predictions.json?v=49").then((r) => r.json()),
-      fetch("data/yogas.json?v=49").then((r) => r.json()),
+      fetch("data/tables.json?v=50").then((r) => r.json()),
+      fetch("data/predictions.json?v=50").then((r) => r.json()),
+      fetch("data/yogas.json?v=50").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -137,7 +138,8 @@ $("#f").addEventListener("submit", async (e) => {
     chart.found = findYogas(chart, engine.tables);
     chart.yogaReadings = yogaReadings(chart.found, yogaTexts);
     chart.combustRetro = combustRetro(chart);
-    chart.judged = judgeGrahas(chart, engine.tables); // strength verdict per graha, for the "If ..." sentences (conditions.js)
+    chart.shadbala = shadbala(engine, chart); // PyJHora's shad_bala (shadbala.js); null if the Sun does not rise or set that day
+    chart.judged = judgeGrahas(chart, engine.tables, { shadbala: chart.shadbala?.grahas }); // strength verdict per graha, for the "If ..." sentences (conditions.js)
     chart.outlook = periodOutlook(chart, engine);
     chart.av = chartAshtakavarga(chart); // BAV, SAV, sodhana and pindas (ashtakavarga.js)
     chart.fa = functionalAnalysis(chart, engine.tables); // functional nature, yogakaraka, yogada, baadhakas (PVR ch. 13)
@@ -218,8 +220,8 @@ function dasaLordsNow(jd) {
   const m = chart.dasha.mahas.find((x) => x.start <= jd && jd < x.end); if (!m) return [];
   const b = m.bhuktis.find((x) => x.start <= jd && jd < x.end); return [m.lord, b ? b.lord : null];
 }
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawAvasthas(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
-function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawAvasthas(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
+function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
 }
@@ -585,7 +587,7 @@ function drawGrid() {
 // ------------------------------------------------------------------ graha condition (book rules)
 function drawStrength() {
   const t = $("#sgrid"), s = sel(), rows = grahaStrength(chart);
-  const real = Object.fromEntries(realStrength(rows, chart.judged || judgeGrahas(chart, engine.tables)).map((r) => [r.id, r]));
+  const real = Object.fromEntries(realStrength(rows, chart.judged || judgeGrahas(chart, engine.tables, { shadbala: chart.shadbala?.grahas })).map((r) => [r.id, r]));
   drawRings(rows, s, real);
   t.innerHTML = "<thead><tr><th>Graha</th><th>Rasi · degree</th><th>Condition</th><th>Book score</th><th>Real strength</th><th>Why</th><th>What the book says</th></tr></thead>";
   const body = document.createElement("tbody");
@@ -624,8 +626,36 @@ function drawStrength() {
   t.append(body);
   const scored = rows.filter((r) => r.covered), avg = Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length);
   const ravg = Math.round(scored.reduce((a, r) => a + real[r.id].score, 0) / scored.length);
-  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td class="score"><b>${ravg}%</b></td><td colspan="2"><small>The book score uses the rasi placement and combustion only (K.N. Rao, Lesson 2). The real strength adds the rest of the birth chart: the bhava from the Lagna, the nakshatra lord, the navamsa and vargottama, sthana bala, and the grahas joining or aspecting it, with the affliction rules used by the readings.</small></td></tr>`;
+  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td class="score"><b>${ravg}%</b></td><td colspan="2"><small>The book score uses the rasi placement and combustion only (K.N. Rao, Lesson 2). The real strength adds the rest of the birth chart: the bhava from the Lagna, the nakshatra lord, the navamsa and vargottama, shadbala, and the grahas joining or aspecting it, with the affliction rules used by the readings.</small></td></tr>`;
   t.append(foot);
+}
+
+// ------------------------------------------------------------------ shadbala (shadbala.js, PyJHora's shad_bala)
+function drawShadbala() {
+  const t = $("#bgrid"), b = chart.shadbala, s = sel();
+  t.innerHTML = "";
+  if (!b) { t.innerHTML = "<tbody><tr><td>Shadbala needs sunrise and sunset, and the Sun does not rise or set on this day at this place.</td></tr></tbody>"; return; }
+  const parts = [["Sthana", "sthana", "position: uchcha, saptavargaja, ojayugma, kendradi, drekkana"], ["Dig", "dig", "direction"],
+    ["Kaala", "kaala", "time: day or night, paksha, tribhaga, year, month, weekday and hora lords, ayana, yuddha"],
+    ["Cheshta", "cheshta", "motion"], ["Naisargika", "naisargika", "natural"], ["Drik", "drik", "aspects"]];
+  const head = document.createElement("thead"), hr = document.createElement("tr");
+  ["Graha", ...parts.map(([n]) => n), "Total", "Rupas", "Required", "Ratio"].forEach((h, i) => {
+    const th = document.createElement("th"); th.textContent = h; if (i >= 1 && i <= 6) th.title = parts[i - 1][2]; hr.append(th); });
+  head.append(hr); t.append(head);
+  const body = document.createElement("tbody"), best = Math.max(...b.ratio);
+  b.grahas.forEach((g) => {
+    const p = chart.planets[g.id], tr = document.createElement("tr");
+    if (s && s.graha === p.id) tr.classList.add("sel");
+    tr.onclick = () => setPinned({ graha: p.id });
+    const n = td(""); n.innerHTML = "<b></b>"; n.firstChild.textContent = BALA_NAMES[g.id] + (p.retro ? " ᴿ" : ""); n.firstChild.style.color = p.color;
+    tr.append(n, ...parts.map(([, k]) => td(g[k].toFixed(2))), td(g.total.toFixed(2)), td(g.rupas.toFixed(2)), td(String(g.required)));
+    const r = td("", "score"), col = g.ratio >= 1.2 ? "#2b8a3e" : g.ratio >= 1 ? "#d69e00" : "#c92a2a";
+    r.innerHTML = `<div class="bar"><i style="width:${Math.min(100, (g.ratio / Math.max(1.5, best)) * 100)}%;background:${col}"></i></div><b></b><small></small>`;
+    r.querySelector("b").textContent = g.ratio.toFixed(2);
+    r.querySelector("small").textContent = g.ratio >= 1 ? (g.ratio === best ? "above the required; the strongest" : "above the required") : "below the required";
+    tr.append(r); body.append(tr);
+  });
+  t.append(body);
 }
 
 // ------------------------------------------------------------------ navamsa (D9) and nakshatra-pada chakras

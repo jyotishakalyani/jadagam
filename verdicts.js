@@ -27,16 +27,16 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
 // (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
 // are treated as functional malefics here.
-import { vargaSign } from "./vargas.js?v=49";
-import { KARAKAS } from "./karakas.js?v=49";
-import { BHAVA_KARAKA } from "./conditions.js?v=49";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=49";
-import { argalaReadings } from "./argala.js?v=49";
-import { signOwner } from "./yogas.js?v=49";
-import { yogaEffects } from "./readings.js?v=49";
-import { advancedRajaYogas } from "./rajayogas.js?v=49";
-import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=49";
-import { avasthaReadings } from "./avasthas.js?v=49";
+import { vargaSign } from "./vargas.js?v=50";
+import { KARAKAS } from "./karakas.js?v=50";
+import { BHAVA_KARAKA } from "./conditions.js?v=50";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=50";
+import { argalaReadings } from "./argala.js?v=50";
+import { signOwner } from "./yogas.js?v=50";
+import { yogaEffects } from "./readings.js?v=50";
+import { advancedRajaYogas } from "./rajayogas.js?v=50";
+import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=50";
+import { avasthaReadings } from "./avasthas.js?v=50";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -104,7 +104,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[1.39,1.66], "Health":[2.68,2.3], "Wealth":[3.86,2.02], "Career":[3.97,2.7], "Business":[2.24,2.75], "Parents":[1.86,2.16], "Siblings":[3.33,2.1], "Housing":[1.41,3.52], "Vehicles":[2.39,3.73], "Marriage":[2.04,2.78], "Children":[2.21,2.72], "Other":[1.55,2.11], "Personality":[1.09,1.94], "Appearance":[0.43,1.85], "Enemies":[0.91,1.59], "Travel":[0.81,1.35], "_k":0.84}; // topic -> [median, sd]
+export const CAL = {"Education":[1.52,1.65], "Health":[2.77,2.29], "Wealth":[3.88,2.01], "Career":[4.04,2.71], "Business":[2.36,2.75], "Parents":[2,2.16], "Siblings":[3.42,2.12], "Housing":[1.44,3.53], "Vehicles":[2.67,3.74], "Marriage":[2.12,2.79], "Children":[2.25,2.71], "Other":[1.63,2.12], "Personality":[1.62,1.95], "Appearance":[1.02,1.88], "Enemies":[0.55,1.58], "Travel":[1.03,1.32], "_k":0.84}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",

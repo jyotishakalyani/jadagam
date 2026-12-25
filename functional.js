@@ -18,8 +18,8 @@
 //         In the D-3 and D-7 houses are counted backwards when the Lagna is an even rasi.
 // Judging a relative's lagna (who sits in it, how its lord is placed, its 10th lord) is the site's own simple reading
 // of the book's Example 45, where Sanjay Gandhi is read from the 3rd lord's rasi in Rajiv Gandhi's D-3.
-import { vargaSign } from "./vargas.js?v=49";
-import { signOwner } from "./yogas.js?v=49";
+import { vargaSign } from "./vargas.js?v=50";
+import { signOwner } from "./yogas.js?v=50";
 
 export const PVR13 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 13";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];

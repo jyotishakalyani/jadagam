@@ -13,12 +13,12 @@
 //  - its navamsa (D9): half its dignity there; +0.75 if vargottama;
 //  - combust -1;
 //  - grahas with it (same rasi) or aspecting it: each natural benefic +0.5, each malefic -0.5;
-//  - sthana bala (Surya..Shani). Until the full shadbala is ported, a provisional sthana bala from the parts the
-//    site already has: uchcha bala (60 virupas at deep exaltation, 0 at deep debilitation), kendradi bala
-//    (kendra 60, panapara 30, apoklima 15) and ojayugma bala (15 each in the rasi and navamsa: Chandra and
+//  - shadbala (Surya..Shani): pass { shadbala } to judgeGrahas, an array by graha id of { rupas, ratio, cheshta }
+//    (shadbala.js grahas: ratio = rupas over the required rupas). The term is (ratio - 1) x 1.5, between -1 and +1.
+//    The site passes it (app.js). Without it (or where the Sun does not rise or set that day) a provisional
+//    sthana bala is used instead: uchcha bala (60 virupas at deep exaltation, 0 at deep debilitation), kendradi
+//    bala (kendra 60, panapara 30, apoklima 15) and ojayugma bala (15 each in the rasi and navamsa: Chandra and
 //    Shukra in even rasis, the others in odd ones). 15..150 virupas, mapped to -0.75..+0.75 around 82.5.
-//    HOOK: pass { shadbala } to judgeGrahas (an array by graha id of { rupas, ratio }, ratio = rupas over the
-//    required rupas) and it replaces the provisional term: (ratio - 1) x 1.5, between -1 and +1.
 // Strong at 1.5 or more, weak at -0.5 or less, moderate between. Afflicted: at least one malefic influence and
 // more malefic than benefic ones (or debilitated or combust with any malefic). Severely afflicted: two or more
 // malefics outnumbering the benefics, or Rahu or Ketu with it plus another malefic. Well disposed: strong, or
@@ -29,7 +29,7 @@
 // (6, 8, 12) is good, as the obstacles of that bhava are overcome easily, and a strong one brings trouble.
 // The Bhava lords reading of H6, H8 and H12 gets a line saying so (dusthanaLine), and a "weak" or "strong"
 // in its conditions says so too.
-import { NAKSHATRAS, navamsaOf } from "./engine.js?v=49";
+import { NAKSHATRAS, navamsaOf } from "./engine.js?v=50";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -87,7 +87,7 @@ export function judgeGrahas(chart, tables, opts = {}) {
     if (combust) { parts.push(-1); reasons.push("combust"); part.combust = -1; }
     const sb = opts.shadbala?.[p.id], sp = sthanaProxy(p);
     if (sb && Number.isFinite(sb.ratio)) {
-      parts.push(clamp((sb.ratio - 1) * 1.5, -1, 1)); part.bala = clamp((sb.ratio - 1) * 1.5, -1, 1);
+      parts.push(clamp((sb.ratio - 1) * 1.5, -1, 1)); part.bala = clamp((sb.ratio - 1) * 1.5, -1, 1); part.shadbala = sb;
       reasons.push(`shadbala ${sb.rupas?.toFixed?.(2) ?? ""} rupas, ${sb.ratio.toFixed(2)} of the required`);
     } else if (sp) {
       parts.push(clamp(((sp.total - 82.5) / 67.5) * 0.75, -0.75, 0.75)); part.bala = clamp(((sp.total - 82.5) / 67.5) * 0.75, -0.75, 0.75);

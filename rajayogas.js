@@ -9,9 +9,9 @@
 // all, Mangal 4/8, Guru 5/9, Shani 3/10; Rahu and Ketu as engine.js gives them); benefics and malefics are those
 // yogas.js found for the chart (PVR's method: Chandra by the tithi, Budha by his company). "Strong" is the strength
 // verdict of conditions.js. HL and GL are the Hora and Ghatika lagnas (engine.js), AL, A7 and A9 the arudhas.
-import { vargaSign } from "./vargas.js?v=49";
-import { houseOffsetsOf } from "./engine.js?v=49";
-import { bhavaArudhas } from "./arudhas.js?v=49";
+import { vargaSign } from "./vargas.js?v=50";
+import { houseOffsetsOf } from "./engine.js?v=50";
+import { bhavaArudhas } from "./arudhas.js?v=50";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
