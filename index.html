@@ -113,6 +113,7 @@
   .stylebtn button:last-of-type { border-radius: 0 14px 14px 0; border-left: 0; }
   .stylebtn button.on { background: var(--accent); color: #fff; }
   #out.basic .detail-only { display: none !important; }
+  #out:not(.basic) .compact-only { display: none !important; }
   .viewpick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 13.5px; color: var(--ink); }
   form .viewpick { grid-column: 1 / -1; }
   .viewpick label { flex-direction: row; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink); cursor: pointer; }
@@ -166,6 +167,11 @@
   .tpanel .serious { margin: -4px 0 10px; padding: 7px 12px; border-radius: 8px; background: #fde8e8; border-left: 4px solid #b42318; color: #7a1a12; line-height: 1.5; }
   .tpanel .caution { margin: -4px 0 10px; padding: 7px 12px; border-radius: 8px; background: #fdf3dc; border-left: 4px solid #b7791f; color: #6b4a0e; line-height: 1.5; }
   .tpanel li.st-outweighed { color: #8a8799; }
+  .tpanel.overall .verdict { margin: 6px 0; }
+  .tpanel.overall .verdict a { font-weight: 600; color: inherit; }
+  .tpanel .flag { font-size: 11px; padding: 0 6px; border-radius: 8px; white-space: nowrap; }
+  .tpanel .flag-serious { background: #fde8e8; color: #b42318; }
+  .tpanel .flag-caution { background: #fdf3dc; color: #8a5a10; }
   .tpanel .stand { font-size: 11px; padding: 0 6px; border-radius: 8px; background: #eceaf5; color: #5a5480; white-space: nowrap; }
   .tpanel li.st-outweighed .stand { background: #f1f0f4; color: #8a8799; }
   .tpanel li.st-agrees .stand { background: #e6f4ea; color: #2b6b3d; }
@@ -473,6 +479,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=55"></script>
+<script type="module" src="app.js?v=56"></script>
 </body>
 </html>

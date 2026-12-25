@@ -16,7 +16,7 @@
 //  - The age window of the main event of an area (marriage, first child, career start, home) is from the usual
 //    ages in classical and modern practice; the earliest strong active bhukti in the window is named.
 
-import { balaOf, capacity } from "./shadbala.js?v=55";
+import { balaOf, capacity } from "./shadbala.js?v=56";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const YEAR = 365.2425;
