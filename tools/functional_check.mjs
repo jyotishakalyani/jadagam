@@ -8,7 +8,7 @@ import { findYogas } from "../yogas.js";
 import { judgeGrahas } from "../conditions.js";
 import { shadbala } from "../shadbala.js";
 import { AREAS } from "../vargaread.js";
-import { TABLE30, functionalNature, baadhaka, relativeHouseSign, relativeLagnas, functionalAnalysis, functionalReadings, areaBaadhakas } from "../functional.js";
+import { TABLE30, functionalNature, baadhaka, baadhakaHarm, relativeHouseSign, relativeLagnas, functionalAnalysis, functionalReadings, areaBaadhakas } from "../functional.js";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json");
@@ -21,6 +21,19 @@ T31.forEach(([st, lords], s) => { const b = baadhaka(s); eq(`Table 31 rasi ${s}`
 // §13.3: D-10 Lagna in Mithuna -> Guru is the baadhaka; Kumbha (its 9th) -> Tula, Shukra.
 eq("§13.3 Mithuna", baadhaka(2).lords, [4]);
 eq("§13.3 Kumbha", [baadhaka(10).sthaana, baadhaka(10).lords], [6, [5]]);
+// Aditya Guruji's own examples for the baadhaka lord. Grahas not named are put where they do not touch it.
+{ const lvl = (L, id, signs) => baadhakaHarm({ lagna: { sign: L }, planets: signs.map((s, i) => ({ id: i, sign: s, lon: s * 30 + 10 + i / 10 })) }, id)?.level;
+  //                                            Su Ch Ma Bu Gu Sk Sa Ra Ke
+  eq("Mithuna, Guru alone in Dhanus", lvl(2, 4, [10, 4, 11, 10, 8, 9, 0, 9, 3]), 2);
+  eq("Kumbha, Shukra alone in Tula", lvl(10, 5, [5, 1, 4, 5, 8, 6, 5, 8, 2]), 2);
+  eq("Kumbha, Shukra exalted in Meena", lvl(10, 5, [10, 1, 9, 10, 8, 11, 10, 9, 3]), 1);
+  eq("Kumbha, Shukra in Vrishabha", lvl(10, 5, [0, 4, 0, 0, 8, 1, 0, 9, 3]), 0);
+  eq("Vrischika, waxing Chandra in Dhanus seen by Guru and Shukra", lvl(7, 1, [2, 8, 3, 2, 2, 2, 3, 0, 6]), 1);
+  eq("Mithuna, Guru exalted with Budha", lvl(2, 4, [2, 7, 1, 3, 3, 2, 2, 1, 7]), 1);
+  eq("Makara, Mangal in Vrischika", lvl(9, 2, [0, 3, 7, 0, 2, 11, 3, 3, 9]), 2);
+  eq("Vrischika, Chandra with Ketu seen by Mangal", lvl(7, 1, [11, 1, 10, 10, 6, 11, 10, 7, 1]), 0);
+  eq("not a baadhaka lord", baadhakaHarm({ lagna: { sign: 2 }, planets: [] }, 0), null);
+}
 // §13.2 Table 30: every Lagna lists each of Surya..Shani once, except Chandra for Mesha, Tula and Makara.
 TABLE30.forEach((row, L) => {
   const all = [...row[1], ...row[2], ...row[3]].sort();

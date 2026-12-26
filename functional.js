@@ -18,8 +18,8 @@
 //         In the D-3 and D-7 houses are counted backwards when the Lagna is an even rasi.
 // Judging a relative's lagna (who sits in it, how its lord is placed, its 10th lord) is the site's own simple reading
 // of the book's Example 45, where Sanjay Gandhi is read from the 3rd lord's rasi in Rajiv Gandhi's D-3.
-import { vargaSign } from "./vargas.js?v=72";
-import { signOwner } from "./yogas.js?v=72";
+import { vargaSign } from "./vargas.js?v=73";
+import { signOwner } from "./yogas.js?v=73";
 
 export const PVR13 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 13";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -61,6 +61,31 @@ export function baadhaka(sign) {
   const lords = { 0: [2], 1: [5], 2: [3], 3: [1], 4: [0], 5: [3], 6: [5], 7: [2, 8], 8: [4], 9: [6], 10: [6, 7], 11: [4] }[sthaana];
   return { k, sthaana, lords };
 }
+
+// When the baadhaka lord can harm, after Aditya Guruji's articles (adhithyaguruji.blogspot.com 2013/07 A-002, 2019/03 D-052 and
+// 2019/06), in our own words: only when it is strong and pure, that is in its own or exalted rasi, or in a benefic's rasi with
+// Guru or Shukra joining or aspecting it, and with no Shani, Mangal, Rahu, Ketu or dark waning Chandra joining or aspecting it. It
+// is worst in the baadhaka sthana itself. In its other own rasi, hidden (6th, 8th or 12th; for Shukra the 3rd or 8th) from
+// the baadhaka sthana, it does not harm; his examples of an exalted or benefic-aspected lord harm even there. Such a lord first
+// gives its good and the setback comes late in its period. He names one lord for each Lagna, so Rahu and Ketu as co-lords do not count.
+// level: 2 in the baadhaka sthana, 1 elsewhere, 0 not able to harm. The marks (BAADHAKA_MARK) are the site's own.
+const OWNER = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4], EXALTED = [0, 1, 9, 5, 3, 11, 6], LOOKS = { 1: [7], 2: [4, 7, 8], 4: [5, 7, 9], 5: [7], 6: [3, 7, 10] };
+export const BAADHAKA_MARK = [0, -0.3, -0.6];
+export function baadhakaHarm(chart, id) {
+  const b = baadhaka(chart.lagna.sign), P = chart.planets;
+  if (!b.lords.includes(id)) return null;
+  if (id > 6) return { level: 0, why: "a co-lord only, which this rule does not count" };
+  const s = P[id].sign, el = (((P[1].lon - P[0].lon) % 360) + 360) % 360;
+  const links = (j) => j !== id && (P[j].sign === s || (LOOKS[j] || []).some((o) => (P[j].sign + o - 1) % 12 === s));
+  const bad = [2, 6, 7, 8].concat(el >= 330 ? [1] : []).filter(links), help = [4, 5].filter(links), from = ((s - b.sthaana + 12) % 12) + 1;
+  if (bad.length) return { level: 0, why: `${list(bad.map((j) => (j === 1 ? "the dark waning Chandra" : NAMES[j])))} ${bad.length > 1 ? "join or aspect" : "joins or aspects"} it` };
+  if (s === b.sthaana) return { level: 2, why: "strong in the baadhaka sthana itself and free of malefics" };
+  if (EXALTED[id] === s) return { level: 1, why: "exalted and free of malefics" };
+  if (help.length && [4, 5].includes(OWNER[s])) return { level: 1, why: `in a benefic's rasi, with ${list(help.map((j) => NAMES[j]))} joining or aspecting it, and free of malefics` };
+  if (OWNER[s] !== id) return { level: 0, why: "it is not strong enough by rasi" };
+  return (id === 5 ? [3, 8] : [6, 8, 12]).includes(from) ? { level: 0, why: `it is hidden in the ${ord(from)} from the baadhaka sthana` } : { level: 1, why: "in its own rasi and free of malefics" };
+}
+export const baadhakaSays = (h) => (h.level ? `the baadhaka lord of the Lagna, ${h.why}: its good comes first, and a setback can come late in its period` : `the baadhaka lord of the Lagna, but not able to harm (${h.why})`);
 
 // The functional analysis of the rasi chart: per graha its nature, yogakaraka, yogada (money / power), and the
 // houses it is a baadhaka for.

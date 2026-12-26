@@ -1,30 +1,30 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=72";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=73";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=72";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=72";
-import { genderize } from "./gender.js?v=72";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=72";
-import { findYogas } from "./yogas.js?v=72";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=72";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=72";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=72";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=72";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=72";
-import { judgeGrahas } from "./conditions.js?v=72";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=72";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=72";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=72";
-import { argalaReadings } from "./argala.js?v=72";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=72";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=72";
-import { AREAS } from "./vargaread.js?v=72";
-import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=72";
-import { periodReading, strengthWord } from "./periods.js?v=72";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=72";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=72";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=72";
-import { jaimini, JAREAS } from "./jaimini.js?v=72";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=72";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=73";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=73";
+import { genderize } from "./gender.js?v=73";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=73";
+import { findYogas } from "./yogas.js?v=73";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=73";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=73";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=73";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=73";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=73";
+import { judgeGrahas } from "./conditions.js?v=73";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=73";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=73";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=73";
+import { argalaReadings } from "./argala.js?v=73";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=73";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=73";
+import { AREAS } from "./vargaread.js?v=73";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=73";
+import { periodReading, strengthWord } from "./periods.js?v=73";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=73";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=73";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=73";
+import { jaimini, JAREAS } from "./jaimini.js?v=73";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=73";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -69,9 +69,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=72").then((r) => r.json()),
-      fetch("data/predictions.json?v=72").then((r) => r.json()),
-      fetch("data/yogas.json?v=72").then((r) => r.json()),
+      fetch("data/tables.json?v=73").then((r) => r.json()),
+      fetch("data/predictions.json?v=73").then((r) => r.json()),
+      fetch("data/yogas.json?v=73").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1439,8 +1439,8 @@ function drawOutlook() {
 // ------------------------------------------------------------------ the Vimsottari periods of the outlook, by the strength of their lords (periods.js)
 const BHAVA_MATTERS = [, "self and health", "money and family", "effort and siblings", "home and mother", "children and learning", "rivals, debts and illness", "marriage and partners", "sudden changes", "fortune and father", "work and standing", "gains and friends", "expenses, travel and retreat"];
 // ------------------------------------------------------------------ labels: the baadhaka and maraka grahas (functional.js Table 31, longevity.js ch. 14)
-// They only name the role a graha or rasi has in this chart; no tone takes them into account (the baadhaka lord's small mark in
-// the Vimsottari reading, dasas.js lordNote, was there before).
+// They only name the role a graha or rasi has in this chart; the labels change no tone. The Vimsottari reading alone marks
+// down a baadhaka lord that is able to harm (functional.js baadhakaHarm).
 function grahaRoles(id) {
   const b = baadhaka(chart.lagna.sign), out = [], mk = chart.dasas.lv.marakas.find((m) => m.id === id);
   if (b.lords.includes(id)) out.push(["baadhaka lord", `lord of the baadhaka sthana, H${b.k} (${RASIS[b.sthaana]})`]);
@@ -1462,7 +1462,7 @@ function rasiRoleTag(r) { // the same for the rasi of a rasi dasa
 function roleKey() { // what the labels mean, with this chart's grahas
   const b = baadhaka(chart.lagna.sign), nm = (l) => l.map((i) => chart.planets[i].name).join(", "), occ = chart.planets.filter((p) => p.sign === b.sthaana && !b.lords.includes(p.id)).map((p) => p.id);
   const d = document.createElement("details"), s = document.createElement("summary"), p = document.createElement("p"); d.className = "lpart rolekey"; s.textContent = "Baadhaka and maraka labels"; p.className = "note";
-  p.textContent = `The Lagna, ${RASIS[chart.lagna.sign]}, is a ${["movable", "fixed", "dual"][chart.lagna.sign % 3]} rasi, so its baadhaka sthana is H${b.k}, ${RASIS[b.sthaana]}: baadhaka lord ${nm(b.lords)}${occ.length ? `, with ${nm(occ)} in it` : ""}. Marakas: ${chart.dasas.lv.marakas.map(describeMaraka).join("; ")}. By tradition a baadhaka can bring obstruction, and a maraka concerns health and longevity: at most a reminder to take ordinary care of health, never a prediction of death. The labels name these roles and do not change the tones: checked against dated events of known lives, the periods and transits of these grahas did not match hard events better than chance.`;
+  p.textContent = `The Lagna, ${RASIS[chart.lagna.sign]}, is a ${["movable", "fixed", "dual"][chart.lagna.sign % 3]} rasi, so its baadhaka sthana is H${b.k}, ${RASIS[b.sthaana]}: baadhaka lord ${nm(b.lords)}${occ.length ? `, with ${nm(occ)} in it` : ""}. Marakas: ${chart.dasas.lv.marakas.map(describeMaraka).join("; ")}. ${b.lords.map((i) => { const h = baadhakaHarm(chart, i); return `${chart.planets[i].name} is ${baadhakaSays(h)}`; }).join("; ")}. This follows the astrologer Aditya Guruji: a baadhaka lord harms only rarely, when it is strong and no malefic joins or aspects it, and then only the Vimsottari tone is marked down. A maraka concerns health and longevity: at most a reminder to take ordinary care of health, never a prediction of death. The labels themselves change no tone: over 49 known lives the periods and transits of these grahas did not match hard events better than chance, and only four of those charts had a baadhaka lord able to harm, too few to test this rule.`;
   d.append(s, p); return d;
 }
 
@@ -2020,7 +2020,7 @@ function functionalNote(mi, bi) {
     if (f.yogakaraka) tags.push("the yogakaraka");
     if (f.yogadaMoney) tags.push("a yogada for money");
     if (f.yogadaPower) tags.push("a yogada for power");
-    if (bl.includes(id)) tags.push("the baadhaka of the Lagna");
+    if (bl.includes(id)) tags.push(baadhakaSays(baadhakaHarm(chart, id)));
     if (tags.length) bits.push(`${f.name} is ${tags.join(", ")}`);
   }
   if (!bits.length) return "";
