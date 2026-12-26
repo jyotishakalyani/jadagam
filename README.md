@@ -10,7 +10,7 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 
 ## What it shows
 
-The page has ten sections (six in Compact view, marked *):
+The page has eleven sections (six in Compact view, marked *):
 
 1. **Rasi Chakra** *
 2. **Divisional charts** *, with the nakshatra pada chakra as the last tab in Detailed view
@@ -20,8 +20,9 @@ The page has ten sections (six in Compact view, marked *):
 6. **Yogas and doshas**
 7. **Jaimini System**
 8. **Life areas** *: Overall, Timeline, then one tab per topic with its verdict, the reading from its divisional chart (Property under Housing, Health and adversity under Health, Spiritual life in a tab of its own), what the texts say, and remedies
-9. **Dasas and periods** *: the last 6 months and the coming year, then each dasa
-10. **Source texts** *: Janma rasi, Grahas in bhavas, Bhava lords
+9. **Now and the coming year** *: the last 6 months and the next 12, by the running dasas and the transits
+10. **Dasas** *: a tab for each dasa
+11. **Source texts**: Janma rasi, Grahas in bhavas, Bhava lords
 
 The download and the printout show every tab of every section.
 

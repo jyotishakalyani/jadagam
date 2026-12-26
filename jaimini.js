@@ -9,13 +9,13 @@
 //   - benefics are Chandra, Budha, Guru and Shukra; malefics Surya, Mangal, Shani, Rahu and Ketu;
 //   - tones (good, mixed, hard) are the site's own weighing of dignity, company and place, not a rule of the sutras.
 // These readings stay in their own section: they do not change the topic verdicts, which were calibrated without them.
-import { vargaSign } from "./vargas.js?v=62";
-import { signOwner } from "./yogas.js?v=62";
-import { bhavaArudhas, arudhaReadings } from "./arudhas.js?v=62";
-import { charaKarakas, KARAKAS, KARAKA_METHOD } from "./karakas.js?v=62";
-import { rasiAspects, endOf, split, dated, nowJd, running } from "./dasas.js?v=62";
-import { argalaOn, HOUSE_WORD } from "./argala.js?v=62";
-import { FIELD } from "./rajayogas.js?v=62";
+import { vargaSign } from "./vargas.js?v=63";
+import { signOwner } from "./yogas.js?v=63";
+import { bhavaArudhas, arudhaReadings } from "./arudhas.js?v=63";
+import { charaKarakas, KARAKAS, KARAKA_METHOD } from "./karakas.js?v=63";
+import { rasiAspects, endOf, split, dated, nowJd, running } from "./dasas.js?v=63";
+import { argalaOn, HOUSE_WORD } from "./argala.js?v=63";
+import { FIELD } from "./rajayogas.js?v=63";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];

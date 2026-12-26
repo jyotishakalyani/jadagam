@@ -215,7 +215,7 @@
   .printonly { display: none; }
   @media print {
     .printonly:not([hidden]) { display: block; }
-    .no-print, .no-export, #pills, #ptabs, footer { display: none !important; }
+    .no-print, .no-export, #pills, #ptabs, #ktabs, footer { display: none !important; }
     body { background: #fff; }
     .card { box-shadow: none; }
     #chakra, #d9, #padas, #wheel, .rings, table tr { break-inside: avoid; }
@@ -479,16 +479,17 @@
       <h2>Life areas <span class="note">— the verdict, your life by age and the readings for each area of life</span></h2>
       <div class="pred" id="topics"></div>
     </div>
-    <div class="card" id="periods">
-      <h2>Dasas and periods <span class="note">— the last 6 months and the coming year, and every dasa</span></h2>
+    <div class="card" id="comingyear">
+      <h2>Now and the coming year <span class="note">— the last 6 months and the next 12, through the running dasas and the transits</span></h2>
       <div id="current"></div>
-      <div class="tabs topictabs no-export" id="ktabs" role="tablist"></div>
-      <div class="tpanels">
-        <div class="tpanel on" data-name="know"><h3 class="thead">The last 6 months and the coming year</h3><div class="pred" id="outlook"></div></div>
-        <div class="tpanel" data-name="kdasas"><div class="pred" id="kbody"></div></div>
-      </div>
+      <div class="pred" id="outlook"></div>
     </div>
-    <div class="card" id="sources">
+    <div class="card" id="dasas">
+      <h2>Dasas <span class="note">— the periods of the whole life in each dasa system</span></h2>
+      <div class="tabs topictabs" id="ktabs" role="tablist"></div>
+      <div class="pred" id="kbody"></div>
+    </div>
+    <div class="card detail-only" id="sources">
       <h2>Source texts <span class="note">— PyJHora's classical rule texts, as written; Life areas already sorts them by subject</span></h2>
       <div class="tabs topictabs" id="ptabs" role="tablist"></div>
       <div class="pred" id="pbody"></div>
@@ -503,6 +504,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=62"></script>
+<script type="module" src="app.js?v=63"></script>
 </body>
 </html>
