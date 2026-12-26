@@ -4,16 +4,16 @@
 //   node tools/period_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=71";
-import { findYogas } from "../yogas.js?v=71";
-import { judgeGrahas } from "../conditions.js?v=71";
-import { shadbala } from "../shadbala.js?v=71";
-import { grahaStrength, realStrength } from "../strength.js?v=71";
-import { functionalAnalysis } from "../functional.js?v=71";
-import { relations } from "../pvr.js?v=71";
-import { longevity } from "../longevity.js?v=71";
-import { vimsottariReading } from "../dasas.js?v=71";
-import { splitResults, periodReading } from "../periods.js?v=71";
+import { Engine } from "../engine.js?v=72";
+import { findYogas } from "../yogas.js?v=72";
+import { judgeGrahas } from "../conditions.js?v=72";
+import { shadbala } from "../shadbala.js?v=72";
+import { grahaStrength, realStrength } from "../strength.js?v=72";
+import { functionalAnalysis } from "../functional.js?v=72";
+import { relations } from "../pvr.js?v=72";
+import { longevity } from "../longevity.js?v=72";
+import { vimsottariReading } from "../dasas.js?v=72";
+import { splitResults, periodReading } from "../periods.js?v=72";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), texts = read("../data/predictions.json");

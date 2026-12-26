@@ -29,7 +29,7 @@
 // (6, 8, 12) is good, as the obstacles of that bhava are overcome easily, and a strong one brings trouble.
 // The Bhava lords reading of H6, H8 and H12 gets a line saying so (dusthanaLine), and a "weak" or "strong"
 // in its conditions says so too.
-import { NAKSHATRAS, navamsaOf } from "./engine.js?v=71";
+import { NAKSHATRAS, navamsaOf } from "./engine.js?v=72";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];

@@ -7,17 +7,17 @@
 //   node tools/event_tones.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=71";
-import { findYogas } from "../yogas.js?v=71";
-import { judgeGrahas } from "../conditions.js?v=71";
-import { shadbala } from "../shadbala.js?v=71";
-import { grahaStrength, realStrength } from "../strength.js?v=71";
-import { functionalAnalysis } from "../functional.js?v=71";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=71";
-import { relations } from "../pvr.js?v=71";
-import { dasaAnalysis, narayanaReading, vimsottariReading } from "../dasas.js?v=71";
-import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=71";
-import { PERIOD_CUT } from "../periods.js?v=71";
+import { Engine } from "../engine.js?v=72";
+import { findYogas } from "../yogas.js?v=72";
+import { judgeGrahas } from "../conditions.js?v=72";
+import { shadbala } from "../shadbala.js?v=72";
+import { grahaStrength, realStrength } from "../strength.js?v=72";
+import { functionalAnalysis } from "../functional.js?v=72";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=72";
+import { relations } from "../pvr.js?v=72";
+import { dasaAnalysis, narayanaReading, vimsottariReading } from "../dasas.js?v=72";
+import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=72";
+import { PERIOD_CUT } from "../periods.js?v=72";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
