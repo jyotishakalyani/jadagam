@@ -1,35 +1,51 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=58";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=61";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=58";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=58";
-import { genderize } from "./gender.js?v=58";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=58";
-import { findYogas } from "./yogas.js?v=58";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=58";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=58";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=58";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=58";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=58";
-import { judgeGrahas } from "./conditions.js?v=58";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=58";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=58";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=58";
-import { argalaReadings } from "./argala.js?v=58";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=58";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=58";
-import { AREAS } from "./vargaread.js?v=58";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=58";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=58";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=58";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=58";
-import { jaimini, JAREAS } from "./jaimini.js?v=58";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=58";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=61";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=61";
+import { genderize } from "./gender.js?v=61";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=61";
+import { findYogas } from "./yogas.js?v=61";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=61";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=61";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=61";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=61";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=61";
+import { judgeGrahas } from "./conditions.js?v=61";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=61";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=61";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=61";
+import { argalaReadings } from "./argala.js?v=61";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=61";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=61";
+import { AREAS } from "./vargaread.js?v=61";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=61";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=61";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=61";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=61";
+import { jaimini, JAREAS } from "./jaimini.js?v=61";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=61";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
 // South Indian chart: fixed sign positions [row, col]; Meena top-left, signs run clockwise.
 const POS = { 11: [0, 0], 0: [0, 1], 1: [0, 2], 2: [0, 3], 3: [1, 3], 4: [2, 3], 5: [3, 3], 6: [3, 2], 7: [3, 1], 8: [3, 0], 9: [2, 0], 10: [1, 0] };
-const ELEM_FILL = { Fire: "#fde2d4", Earth: "#e3efd6", Air: "#fdf4c9", Water: "#d8e9fb" };
+// Each rasi is tinted by its lord (a pale shade of the lord's colour) and carries a faint picture of its tattva.
+const OWNER_FILL = ["#fde4cf", "#eceef1", "#fbdada", "#d8f0de", "#fff0c4", "#fadde8", "#dbe2f4"]; // Surya … Shani
+const rasiFill = (sign) => OWNER_FILL[chart.rasis[sign].lord_id];
+const ELEM_ICON = {
+  Fire: { color: "#d9480f", d: "M12 2C14 7 19 9.5 19 15a7 7 0 0 1-14 0c0-4 3-6 4-9 1 3 2 4 3 5 1-3 .5-6 0-9z" },
+  Water: { color: "#1971c2", d: "M12 2c3 5 7 9 7 13a7 7 0 0 1-14 0c0-4 4-8 7-13z" },
+  Earth: { color: "#7a5c2e", d: "M1.5 20 9 7l4 6.5 3-4.5 6.5 11z" },
+  Air: { color: "#3b8f94", d: "M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8", stroke: true },
+};
+// A tattva picture of size sz centred at (cx, cy).
+function elemIcon(element, cx, cy, sz, opacity = 0.3) {
+  const ic = ELEM_ICON[element], s = sz / 24;
+  const p = el("path", Object.assign({ d: ic.d, transform: `translate(${cx - sz / 2},${cy - sz / 2}) scale(${s})`, opacity, "pointer-events": "none" },
+    ic.stroke ? { fill: "none", stroke: ic.color, "stroke-width": 2.2, "stroke-linecap": "round" } : { fill: ic.color }));
+  p.append(el("title", {}, element));
+  return p;
+}
 const ELEM_IN = { Fire: "Agni", Earth: "Prithvi", Air: "Vayu", Water: "Jala" };
 const PK_COLOR = { Dharma: "#b5482a", Artha: "#2b7a3d", Kama: "#b8338a", Moksha: "#3355a8" };
 const DIG_COLOR = { Uchcha: "#1b6b2d", Neecha: "#c92a2a", Swakshetra: "#2442a0", Mitra: "#5c7f2f", Shatru: "#b35c00" };
@@ -51,9 +67,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=58").then((r) => r.json()),
-      fetch("data/predictions.json?v=58").then((r) => r.json()),
-      fetch("data/yogas.json?v=58").then((r) => r.json()),
+      fetch("data/tables.json?v=61").then((r) => r.json()),
+      fetch("data/predictions.json?v=61").then((r) => r.json()),
+      fetch("data/yogas.json?v=61").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -311,7 +327,9 @@ function drawNorth(svg, W, lagnaSign, rowsOf, hl, opts = {}) {
     const sign = (lagnaSign + hs.house - 1) % 12, r = chart.rasis[sign];
     const dim = hl && !hl.focus.has(sign);
     const g = el("g", Object.assign({ opacity: dim ? 0.32 : 1 }, opts.signHit ? { class: "hit", "data-sign": sign } : {}));
-    g.append(el("polygon", { points: hs.points, fill: ELEM_FILL[r.element], stroke: "#8b8f99", "stroke-width": 1.2 }));
+    g.append(el("polygon", { points: hs.points, fill: rasiFill(sign), stroke: "#8b8f99", "stroke-width": 1.2 }));
+    { const f = rowsOf(sign).length ? 0.55 : 0, sz = Math.min(hs.maxW, hs.maxH) * (f ? 0.36 : 0.5); // away from the graha names, towards the outer edge
+      g.append(elemIcon(r.element, hs.cx + (hs.cx - hs.nx) * f, hs.cy + (hs.cy - hs.ny) * f, sz, 0.24)); }
     const num = el("text", { x: hs.nx, y: hs.ny + 5 * k, "font-size": 15 * k, "font-weight": 700, "text-anchor": "middle", fill: "#55516a" }, String(sign + 1));
     num.append(el("title", {}, `${RASIS[sign]} · bhava ${hs.house}`));
     g.append(num);
@@ -440,7 +458,8 @@ function drawChakra() {
     const [row, col] = POS[r.sign], x = col * S, y = row * S;
     const dim = hl && !hl.focus.has(r.sign);
     const g = el("g", { class: "hit", opacity: dim ? 0.32 : 1, "data-sign": r.sign });
-    g.append(el("rect", { x, y, width: S, height: S, fill: ELEM_FILL[r.element], stroke: "#8b8f99" }));
+    g.append(el("rect", { x, y, width: S, height: S, fill: rasiFill(r.sign), stroke: "#8b8f99" }));
+    g.append(elemIcon(r.element, x + S / 2, y + S * 0.62, S * 0.5, 0.2));
     // Full rasi name; on phones shrink it just enough to fit beside the purushartha chip.
     const nameFs = compact ? Math.min(12 * k, (S - 30 * k - 18) / (r.name.length * 0.6)) : 12;
     g.append(el("text", { x: x + 6, y: y + 15 * k, "font-size": nameFs, "font-weight": 700, fill: "#333" }, r.name));
@@ -586,9 +605,11 @@ function nakshatrasIn(sign) {
 
 function drawLegend() {
   const L = $("#legend"); L.innerHTML = "";
-  Object.entries(ELEM_FILL).forEach(([t, c]) => L.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${c}"></span>${t} (${ELEM_IN[t]})</span>`));
+  const lords = [[0, "Simha"], [1, "Kataka"], [2, "Mesha, Vrischika"], [3, "Mithuna, Kanya"], [4, "Dhanus, Meena"], [5, "Vrishabha, Tula"], [6, "Makara, Kumbha"]];
+  lords.forEach(([id, signs]) => L.insertAdjacentHTML("beforeend", `<span title="${signs}"><span class="sw" style="background:${OWNER_FILL[id]}"></span>${chart.planets[id].name}'s rasis</span>`));
+  Object.entries(ELEM_ICON).forEach(([t, ic]) => L.insertAdjacentHTML("beforeend", `<span><svg class="ei" viewBox="0 0 24 24" width="15" height="15"><path d="${ic.d}" ${ic.stroke ? `fill="none" stroke="${ic.color}" stroke-width="2.2" stroke-linecap="round"` : `fill="${ic.color}"`}/></svg>${t} (${ELEM_IN[t]})</span>`));
   Object.entries(PK_COLOR).forEach(([t, c]) => L.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${c}"></span>${t}</span>`));
-  L.insertAdjacentHTML("beforeend", `<span>Uc Uchcha · Ni Neecha · Sw Swakshetra (own) · Mi Mitra · Sh Shatru · ᴿ retrograde · red diagonal = Lagna · H = bhava from Lagna. The larger a graha's name, the stronger it is (Real strength in the Graha condition panel). On phones the purushartha chip shows its first letter and the bhava number (D1 = Dharma, H1).</span>`);
+  L.insertAdjacentHTML("beforeend", `<span>Uc Uchcha · Ni Neecha · Sw Swakshetra (own) · Mi Mitra · Sh Shatru · ᴿ retrograde · red diagonal = Lagna · H = bhava from Lagna. The larger a graha's name, the stronger it is (Real strength in the Graha condition panel). Rasis are tinted by their lord; the faint picture is the tattva. Purusharthas run from Mesha: Mesha, Simha, Dhanus Dharma; Vrishabha, Kanya, Makara Artha; Mithuna, Tula, Kumbha Kama; Kataka, Vrischika, Meena Moksha. On phones the purushartha chip shows its first letter and the bhava number (D1 = Dharma, H1).</span>`);
 }
 
 // ------------------------------------------------------------------ drishti grid
@@ -651,7 +672,7 @@ function drawStrength() {
     tr.onclick = () => setPinned({ graha: p.id });
     const g = td(""); g.innerHTML = "<b></b>"; g.firstChild.textContent = p.name + (p.retro ? " ᴿ" : ""); g.firstChild.style.color = p.color;
     tr.append(g, td(`${p.rasi} ${p.dms}`));
-    const rs = real[p.id], realTd = () => {
+    const rs = real[p.id], realTd = (r) => {
       const c = td("", "score"); if (!rs) return c;
       c.innerHTML = `<div class="bar"><i style="width:${rs.score}%;background:${scoreColor(rs.score)}"></i></div><b></b> <span class="badge"></span><small></small>`;
       c.querySelector("b").textContent = rs.score + "%";
@@ -664,7 +685,7 @@ function drawStrength() {
       if (rs.note) { const n = document.createElement("div"); n.className = "note"; n.textContent = rs.note; c.append(n); }
       return c; };
     if (!r.covered) {
-      const c = td("Not scored by K.N. Rao", "muted"); tr.append(c, realTd());
+      const c = td("Not scored by K.N. Rao", "muted"); tr.append(c, realTd(r));
       const c2 = td("", "muted"); c2.colSpan = 2; tr.append(c2); body.append(tr); return;
     }
     const C = CONDITIONS[r.key];
@@ -673,7 +694,7 @@ function drawStrength() {
     const why = td(r.why);
     const book = td(C.result);
     r.notes.forEach((n) => { const d = document.createElement("div"); d.className = "note"; d.textContent = n; book.append(d); });
-    tr.append(cond, realTd(), why, book); body.append(tr);
+    tr.append(cond, realTd(r), why, book); body.append(tr);
   });
   t.append(body);
   const scored = rows.filter((r) => r.covered);
@@ -720,7 +741,8 @@ function chakraFrame(svg, S, signLabel) {
   for (let sign = 0; sign < 12; sign++) {
     const [row, col] = POS[sign], x = col * S, y = row * S;
     const g = el("g", {});
-    g.append(el("rect", { x, y, width: S, height: S, fill: ELEM_FILL[chart.rasis[sign].element], stroke: "#8b8f99" }));
+    g.append(el("rect", { x, y, width: S, height: S, fill: rasiFill(sign), stroke: "#8b8f99" }));
+    g.append(elemIcon(chart.rasis[sign].element, x + S / 2, y + S * 0.6, S * 0.5, 0.2));
     if (signLabel) g.append(el("text", { x: x + 6, y: y + 18, "font-size": 15, "font-weight": 700, fill: "#333" }, signLabel(sign)));
     svg.append(g);
   }
@@ -907,7 +929,7 @@ function drawWheel() {
     const [x0, y0] = pt(R1, a0), [x1, y1] = pt(R1, a1), [x2, y2] = pt(R0, a1), [x3, y3] = pt(R0, a0);
     const g = el("g", { "data-sign": r.sign, class: "hit", opacity: litH && !litH.has(h) ? 0.4 : 1 });
     g.append(el("path", { d: `M${x0},${y0} A${R1},${R1} 0 0 1 ${x1},${y1} L${x2},${y2} A${R0},${R0} 0 0 0 ${x3},${y3} Z`,
-      fill: ELEM_FILL[r.element], stroke: litH && litH.has(h) && s.sign === r.sign ? "#2a2733" : "#fff", "stroke-width": litH && s.sign === r.sign ? 2.5 : 1.5 }));
+      fill: rasiFill(r.sign), stroke: litH && litH.has(h) && s.sign === r.sign ? "#2a2733" : "#fff", "stroke-width": litH && s.sign === r.sign ? 2.5 : 1.5 }));
     const [lx, ly] = pt((R0 + R1) / 2, rad(h));
     g.append(el("text", { x: lx, y: ly - 3, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: PK_COLOR[r.purushartha] }, `H${h}`));
     g.append(el("text", { x: lx, y: ly + 10, "text-anchor": "middle", "font-size": 10, fill: "#55516a" }, r.name));
@@ -1054,7 +1076,31 @@ function drawPredictions() {
     const panels = document.createElement("div"); panels.className = "tpanels";
     f.append(intro, nav, panels);
     const shown = TOPIC_NAMES.filter((name) => groups.get(name).length);
-    if (!shown.includes(topicNow)) topicNow = shown[0];
+    if (topicNow !== "Overall" && !shown.includes(topicNow)) topicNow = "Overall";
+    // The Overall tab: every topic's verdict alone (label and graded score), without the analysis behind it.
+    const tabFor = new Map();
+    const overall = document.createElement("div"); overall.className = "tpanel overall"; overall.setAttribute("role", "tabpanel");
+    const oh = document.createElement("h3"); oh.className = "thead"; oh.textContent = "Overall";
+    const on = document.createElement("p"); on.className = "note"; on.textContent = "The verdict for each topic, graded against the reference charts (0 is an ordinary chart). Pick a topic's tab, or its name here, for the readings behind it.";
+    overall.append(oh, on);
+    shown.forEach((name) => {
+      const v = V.get(name); if (!v) return;
+      const p = document.createElement("p"); p.className = "verdict v-" + v.band;
+      const a = document.createElement("a"); a.href = "#"; a.textContent = name; a.onclick = (ev) => { ev.preventDefault(); tabFor.get(name)?.click(); };
+      const b0 = document.createElement("b"); b0.textContent = v.label;
+      p.append(a, ": ", b0, " " + v.head);
+      if (v.level) { const t = document.createElement("span"); t.className = "flag flag-" + v.level; t.textContent = v.level; p.append(" ", t); }
+      overall.append(p);
+    });
+    panels.append(overall);
+    const ob = document.createElement("button"); ob.type = "button"; ob.setAttribute("role", "tab"); ob.textContent = "Overall";
+    const pickOverall = () => {
+      topicNow = "Overall";
+      [...nav.children].forEach((c) => { c.classList.toggle("on", c === ob); c.setAttribute("aria-selected", c === ob); });
+      [...panels.children].forEach((c) => c.classList.toggle("on", c === overall));
+    };
+    ob.onclick = pickOverall; nav.append(ob);
+    if (topicNow === "Overall") pickOverall();
     shown.forEach((name) => {
       const list = groups.get(name);
       const panel = document.createElement("div"); panel.className = "tpanel"; panel.setAttribute("role", "tabpanel");
@@ -1063,16 +1109,20 @@ function drawPredictions() {
       if (v) {
         const p = document.createElement("p"); p.className = "verdict v-" + v.band;
         const b0 = document.createElement("b"); b0.textContent = v.label;
-        p.append("Verdict for " + name + ": ", b0, " " + v.text.slice(v.text.indexOf("(graded")) + " ");
-        const s0 = document.createElement("span"); s0.className = "src"; s0.textContent = v.source; p.append(s0);
+        // Compact view: the verdict and what it means for the readings; detailed view adds the factors for and against.
+        p.append("Verdict for " + name + ": ", b0, " " + v.head + " ");
+        if (v.analysis) { const an = document.createElement("span"); an.className = "detail-only"; an.textContent = v.analysis + " "; p.append(an); }
+        p.append(v.conclusion.trim() + " ");
+        const s0 = document.createElement("span"); s0.className = "src detail-only"; s0.textContent = v.source; p.append(s0);
         panel.append(h, p);
         if (v.seriousText) { const q = document.createElement("p"); q.className = v.level; q.textContent = v.seriousText; panel.append(q); }
       } else panel.append(h);
-      const ul = document.createElement("ul");
+      const ul = document.createElement("ul"); let kept = 0;
       const WORD = { outweighed: "outweighed by the verdict", partly: "comes only in part", agrees: "agrees with the verdict" };
       list.forEach((e) => {
         const li = document.createElement("li"); li.textContent = e.text + " ";
         const st = standing(e.text, v);
+        if (st === "outweighed") li.classList.add("detail-only"); else kept++; // compact view leaves out what the verdict outweighs
         if (st && st !== "agrees") { li.classList.add("st-" + st); const t = document.createElement("span"); t.className = "stand"; t.textContent = WORD[st]; li.append(t, " "); }
         const src = document.createElement("span"); src.className = "src"; src.textContent = e.sources.join(" · ");
         li.append(src); ul.append(li);
@@ -1089,7 +1139,10 @@ function drawPredictions() {
       }
       panels.append(panel);
       const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
-      b.append(name + " "); const n = document.createElement("span"); n.className = "count"; n.textContent = list.length; b.append(n);
+      b.append(name + " ");
+      const n = document.createElement("span"); n.className = "count detail-only"; n.textContent = list.length;
+      const n2 = document.createElement("span"); n2.className = "count compact-only"; n2.textContent = kept;
+      b.append(n, n2); tabFor.set(name, b);
       const pick = () => {
         topicNow = name;
         [...nav.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });

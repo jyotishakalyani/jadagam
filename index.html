@@ -56,6 +56,7 @@
   #detail ul { margin: 6px 0 0; padding-left: 18px; }
   #detail .hint { color: var(--muted); }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin-top: 12px; color: var(--muted); }
+  .legend .ei { vertical-align: -3px; margin-right: 3px; }
   .legend .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid #0002; }
   .gridwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -116,6 +117,7 @@
   .stylebtn button:last-of-type { border-radius: 0 14px 14px 0; border-left: 0; }
   .stylebtn button.on { background: var(--accent); color: #fff; }
   #out.basic .detail-only { display: none !important; }
+  #out:not(.basic) .compact-only { display: none !important; }
   .viewpick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 13.5px; color: var(--ink); }
   form .viewpick { grid-column: 1 / -1; }
   .viewpick label { flex-direction: row; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink); cursor: pointer; }
@@ -169,6 +171,11 @@
   .tpanel .serious { margin: -4px 0 10px; padding: 7px 12px; border-radius: 8px; background: #fde8e8; border-left: 4px solid #b42318; color: #7a1a12; line-height: 1.5; }
   .tpanel .caution { margin: -4px 0 10px; padding: 7px 12px; border-radius: 8px; background: #fdf3dc; border-left: 4px solid #b7791f; color: #6b4a0e; line-height: 1.5; }
   .tpanel li.st-outweighed { color: #8a8799; }
+  .tpanel.overall .verdict { margin: 6px 0; }
+  .tpanel.overall .verdict a { font-weight: 600; color: inherit; }
+  .tpanel .flag { font-size: 11px; padding: 0 6px; border-radius: 8px; white-space: nowrap; }
+  .tpanel .flag-serious { background: #fde8e8; color: #b42318; }
+  .tpanel .flag-caution { background: #fdf3dc; color: #8a5a10; }
   .tpanel .stand { font-size: 11px; padding: 0 6px; border-radius: 8px; background: #eceaf5; color: #5a5480; white-space: nowrap; }
   .tpanel li.st-outweighed .stand { background: #f1f0f4; color: #8a8799; }
   .tpanel li.st-agrees .stand { background: #e6f4ea; color: #2b6b3d; }
@@ -380,7 +387,7 @@
       <div class="wheel-layout">
         <div id="wheel"></div>
         <div class="note">
-          <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by tattva; the H label is coloured by purushartha. Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th).</p>
+          <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by the rasi's lord; the H label is coloured by the rasi's purushartha (counted from Mesha). Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th).</p>
           <p><b>Strength.</b> The ring round each graha fills to its Real strength from the Graha condition panel below (green 70%+, amber 45–69%, red under 45%), and its curves are thicker the stronger it is.</p>
           <p>Tap a graha to see only its aspects, or tap a bhava to see who aspects it. The chakra, grid and tables follow the same selection.</p>
         </div>
@@ -481,6 +488,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=58"></script>
+<script type="module" src="app.js?v=61"></script>
 </body>
 </html>

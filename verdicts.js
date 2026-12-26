@@ -27,17 +27,17 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
 // (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
 // are treated as functional malefics here.
-import { vargaSign } from "./vargas.js?v=58";
-import { KARAKAS } from "./karakas.js?v=58";
-import { BHAVA_KARAKA } from "./conditions.js?v=58";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=58";
-import { argalaReadings } from "./argala.js?v=58";
-import { signOwner } from "./yogas.js?v=58";
-import { yogaEffects } from "./readings.js?v=58";
-import { advancedRajaYogas } from "./rajayogas.js?v=58";
-import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=58";
-import { avasthaReadings } from "./avasthas.js?v=58";
-import { groupLeader } from "./shadbala.js?v=58";
+import { vargaSign } from "./vargas.js?v=61";
+import { KARAKAS } from "./karakas.js?v=61";
+import { BHAVA_KARAKA } from "./conditions.js?v=61";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=61";
+import { argalaReadings } from "./argala.js?v=61";
+import { signOwner } from "./yogas.js?v=61";
+import { yogaEffects } from "./readings.js?v=61";
+import { advancedRajaYogas } from "./rajayogas.js?v=61";
+import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=61";
+import { avasthaReadings } from "./avasthas.js?v=61";
+import { groupLeader } from "./shadbala.js?v=61";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -397,14 +397,17 @@ export function topicVerdicts(chart, tables, opts = {}) {
     const label = W ? (key === "mixed" && lean ? `${W[2]}, leaning towards ${lean > 0 ? W[5] : W[6]}` : W[KEYS.indexOf(key)])
       : key === "mixed" && lean ? `mixed, leaning ${lean > 0 ? "favourable" : "difficult"}` : label0;
     const top = (a, n) => a.slice(0, n).map((t) => t.replace(/\.$/, "")).join("; ");
-    let text = `Verdict: ${label} (graded score ${fmt(total)}; 0 is an ordinary chart).`;
-    if (plus.length) text += ` For it: ${top(plus, 3)}.`;
-    if (minus.length) text += ` Against it: ${top(minus, 3)}.`;
-    text += key === "strong" || key === "good" ? " The favourable factors win: where the readings below speak of trouble, it is outweighed and comes only in a small measure."
+    const head = `(graded score ${fmt(total)}; 0 is an ordinary chart).`;
+    let analysis = "";
+    if (plus.length) analysis += ` For it: ${top(plus, 3)}.`;
+    if (minus.length) analysis += ` Against it: ${top(minus, 3)}.`;
+    analysis = analysis.trim();
+    const conclusion = key === "strong" || key === "good" ? " The favourable factors win: where the readings below speak of trouble, it is outweighed and comes only in a small measure."
       : key === "weak" || key === "challenging" ? " The unfavourable factors win: where the readings below promise good results, they are outweighed and come only in a small measure."
       : lean > 0 ? " The favourable side is a little stronger: the good readings below come true, and the troubles they mention come only in part, in the periods of the grahas behind them."
       : lean < 0 ? " The unfavourable side is a little stronger: the troubles below come true, and the good results they mention come only in part, in the periods of the grahas behind them."
       : " The two sides balance: the good and the bad readings below both come true in part, and the dasa periods decide which shows when.";
+    const text = `Verdict: ${label} ${head}${analysis ? " " + analysis : ""}${conclusion}`;
 
     // Remedies (PVR ch. 34) for the grahas that hold this topic back.
     const remedies = [], precautions = [];
@@ -448,7 +451,7 @@ export function topicVerdicts(chart, tables, opts = {}) {
     const level = !serious.length ? "" : serious.length >= 2 || total < 0.15 ? "serious" : "caution";
     const seriousText = level === "serious" ? `Serious: ${serious.slice(0, 3).join(" — ")}. This shows as ${SERIOUS[topic]}.`
       : level === "caution" ? `Caution: ${serious[0]}. The rest of the chart holds this up, but expect a spell of ${SERIOUS[topic].replace(/^serious |^heavy /, "")}, in a smaller measure, in the periods of the grahas involved.` : "";
-    out.set(topic, { band: key, lean, label, total, raw, serious, level, seriousText, text, plus, minus, remedies, precautions, source, trouble });
+    out.set(topic, { band: key, lean, label, total, raw, serious, level, seriousText, text, head, analysis, conclusion, plus, minus, remedies, precautions, source, trouble });
   }
   return out;
 }

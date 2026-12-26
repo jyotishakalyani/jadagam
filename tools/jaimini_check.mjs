@@ -4,11 +4,11 @@
 //   node tools/jaimini_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=58";
-import { findYogas } from "../yogas.js?v=58";
-import { judgeGrahas } from "../conditions.js?v=58";
-import { shadbala } from "../shadbala.js?v=58";
-import { jaimini, charaYears, JAREAS } from "../jaimini.js?v=58";
+import { Engine } from "../engine.js?v=61";
+import { findYogas } from "../yogas.js?v=61";
+import { judgeGrahas } from "../conditions.js?v=61";
+import { shadbala } from "../shadbala.js?v=61";
+import { jaimini, charaYears, JAREAS } from "../jaimini.js?v=61";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), S = tables.house_strengths_of_planets, OWN = tables.house_owners;
