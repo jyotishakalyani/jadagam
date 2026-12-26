@@ -4,7 +4,7 @@
 // Dasa texts stay in their own tab, because they describe periods rather than the birth chart.
 // The "If ..." sentences of the Grahas in bhavas and Bhava lords readings are judged against the chart first
 // (conditions.js): kept as conclusions with their reasons when the condition holds, left out when it does not.
-import { judgeText, dusthanaLine, BHAVA_KARAKA } from "./conditions.js?v=69";
+import { judgeText, dusthanaLine, BHAVA_KARAKA } from "./conditions.js?v=70";
 
 export const TOPICS = [
   // Appearance: the body and looks. Personality: character traits only (fame and reputation go under Career).

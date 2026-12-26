@@ -9,11 +9,11 @@
 // The rasi dasa lengths are those of Narayana dasa (yogas.js narayanaLength); the stronger rasi is §15.5.2
 // (yogas.js strongerRasi). Where the book is silent the choices are the site's and are said so below.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=69";
-import { bhavaArudhas } from "./arudhas.js?v=69";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=69";
-import { longevity, EIGHTH } from "./longevity.js?v=69";
-import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, strengthMark, vimsottariReading, narayanaReading } from "./dasas.js?v=69";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=70";
+import { bhavaArudhas } from "./arudhas.js?v=70";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=70";
+import { longevity, EIGHTH } from "./longevity.js?v=70";
+import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, strengthMark, rasiStrength, vimsottariReading, narayanaReading } from "./dasas.js?v=70";
 
 export const PVR19 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 19–24";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -146,6 +146,10 @@ export function ayurDasas(chart, tables, engine, lv = longevity(chart, tables)) 
   const AK = (chart.chara || [])[0];
   const kill = new Set([...lv.marakas.map((m) => m.id), ...nat.mal]);
   const span = SPAN[lv.three.span] || null;
+  // The Real strength of the marakas and malefics that make a dasa sensitive. A strong one (70% or more) can give its results
+  // more fully, so the period asks for more care; a weak one never makes the warning milder (the site's own step).
+  const strong = (ids) => ids.some((id) => (chart.real?.[id]?.score ?? 0) >= 70);
+  const nm = (id) => NAMES[id] + (chart.real?.[id] ? ` ${chart.real[id].score}%` : "");
   const age = (m) => (m.start - chart.jd) / 365.2425;
   // Niryaana Shoola: Trishoola rasis, maraka sthanas and rasis holding strong marakas.
   const ns = niryaanaShoola(chart, tables, engine);
@@ -153,8 +157,9 @@ export function ayurDasas(chart, tables, engine, lv = longevity(chart, tables)) 
     m.why = [];
     if (lv.trishoola.includes(m.rasi)) m.why.push("a Trishoola rasi (a trine from Rudra)");
     if (lv.sthanas.includes(m.rasi)) m.why.push(`a maraka sthana (H${m.rasi === lv.sthanas[0] ? 2 : 7})`);
-    const mk = lv.marakas.filter((x) => P[x.id].sign === m.rasi).map((x) => NAMES[x.id]);
-    if (mk.length) m.why.push(`it holds the maraka${mk.length > 1 ? "s" : ""} ${list(mk)}`);
+    const mk = lv.marakas.filter((x) => P[x.id].sign === m.rasi).map((x) => x.id);
+    m.heavy = strong(mk);
+    if (mk.length) m.why.push(`it holds the maraka${mk.length > 1 ? "s" : ""} ${list(mk.map(nm))}`);
     m.from = age(m); m.to = m.from + m.years;
     m.inSpan = !!span && m.from < span[1] && m.to > span[0];
     m.key = m.inSpan && lv.trishoola.includes(m.rasi);
@@ -166,12 +171,12 @@ export function ayurDasas(chart, tables, engine, lv = longevity(chart, tables)) 
   sd.mahas.forEach((m, i) => {
     const r = m.rasi, why = [];
     if (trines.includes(r)) why.push(r === AL ? "the arudha lagna (AL)" : "a trine from the arudha lagna");
-    const afflict = (x) => P.filter((p) => kill.has(p.id) && (p.sign === x || rasiAspects(p.sign, x))).map((p) => p.name);
-    if (r === third && afflict(r).length) why.push(`the 3rd from AL, with or aspected by ${list(afflict(r))}`);
-    if (r === eighth && afflict(r).length) why.push(`the 8th from AL (Table 32), with or aspected by ${list(afflict(r))}`);
+    const afflict = (x) => P.filter((p) => kill.has(p.id) && (p.sign === x || rasiAspects(p.sign, x))).map((p) => p.id);
+    if (r === third && afflict(r).length) why.push(`the 3rd from AL, with or aspected by ${list(afflict(r).map(nm))}`);
+    if (r === eighth && afflict(r).length) why.push(`the 8th from AL (Table 32), with or aspected by ${list(afflict(r).map(nm))}`);
     if (lv.trishoola.includes(r)) why.push("a Trishoola rasi");
     const guard = [AK, 4].filter((id, k, a) => id != null && a.indexOf(id) === k && inOrAspects(chart, id, r) && !lv.rudras.includes(id));
-    m.why = why;
+    m.why = why; m.heavy = (r === third || r === eighth) && strong(afflict(r));
     m.spared = why.length && guard.length ? `${list(guard.map((id) => NAMES[id] + (id === AK ? " (the atma karaka)" : "")))} join${guard.length > 1 ? "" : "s"} or aspect${guard.length > 1 ? "" : "s"} it, which usually protects` : "";
     m.from = 9 * i; m.to = m.from + 9;
     m.inSpan = !!span && m.from >= span[0] && m.to <= span[1];
@@ -259,7 +264,9 @@ export function kalachakra(chart, engine, years = 120) {
 }
 
 // ------------------------------------------------------------------ readings of the running periods
-const toneOf = (good, bad) => (good - bad >= 1 ? "good" : bad - good >= 1 ? "hard" : "mixed");
+// mark: the Real strength of the rasi's lord and grahas (-1 to 1), counted a little (0.5; the site's own step). It can take a
+// reading that rests on one fact back to mixed, when the strength speaks clearly against it, but never makes a tone by itself.
+const toneOf = (good, bad, mark = 0) => { const d = good - bad + 0.5 * mark; return d >= 0.75 ? "good" : d <= -0.75 ? "hard" : "mixed"; };
 // Kendradi (§19.3, Ex. 76): the atma karaka in the rasi, a strong argala of the amatya karaka on it (AmK in the 2nd,
 // 4th or 11th from it), the GL in it, and the Lagna lord in it (linking the Lagna to the rasi) bring success.
 function kendradiFacts(chart, tables, r) {
@@ -328,27 +335,34 @@ function kalachakraFacts(chart, r, av) {
   else if (sav != null && sav < 25) bad.push(`only ${sav} rekhas in the SAV: a weak rasi`);
   return { good, bad, sav };
 }
-function readNow(mahas, t, facts) {
+function readNow(mahas, t, facts, mark = () => 0) {
   const m = running(mahas, t);
   if (!m) return null;
   const a = running(m.antars, t);
   const fm = facts(m.rasi), fa = a ? facts(a.rasi) : { good: [], bad: [] };
-  return { maha: m, antar: a, facts: fm, aFacts: fa, tone: toneOf(fm.good.length, fm.bad.length), aTone: toneOf(fa.good.length, fa.bad.length) };
+  return { maha: m, antar: a, facts: fm, aFacts: fa, tone: toneOf(fm.good.length, fm.bad.length, mark(m.rasi)), aTone: toneOf(fa.good.length, fa.bad.length, a ? mark(a.rasi) : 0) };
 }
 
 // ------------------------------------------------------------------ everything for one chart
+const rasiMark = (chart, tables) => (r) => rasiStrength(chart, tables, r)?.mark ?? 0;
 export function rasiDasaAnalysis(chart, tables, engine, nowMs = Date.now(), lv = longevity(chart, tables)) {
   const t = nowJd(chart, nowMs);
   const av = chart.av || chartAshtakavarga(chart);
   const kd = kendradi(chart, tables, engine), su = sudasa(chart, tables, engine), dg = drig(chart, tables, engine);
   const kc = kalachakra(chart, engine);
   const ayur = ayurDasas(chart, tables, engine, lv);
-  const kcNow = readNow(kc.mahas, t, (r) => kalachakraFacts(chart, r, av));
+  const mark = rasiMark(chart, tables);
+  // Every dasa of the four with its facts and tone, for the tables. Drigdasa is about the life of the spirit, so its tone
+  // does not take the strength; the Shoola dasas get no tone (they only mark periods for care).
+  [[kd, (r) => kendradiFacts(chart, tables, r), mark], [su, (r) => sudasaFacts(chart, tables, r), mark], [dg, (r) => drigFacts(chart, tables, r)],
+    [kc, (r) => kalachakraFacts(chart, r, av), mark]].forEach(([d, facts, k = () => 0]) => d.mahas.forEach((m) => {
+    m.facts = facts(m.rasi); m.tone = toneOf(m.facts.good.length, m.facts.bad.length, k(m.rasi)); }));
+  const kcNow = readNow(kc.mahas, t, (r) => kalachakraFacts(chart, r, av), mark);
   if (kcNow) { const g = kcNow.maha.gati; kcNow.gati = g ? { kind: g, ...GATI[g], result: GATI[g][kc.savya ? "savya" : "apasavya"] } : null; }
   return {
     t, kd, su, dg, kc, ayur,
-    kdNow: readNow(kd.mahas, t, (r) => kendradiFacts(chart, tables, r)),
-    suNow: readNow(su.mahas, t, (r) => sudasaFacts(chart, tables, r)),
+    kdNow: readNow(kd.mahas, t, (r) => kendradiFacts(chart, tables, r), mark),
+    suNow: readNow(su.mahas, t, (r) => sudasaFacts(chart, tables, r), mark),
     dgNow: readNow(dg.mahas, t, (r) => drigFacts(chart, tables, r)),
     kcNow,
     nsNow: running(ayur.ns.mahas, t), sdNow: running(ayur.sd.mahas, t),
@@ -389,17 +403,18 @@ export function dasaSetAt(chart, tables, D, RD, t, full = true) {
     const na = running(nm.antars || [], t); if (na) rasi("Narayana antardasa", na.rasi, 0.6, nr ? V[nr.aTone] ?? 0 : 0); }
   const am = running(D.ash.mahas, t);
   if (am) { graha("Ashtottari dasa", am.lord, 0.6); const aa = running(am.antars, t); if (aa) graha("Ashtottari antardasa", aa.lord, 0.4); }
-  const rd = (sys, mahas, facts, w) => {
+  const mark = rasiMark(chart, tables);
+  const rd = (sys, mahas, facts, w, k = mark) => {
     if (!full) { const m2 = running(mahas, t); if (m2) rasi(sys, m2.rasi, w, 0); return; } // houses only: skip the readings
-    const x = readNow(mahas, t, facts); if (x) rasi(sys, x.maha.rasi, w, V[x.tone]); };
+    const x = readNow(mahas, t, facts, k); if (x) rasi(sys, x.maha.rasi, w, V[x.tone]); };
   rd("Kendradi dasa", RD.kd.mahas, (r) => kendradiFacts(chart, tables, r), 0.5);
   rd("Sudasa", RD.su.mahas, (r) => sudasaFacts(chart, tables, r), 0.6);
-  rd("Drigdasa", RD.dg.mahas, (r) => drigFacts(chart, tables, r), 0.4);
+  rd("Drigdasa", RD.dg.mahas, (r) => drigFacts(chart, tables, r), 0.4, () => 0); // not by strength
   const av = chart.av || chartAshtakavarga(chart);
   rd("Kalachakra dasa", RD.kc.mahas, (r) => kalachakraFacts(chart, r, av), 0.6);
   const ns = running(RD.ayur.ns.mahas, t);
-  if (ns && ns.inSpan && ns.why.length) out.push({ sys: "Niryaana Shoola dasa", what: `Niryaana Shoola dasa of ${RASI[ns.rasi]}, ${ns.why.join("; ")}`, rasi: ns.rasi, houses: [1, 8, rel(L, ns.rasi)], score: ns.key ? -2 : -1.2, weight: 0.8, health: true });
+  if (ns && ns.inSpan && ns.why.length) out.push({ sys: "Niryaana Shoola dasa", what: `Niryaana Shoola dasa of ${RASI[ns.rasi]}, ${ns.why.join("; ")}`, rasi: ns.rasi, houses: [1, 8, rel(L, ns.rasi)], score: (ns.key ? -2 : -1.2) - (ns.heavy ? 0.2 : 0), weight: 0.8, health: true });
   const sd = running(RD.ayur.sd.mahas, t);
-  if (sd && RD.ayur.marked.includes(sd)) out.push({ sys: "Shoola dasa", what: `Shoola dasa of ${RASI[sd.rasi]}, ${sd.why.join("; ")}${sd.spared ? "; " + sd.spared : ""}`, rasi: sd.rasi, houses: [1, 8, rel(L, sd.rasi)], score: sd.spared ? -0.8 : -1.6, weight: 0.8, health: true });
+  if (sd && RD.ayur.marked.includes(sd)) out.push({ sys: "Shoola dasa", what: `Shoola dasa of ${RASI[sd.rasi]}, ${sd.why.join("; ")}${sd.spared ? "; " + sd.spared : ""}`, rasi: sd.rasi, houses: [1, 8, rel(L, sd.rasi)], score: (sd.spared ? -0.8 : -1.6) - (sd.heavy ? 0.2 : 0), weight: 0.8, health: true });
   return out;
 }

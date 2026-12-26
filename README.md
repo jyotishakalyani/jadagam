@@ -22,7 +22,7 @@ The page has twelve sections (seven in Compact view, marked *):
 8. **Life areas** *: Overall, Timeline, then one tab per topic with its verdict, the reading from its divisional chart (Property under Housing, Health and adversity under Health, Spiritual life in a tab of its own), what the texts say, and remedies; Longevity (`longevity.js`) has a tab next to Health
 9. **Now and the coming year** *: the last 6 months and the next 12, by the running dasas and the transits
 10. **Current Vimsottari Dasa** *: each bhukti of that time, with PyJHora's results sorted by the Real strength of its lords, their nature and relationship, and the transits (`periods.js`, `tools/period_check.mjs`)
-11. **Dasas** *: a tab for each dasa
+11. **Dasas** *: a tab for each dasa Each rasi dasa shows the Real strength of the rasi's lord and of the grahas in it: Narayana dasa is judged by it, Kendradi dasa, Sudasa and Kalachakra dasa take it a little, Drigdasa only shows it, and in the Shoola dasas a strong maraka or malefic asks for more care, never less (`tools/rasistrength_check.mjs`).
 12. **Source texts**: Janma rasi, Grahas in bhavas, Bhava lords
 
 The download and the printout show every tab of every section.

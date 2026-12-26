@@ -7,11 +7,11 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=69";
-import { vargaSign } from "./vargas.js?v=69";
-import { bhavaArudhas } from "./arudhas.js?v=69";
-import { longevity } from "./longevity.js?v=69";
-import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=69";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=70";
+import { vargaSign } from "./vargas.js?v=70";
+import { bhavaArudhas } from "./arudhas.js?v=70";
+import { longevity } from "./longevity.js?v=70";
+import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=70";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -244,6 +244,16 @@ function placeFrom(id, ref, sign, nat) {
 export const strengthMark = (chart, id) => (chart.real?.[id] ? (chart.real[id].score - 50) / 50 : null);
 export const strengthSays = (chart, id) => { const r = chart.real[id];
   return `its Real strength is ${r.score}% (${r.verdict}${r.severe ? ", severely afflicted" : r.afflicted ? ", afflicted" : r.wellDisposed ? ", well disposed" : ""}), so it gives its results ${r.score >= 70 ? "fully" : r.score >= 45 ? "in fair measure" : "only weakly"}`; };
+// The strength of a rasi in its dasa: the Real strength of its lord and of the grahas in it. mark runs from -1 to 1 (the
+// lord 0.6, the grahas in it 0.4 together; the lord alone when the rasi is empty). null when it is not worked out.
+export function rasiStrength(chart, tables, r) {
+  if (!chart.real) return null;
+  const d1 = positions(chart, 1), lord = dasaOwner(tables, d1.L, d1.P, r), occ = chart.planets.filter((p) => p.sign === r).map((p) => p.id);
+  const lm = strengthMark(chart, lord), om = occ.length ? occ.reduce((a, id) => a + strengthMark(chart, id), 0) / occ.length : null;
+  const say = (id) => `${NAMES[id]} ${chart.real[id].score}% (${chart.real[id].verdict})`;
+  return { lord, occ, lordMark: lm, occMark: om, mark: om === null ? lm : 0.6 * lm + 0.4 * om,
+    text: `its lord ${say(lord)}${occ.length ? `; it holds ${list(occ.map(say))}` : "; no graha in it"}` };
+}
 function lordNote(chart, tables, id) {
   const fa = (chart.fa || [])[id] || {}, d = dignity(tables, id, chart.planets[id].sign);
   const bits = [];
@@ -347,8 +357,13 @@ function dasaLagnaRules(chart, tables, DL) {
   if ((x = [...new Set([...strongIn(DL), ...strongIn(paaka)])]).length) good.push(`${who(x)} exalted or in its own rasi in the dasa lagna or paaka rasi: all-round success and wealth`);
   const ld = dignity(tables, lord, paaka);
   const ls = ld === "exalted" || ld === "in its own rasi" ? 1 : ld === "debilitated" ? -1 : [6, 8, 12].includes(rel(DL, paaka)) ? -0.5 : [1, 4, 5, 7, 9, 10].includes(rel(DL, paaka)) ? 0.5 : 0;
+  const lm = strengthMark(chart, lord), place = [6, 8, 12].includes(rel(DL, paaka)) ? -0.5 : [1, 4, 5, 7, 9, 10].includes(rel(DL, paaka)) ? 0.5 : 0;
+  // Where the Real strength is known it stands for the dignity of the dasa lagna lord (the key to the dasa, §18.4), here and
+  // in the rules above, so that the dignity counts once.
+  const own = ld === "exalted" || ld === "in its own rasi" ? 1 : ld === "debilitated" ? -1 : 0;
+  const sc = lm === null ? 0.35 * (good.length - bad.length) + ls : 0.35 * (good.length - bad.length - own) + place + lm;
   return { lord, paaka, lordText: `The dasa lagna lord ${NAMES[lord]} is in ${RASI[paaka]} (the paaka rasi, ${ord(rel(DL, paaka))} from the dasa lagna)${ld ? ", " + ld : ""}.`,
-    good, bad, score: 0.35 * (good.length - bad.length) + ls };
+    good, bad, score: sc };
 }
 
 export function narayanaReading(chart, tables, nd, t = nowJd(chart)) {
@@ -370,6 +385,7 @@ export function narayanaReading(chart, tables, nd, t = nowJd(chart)) {
     const h = rel(maha.rasi, antar.rasi), occ = chart.planets.filter((p) => p.sign === antar.rasi).map((p) => p.name);
     aScore = [1, 4, 5, 7, 9, 10, 11].includes(h) ? 0.5 : [6, 8, 12].includes(h) ? -0.5 : 0;
     if (GL != null && (GL === antar.rasi || rasiAspects(GL, antar.rasi))) { aRefs.push("it is joined or aspected by the GL: promotion or a rise"); aScore += 0.3; }
+    const as = rasiStrength(chart, tables, antar.rasi); if (as) aScore += 0.3 * as.mark; // the lord of the antardasa rasi and the grahas in it
     if (antar.rasi === ar[11] || rasiAspects(antar.rasi, ar[11])) aRefs.push("it holds or aspects the upapada: marriage matters come up");
     if (antar.rasi === ar[2] || rasiAspects(antar.rasi, ar[2])) aRefs.push("it holds or aspects A3: boldness, initiatives, writing or weapons");
     if (antar.rasi === ar[9] || rasiAspects(antar.rasi, ar[9])) aRefs.push("it holds or aspects the rajya pada (A10): career matters come up");
@@ -382,8 +398,10 @@ export function narayanaReading(chart, tables, nd, t = nowJd(chart)) {
   const thirdText = [`the first third, where the rasi ${maha.name} itself gives its results`,
     `the middle third, where its lord ${NAMES[rules.lord]} gives his results`,
     `the last third, where the grahas in or aspecting it (${occ.length ? list(occ) : "none"}) dominate`][third];
-  const score = rules.score + refs.filter((r) => !r.includes("troubles")).length * 0.3 - refs.filter((r) => r.includes("troubles")).length * 0.5;
-  return { maha, antar, DL, rules, refs, aRefs, aText, third, thirdText, score, tone: toneWord(score), aTone: toneWord(score * 0.5 + aScore + (aRefs.length ? 0.2 : 0)) };
+  // The grahas in the dasa rasi, by their Real strength: half the weight of the lord.
+  const strength = rasiStrength(chart, tables, maha.rasi), held = strength && strength.occMark !== null ? 0.5 * strength.occMark : 0;
+  const score = rules.score + held + refs.filter((r) => !r.includes("troubles")).length * 0.3 - refs.filter((r) => r.includes("troubles")).length * 0.5;
+  return { maha, antar, DL, rules, refs, aRefs, aText, third, thirdText, strength, score, tone: toneWord(score), aTone: toneWord(score * 0.5 + aScore + (aRefs.length ? 0.2 : 0)) };
 }
 
 // The Narayana dasa of each area's divisional chart (§18.5), read by the house of the dasa and antardasa rasis from
@@ -407,6 +425,9 @@ export function vargaNarayana(chart, tables, engine, t = nowJd(chart)) {
         if (h === 1 || [1, 3, 8].includes(hu)) { s += 0.6; why.push(h === 1 ? "the D9 Lagna itself, favourable for marriage" : `the ${ord(hu)} from the D9 upapada, favourable for marriage`); }
         if (h === 6 || [2, 7].includes(hu)) { s -= 0.6; why.push(h === 6 ? "the 6th from the D9 Lagna, trouble in marriage" : `the ${ord(hu)} from the D9 upapada, trouble in marriage`); }
       }
+      // The Real strength of the rasi's lord, a little (the site's own step: the book's rules here do not ask for it).
+      const l = dasaOwner(tables, pos.L, pos.P, r), lm = strengthMark(chart, l);
+      if (lm !== null) { s += 0.3 * lm; why.push(`its lord ${NAMES[l]} is ${chart.real[l].verdict} (${chart.real[l].score}%)`); }
       return { s, why };
     };
     const jm = judge(maha.rasi), ja = antar ? judge(antar.rasi) : { s: 0, why: [] };
@@ -459,8 +480,8 @@ export function combine(vr, nr, areas, chart, extra = []) {
     if (vr.pd) votes.push(["Vimsottari pratyantardasa (from the Lagna)", vr.pd.read.score, 0.4, vr.pd.lord]);
   }
   if (nr) {
-    votes.push(["Narayana dasa (dasa lagna)", nr.score, 1]);
-    if (nr.antar) votes.push(["Narayana antardasa", nr.aTone === "good" ? 1 : nr.aTone === "hard" ? -1 : 0, 0.6]);
+    votes.push(["Narayana dasa (dasa lagna)", nr.score, 1, undefined, nr.maha.rasi]); // the 5th entry: the rasi whose strength is shown
+    if (nr.antar) votes.push(["Narayana antardasa", nr.aTone === "good" ? 1 : nr.aTone === "hard" ? -1 : 0, 0.6, undefined, nr.antar.rasi]);
   }
   votes.push(...extra);
   const w = votes.reduce((a, v) => a + v[2], 0) || 1;

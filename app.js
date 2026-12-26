@@ -1,30 +1,30 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=69";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=70";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=69";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=69";
-import { genderize } from "./gender.js?v=69";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=69";
-import { findYogas } from "./yogas.js?v=69";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=69";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=69";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=69";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=69";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=69";
-import { judgeGrahas } from "./conditions.js?v=69";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=69";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=69";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=69";
-import { argalaReadings } from "./argala.js?v=69";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=69";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=69";
-import { AREAS } from "./vargaread.js?v=69";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=69";
-import { periodReading, strengthWord } from "./periods.js?v=69";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, PVR19 } from "./rasidasas.js?v=69";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=69";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=69";
-import { jaimini, JAREAS } from "./jaimini.js?v=69";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=69";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=70";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=70";
+import { genderize } from "./gender.js?v=70";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=70";
+import { findYogas } from "./yogas.js?v=70";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=70";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=70";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=70";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=70";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=70";
+import { judgeGrahas } from "./conditions.js?v=70";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=70";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=70";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=70";
+import { argalaReadings } from "./argala.js?v=70";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=70";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=70";
+import { AREAS } from "./vargaread.js?v=70";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength } from "./dasas.js?v=70";
+import { periodReading, strengthWord } from "./periods.js?v=70";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, PVR19 } from "./rasidasas.js?v=70";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=70";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=70";
+import { jaimini, JAREAS } from "./jaimini.js?v=70";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=70";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -69,9 +69,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=69").then((r) => r.json()),
-      fetch("data/predictions.json?v=69").then((r) => r.json()),
-      fetch("data/yogas.json?v=69").then((r) => r.json()),
+      fetch("data/tables.json?v=70").then((r) => r.json()),
+      fetch("data/predictions.json?v=70").then((r) => r.json()),
+      fetch("data/yogas.json?v=70").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -191,7 +191,7 @@ $("#f").addEventListener("submit", async (e) => {
     { // Every other dasa calculation (Ashtottari, Kendradi, Sudasa, Drig, Kalachakra, the longevity dasas, the Narayana
       // dasas of the vargas) and the transits join the combined view of the current period, at less weight.
       const D = chart.dasas, v = (t) => ({ good: 1.2, mixed: 0, hard: -1 }[t]), extra = [];
-      chart.dasasNow.filter((d) => !/^(Vimsottari|Narayana)/.test(d.sys)).forEach((d) => extra.push([d.what, d.score, d.weight, d.id]));
+      chart.dasasNow.filter((d) => !/^(Vimsottari|Narayana)/.test(d.sys)).forEach((d) => extra.push([d.what, d.score, d.weight, d.id, d.rasi]));
       (D.areas || []).forEach((a) => extra.push([`Narayana dasa of the D${a.n} (${a.what})`, v(a.tone), 0.25]));
       extra.push(["Transits now (gochara of all nine grahas)", v(toneOf(chart.transits.reading.score)), 0.6]);
       D.combined = combine(D.vr, D.nr, D.areas, chart, extra);
@@ -1536,8 +1536,9 @@ function dasaReadingsView(mk, adj) {
   const h = mk("h4", "", C.head + " "); h.append(toneTag(C.tone));
   top.append(h, mk("p", "", `Read through Vimsottari (by Rath's tripod) and the Narayana dasa of the rasi chart, with every other dasa calculation (Ashtottari, Kendradi, Sudasa, Drig, Kalachakra, the Niryaana Shoola and Shoola dasas, the Narayana dasas of the vargas) and today's transits at less weight: ${C.spread}.`));
   const ul = mk("ul", "dvotes");
-  C.votes.forEach(([what, sc, , id]) => { const li = mk("li", "", what + ": "); li.append(toneTag(sc >= 1 ? "good" : sc <= -0.5 ? "hard" : "mixed"));
-    if (id !== undefined) li.append(mk("span", "muted", ` ${what.includes(chart.planets[id].name) ? "" : chart.planets[id].name + " "}${chart.real[id].score}%, ${chart.real[id].verdict}`)); ul.append(li); });
+  C.votes.forEach(([what, sc, , id, r]) => { const li = mk("li", "", what + ": "); li.append(toneTag(sc >= 1 ? "good" : sc <= -0.5 ? "hard" : "mixed"));
+    if (id !== undefined) li.append(mk("span", "muted", ` ${what.includes(chart.planets[id].name) ? "" : chart.planets[id].name + " "}${chart.real[id].score}%, ${chart.real[id].verdict}`));
+    else if (r !== undefined) li.append(mk("span", "muted", " (" + rasiStrength(chart, engine.tables, r).text.replace(/[()]/g, "") + ")")); ul.append(li); });
   top.append(ul);
   { // The strength of the grahas whose periods run now, by the weight of each period.
     const run = C.votes.filter((v) => v[3] !== undefined), w = run.reduce((s, v) => s + v[2], 0);
@@ -1563,7 +1564,7 @@ function dasaReadingsView(mk, adj) {
     top.append(tb);
   }
   if (D.health.notes.length) top.append(mk("p", "", `Health: ${D.health.notes.join("; ")}. ${D.health.sensitive ? "Several markers meet now, so this is a time to look after health with extra care, keep check-ups and do the remedies." : "A time to look after health a little more; on its own it means little."}`));
-  top.append(mk("p", "note", `Each dasa system is read by ${PVR16}'s rules, retold in our own words; putting them side by side and weighing them (Vimsottari mahadasa and Narayana dasa counted fully, antardasas a little less, the Vimsottari pratyantardasa least) is this site's own step. When the systems disagree, both kinds of results tend to show, each in its own matters.`));
+  top.append(mk("p", "note", `Each dasa system is read by ${PVR16}'s rules, retold in our own words; putting them side by side and weighing them (Vimsottari mahadasa and Narayana dasa counted fully, antardasas a little less, the Vimsottari pratyantardasa least) is this site's own step. The Narayana dasa is judged by the Real strength of its lord and of the grahas in the rasi; in Kendradi dasa, Sudasa, Kalachakra dasa and the Narayana dasas of the vargas that strength counts a little, which is also the site's step; for Drigdasa it is only shown. In the Shoola dasas a strong maraka or malefic asks for more care, and a weak one never makes the warning milder. When the systems disagree, both kinds of results tend to show, each in its own matters.`));
   f.append(top);
   // 2. Vimsottari by Rath's tripod
   const V = D.vr, ch = D.choice;
@@ -1610,13 +1611,18 @@ function longevityView() {
 function narayanaTable() {
   const D = chart.dasas, f = document.createDocumentFragment(), now = D.t;
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-  f.append(mk("p", "note", `Narayana dasa of the rasi chart (${PVR16.replace("ch. 16–18", "ch. 18")}; calculated as PyJHora does). It starts from ${RASIS[D.nd.seed]}; the dasa years come from where each rasi's lord sits, and the second cycle gives each rasi the rest of its 12 years. Each dasa has 12 equal antardasas. Tap a dasa to see them.`));
+  f.append(mk("p", "note", `Narayana dasa of the rasi chart (${PVR16.replace("ch. 16–18", "ch. 18")}; calculated as PyJHora does). It starts from ${RASIS[D.nd.seed]}; the dasa years come from where each rasi's lord sits, and the second cycle gives each rasi the rest of its 12 years. Each dasa has 12 equal antardasas. The tone of a dasa comes from the book's rules for the dasa lagna, the Real strength of its lord (the key to the dasa) and, at half that weight, of the grahas in the rasi. Tap a dasa to see them.`));
   D.nd.mahas.forEach((m) => {
     if (m.years === 0) return;
     const cur = m.start <= now && now < m.end;
     const det = mk("details", "maha" + (cur ? " cur" : "")); det.open = cur;
-    det.append(mk("summary", "", `${m.name} dasa, ${m.years} years (${m.start_date} – ${m.end_date})${m.cycle === 2 ? ", second cycle" : ""}`));
+    det.append(mk("summary", "", `${m.name} dasa, ${m.years} years (${m.start_date} – ${m.end_date})${m.cycle === 2 ? ", second cycle" : ""} `));
+    const X = narayanaReading(chart, engine.tables, D.nd, (m.start + m.end) / 2);
+    det.firstChild.append(mk("span", "dtone t-" + X.tone, TONE_WORD[X.tone]));
     const body = mk("div", "body");
+    body.append(mk("p", "", `Strength: ${X.strength.text}. ${X.rules.lord !== X.strength.lord ? `The dasa lagna is ${RASIS[X.DL]}, whose lord ${chart.planets[X.rules.lord].name} is at ${chart.real[X.rules.lord].score}% (${chart.real[X.rules.lord].verdict}). ` : ""}${X.rules.lordText}`));
+    if (X.rules.good.length) body.append(mk("p", "", `For it: ${X.rules.good.join("; ")}.`));
+    if (X.rules.bad.length) body.append(mk("p", "", `Against it: ${X.rules.bad.join("; ")}.`));
     m.antars.forEach((a) => body.append(mk("p", a.start <= now && now < a.end ? "bk cur" : "bk", `${a.name}: ${a.start_date} – ${a.end_date}${a.start <= now && now < a.end ? "  ← running now" : ""}`)));
     det.append(body); f.append(det);
   });
@@ -1630,8 +1636,13 @@ function rasiDasaList(mahas, now, note = () => "") {
     const cur = m.start <= now && now < m.end;
     const det = mk("details", "maha" + (cur ? " cur" : "")); det.open = cur;
     const yrs = m.left != null ? `${m.left.toFixed(2)} of ${m.years} years left at birth` : `${+m.years.toFixed(2)} years`;
-    det.append(mk("summary", "", `${m.name} dasa, ${yrs} (${m.start_date} – ${m.end_date})${m.cycle === 2 ? ", second cycle" : ""}${note(m) ? " · " + note(m) : ""}`));
+    det.append(mk("summary", "", `${m.name} dasa, ${yrs} (${m.start_date} – ${m.end_date})${m.cycle === 2 ? ", second cycle" : ""}${note(m) ? " · " + note(m) : ""} `));
+    if (m.tone) det.firstChild.append(mk("span", "dtone t-" + m.tone, TONE_WORD[m.tone]));
     const body = mk("div", "body");
+    body.append(mk("p", "", `Strength: ${rasiStrength(chart, engine.tables, m.rasi).text}.`));
+    if (m.facts && m.facts.good.length) body.append(mk("p", "", `For it: ${m.facts.good.join("; ")}.`));
+    if (m.facts && m.facts.bad.length) body.append(mk("p", "", `Against it: ${m.facts.bad.join("; ")}.`));
+    if (m.heavy && m.why.length) body.append(mk("p", "", "A strong maraka or malefic is among them, so this period asks for a little more care with health."));
     m.antars.forEach((a) => body.append(mk("p", a.start <= now && now < a.end ? "bk cur" : "bk", `${a.name}: ${a.start_date} – ${a.end_date}${a.start <= now && now < a.end ? "  ← running now" : ""}`)));
     det.append(body); f.append(det);
   });

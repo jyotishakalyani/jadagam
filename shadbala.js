@@ -17,9 +17,9 @@
 //    the day count (4-column rows use only the tens digit, times 10, for tens and units);
 //  - D2 for saptavargaja bala is the traditional Parasara hora (Simha / Kataka only).
 // Python's round() (half to even on the exact binary value) and numpy's around() are reproduced exactly.
-import { vargaSign } from "./vargas.js?v=69";
-import { relations } from "./pvr.js?v=69";
-import { AYANAMSAS } from "./engine.js?v=69";
+import { vargaSign } from "./vargas.js?v=70";
+import { relations } from "./pvr.js?v=70";
+import { AYANAMSAS } from "./engine.js?v=70";
 
 export const BALA_NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani"];
 export const REQUIRED_RUPAS = [5, 6, 5, 7, 6.5, 5.5, 5]; // const.shad_bala_factors
