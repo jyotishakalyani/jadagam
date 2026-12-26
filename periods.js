@@ -7,7 +7,7 @@
 // A supportive period brings its good results forward and softens the hard ones, a testing period the reverse; how
 // fully they come follows the strength of the two lords (the bhukti lord counting a little more). The classical rule is
 // that a strong lord gives its good results in full and a weak one gives little; the weights are this site's own.
-import { vimsottariReading } from "./dasas.js?v=73";
+import { vimsottariReading } from "./dasas.js?v=74";
 
 // Results that remove a trouble: good, although they name one.
 const RELIEF = /\b(freedom from|free from|exemption from|disappear\w*|disappearance|destruction of enemies|decadence of enemies|victory|cessation|end the unfortunate|end of dependence|settlement of disputes|success (in|through) (litigations?|obstacles)|acquisition of lost|return from|happiness in the end|ultimate happiness|peace of mind|domestic happiness afterwards|bodily evils)\b/i;

@@ -27,17 +27,17 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
 // (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
 // are treated as functional malefics here.
-import { vargaSign } from "./vargas.js?v=73";
-import { KARAKAS } from "./karakas.js?v=73";
-import { BHAVA_KARAKA } from "./conditions.js?v=73";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=73";
-import { argalaReadings } from "./argala.js?v=73";
-import { signOwner } from "./yogas.js?v=73";
-import { yogaEffects } from "./readings.js?v=73";
-import { advancedRajaYogas } from "./rajayogas.js?v=73";
-import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=73";
-import { avasthaReadings } from "./avasthas.js?v=73";
-import { groupLeader } from "./shadbala.js?v=73";
+import { vargaSign } from "./vargas.js?v=74";
+import { KARAKAS } from "./karakas.js?v=74";
+import { BHAVA_KARAKA } from "./conditions.js?v=74";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=74";
+import { argalaReadings } from "./argala.js?v=74";
+import { signOwner } from "./yogas.js?v=74";
+import { yogaEffects } from "./readings.js?v=74";
+import { advancedRajaYogas } from "./rajayogas.js?v=74";
+import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=74";
+import { avasthaReadings } from "./avasthas.js?v=74";
+import { groupLeader } from "./shadbala.js?v=74";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -105,7 +105,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[1.45,1.65], "Health":[2.66,2.3], "Wealth":[3.9,2.03], "Career":[3.9,2.69], "Business":[2.48,2.73], "Parents":[2.08,2.16], "Siblings":[3.51,2.12], "Housing":[1.5,3.53], "Vehicles":[2.71,3.72], "Marriage":[2.08,2.82], "Children":[2.16,2.74], "Other":[1.74,2.14], "Personality":[1.62,1.96], "Appearance":[1.02,1.89], "Enemies":[0.55,1.58], "Travel":[1.03,1.31], "_k":0.84}; // topic -> [median, sd]
+export const CAL = {"Education":[1.79,1.87], "Health":[3.32,2.49], "Wealth":[3.97,2.3], "Career":[4.19,2.95], "Business":[2.52,2.97], "Parents":[2.57,2.48], "Siblings":[3.86,2.16], "Housing":[2.01,4.02], "Vehicles":[2.83,4.1], "Marriage":[2.14,3.37], "Children":[2.1,3.13], "Other":[1.76,2.11], "Personality":[2.18,1.91], "Appearance":[1.61,1.86], "Enemies":[-0.6,1.88], "Travel":[1.05,1.07], "_k":0.83}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -224,7 +224,7 @@ export function topicVerdicts(chart, tables, opts = {}) {
       const per = houses.map((h) => {
         const lord = lordOf(h), g = J[lord];
         const flip = DUSTHANA.includes(h) && !g.owns.includes(1), s = Math.max(-2.5, Math.min(2.5, flip ? -g.score : g.score));
-        const line = `the ${ord(h)} lord ${NAMES[lord]} is ${g.verdict === "moderate" ? "of moderate strength" : g.verdict} (score ${fmt(g.score)})${flip && g.verdict !== "moderate" ? `, which for a dusthana lord is ${g.verdict === "weak" ? "good" : "trouble"}` : DUSTHANA.includes(h) ? (g.verdict === "weak" ? ", and as it also rules the Lagna its weakness hurts" : ", and as it also rules the Lagna its strength helps") : ""}`;
+        const line = `the ${ord(h)} lord ${NAMES[lord]} is ${g.verdict === "moderate" ? "of moderate strength" : g.verdict} (${g.real !== undefined ? `Real strength ${g.real}%` : `score ${fmt(g.score)}`})${flip && g.verdict !== "moderate" ? `, which for a dusthana lord is ${g.verdict === "weak" ? "good" : "trouble"}` : DUSTHANA.includes(h) ? (g.verdict === "weak" ? ", and as it also rules the Lagna its weakness hurts" : ", and as it also rules the Lagna its strength helps") : ""}`;
         (s >= 0 ? plus : minus).push(`D1: ${line}.`);
         let v = s;
         // Group leader (PVR ch. 15.2): of two or more grahas in the bhava, the strongest by shadbala gives the results
@@ -252,7 +252,7 @@ export function topicVerdicts(chart, tables, opts = {}) {
       const g = J[id], isKar = kar.includes(id), role = [lords.includes(id) && `lord of ${houses.filter((h) => lordOf(h) === id).map((h) => "H" + h).join(" and ")}`, isKar && "karaka"].filter(Boolean).join(", ");
       let sc = 0; const bits = [];
       const R = (a, b) => tables.planet_relations[a][b], relWord = (r) => (r === 3 ? "a friend" : r === 1 ? "an enemy" : r === 2 ? "a neutral" : "");
-      const full = area || isKar; // in the house topics a lord's strength score already holds the benefic/malefic influences
+      const full = g.real === undefined && (area || isKar); // the Real strength already holds them and the nakshatra lord; in the house topics a lord's strength score already holds the benefic/malefic influences
       // 1. The grahas joining or aspecting it: a benefic +0.25, a malefic −0.25 (only where not already counted), and
       //    how each stands towards it (natural relationship): a friend +0.125, a neutral 0, an enemy −0.125.
       //    Rahu and Ketu together count once. At most ±0.5 for one graha.

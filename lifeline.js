@@ -16,7 +16,8 @@
 //  - The age window of the main event of an area (marriage, first child, career start, home) is from the usual
 //    ages in classical and modern practice; the earliest strong active bhukti in the window is named.
 
-import { balaOf, capacity } from "./shadbala.js?v=73";
+import { markOfReal } from "./strength.js?v=74";
+import { balaOf, capacity } from "./shadbala.js?v=74";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const YEAR = 365.2425;
@@ -165,6 +166,8 @@ export function lifeStory(ctx) {
   const dusthanaLord = (id) => A.key !== "health" && [6, 8, 12].some((h) => D1.lordOf(h) === id) && !A.houses.some((h) => D1.lordOf(h) === id);
   const strength = NAMES.map((_, id) => {
     const [, d1s] = dig(id, D1.signs[id]), [, vs] = dig(id, C.signs[id]);
+    const j = chart.judged?.[id]; // the Real strength stands for the dignity and shadbala of the D1
+    if (j?.real !== undefined) return markOfReal(j.real) + 0.7 * vs + 0.5 * placeScore(D1.house(id)) + 0.5 * placeScore(C.house(id)) + (benefic.has(id) ? 0.5 : -0.5) + (combust.has(id) ? -0.5 : 0) + (dusthanaLord(id) ? -0.5 : 0);
     return d1s + 0.7 * vs + 0.5 * placeScore(D1.house(id)) + 0.5 * placeScore(C.house(id))
       + (benefic.has(id) ? 0.5 : -0.5) + (combust.has(id) ? -0.5 : 0) + (dusthanaLord(id) ? -0.5 : 0) + 0.5 * capacity(balaOf(chart, id));
   });

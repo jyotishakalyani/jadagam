@@ -3,14 +3,15 @@
 //   node tools/verdict_calibrate.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=73";
-import { findYogas } from "../yogas.js?v=73";
-import { combustRetro, periodOutlook } from "../readings.js?v=73";
-import { judgeGrahas } from "../conditions.js?v=73";
-import { shadbala } from "../shadbala.js?v=73";
-import { topicVerdicts } from "../verdicts.js?v=73";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=73";
-import { vargaReadings } from "../vargaread.js?v=73";
+import { Engine } from "../engine.js?v=74";
+import { findYogas } from "../yogas.js?v=74";
+import { combustRetro, periodOutlook } from "../readings.js?v=74";
+import { judgeGrahas } from "../conditions.js?v=74";
+import { applyRealStrength } from "../strength.js?v=74";
+import { shadbala } from "../shadbala.js?v=74";
+import { topicVerdicts } from "../verdicts.js?v=74";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=74";
+import { vargaReadings } from "../vargaread.js?v=74";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
@@ -19,7 +20,7 @@ const engine = new Engine(swe, tables, read("../data/predictions.json"));
 const all = {}, charts = [];
 for (const ref of read("./varga_reference.json")) {
   const c = engine.chart(ref.input); c.found = findYogas(c, tables); c.combustRetro = combustRetro(c);
-  c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); c.outlook = periodOutlook(c, engine);
+  c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); applyRealStrength(c); c.outlook = periodOutlook(c, engine);
   c.chara = charaKarakas(c.planets.map((p) => ((p.lon % 30) + 30) % 30)); c.sthira = sthiraKarakas(c, tables);
   c.areas = vargaReadings(c, tables);
   const R = topicVerdicts(c, tables, { raw: true }); charts.push(R);

@@ -4,7 +4,7 @@
 // caution is kept in what the site shows: these are general tools, not infallible, and must never be used to frighten
 // anyone; they only mark times to take care of health and to do remedies.
 
-import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=73";
+import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=74";
 
 export const PVR14 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 14";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -46,6 +46,12 @@ export function longevity(chart, tables) {
   const l8 = lord((L + 7) % 12); // the 8th lord or a malefic joining a maraka lord (Exercise 23: Budha, the 8th lord)
   const maybe = P.filter((p) => !marakas.some((m) => m.id === p.id) && (p.id === l8 || MALEFIC.includes(p.id)) && lords.some((l) => l !== p.id && sg(l) === p.sign))
     .map((p) => ({ id: p.id, why: `joins ${list(lords.filter((l) => sg(l) === p.sign).map((l) => NAMES[l]))}` }));
+
+  // Their Real strength (strength.js), strongest first: a strong maraka gives its results more fully.
+  if (chart.real) { for (const m of [...marakas, ...maybe]) m.real = chart.real[m.id]; marakas.sort((a, b) => b.real.score - a.real.score); }
+
+  // Aditya Guruji's marakas by the kind of Lagna (D-042): movable H2 and H7, fixed H3 and H8, dual H7 and H11.
+  const kh = [[2, 7], [3, 8], [7, 11]][L % 3], byKind = { kind: ["movable", "fixed", "dual"][L % 3], houses: kh, ids: [...new Set(kh.map((h) => lord((L + h - 1) % 12)))] };
 
   // ---- Rudra and Trishoola (§14.3)
   const e1 = lord(EIGHTH[L]), e2 = lord(EIGHTH[H7]);
@@ -106,7 +112,7 @@ export function longevity(chart, tables) {
   const e8 = lord((ref + 7) % 12), h8 = rel(ref, sg(e8));
   const eighthSpan = [1, 4, 7, 10].includes(h8) ? "long" : [2, 5, 8, 11].includes(h8) ? "middle" : "short";
 
-  return { marakas, maybe, rudra, rudras, rudraWhy, trishoola, mahesh, maheshWhy, AK, pairs, three,
+  return { marakas, maybe, byKind, rudra, rudras, rudraWhy, trishoola, mahesh, maheshWhy, AK, pairs, three,
     eighth: { ref, lord: e8, house: h8, span: eighthSpan }, sthanas: [H2, H7] };
 }
 const positionsOf = (chart) => ({ L: [chart.lagna.sign, chart.lagna.lon % 30], P: chart.planets.map((p) => [p.sign, p.lon % 30]) });
@@ -140,8 +146,8 @@ export function longevityItems(lv) {
   const items = [], src = "Longevity (PVR ch. 14)";
   const t = lv.three;
   if (t.span) items.push({ text: `By the method of three pairs the chart points to ${t.span} life (${SPAN_YEARS[t.span]}; ${t.how}). The eighth lord method gives ${lv.eighth.span} life. These are rough categories with exceptions, not a measure of anyone's life.`, source: src, fallback: "Health" });
-  items.push({ text: `The marakas of this chart are ${list(lv.marakas.map((m) => NAMES[m.id]))}; their periods, especially when they come together, are times to look after health.`, source: src, fallback: "Health" });
+  items.push({ text: `The marakas of this chart are ${list(lv.marakas.map((m) => NAMES[m.id] + (m.real ? ` (${m.real.score}%)` : "")))}${lv.marakas.length > 1 && lv.marakas[0].real ? ", by Real strength" : ""}; their periods, especially when they come together, are times to look after health.`, source: src, fallback: "Health" });
   return items;
 }
-export const describeMaraka = (m) => `${NAMES[m.id]} (${m.why})`;
+export const describeMaraka = (m) => `${NAMES[m.id]} (${m.why}${m.real ? `; ${m.real.verdict}, Real strength ${m.real.score}%` : ""})`;
 export const RASI_NAME = (s) => RASI[s];

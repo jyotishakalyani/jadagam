@@ -7,12 +7,12 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=73";
-import { vargaSign } from "./vargas.js?v=73";
-import { bhavaArudhas } from "./arudhas.js?v=73";
-import { longevity } from "./longevity.js?v=73";
-import { baadhakaHarm, baadhakaSays, BAADHAKA_MARK } from "./functional.js?v=73";
-import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=73";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=74";
+import { vargaSign } from "./vargas.js?v=74";
+import { bhavaArudhas } from "./arudhas.js?v=74";
+import { longevity } from "./longevity.js?v=74";
+import { baadhakaHarm, baadhakaSays, BAADHAKA_MARK } from "./functional.js?v=74";
+import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=74";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -264,8 +264,12 @@ function lordNote(chart, tables, id) {
   if (fa.yogadaPower) bits.push("a yogada for power"); if (fa.yogadaMoney) bits.push("a yogada for money");
   const bh = baadhakaHarm(chart, id);
   if (bh) bits.push(baadhakaSays(bh));
+  // The light of the dasa lord (subathuvam.js): strength says how fully it gives, this says whether it is good or harmful.
+  // Only when chart.lightTone is set (the ?subathuvam=on preview): it did not pass its test (tools/subathuvam_lives.mjs).
+  const lt = chart.lightTone ? chart.real?.[id]?.light : null;
+  if (lt) bits.push(`${lt.label.toLowerCase()} by Aditya Guruji's subathuvam`);
   const s = (chart.real ? 0 : d === "exalted" || d === "in its own rasi" ? 0.5 : d === "debilitated" ? -0.5 : 0) // dignity is part of the Real strength
-    + (fa.yogakaraka ? 0.5 : fa.nature === "benefic" ? 0.3 : fa.nature === "malefic" ? -0.3 : 0) + (bh ? BAADHAKA_MARK[bh.level] : 0);
+    + (fa.yogakaraka ? 0.5 : fa.nature === "benefic" ? 0.3 : fa.nature === "malefic" ? -0.3 : 0) + (bh ? BAADHAKA_MARK[bh.level] : 0) + (lt ? lt.tone : 0);
   return { bits, s };
 }
 const toneWord = (s) => (s >= 1 ? "good" : s <= -0.5 ? "hard" : "mixed");

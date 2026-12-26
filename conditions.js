@@ -19,6 +19,7 @@
 //    sthana bala is used instead: uchcha bala (60 virupas at deep exaltation, 0 at deep debilitation), kendradi
 //    bala (kendra 60, panapara 30, apoklima 15) and ojayugma bala (15 each in the rasi and navamsa: Chandra and
 //    Shukra in even rasis, the others in odd ones). 15..150 virupas, mapped to -0.75..+0.75 around 82.5.
+// On the site the Real strength then takes the place of this score (strength.js applyRealStrength).
 // Strong at 1.5 or more, weak at -0.5 or less, moderate between. Afflicted: at least one malefic influence and
 // more malefic than benefic ones (or debilitated or combust with any malefic). Severely afflicted: two or more
 // malefics outnumbering the benefics, or Rahu or Ketu with it plus another malefic. Well disposed: strong, or
@@ -29,7 +30,7 @@
 // (6, 8, 12) is good, as the obstacles of that bhava are overcome easily, and a strong one brings trouble.
 // The Bhava lords reading of H6, H8 and H12 gets a line saying so (dusthanaLine), and a "weak" or "strong"
 // in its conditions says so too.
-import { NAKSHATRAS, navamsaOf } from "./engine.js?v=73";
+import { NAKSHATRAS, navamsaOf } from "./engine.js?v=74";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -413,7 +414,7 @@ function atom(a, ref, ctx) {
       if (r && a.severe) r.ok = r.ok && g.severe;
       return r;
     }
-    case "weaker": { const t = ids(a.obj); if (!t) return null; const o = J[Number(t.ids[0][0])]; return { ok: g.score < o.score, why: `${who} scores ${fmt(g.score)} against ${fmt(o.score)} for ${nameOf(t.ids[0], ctx)}` }; }
+    case "weaker": { const t = ids(a.obj); if (!t) return null; const o = J[Number(t.ids[0][0])]; return { ok: g.score < o.score, why: `${who} ${g.real !== undefined ? `has a Real strength of ${g.real}% against ${o.real}%` : `scores ${fmt(g.score)} against ${fmt(o.score)}`} for ${nameOf(t.ids[0], ctx)}` }; }
     case "afflicter": { const s = J[ctx.subject]; const ok = s.bad.includes(g.id); return { ok, why: `${NAMES[g.id]} ${ok ? "afflicts" : "does not afflict"} ${ctx.subjectWho || NAMES[ctx.subject]}` }; }
     case "identity": { const t = ids(a.obj); return { ok: g.id === Number(t.ids[0][0]), why: `${who.replace(/ \w+$/, "")} is ${NAMES[g.id]}` }; }
     default: return null;

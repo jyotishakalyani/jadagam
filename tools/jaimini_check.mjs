@@ -4,11 +4,12 @@
 //   node tools/jaimini_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=73";
-import { findYogas } from "../yogas.js?v=73";
-import { judgeGrahas } from "../conditions.js?v=73";
-import { shadbala } from "../shadbala.js?v=73";
-import { jaimini, charaYears, JAREAS } from "../jaimini.js?v=73";
+import { Engine } from "../engine.js?v=74";
+import { findYogas } from "../yogas.js?v=74";
+import { judgeGrahas } from "../conditions.js?v=74";
+import { applyRealStrength } from "../strength.js?v=74";
+import { shadbala } from "../shadbala.js?v=74";
+import { jaimini, charaYears, JAREAS } from "../jaimini.js?v=74";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), S = tables.house_strengths_of_planets, OWN = tables.house_owners;
@@ -16,7 +17,7 @@ let checks = 0, bad = 0;
 const eq = (what, got, want) => { checks++; if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.log(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); } };
 const swe = new SwissEph(); await swe.initSwissEph();
 const engine = new Engine(swe, tables, read("../data/predictions.json"));
-const prep = (input) => { const c = engine.chart(input); c.found = findYogas(c, tables); c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); return c; };
+const prep = (input) => { const c = engine.chart(input); c.found = findYogas(c, tables); c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); applyRealStrength(c); return c; };
 
 // India, 15 August 1947: Lagna Vrishabha; Surya, Chandra, Budha, Shukra, Shani in Kataka, Mangal in Mithuna, Guru in
 // Tula, Rahu in Vrishabha, Ketu in Vrischika. The 9th from the Lagna, Makara, is even-footed: backward.

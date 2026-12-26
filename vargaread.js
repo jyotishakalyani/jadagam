@@ -12,14 +12,18 @@
 //    where malefics are counted as helpful. Benefics and malefics as PyJHora gives them (yogas.js).
 //  - Aspects: 7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th.
 //  - Vargottama (same rasi in D1 and D9) strengthens a graha. A combust graha is weakened.
+//  - In the D1 the Real strength of a graha (strength.js, 0-100%) stands for its dignity, as it holds that with the nakshatra
+//    lord, navamsa, shadbala and influences (its bhava and combustion count here as well, by the user's choice): 61% counts 0, 100% +1.8, 0% -2.7 (markOfReal); half
+//    for a karaka. The vargas keep dignity, as the Real strength is of the rasi chart.
 //  - The D1 promise counts most; the varga confirms, refines or qualifies it (weight 0.7 against 1). Scores are
 //    averaged per bhava read. Leaning: 2.5 or more strong, 0.75 good, above -0.75 mixed, above -2.5 weak, else challenging.
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=73";
-import { lifeStory } from "./lifeline.js?v=73";
-import { groupLeader } from "./shadbala.js?v=73";
+import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=74";
+import { lifeStory } from "./lifeline.js?v=74";
+import { markOfReal } from "./strength.js?v=74";
+import { groupLeader } from "./shadbala.js?v=74";
 import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -149,11 +153,15 @@ export function vargaReadings(chart, tables) {
       sthiraOf[id] && `sthira karaka of ${list(sthiraOf[id])}`].filter(Boolean).join(", ");
     // --- one bhava of one chart: its lord, occupants and aspects. w scales the scores; nm names the bhava in the texts;
     // up says whether it counts as an upachaya (3, 6, 11 from where it is counted).
+    const strong = (id) => { const j = chart.judged?.[id]; return j?.real === undefined ? null : markOfReal(j.real); };
+    const says = (id) => `${chart.real[id].verdict} (Real strength ${chart.real[id].score}%)`;
     const readHouse = (C, h, where, label, w = 1, nm = `H${h}`, up = [3, 6, 11].includes(h)) => {
       const lord = C.lordOf(h), lh = C.house(lord), [dw, ds] = dig(lord, C.signs[lord]);
       const ps = placeScore(lh), lines = [];
+      const rs = where === "D1" ? strong(lord) : null;
+      if (rs !== null) add(where, w * rs, `${label}: the lord of ${nm}, ${NAMES[lord]}, is ${says(lord)}, ${dw}.`);
       add(where, w * ps, `${label}: the lord of ${nm}, ${NAMES[lord]}, sits in ${placeWord(lh)}${ps > 0 ? " — support" : ps < 0 ? " — a weakness" : ""}.`);
-      add(where, w * ds, `${label}: ${NAMES[lord]}, lord of ${nm}, is ${dw}.`);
+      if (rs === null) add(where, w * ds, `${label}: ${NAMES[lord]}, lord of ${nm}, is ${dw}.`);
       if (where === "D1" && combust.has(lord)) add(where, -0.5 * w, `${label}: ${NAMES[lord]}, lord of ${nm}, is combust.`);
       const inside = NAMES.map((_, id) => id).filter((id) => C.house(id) === h);
       const asp = aspecting(C, h).filter((id) => !inside.includes(id));
@@ -180,7 +188,8 @@ export function vargaReadings(chart, tables) {
     const d1 = A.houses.map((h) => readHouse(D1, h, "D1", "D1"));
     const kar = karakas.map((id) => {
       const h = D1.house(id), [dw, ds] = dig(id, D1.signs[id]);
-      add("D1", ds * 0.5, `D1: the ${karName(id)} ${NAMES[id]} is ${dw}.`);
+      if (strong(id) !== null) add("D1", strong(id) * 0.5, `D1: the ${karName(id)} ${NAMES[id]} is ${says(id)}, ${dw}.`);
+      else add("D1", ds * 0.5, `D1: the ${karName(id)} ${NAMES[id]} is ${dw}.`);
       if (combust.has(id)) add("D1", -0.25, `D1: the ${karName(id)} ${NAMES[id]} is combust.`);
       const roles = [natural.includes(id) && KAR_OF[A.key] && KAR_OF[A.key][id], ...(charaOf[id] || []).map((key) => `${KARAKAS.find((k) => k.key === key).name}, ${key}`),
         sthiraOf[id] && `sthira karaka of ${list(sthiraOf[id])}`].filter(Boolean);

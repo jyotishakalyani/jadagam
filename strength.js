@@ -103,19 +103,17 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 // 0-100 scale. The site's own synthesis of standard Parashari rules; the book's score stays as printed.
 // Each conditions.js term (in its own units) times a weight gives points:
 //  - bhava from the Lagna (+1 kendra or trikona, +0.5 2nd or 11th, -1 dusthana): +8, +4, -12;
-//  - nakshatra lord (half its dignity, -0.5 more in a dusthana): x8, so -12 ... +8;
+//  - nakshatra lord (half its dignity, -0.5 more in a dusthana): x8, so -12 ... +8 (Rahu and Ketu: nodeGivers below);
 //  - navamsa (half its dignity there): x10, so -10 debilitated ... +10 exalted; vargottama +8;
 //  - shadbala (shadbala.js, PyJHora's shad_bala): (ratio to the required rupas - 1) x 1.5, -1 ... +1, so up to +/-11;
 //    a provisional sthana bala (-0.75 ... +0.75, up to +/-8) only where shadbala cannot be worked out;
 //  - each natural benefic joining or aspecting it +4, each malefic -4 (Rahu and Ketu together count once), at most
 //    +/-16 in all; severely afflicted (conditions.js's rule) -5 more. Plain affliction is already in the malefics' points.
 // Yogas that change a graha's own strength (standard Parashari rules, the site's own points):
-//  - neecha bhanga: a debilitated graha whose debilitation is cancelled by any of: the lord of its rasi, or the graha
-//    exalted there, in a kendra from the Lagna or from Chandra; that lord joining or aspecting it; the graha exalted
-//    there joining it; itself exalted in the navamsa. +35; a neecha bhanga raja yoga (two or more of these, or the
-//    graha in a kendra from the Lagna) +10 more;
-//  - parivartana (two grahas in each other's rasis): each acts from its own rasi, +10 each; not when either is in a
-//    dusthana (dainya parivartana, which brings trouble rather than strength);
+//  - neecha bhanga, by Aditya Guruji's count (A-006, D-020): see neechaBhanga below. One way out of the debilitation gives
+//    little, five or more bring the start up to 90; a raja yoga (+10) needs strong light from outside as well;
+//  - parivartana (two grahas in each other's rasis): each counts as in its own rasi (D-028, D-048), so the start is raised to
+//    the own-rasi score, 80; with H6, H8 or H12 too (D-015, D-026);
 //  - dig bala (directional strength at its best): Guru and Budha in H1, Chandra and Shukra in H4, Shani in H7,
 //    Surya and Mangal in H10, +6;
 //  - retrograde (vakra) Mangal, Budha, Guru, Shukra or Shani: its cheshta bala from shadbala.js, 60 virupas = +8
@@ -127,43 +125,95 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 // Rahu and Ketu, which the book leaves out, start 20 below the dignity scale (exalted 80 ... debilitated 0), so that
 // the other terms can still tell one node from another.
 // PVR (ch. 7): for a lord of only the 6th, 8th or 12th a low real strength is good for its bhava; a note says so.
-export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5 };
+export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5, combust: 10, topSevere: 35, topHarmful: 60, giver: 12 };
 const DIG_START = { 4: 80, 5: 60, 3: 40, 2: 25, 1: 10, 0: 0 };
 const KENDRAS = [1, 4, 7, 10], DIG_HOUSE = { 0: 10, 1: 4, 2: 10, 3: 1, 4: 1, 5: 4, 6: 7 };
 const MAHAPURUSHA = { 2: "Ruchaka", 3: "Bhadra", 4: "Hamsa", 5: "Malavya", 6: "Sasa" };
-// Yoga terms for graha j, from the judged grahas (conditions.js judgeGrahas).
-export function strengthYogas(j, judged, R = BOOK_RULES) {
-  const out = [], by = (id) => judged.find((x) => x.id === id), moon = by(1).sign;
-  const kendraOf = (g, from) => KENDRAS.includes(((g.sign - from + 12) % 12) + 1);
-  const inKendra = (g, self) => g.house && (KENDRAS.includes(g.house) || (self !== 1 && g.id !== 1 && kendraOf(g, moon)));
-  if (j.id <= 6 && j.code === 0) {
-    const d = R.lord[j.sign], e = Object.keys(R.exalted).map(Number).find((g) => R.exalted[g].sign === j.sign);
-    const why = [];
-    if (d !== j.id && inKendra(by(d), d)) why.push(`its rasi lord ${NAMES[d]} is in a kendra from the Lagna or Chandra`);
-    if (e !== undefined && e !== j.id && inKendra(by(e), e)) why.push(`${NAMES[e]}, exalted in ${RASI[j.sign]}, is in a kendra from the Lagna or Chandra`);
-    if (j.withIt.includes(d) || j.aspectedBy.includes(d)) why.push(`its rasi lord ${NAMES[d]} ${j.withIt.includes(d) ? "joins" : "aspects"} it`);
-    if (e !== undefined && j.withIt.includes(e)) why.push(`${NAMES[e]}, exalted there, joins it`);
-    if (j.code9 === 4) why.push("it is exalted in the navamsa");
-    if (why.length) {
-      out.push({ label: `neecha bhanga: ${why.join("; ")}`, points: 35 });
-      if (why.length >= 2 || KENDRAS.includes(j.house)) out.push({ label: "neecha bhanga raja yoga", points: 10 });
-    }
-  }
+// Combustion beyond K.N. Rao's 3 degrees (which takes its 10 in the book's score), up to the classical limits the site reads
+// (readings.js combustRetro): -10. The exceptions are Aditya Guruji's: Budha has none (his articles of 10 Mar 2020 and May 2019,
+// C-034), so he loses only within the 3 degrees, where PVR (ch. 11) too calls him combust when "too close"; Shukra is not
+// fully harmed (24 Oct 2013; the old texts differ, C-034), so half; and any graha has its light back by parivartana (C-004),
+// vargottama or Guru joining or aspecting it (May 2019), or exaltation in the navamsa (Astro Answers 218). The points are ours.
+// Bright Chandra's adhi yoga (6th, 7th or 8th from him) gives it back too (D-015, D-046), vargottama only half (D-027 is guarded),
+// and these hold however close the graha is to Surya (D-015, D-059 of the blog): so within the 3 degrees as well.
+const elongOf = (judged) => { const l = (id) => judged.find((x) => x.id === id).lon; return (((l(1) - l(0)) % 360) + 360) % 360; };
+const isBright = (e) => e >= 108 && e < 240, nearFull = (e) => Math.abs(e - 180) <= 24; // subathuvam.js chandraLight
+const adhi = (j, judged) => j.id !== 1 && isBright(elongOf(judged)) && [5, 6, 7].includes((j.sign - judged.find((x) => x.id === 1).sign + 12) % 12);
+const swapWith = (j, judged, R = BOOK_RULES) => { const h = R.lord[j.sign], o = judged.find((x) => x.id === h); return j.id <= 6 && h !== j.id && o && R.lord[o.sign] === j.id ? h : null; };
+export function combustTerm(j, judged, W = REAL_WEIGHTS, R = BOOK_RULES, close = false) {
+  if (!j.combust || j.id < 1 || j.id > 6 || (j.id === 3 && !close)) return null;
+  const h = swapWith(j, judged, R), full = close || j.id !== 5 ? W.combust : W.combust / 2;
+  const back = [h !== null && `parivartana with ${NAMES[h]}`, adhi(j, judged) && "bright Chandra's adhi yoga",
+    j.id !== 4 && (j.withIt.includes(4) ? "Guru joins it" : j.aspectedBy.includes(4) && "Guru aspects it"), j.code9 === 4 && "exalted in the navamsa"].filter(Boolean);
+  if (back.length) return { points: 0, back };
+  return { points: j.part?.vargottama ? full / 2 : full, back, half: !!j.part?.vargottama };
+}
+// Neecha bhanga, after Aditya Guruji's ten ways (A-006), with the ways this site already had: he wants most of them met, four or
+// five (D-020), and light in the graha that lifts it (D-055). Each way counts one; a way through a graha that is itself
+// afflicted, or through a waning Chandra's kendra (D-053), counts half. Not neecha at all: vargottama (D-057), opposite a Chandra
+// very near full (D-020), or facing another neecha graha (D-026: both rise as if exalted). The shares are ours.
+const BENEFIC_RASI = [1, 2, 5, 6, 8, 11]; // Shukra's, Budha's and Guru's
+export function neechaBhanga(j, judged, R = BOOK_RULES) {
+  if (j.id > 6 || j.code !== 0) return null;
+  const by = (id) => judged.find((x) => x.id === id), moon = by(1), e = elongOf(judged), why = []; let n = 0;
+  const k = (g, from) => KENDRAS.includes(((g.sign - from + 12) % 12) + 1), put = (t, w = 1) => { n += w; why.push(t + (w < 1 ? " (half)" : "")); };
+  const d = R.lord[j.sign], D = by(d), ex = Object.keys(R.exalted).map(Number).find((g) => R.exalted[g].sign === j.sign), lent = (g) => (g.afflicted ? 0.5 : 1), wane = isBright(e) || e < 108 ? 1 : 0.5;
+  const linked = [...j.withIt, ...j.aspectedBy], facing = j.aspectedBy.find((id) => id <= 6 && by(id).code === 0 && (by(id).sign + 6) % 12 === j.sign);
+  if ([4, 5].includes(D.code)) put(`its rasi lord ${NAMES[d]} is ${D.code === 4 ? "exalted" : "in its own rasi"}`, lent(D));
+  if (swapWith(j, judged, R) !== null) put(`parivartana with ${NAMES[d]}`); else if (swapWith(D, judged, R) !== null) put(`its rasi lord ${NAMES[d]} is in parivartana`);
+  const up = j.withIt.filter((id) => id <= 6 && by(id).code === 4); if (up.length) put(`exalted ${up.map((id) => NAMES[id]).join(" and ")} joins it`, Math.max(...up.map((id) => lent(by(id)))));
+  if (KENDRAS.includes(j.house)) put("in a kendra from the Lagna"); else if (j.id !== 1 && k(j, moon.sign)) put("in a kendra from Chandra", wane);
+  if (KENDRAS.includes(D.house)) put(`its rasi lord ${NAMES[d]} is in a kendra from the Lagna`, lent(D)); else if (d !== 1 && j.id !== 1 && k(D, moon.sign)) put(`its rasi lord ${NAMES[d]} is in a kendra from Chandra`, Math.min(lent(D), wane));
+  if (ex !== undefined && ex !== j.id && !up.includes(ex) && (KENDRAS.includes(by(ex).house) || (ex !== 1 && j.id !== 1 && k(by(ex), moon.sign)))) put(`${NAMES[ex]}, exalted in ${RASI[j.sign]}, is in a kendra from the Lagna or Chandra`, lent(by(ex)));
+  if (linked.includes(d)) put(`its rasi lord ${NAMES[d]} ${j.withIt.includes(d) ? "joins" : "aspects"} it`, lent(D));
+  if (j.part?.retro) put("it is vakra");
+  if (j.code9 === 4) put("it is exalted in the navamsa"); else if (BENEFIC_RASI.includes(j.n9)) put("in a benefic's rasi in the navamsa");
+  const whole = j.part?.vargottama ? "vargottama, so it loses nothing" : j.id !== 1 && nearFull(e) && (moon.sign + 6) % 12 === j.sign ? "opposite a Chandra near full, so not counted as neecha" : facing !== undefined ? `faces ${NAMES[facing]}, neecha too: both rise` : "";
+  const share = whole ? 1 : n >= 5 ? 1 : n >= 4 ? 0.85 : n >= 3 ? 0.6 : n >= 2 ? 0.35 : n >= 1 ? 0.15 : n > 0 ? 0.08 : 0;
+  const outside = up.some((id) => !by(id).afflicted) || linked.some((id) => id === 4 || id === 5) || adhi(j, judged);
+  return { n, share, why: whole ? [whole] : why, raja: share >= 0.85 && outside };
+}
+// Pushkara navamsa (D-059): 24 of the 108 padas; a small part of the light, so a small plus.
+const PUSHKARA = [[7, 9], [3, 5], [6, 8], [1, 3]]; // padas of a rasi: fiery, earthy, airy, watery
+export const pushkara = (lon) => { const s = Math.floor(lon / 30) % 12; return PUSHKARA[s % 4].includes(Math.floor((lon - s * 30) / (10 / 3)) + 1); };
+// Yoga terms for graha j, from the judged grahas (conditions.js judgeGrahas). start: its points before them.
+export function strengthYogas(j, judged, start = 0, light = null, R = BOOK_RULES) {
+  const out = [], by = (id) => judged.find((x) => x.id === id);
+  const nb = neechaBhanga(j, judged, R), sw = swapWith(j, judged, R);
+  const lift = nb ? Math.round(nb.share * Math.max(0, 90 - start)) : 0, own = sw !== null ? Math.max(0, 100 - R.deduct.own - start) : 0;
+  if (own > lift) out.push({ label: `parivartana with ${NAMES[sw]}: counts as in its own rasi`, points: own });
+  else if (lift) out.push({ label: `neecha bhanga${nb.share < 0.6 ? " in part" : ""}: ${nb.why.join("; ")}`, points: lift });
+  if (nb?.raja) out.push({ label: "neecha bhanga raja yoga", points: 10 });
   if (j.id <= 6) {
-    const h = R.lord[j.sign], o = by(h);
-    if (h !== j.id && h <= 6 && R.lord[o.sign] === j.id && ![6, 8, 12].includes(j.house) && ![6, 8, 12].includes(o.house))
-      out.push({ label: `parivartana with ${NAMES[h]} (each in the other's rasi)`, points: 10 });
+    // Surya at his point of dig bala with a combust Shukra or Guru: better than his own rasi (D-071, D-061)
+    if (j.id === 0 && j.house === 10 && [4, 5].some((id) => j.withIt.includes(id) && by(id).combust)) out.push({ label: "dig bala with a combust Shukra or Guru, whose light he takes", points: 10 });
+    if (pushkara(j.lon)) out.push({ label: "pushkara navamsa", points: 4 });
     if (DIG_HOUSE[j.id] === j.house) out.push({ label: `dig bala (at its best in H${j.house})`, points: 6 });
-    if (j.part?.retro && j.id >= 2) {
+    if (j.part?.retro && j.id >= 2 && j.code === 4) out.push({ label: "exalted but vakra: a little less than full", points: -5 }); // Answer of 2 Jul 2019
+    else if (j.part?.retro && j.id >= 2) {
       const ch = j.part.shadbala?.cheshta; // shadbala.js: cheshta bala in virupas; 60 = full strength of motion = +8
       if (Number.isFinite(ch)) { const v = Math.round(8 * Math.min(60, Math.max(0, ch)) / 60); if (v) out.push({ label: `retrograde: cheshta bala ${Math.round(ch)} virupas (strength of motion); results may come late`, points: v }); }
       else out.push({ label: "retrograde: full cheshta bala (strength of motion); results may come late", points: 8 });
     }
-    if (MAHAPURUSHA[j.id] && KENDRAS.includes(j.house) && [4, 5].includes(j.code)) out.push({ label: `${MAHAPURUSHA[j.id]} mahapurusha yoga`, points: 5 });
+    const plain = [2, 6].includes(j.id) && ["harmful", "severe"].includes(light?.[j.id]?.grade); // Shani and Mangal need light first (D-026)
+    if (!plain && MAHAPURUSHA[j.id] && KENDRAS.includes(j.house) && [4, 5].includes(j.code)) out.push({ label: `${MAHAPURUSHA[j.id]} mahapurusha yoga`, points: 5 });
   }
   return out;
 }
-export function realStrength(book, judged, W = REAL_WEIGHTS) {
+// Rahu and Ketu give the results of others (Aditya Guruji's book, pp. 133 and 172): first of the graha joined to them and of their rasi
+// lord, alike here since the two pages swap them; then of the graha that aspects them; the nakshatra lord comes near the end, unlike
+// for the other seven. So the Real strength of these givers takes the place of the nakshatra term: 100% +12, 50% 0, 0% -12.
+// He gives the order, the weights are ours. W.giver = 0 brings back the nakshatra term (for tests).
+const GIVER = { join: 1, lord: 1, aspect: 0.5, star: 0.25 };
+export function nodeGivers(j, score, R = BOOK_RULES) {
+  const mean = (ids) => ids.reduce((a, id) => a + score(id), 0) / ids.length, own = (l) => l.filter((id) => id <= 6), out = [];
+  for (const [how, ids] of [["join", own(j.withIt)], ["lord", [R.lord[j.sign]]], ["aspect", own(j.aspectedBy)], ["star", own([j.starLord])]]) if (ids.length) out.push({ how, ids, w: GIVER[how], v: (mean(ids) - 50) / 50 });
+  return { mark: out.reduce((a, g) => a + g.w * g.v, 0) / out.reduce((a, g) => a + g.w, 0), out };
+}
+// light: subathuvam.js's entries by id. Where given, the points of the grade (+16 ... -21) take the place of the +4 / -4 for each
+// benefic and malefic and of the -5 for severe affliction, so that no influence counts twice.
+export function realStrength(book, judged, W = REAL_WEIGHTS, light = null) {
+  const done = {}; // the seven come before the nodes in chart.judged, so their scores are known when the nodes ask
   return judged.map((j) => {
     const b = book.find((x) => x.id === j.id), q = { ...(j.part || {}) }, adds = [];
     if (j.id > 6 && q.bad) { // Rahu and Ketu always face each other: the other node is not an affliction
@@ -172,22 +222,62 @@ export function realStrength(book, judged, W = REAL_WEIGHTS) {
     }
     const start = b && b.covered ? b.score : DIG_START[j.code];
     const add = (label, pts) => { const v = Math.round(pts); if (v) adds.push({ label, points: v }); };
-    add(`H${j.house} from the Lagna`, q.place * (q.place < 0 ? W.placeDown : W.placeUp));
-    if (q.star !== undefined) add(`nakshatra lord ${NAMES[j.starLord]}`, q.star * W.star);
+    // Hidden houses (D-052 of the blog, D-039, D-053, D-012): Shukra is hidden in H3 and H8 only; malefics are at home in H6; a
+    // malefic Lagna lord, and Shani or Mangal with Ketu, are better hidden.
+    const evil = [0, 2, 6, 7, 8].includes(j.id), hid = [6, 8, 12].includes(j.house);
+    const home = hid && ((j.id === 5 && j.house !== 8) || (evil && j.house === 6) || ([2, 6].includes(j.id) && ((j.owns || []).includes(1) || (j.withIt.includes(8) && !j.withIt.includes(8 - j.id)))));
+    if (j.id === 5 && j.house === 3) add("H3 from the Lagna, where Shukra is hidden", -W.placeDown);
+    else if (!home) add(`H${j.house} from the Lagna`, q.place * (q.place < 0 ? W.placeDown : W.placeUp));
+    const nodeWay = j.id > 6 && W.giver && Object.keys(done).length === 7;
+    if (nodeWay) { const g = nodeGivers(j, (id) => done[id]), HOW = { join: "with it", lord: "rasi lord", aspect: "aspecting it", star: "nakshatra lord" };
+      add(`gives for ${g.out.map((x) => `${x.ids.map((id) => NAMES[id]).join(", ")} (${HOW[x.how]})`).join("; ")}`, g.mark * W.giver); }
+    else if (q.star !== undefined) add(`nakshatra lord ${NAMES[j.starLord]}`, q.star * W.star);
     add("navamsa", (q.navamsa || 0) * W.navamsa);
+    const near = !!b?.deductions?.some((d) => d.label.startsWith("Combust")), ct = combustTerm(j, judged, W, BOOK_RULES, near); // near: the start has lost the 10 already
+    if (ct && near) add(ct.half ? "combust, but vargottama: half given back" : "combust, but its light is given back", W.combust - ct.points);
+    else if (ct?.points) add(`combust${j.id === 5 ? " (Shukra loses half)" : ""}${ct.half ? ", vargottama: half" : ""}`, -ct.points);
     if (q.vargottama) add("vargottama", W.vargottama);
     if (q.bala !== undefined) add(j.id > 6 ? "bala" : q.shadbala ? `shadbala ${q.shadbala.rupas.toFixed(2)} rupas (${Math.round(q.shadbala.ratio * 100)}% of the required)` : "sthana bala", q.bala * W.bala);
     const cap = (x) => Math.max(-W.cap, Math.min(W.cap, x)), ng = q.good?.length || 0, nb = q.bad?.length || 0;
-    if (ng) add(`helped by ${q.good.join(", ")}`, cap(ng * W.influence / 2));
-    if (nb) add(`afflicted by ${q.bad.join(", ")}`, cap((q.influence - ng / 2) * W.influence));
-    if (j.severe) add("severely afflicted", -W.severe);
-    adds.push(...strengthYogas(j, judged));
-    const score = Math.max(0, Math.min(100, start + adds.reduce((a, d) => a + d.points, 0)));
+    const lt = light?.[j.id];
+    if (lt) add(`subathuvam: ${lt.label.toLowerCase()}`, lt.points);
+    if (ng && !lt) add(`helped by ${q.good.join(", ")}`, cap(ng * W.influence / 2));
+    if (nb && !lt) add(`afflicted by ${q.bad.join(", ")}`, cap((q.influence - ng / 2) * W.influence));
+    if (j.severe && !lt) add("severely afflicted", -W.severe);
+    adds.push(...strengthYogas(j, judged, start, light));
+    let score = Math.max(0, Math.min(100, start + adds.reduce((a, d) => a + d.points, 0)));
+    // With the light counted, harm limits what strength can give (D-055, D-053: an exalted or lifted graha without light does no good).
+    const top = { severe: W.topSevere, harmful: W.topHarmful }[lt?.grade];
+    if (top !== undefined && score > top) { adds.push({ label: `limited by harm: at most ${top}%`, points: top - score }); score = top; }
+    if (j.id <= 6) done[j.id] = score;
     const dus = (j.owns || []).filter((h) => [6, 8, 12].includes(h));
     const note = dus.length && j.owns.every((h) => [6, 8, 12].includes(h))
       ? `As lord of only H${dus.join(" and H")}, ${score < 45 ? "its weakness is good" : "its strength can bring trouble"} for ${dus.length > 1 ? "those bhavas" : "that bhava"}: obstacles are ${score < 45 ? "overcome easily" : "harder to overcome"} (PVR ch. 7).`
       : "";
+    const cnote = ct?.back.length ? `Combust, but it takes nothing off: ${ct.back.join(", ")}.` : "";
     const verdict = score >= 70 ? "strong" : score >= 45 ? "middling" : "weak";
-    return { id: j.id, start, bookCovered: !!(b && b.covered), adds, score, verdict, afflicted: j.afflicted, severe: j.severe, wellDisposed: j.wellDisposed, note };
+    // With the light known, its grade gives these words too, so that the page never calls one graha both harmful and well disposed.
+    const w = lt ? { afflicted: ["harmful", "severe"].includes(lt.grade), severe: lt.grade === "severe", wellDisposed: ["good", "strong"].includes(lt.grade) } : { afflicted: j.afflicted, severe: j.severe, wellDisposed: j.wellDisposed };
+    return { id: j.id, start, bookCovered: !!(b && b.covered), adds, score, verdict, ...w, light: lt || null, note: [note, cnote].filter(Boolean).join(" ") };
   });
+}
+
+// One strength for the whole site: the Real strength percentage also gives chart.judged its verdict and score, which the
+// "If ... is weak" sentences, the area readings and the topic verdicts (Life areas), the argalas and the raja yogas read.
+// The words keep one set of cuts (under 45% weak, 70% and over strong), and the score is the same line put on the scale of
+// conditions.js, where -0.5 or less is weak and 1.5 or more strong. Affliction is a separate judgement and stays as it is.
+// markOfReal: the same percentage as a factor of the area readings, in place of the dignity it took over from. Set on the 60
+// reference charts so that it has the mean and spread the dignity had: 61% counts 0, 100% +1.8, 0% -2.7.
+export const markOfReal = (pct) => (pct - 61) * 0.045;
+export const scoreOfReal = (pct) => (pct - 45) * 0.08 - 0.5;
+export function applyRealStrength(chart, light = null) {
+  chart.real = Object.fromEntries(realStrength(grahaStrength(chart), chart.judged, undefined, light).map((r) => [r.id, r]));
+  for (const j of chart.judged) {
+    const r = chart.real[j.id], say = (t) => t.replace(/(score [+−]?[\d.]+|Real strength \d+%)$/, `Real strength ${r.score}%`);
+    j.real = r.score; j.score = scoreOfReal(r.score); j.verdict = r.verdict === "middling" ? "moderate" : r.verdict;
+    j.wellDisposed = !j.afflicted && (j.verdict === "strong" || (j.verdict !== "weak" && j.good.length > 0 && !j.bad.length));
+    j.reasons = say(j.reasons); j.brief = say(j.brief);
+    if (!r.light) r.wellDisposed = j.wellDisposed;
+  }
+  return chart.real;
 }

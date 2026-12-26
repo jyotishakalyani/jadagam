@@ -8,15 +8,16 @@
 // (1 - (1 - k/9)^2 for k grahas in the set): a hit only counts for much when that chance is low.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=73";
-import { findYogas } from "../yogas.js?v=73";
-import { combustRetro, periodOutlook } from "../readings.js?v=73";
-import { judgeGrahas } from "../conditions.js?v=73";
-import { shadbala } from "../shadbala.js?v=73";
-import { topicVerdicts } from "../verdicts.js?v=73";
-import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=73";
-import { vargaReadings } from "../vargaread.js?v=73";
-import { argalaOn } from "../argala.js?v=73";
+import { Engine } from "../engine.js?v=74";
+import { findYogas } from "../yogas.js?v=74";
+import { combustRetro, periodOutlook } from "../readings.js?v=74";
+import { judgeGrahas } from "../conditions.js?v=74";
+import { applyRealStrength } from "../strength.js?v=74";
+import { shadbala } from "../shadbala.js?v=74";
+import { topicVerdicts } from "../verdicts.js?v=74";
+import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=74";
+import { vargaReadings } from "../vargaread.js?v=74";
+import { argalaOn } from "../argala.js?v=74";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -31,7 +32,7 @@ const out = [];
 
 for (const L of read("./life_charts.json").charts) {
   const c = engine.chart(L.input);
-  c.found = findYogas(c, tables); c.combustRetro = combustRetro(c); c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); c.outlook = periodOutlook(c, engine);
+  c.found = findYogas(c, tables); c.combustRetro = combustRetro(c); c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); applyRealStrength(c); c.outlook = periodOutlook(c, engine);
   c.chara = charaKarakas(c.planets.map((p) => ((p.lon % 30) + 30) % 30)); c.sthira = sthiraKarakas(c, tables);
   c.areas = vargaReadings(c, tables);
   const V = topicVerdicts(c, tables);

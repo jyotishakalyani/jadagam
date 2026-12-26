@@ -6,6 +6,7 @@ import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
 import { Engine } from "../engine.js";
 import { findYogas } from "../yogas.js";
 import { judgeGrahas } from "../conditions.js";
+import { applyRealStrength } from "../strength.js";
 import { shadbala } from "../shadbala.js";
 import { AREAS } from "../vargaread.js";
 import { TABLE30, functionalNature, baadhaka, baadhakaHarm, relativeHouseSign, relativeLagnas, functionalAnalysis, functionalReadings, areaBaadhakas } from "../functional.js";
@@ -48,7 +49,7 @@ eq("§13.4.2 Kataka children", [relativeHouseSign(3, 5, true), relativeHouseSign
 const swe = new SwissEph();
 await swe.initSwissEph();
 const engine = new Engine(swe, tables, read("../data/predictions.json"));
-const prep = (input) => { const c = engine.chart(input); c.found = findYogas(c, tables); c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); return c; };
+const prep = (input) => { const c = engine.chart(input); c.found = findYogas(c, tables); c.judged = judgeGrahas(c, tables, { shadbala: shadbala(engine, c)?.grahas }); applyRealStrength(c); return c; };
 // Example 45: Rajiv Gandhi (20 August 1944, 07:11, Mumbai). D-3 Lagna Dhanus; the 3rd lord Shani sits exalted in Tula,
 // the lagna of the first younger sibling (Sanjay Gandhi).
 {
