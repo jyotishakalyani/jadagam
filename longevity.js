@@ -4,7 +4,7 @@
 // caution is kept in what the site shows: these are general tools, not infallible, and must never be used to frighten
 // anyone; they only mark times to take care of health and to do remedies.
 
-import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=55";
+import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=58";
 
 export const PVR14 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 14";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];

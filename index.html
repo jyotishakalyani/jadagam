@@ -69,6 +69,7 @@
   table.agrid td { cursor: pointer; height: 34px; }
   table.agrid td.own { background: repeating-linear-gradient(45deg, #f3f1ea, #f3f1ea 4px, #fff 4px, #fff 8px); }
   table.agrid .a { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 11.5px; align-items: center; justify-content: center; }
+  table.agrid .gs { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted); } table.agrid .gs i { flex: none; width: 52px; height: 5px; border-radius: 3px; background: #eeebe3; overflow: hidden; } table.agrid .gs u { display: block; height: 100%; }
   table.agrid .me { font-size: 11px; font-weight: 700; }
   table.agrid tr.sel td, table.agrid td.sel, table.agrid th.sel { background: #efeafc; }
   table.avgrid td { cursor: default; font-variant-numeric: tabular-nums; }
@@ -90,6 +91,8 @@
   .avck > div i { position: absolute; bottom: 2px; right: 4px; font-size: 9.5px; font-style: normal; font-weight: 700; }
   .avck > .mid { grid-column: 2 / 4; grid-row: 2 / 4; flex-direction: column; font-size: 13px; font-weight: 600; color: #3b3560; text-align: center; background: #faf9f6; }
   .avck > .mid span { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+  #jbody ul { margin: 0 0 12px; padding-left: 20px; list-style: none; } #jbody li { margin: 9px 0; line-height: 1.5; } #jbody li .why { display: block; font-size: 12px; color: var(--muted); }
+  #jbody h4 { font-size: 15px; margin: 16px 0 4px; } #jbody .maha .body p { margin: 4px 0; } #jbody table { min-width: 640px; } #jbody .dtone { margin-right: 6px; }
   table.avpav td.on { color: #3b3560; font-weight: 700; }
   @media (max-width: 600px) { .avck.big { width: 100%; height: auto; aspect-ratio: 1; } .avck { width: calc(50% - 7px); height: auto; aspect-ratio: 1; } .avck > div { font-size: 14px; } }
   table.agrid tfoot td { font-size: 11.5px; color: var(--muted); cursor: default; }
@@ -236,7 +239,7 @@
   table.sgrid { min-width: 820px; }
   table.sgrid tbody tr { cursor: pointer; }
   table.sgrid tr.sel td { background: #efeafc; }
-  table.sgrid td.score { width: 170px; }
+  table.sgrid td.score { width: 170px; } #sgrid td.score { width: 340px; }
   table.sgrid .bar { height: 8px; background: #eeebe3; border-radius: 4px; overflow: hidden; margin: 4px 0 3px; }
   table.sgrid .bar i { display: block; height: 100%; }
   table.sgrid td.score small { display: block; color: var(--muted); font-size: 11px; }
@@ -378,7 +381,7 @@
         <div id="wheel"></div>
         <div class="note">
           <p><b>How to read it.</b> The 12 bhavas run clockwise from H1 (Lagna) at the top, tinted by tattva; the H label is coloured by purushartha. Each graha sits in its bhava. A curve runs from the graha to every bhava it aspects (7th for all; Shani also 3rd and 10th, Mangal 4th and 8th, Guru 5th and 9th).</p>
-          <p><b>Strength.</b> The ring round each graha fills to its condition score from the Graha condition grid below (green 70%+, amber 45–69%, red under 45%), and its curves are thicker the stronger it is. Rahu and Ketu, not scored by the book, have dashed curves.</p>
+          <p><b>Strength.</b> The ring round each graha fills to its Real strength from the Graha condition panel below (green 70%+, amber 45–69%, red under 45%), and its curves are thicker the stronger it is.</p>
           <p>Tap a graha to see only its aspects, or tap a bhava to see who aspects it. The chakra, grid and tables follow the same selection.</p>
         </div>
       </div>
@@ -386,16 +389,16 @@
         <div class="tpanel" data-name="dgrid">
           <h3 class="thead">Drishti grid</h3>
       <div class="gridwrap"><table class="agrid" id="agrid"></table></div>
-      <p class="note">Numbers are counted from the graha's own bhava as 1. Every graha aspects the 7th; Shani also the 3rd and 10th, Mangal the 4th and 8th, Guru the 5th and 9th. Striped cell = the graha's own bhava. Tap a row or a column to show it on the chakra.</p>
+      <p class="note">Numbers are counted from the graha's own bhava as 1. Every graha aspects the 7th; Shani also the 3rd and 10th, Mangal the 4th and 8th, Guru the 5th and 9th. Striped cell = the graha's own bhava. The bar under each name is the graha's Real strength from the Graha condition panel, and the stronger the graha, the larger its circles. Tap a row or a column to show it on the chakra.</p>
         </div>
       </div>
     </details>
 
-    <details class="card panel"><summary><h2>Graha condition <span class="note">— the book score (Learn Hindu Astrology Easily, Lesson 2) and the real strength from the whole birth chart</span></h2></summary>
+    <details class="card panel"><summary><h2>Graha condition <span class="note">— the real strength of each graha: K.N. Rao's placement score, adjusted by the whole birth chart</span></h2></summary>
       <div class="rings" id="srings"></div>
       <p class="note rkey"><span style="background:#2b8a3e"></span>70–100% well placed <span style="background:#d69e00"></span>45–69% middling <span style="background:#c92a2a"></span>below 45% weak</p>
       <div class="gridwrap"><table class="sgrid" id="sgrid"></table></div>
-      <p class="note">Each graha starts at 100%. Deductions by placement, best to worst: exalted 0, moolatrikona −10, own house −20, great friend's house −30, friend's −40, neutral's −55, enemy's −70, debilitated −90; combust (within 3° of Surya) a further −10. Retrograde and planetary war are shown but not scored, as the book advises. The book does not cover Rahu and Ketu. Tap a row to show the graha on the chakra.</p>
+      <p class="note">By K.N. Rao's method each graha starts at 100%. Deductions by placement, best to worst: exalted 0, moolatrikona −10, own house −20, great friend's house −30, friend's −40, neutral's −55, enemy's −70, debilitated −90; combust (within 3° of Surya) a further −10. Retrograde and planetary war are shown but not scored at this step, as he advises. He does not score Rahu and Ketu, so they start from their dignity. The birth chart line then adds or takes away points for the rest of the chart. Tap a row to show the graha on the chakra.</p>
     </details>
 
     <details class="card panel detail-only"><summary><h2>Shadbala <span class="note">— the six sources of strength in virupas (60 to a rupa), PyJHora's shad_bala; the ratio is the rupas over the required rupas</span></h2></summary>
@@ -441,6 +444,11 @@
       <div class="gridwrap"><table id="htable"></table></div>
       <p class="note">Guna and direction of each rasi after P.V.R. Narasimha Rao, <i>Vedic Astrology: An Integrated Approach</i>, §2.2.7–2.2.8.</p>
     </details>
+    <details class="card panel detail-only" id="jaimini"><summary><h2>Jaimini System <span class="note">— chara karakas, Karakamsa, arudha padas, raja yogas and Chara dasa, with their predictions</span></h2></summary>
+      <p class="avsname no-export"><label>Chara karakas <select id="jmethod"><option value="1">Eight, with Rahu (the site's default)</option><option value="2">Seven, without Rahu (K.N. Rao)</option></select></label> <span class="note" id="jmnote"></span></p>
+      <div class="pred full" id="jbody"></div>
+      <p class="note">After the Jaimini Upadesa Sutras as commonly taught, in our own words; these are not PyJHora texts. Aspects here are rasi drishti: a movable rasi aspects the fixed ones except the next, a fixed rasi the movable ones except the previous, and a dual rasi the other duals. Houses from the Karakamsa are counted in the navamsa. The good, mixed and hard marks are this site's own weighing of dignity, company and place. This section stands by itself and does not change the verdicts in Predictions by topic. These are tendencies, not certainties, and never a substitute for medical, legal or financial advice.</p>
+    </details>
     <div class="card">
       <h2>Predictions by topic <span class="note">— PyJHora's readings regrouped by area of life</span></h2>
       <div class="pred" id="topics"></div>
@@ -473,6 +481,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=55"></script>
+<script type="module" src="app.js?v=58"></script>
 </body>
 </html>

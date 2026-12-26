@@ -1,28 +1,29 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=55";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=58";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=55";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=55";
-import { genderize } from "./gender.js?v=55";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=55";
-import { findYogas } from "./yogas.js?v=55";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=55";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=55";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=55";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=55";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=55";
-import { judgeGrahas } from "./conditions.js?v=55";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=55";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=55";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=55";
-import { argalaReadings } from "./argala.js?v=55";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=55";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=55";
-import { AREAS } from "./vargaread.js?v=55";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=55";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=55";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=55";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=55";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=55";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=58";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=58";
+import { genderize } from "./gender.js?v=58";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=58";
+import { findYogas } from "./yogas.js?v=58";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=58";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=58";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=58";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=58";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=58";
+import { judgeGrahas } from "./conditions.js?v=58";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=58";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=58";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=58";
+import { argalaReadings } from "./argala.js?v=58";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=58";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=58";
+import { AREAS } from "./vargaread.js?v=58";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=58";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=58";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=58";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=58";
+import { jaimini, JAREAS } from "./jaimini.js?v=58";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=58";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -50,9 +51,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=55").then((r) => r.json()),
-      fetch("data/predictions.json?v=55").then((r) => r.json()),
-      fetch("data/yogas.json?v=55").then((r) => r.json()),
+      fetch("data/tables.json?v=58").then((r) => r.json()),
+      fetch("data/predictions.json?v=58").then((r) => r.json()),
+      fetch("data/yogas.json?v=58").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -140,6 +141,7 @@ $("#f").addEventListener("submit", async (e) => {
     chart.combustRetro = combustRetro(chart);
     chart.shadbala = shadbala(engine, chart); // PyJHora's shad_bala (shadbala.js); null if the Sun does not rise or set that day
     chart.judged = judgeGrahas(chart, engine.tables, { shadbala: chart.shadbala?.grahas }); // strength verdict per graha, for the "If ..." sentences (conditions.js)
+    chart.real = Object.fromEntries(realStrength(grahaStrength(chart), chart.judged).map((r) => [r.id, r])); // the "Real strength" score, 0-100
     chart.outlook = periodOutlook(chart, engine);
     chart.av = chartAshtakavarga(chart); // BAV, SAV, sodhana and pindas (ashtakavarga.js)
     chart.fa = functionalAnalysis(chart, engine.tables); // functional nature, yogakaraka, yogada, baadhakas (PVR ch. 13)
@@ -220,7 +222,7 @@ function dasaLordsNow(jd) {
   const m = chart.dasha.mahas.find((x) => x.start <= jd && jd < x.end); if (!m) return [];
   const b = m.bhuktis.find((x) => x.start <= jd && jd < x.end); return [m.lord, b ? b.lord : null];
 }
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawAvasthas(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawAvasthas(); drawJaimini(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -301,7 +303,7 @@ function northHouses(W) {
   return H.map(([pts, c, mw, mh, num], i) => ({ house: i + 1, points: pts.map((n) => P[n].join(",")).join(" "),
     pts: pts.map((n) => P[n]), cx: c[0] * k, cy: c[1] * k, maxW: mw * k, maxH: mh * k, nx: num[0] * k, ny: num[1] * k }));
 }
-// rowsOf(sign) -> [{ label, extra, extraColor, color, id }]; hl from highlight() (or null); opts.signHit: rasis are tappable.
+// rowsOf(sign) -> [{ label, extra, extraColor, color, id, size (1 = normal), title }]; hl from highlight() (or null); opts.signHit: rasis are tappable.
 function drawNorth(svg, W, lagnaSign, rowsOf, hl, opts = {}) {
   const k = opts.k || 1;
   const houses = northHouses(W);
@@ -315,19 +317,22 @@ function drawNorth(svg, W, lagnaSign, rowsOf, hl, opts = {}) {
     g.append(num);
     const rows = rowsOf(sign);
     if (rows.length) {
-      const longest = Math.max(...rows.map((rw) => (rw.label + (rw.extra ? "  " + rw.extra : "")).length));
-      const lh0 = hs.maxH / rows.length;
+      const size = (rw) => rw.size || 1, long = (rw) => rw.label.length * size(rw) + (rw.extra ? rw.extra.length + 2 : 0);
+      const longest = Math.max(...rows.map(long)), total = rows.reduce((a, rw) => a + size(rw), 0);
+      const lh0 = hs.maxH / Math.max(total, 1);
       const fs = Math.min(14 * k, lh0 * 0.8, hs.maxW / (longest * 0.56));
       const lh = Math.min(fs * 1.3, lh0);
-      const y0 = hs.cy - ((rows.length - 1) * lh) / 2;
-      rows.forEach((rw, i) => {
-        const ty = y0 + i * lh + fs * 0.35;
+      let yTop = hs.cy - (total * lh) / 2;
+      rows.forEach((rw) => {
+        const f = fs * size(rw), ty = yTop + (lh * size(rw)) / 2 + f * 0.35;
+        yTop += lh * size(rw);
         const on = hl && rw.id !== undefined && hl.grahas.has(rw.id);
         const t = el("text", { x: hs.cx, y: ty, "font-size": fs, "text-anchor": "middle" });
-        const a = el("tspan", { "font-weight": 700, fill: rw.color }, rw.label); t.append(a);
+        const a = el("tspan", { "font-weight": 700, "font-size": f, fill: rw.color }, rw.label); t.append(a);
         if (rw.extra) t.append(el("tspan", { fill: rw.extraColor || "#222", "font-size": fs * 0.88, dx: fs * 0.3 }, rw.extra));
-        if (on) g.append(el("rect", { x: hs.cx - (longest * fs * 0.56) / 2 - 4, y: ty - fs * 0.95, width: longest * fs * 0.56 + 8, height: fs * 1.3, rx: 4, fill: rw.color, opacity: 0.18 }));
+        if (on) g.append(el("rect", { x: hs.cx - (longest * fs * 0.56) / 2 - 4, y: ty - f * 0.95, width: longest * fs * 0.56 + 8, height: f * 1.3, rx: 4, fill: rw.color, opacity: 0.18 }));
         const tg = el("g", rw.id !== undefined ? { "data-graha": rw.id, class: "hit" } : {});
+        if (rw.title) tg.append(el("title", {}, rw.title));
         tg.append(t); g.append(tg);
       });
     }
@@ -366,7 +371,7 @@ function setView(v) {
   $("#out").classList.toggle("basic", viewMode === "basic");
   document.querySelectorAll(".viewpick input[type=radio]").forEach((r) => (r.checked = r.value === viewMode));
   const note = viewMode === "basic"
-    ? "Compact: the charts, Graha condition and the predictions. Detailed adds drishti, shadbala, ashtakavarga, yogas, avasthas and the other tables."
+    ? "Compact: the charts, Graha condition and the predictions. Detailed adds drishti, shadbala, ashtakavarga, yogas, avasthas, the Jaimini System and the other tables."
     : "Detailed: every panel.";
   document.querySelectorAll(".viewnote").forEach((n) => (n.textContent = note));
 }
@@ -395,7 +400,7 @@ function drawChakraNorth() {
     const rows = [];
     if (sign === chart.lagna.sign) rows.push({ label: compact ? "Lg" : "Lagna", extra: compact ? chart.lagna.dms.replace(/\d+″$/, "") : chart.lagna.dms, color: LAGNA_RED });
     chart.planets.filter((p) => p.sign === sign).sort((a, b) => a.deg - b.deg).forEach((p) => rows.push({
-      label: (compact ? p.short : p.name) + (p.retro ? "ᴿ" : ""), id: p.id, color: p.color,
+      label: (compact ? p.short : p.name) + (p.retro ? "ᴿ" : ""), id: p.id, color: p.color, size: sizeOf(p.id), title: `${p.name}: ${strengthText(p.id)}`,
       extra: p.dms.replace(/\d+″$/, "") + (p.dignity_short ? " " + p.dignity_short : ""),
     }));
     return rows;
@@ -420,6 +425,10 @@ function drawD9North(n = vargaNow, host = $("#d9")) {
   host.replaceChildren(svg);
 }
 
+// The size of a graha's name in the Rasi Chakra follows its real strength (Graha condition panel): 0% is 0.75 of the
+// normal size, 50% normal, 100% 1.4 times.
+const sizeOf = (id) => { const v = chart.real[id]?.score ?? 50; return v <= 50 ? 0.75 + v * 0.005 : 1 + (v - 50) * 0.008; };
+const strengthText = (id) => { const r = chart.real[id]; return r ? `strength ${r.score}% (${r.verdict})` : ""; };
 function drawChakra() {
   if (chartStyle === "N") return drawChakraNorth();
   const host = $("#chakra");
@@ -447,23 +456,28 @@ function drawChakra() {
     chart.planets.filter((p) => p.sign === r.sign).sort((a, b) => a.deg - b.deg)
       .forEach((p) => rows.push({ label: (compact ? p.short : p.name) + (p.retro ? "ᴿ" : ""), deg: p, color: p.color, p }));
     const top = y + (compact ? 56 : 50), avail = S - (compact ? 60 : 54);
-    const lh = Math.min(22 * k, avail / Math.max(rows.length, 1));
+    rows.forEach((rw) => (rw.size = rw.p ? sizeOf(rw.p.id) : 1));
+    const lh = Math.min(22 * k, avail / Math.max(rows.reduce((a, rw) => a + rw.size, 0), 1));
     const fs = Math.min(12.5 * k, lh * 0.82);
-    rows.forEach((rw, i) => {
-      const ty = top + i * lh + fs * 0.4;
+    const col2 = Math.max(fs * (compact ? 1.75 : 5.9), ...rows.map((rw) => rw.label.length * fs * rw.size * (compact ? 0.74 : 0.62) + fs * 0.3)); // where the degrees start
+    let used = 0;
+    rows.forEach((rw) => {
+      const f = fs * rw.size, h = lh * rw.size, ty = top + used + (h - lh) / 2 + f * 0.4;
+      used += h;
       const on = hl && rw.p && hl.grahas.has(rw.p.id);
-      if (on) g.append(el("rect", { x: x + 3, y: ty - fs * 0.95, width: S - 6, height: fs * 1.3, rx: 4, fill: rw.color, opacity: 0.16 }));
-      const t = el("text", { x: x + 7, y: ty, "font-size": fs, "font-weight": 700, fill: rw.color }, rw.label);
+      if (on) g.append(el("rect", { x: x + 3, y: ty - f * 0.95, width: S - 6, height: f * 1.3, rx: 4, fill: rw.color, opacity: 0.16 }));
+      const t = el("text", { x: x + 7, y: ty, "font-size": f, "font-weight": 700, fill: rw.color }, rw.label);
       g.append(t);
       const degTxt = compact ? rw.deg.dms.replace(/\d+″$/, "") : rw.deg.dms;
-      g.append(el("text", { x: x + 7 + fs * (compact ? 1.75 : 5.9), y: ty, "font-size": fs * 0.92, fill: "#222" }, degTxt));
+      g.append(el("text", { x: x + 7 + col2, y: ty, "font-size": fs * 0.92, fill: "#222" }, degTxt));
       if (rw.p && rw.p.dignity_short) {
         const d = el("text", { x: x + S - 6, y: ty, "font-size": fs * 0.85, "font-weight": 700, "text-anchor": "end", fill: DIG_COLOR[rw.p.dignity] }, rw.p.dignity_short);
         d.append(el("title", {}, `${rw.p.dignity} (${rw.p.dignity_en})`));
         g.append(d);
       }
       if (rw.p) {
-        g.append(el("rect", { x, y: ty - fs, width: S, height: lh, fill: "transparent", "data-graha": rw.p.id }));
+        const hit = el("rect", { x, y: ty - f, width: S, height: h, fill: "transparent", "data-graha": rw.p.id });
+        hit.append(el("title", {}, `${rw.p.name}: ${strengthText(rw.p.id)}`)); g.append(hit);
       }
     });
     svg.append(g);
@@ -521,16 +535,17 @@ function drawDetail() {
   const L = (sign) => { const r = chart.rasis[sign]; return `${r.name} (H${r.house}, ${r.purushartha})`; };
   if (!s) {
     box.innerHTML = `<h3>Drishti</h3><p class="hint">Tap a graha (or its name in the chakra) to light up the bhavas it aspects.
-      Tap a rasi to see which grahas aspect it. On a computer, hovering works too.</p>`;
+      Tap a rasi to see how its lord is placed, its nakshatras and which grahas aspect it. On a computer, hovering works too.</p>`;
     return;
   }
   box.innerHTML = "";
   const h = document.createElement("h3"), ul = document.createElement("ul"), p = document.createElement("p");
   const li = (t) => { const x = document.createElement("li"); x.textContent = t; ul.append(x); };
+  const lines = []; // [bold label, text] paragraphs between the summary and the drishti list
   if (s.graha !== undefined) {
     const g = chart.planets[s.graha];
     h.textContent = `${g.name}${g.retro ? " (retrograde)" : ""}`; h.style.color = g.color;
-    p.textContent = `In ${L(g.sign)} at ${g.dms} · ${g.nakshatra} pada ${g.pada}` + (g.dignity ? ` · ${g.dignity} (${g.dignity_en})` : "");
+    p.textContent = `In ${L(g.sign)} at ${g.dms} · ${g.nakshatra} pada ${g.pada}` + (g.dignity ? ` · ${g.dignity} (${g.dignity_en})` : "") + ` · nakshatra lord ${starLordOf(g)} · ${strengthText(g.id)}`;
     g.aspects.forEach((a) => {
       const r = chart.rasis[a.sign];
       const there = r.grahas.length ? ` — falls on ${r.grahas.join(", ")}` : "";
@@ -540,19 +555,40 @@ function drawDetail() {
     const r = chart.rasis[s.sign];
     h.textContent = `${r.name} · bhava ${r.house}`;
     const inside = [...(r.sign === chart.lagna.sign ? ["Lagna"] : []), ...r.grahas];
-    p.textContent = `${r.element} (${ELEM_IN[r.element]}) · ${r.purushartha} · lord ${r.lord} (in ${L(chart.planets[r.lord_id].sign)})` +
+    p.textContent = `${r.element} (${ELEM_IN[r.element]}) · ${r.purushartha}` +
       ` · ${inside.length ? "contains " + inside.join(", ") : "no grahas"}`;
+    lines.push(["Rasi lord: ", lordText(r)]);
+    const co = { 7: 8, 10: 7 }[r.sign];
+    if (co !== undefined) lines.push(["Co-lord: ", lordText(r, co)]);
+    lines.push([`Nakshatras in ${r.name}: `, nakshatrasIn(r.sign)]);
     if (r.aspected_by.length) r.aspected_by.forEach((a) => li(`${a.name}: ${ord(a.offset)} aspect from ${L(chart.planets[a.id].sign)}`));
     else li("No graha aspects this rasi.");
   }
-  box.append(h, p, ul);
+  box.append(h, p, ...lines.map(([b, t]) => { const q = document.createElement("p"), x = document.createElement("b"); x.textContent = b; q.append(x, t); return q; }));
+  if (s.graha === undefined) { const q = document.createElement("p"), b = document.createElement("b"); b.textContent = "Drishti on this rasi:"; q.append(b); box.append(q); }
+  box.append(ul);
+}
+const starLordOf = (p) => nkLord(Math.floor(p.lon / (360 / 27))).name;
+// How a lord of rasi r is placed: where, counted from its rasi, dignity, nakshatra, company and strength.
+function lordText(r, id = r.lord_id) {
+  const g = chart.planets[id], at = chart.rasis[g.sign], n = ((g.sign - r.sign + 12) % 12) + 1;
+  const mates = at.grahas.filter((x) => x !== g.name);
+  return `${g.name}${g.retro ? " (retrograde)" : ""} is ${n === 1 ? "in this rasi itself" : `in ${at.name} (H${at.house}), the ${ord(n)} from here`}, at ${g.dms}` +
+    (g.dignity ? `, ${g.dignity} (${g.dignity_en})` : "") + `; in ${g.nakshatra} pada ${g.pada}, whose lord is ${starLordOf(g)}` +
+    (mates.length ? `; with ${mates.join(", ")}` : "") + `; ${strengthText(id)}.`;
+}
+// The nine padas of a rasi: "Ashwini 1–4, Bharani 1–4, Krittika 1".
+function nakshatrasIn(sign) {
+  const by = new Map();
+  for (let q = sign * 9; q < sign * 9 + 9; q++) { const n = Math.floor(q / 4); by.set(n, [...(by.get(n) || []), (q % 4) + 1]); }
+  return [...by].map(([n, a]) => `${NAKSHATRAS[n]} ${a.length > 1 ? `${a[0]}–${a[a.length - 1]}` : a[0]}`).join(", ") + " (padas).";
 }
 
 function drawLegend() {
   const L = $("#legend"); L.innerHTML = "";
   Object.entries(ELEM_FILL).forEach(([t, c]) => L.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${c}"></span>${t} (${ELEM_IN[t]})</span>`));
   Object.entries(PK_COLOR).forEach(([t, c]) => L.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${c}"></span>${t}</span>`));
-  L.insertAdjacentHTML("beforeend", `<span>Uc Uchcha · Ni Neecha · Sw Swakshetra (own) · Mi Mitra · Sh Shatru · ᴿ retrograde · red diagonal = Lagna · H = bhava from Lagna. On phones the purushartha chip shows its first letter and the bhava number (D1 = Dharma, H1).</span>`);
+  L.insertAdjacentHTML("beforeend", `<span>Uc Uchcha · Ni Neecha · Sw Swakshetra (own) · Mi Mitra · Sh Shatru · ᴿ retrograde · red diagonal = Lagna · H = bhava from Lagna. The larger a graha's name, the stronger it is (Real strength in the Graha condition panel). On phones the purushartha chip shows its first letter and the bhava number (D1 = Dharma, H1).</span>`);
 }
 
 // ------------------------------------------------------------------ drishti grid
@@ -577,7 +613,9 @@ function drawGrid() {
     const tr = document.createElement("tr");
     if (s && s.graha === p.id) tr.classList.add("sel");
     const th = document.createElement("td"); th.className = "gh";
-    th.innerHTML = `<b></b> <span class="note"></span>`;
+    const st = chart.real[p.id];
+    th.innerHTML = `<b></b> <span class="note"></span><span class="gs"><i><u style="width:${st.score}%;background:${scoreColor(st.score)}"></u></i>${st.score}%</span>`;
+    th.title = `${p.name}: ${strengthText(p.id)}`;
     th.querySelector("b").textContent = p.name; th.querySelector("b").style.color = p.color;
     th.querySelector(".note").textContent = `H${p.house}`;
     th.onclick = () => setPinned({ graha: p.id });
@@ -586,7 +624,7 @@ function drawGrid() {
       const td = document.createElement("td");
       const a = p.aspects.find((x) => x.sign === r.sign);
       if (r.sign === p.sign) { td.classList.add("own"); td.innerHTML = `<span class="me" style="color:${p.color}">${p.short}</span>`; td.title = `${p.name} sits in H${r.house}`; }
-      if (a) { td.innerHTML = `<span class="a" style="background:${p.color}">${a.offset}</span>`; td.title = `${p.name}: ${ord(a.offset)} aspect on H${r.house} ${r.name}`; }
+      if (a) { td.innerHTML = `<span class="a" style="background:${p.color};transform:scale(${Math.min(1.25, sizeOf(p.id)).toFixed(2)})">${a.offset}</span>`; td.title = `${p.name}: ${ord(a.offset)} aspect on H${r.house} ${r.name} · ${strengthText(p.id)}`; }
       if (s && s.sign === r.sign) td.classList.add("sel");
       td.onclick = () => setPinned(a || r.sign === p.sign ? { graha: p.id } : { sign: r.sign });
       tr.append(td);
@@ -603,9 +641,9 @@ function drawGrid() {
 // ------------------------------------------------------------------ graha condition (book rules)
 function drawStrength() {
   const t = $("#sgrid"), s = sel(), rows = grahaStrength(chart);
-  const real = Object.fromEntries(realStrength(rows, chart.judged || judgeGrahas(chart, engine.tables, { shadbala: chart.shadbala?.grahas })).map((r) => [r.id, r]));
+  const real = chart.real;
   drawRings(rows, s, real);
-  t.innerHTML = "<thead><tr><th>Graha</th><th>Rasi · degree</th><th>Condition</th><th>Book score</th><th>Real strength</th><th>Why</th><th>What the book says</th></tr></thead>";
+  t.innerHTML = "<thead><tr><th>Graha</th><th>Rasi · degree</th><th>Condition</th><th>Real strength</th><th>Why</th><th>K.N. Rao's result</th></tr></thead>";
   const body = document.createElement("tbody");
   rows.forEach((r) => {
     const p = chart.planets.find((x) => x.id === r.id), tr = document.createElement("tr");
@@ -619,30 +657,28 @@ function drawStrength() {
       c.querySelector("b").textContent = rs.score + "%";
       const bd = c.querySelector(".badge"); bd.textContent = rs.verdict + (rs.severe ? ", severely afflicted" : rs.afflicted ? ", afflicted" : rs.wellDisposed ? ", well disposed" : "");
       Object.assign(bd.style, rs.afflicted ? { background: "#ffe3e3", color: "#a51d1d" } : rs.verdict === "strong" ? { background: "#d3f9d8", color: "#2b8a3e" } : { background: "#f1f3f5", color: "#495057" });
-      c.querySelector("small").textContent = `from ${rs.start}%${rs.bookCovered ? "" : " (dignity)"}: ` + (rs.adds.map((d) => `${d.points > 0 ? "+" : "−"}${Math.abs(d.points)} ${d.label}`).join(" · ") || "no change");
+      const cut = r.covered ? r.deductions.filter((d) => d.points).map((d) => `−${d.points} ${d.label}`).join(" · ") || "no deduction" : "";
+      const first = document.createElement("small"); c.querySelector("small").before(first);
+      first.textContent = r.covered ? `K.N. Rao: 100%, ${cut} = ${rs.start}%` : `Start: ${rs.start}% by dignity`;
+      c.querySelector("small:last-of-type").textContent = "Birth chart: " + (rs.adds.map((d) => `${d.points > 0 ? "+" : "−"}${Math.abs(d.points)} ${d.label}`).join(" · ") || "no change");
       if (rs.note) { const n = document.createElement("div"); n.className = "note"; n.textContent = rs.note; c.append(n); }
       return c; };
     if (!r.covered) {
-      const c = td("Not covered by this book", "muted"); c.colSpan = 2; tr.append(c, realTd());
+      const c = td("Not scored by K.N. Rao", "muted"); tr.append(c, realTd());
       const c2 = td("", "muted"); c2.colSpan = 2; tr.append(c2); body.append(tr); return;
     }
     const C = CONDITIONS[r.key];
     const cond = td(""); cond.innerHTML = '<span class="badge"></span>';
     Object.assign(cond.firstChild.style, { background: C.bg, color: C.color }); cond.firstChild.textContent = C.label;
-    const sc = td("", "score");
-    const col = scoreColor(r.score);
-    sc.innerHTML = `<div class="bar"><i style="width:${r.score}%;background:${col}"></i></div><b></b><small></small>`;
-    sc.querySelector("b").textContent = r.score + "%";
-    sc.querySelector("small").textContent = r.deductions.filter((d) => d.points).map((d) => `−${d.points} ${d.label}`).join(" · ") || "no deduction";
     const why = td(r.why);
     const book = td(C.result);
     r.notes.forEach((n) => { const d = document.createElement("div"); d.className = "note"; d.textContent = n; book.append(d); });
-    tr.append(cond, sc, realTd(), why, book); body.append(tr);
+    tr.append(cond, realTd(), why, book); body.append(tr);
   });
   t.append(body);
-  const scored = rows.filter((r) => r.covered), avg = Math.round(scored.reduce((a, r) => a + r.score, 0) / scored.length);
+  const scored = rows.filter((r) => r.covered);
   const ravg = Math.round(scored.reduce((a, r) => a + real[r.id].score, 0) / scored.length);
-  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${avg}%</b></td><td class="score"><b>${ravg}%</b></td><td colspan="2"><small>The book score uses the rasi placement and combustion only (K.N. Rao, Lesson 2). The real strength adds the rest of the birth chart: the bhava from the Lagna, the nakshatra lord, the navamsa and vargottama, shadbala, and the grahas joining or aspecting it, with the affliction rules used by the readings.</small></td></tr>`;
+  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${ravg}%</b></td><td colspan="2"><small>The real strength starts from K.N. Rao's score for the rasi placement and combustion, then adds the rest of the birth chart: the bhava from the Lagna, the nakshatra lord, the navamsa and vargottama, shadbala, and the grahas joining or aspecting it, with the affliction rules used by the readings.</small></td></tr>`;
   t.append(foot);
 }
 
@@ -816,11 +852,11 @@ function drawRings(rows, s, real = {}) {
   const box = $("#srings"); box.innerHTML = "";
   const R = 34, C = 2 * Math.PI * R;
   rows.filter((r) => r.covered).forEach((r) => {
-    const p = chart.planets.find((x) => x.id === r.id), Cn = CONDITIONS[r.key], book = r.score;
+    const p = chart.planets.find((x) => x.id === r.id), Cn = CONDITIONS[r.key];
     r = { ...r, score: real[r.id]?.score ?? r.score };
     const b = document.createElement("button");
     b.type = "button"; b.className = "ring" + (s && s.graha === p.id ? " on" : "");
-    b.title = `${p.name}: real strength ${r.score}% (book ${book}%) · ${Cn.label}. ${r.why}` + (r.deductions.length > 1 ? ` · ${r.deductions.slice(1).map((d) => `−${d.points} ${d.label}`).join(", ")}` : "");
+    b.title = `${p.name}: real strength ${r.score}% · ${Cn.label}. ${r.why}` + (r.deductions.length > 1 ? ` · ${r.deductions.slice(1).map((d) => `−${d.points} ${d.label}`).join(", ")}` : "");
     const svg = el("svg", { viewBox: "0 0 84 84", width: 84, height: 84, role: "img", "aria-label": `${p.name} ${r.score} percent` });
     svg.append(el("circle", { cx: 42, cy: 42, r: R, fill: "none", stroke: "#eeebe3", "stroke-width": 8 }));
     if (r.score > 0) svg.append(el("circle", { cx: 42, cy: 42, r: R, fill: "none", stroke: scoreColor(r.score), "stroke-width": 8,
@@ -828,7 +864,7 @@ function drawRings(rows, s, real = {}) {
     svg.append(el("text", { x: 42, y: 47, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "#2a2733" }, `${r.score}%`));
     const name = document.createElement("div"); name.className = "rn";
     name.innerHTML = "<i></i><span></span>"; name.firstChild.style.background = p.color; name.lastChild.textContent = p.name + (p.retro ? " ᴿ" : "");
-    const cond = document.createElement("div"); cond.className = "rc"; cond.textContent = `${Cn.label} · book ${book}%`;
+    const cond = document.createElement("div"); cond.className = "rc"; cond.textContent = Cn.label;
     b.append(svg, name, cond);
     b.onclick = () => setPinned({ graha: p.id });
     box.append(b);
@@ -838,9 +874,25 @@ function drawRings(rows, s, real = {}) {
 // Circular drishti wheel: 12 bhavas round the edge (H1 at the top, clockwise); each graha sits in its
 // bhava with a ring showing its strength; a curve runs from it to every bhava it aspects, thicker for
 // a stronger graha.
+// Places for n markers inside one bhava's 30° slice: rows from the rim inward, each marker wholly inside the slice, so
+// markers never overlap, within a bhava or across two. The markers shrink only when they do not all fit.
+// Returns [{ r, off (degrees from the middle of the bhava), m (marker size, 1 = full) }].
+function wheelSpots(n) {
+  if (n === 1) return [{ r: 138, off: 0, m: 1 }];
+  const deg = 180 / Math.PI;
+  for (const m of [1, 0.78, 0.62, 0.5]) {
+    const R = 19 * m, out = []; // 19: the marker with its strength ring
+    for (let r = 167 - R; r > 50 && R / r < Math.sin(15 / deg) && out.length < n; r -= 2 * R + 1) {
+      const own = Math.asin(R / r) * deg, half = 15 - own, room = 1 + Math.floor((2 * half) / (2 * own * 1.01));
+      const k = Math.min(room, n - out.length);
+      for (let i = 0; i < k; i++) out.push({ r, off: k > 1 ? -half + (2 * half * i) / (k - 1) : 0, m });
+    }
+    if (out.length === n || m === 0.5) return out;
+  }
+}
 function drawWheel() {
-  const host = $("#wheel"), s = sel(), strength = Object.fromEntries(grahaStrength(chart).map((r) => [r.id, r]));
-  const W = 460, c = W / 2, R0 = 172, R1 = 218, RG = 138, RT = 168;
+  const host = $("#wheel"), s = sel(), strength = chart.real; // the Real strength of the Graha condition panel, Rahu and Ketu included
+  const W = 460, c = W / 2, R0 = 172, R1 = 218, RT = 168;
   const rad = (h, off = 0) => ((-90 + (h - 1) * 30 + off) * Math.PI) / 180;
   const pt = (r, a) => [c + r * Math.cos(a), c + r * Math.sin(a)];
   const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Drishti wheel" });
@@ -866,24 +918,21 @@ function drawWheel() {
   const pos = {};
   for (let h = 1; h <= 12; h++) {
     const here = chart.planets.filter((p) => p.house === h), n = here.length;
-    here.forEach((p, i) => {
-      // Stagger inward so neighbours never overlap: alternate rows, a little angular spread.
-      const off = n > 1 ? -8 + (16 * i) / (n - 1) : 0, rr = n > 1 ? RG - (i % 2) * 34 - Math.floor(i / 2) * 10 : RG;
-      pos[p.id] = { a: rad(h, off), xy: pt(rr, rad(h, off)) };
-    });
+    const spots = wheelSpots(n);
+    here.forEach((p, i) => { const q = spots[i]; pos[p.id] = { a: rad(h, q.off), xy: pt(q.r, rad(h, q.off)), m: q.m }; });
   }
   // Aspect curves (drawn under the markers).
   const curves = el("g", { fill: "none" });
   chart.planets.forEach((p, gi) => {
-    const st = strength[p.id], w = st && st.covered ? 1.2 + (3.3 * st.score) / 100 : 1.4;
+    const st = strength[p.id], w = 1.2 + (3.3 * st.score) / 100;
     const on = !litG || litG.has(p.id);
     p.aspects.forEach((a) => {
       if (s && s.sign !== undefined && on && a.sign !== s.sign) return; // rasi selected: only curves into it
       const [x0, y0] = pos[p.id].xy, [x1, y1] = pt(RT, rad(a.house, (gi - 4) * 2.2));
       const [qx, qy] = [c + (x0 + x1 - 2 * c) * 0.18, c + (y0 + y1 - 2 * c) * 0.18];
       const path = el("path", { d: `M${x0},${y0} Q${qx},${qy} ${x1},${y1}`, stroke: p.color, "stroke-width": w,
-        "stroke-linecap": "round", opacity: on ? (litG ? 0.9 : 0.5) : 0.06, "stroke-dasharray": st && st.covered ? "" : "5 4" });
-      path.append(el("title", {}, `${p.name} → ${ord(a.offset)} aspect on H${a.house} ${byHouse[a.house].name}`));
+        "stroke-linecap": "round", opacity: on ? (litG ? 0.9 : 0.5) : 0.06 });
+      path.append(el("title", {}, `${p.name} → ${ord(a.offset)} aspect on H${a.house} ${byHouse[a.house].name} · ${strengthText(p.id)}`));
       curves.append(path);
       curves.append(el("circle", { cx: x1, cy: y1, r: on && litG ? 3.5 : 2.5, fill: p.color, opacity: on ? 0.95 : 0.1 }));
     });
@@ -891,24 +940,24 @@ function drawWheel() {
   svg.append(curves);
   // Graha markers with a strength ring.
   chart.planets.forEach((p) => {
-    const [x, y] = pos[p.id].xy, st = strength[p.id], on = !litG || litG.has(p.id);
+    const { xy: [x, y], m } = pos[p.id], st = strength[p.id], on = !litG || litG.has(p.id);
     const g = el("g", { "data-graha": p.id, class: "hit", opacity: on ? 1 : 0.3 });
-    g.append(el("circle", { cx: x, cy: y, r: 17, fill: "#fff", stroke: "#eeebe3", "stroke-width": 4 }));
-    if (st && st.covered && st.score > 0) {
-      const C = 2 * Math.PI * 17;
-      g.append(el("circle", { cx: x, cy: y, r: 17, fill: "none", stroke: scoreColor(st.score), "stroke-width": 4,
+    g.append(el("circle", { cx: x, cy: y, r: 17 * m, fill: "#fff", stroke: "#eeebe3", "stroke-width": 4 * m }));
+    if (st.score > 0) {
+      const C = 2 * Math.PI * 17 * m;
+      g.append(el("circle", { cx: x, cy: y, r: 17 * m, fill: "none", stroke: scoreColor(st.score), "stroke-width": 4 * m,
         "stroke-dasharray": `${(C * st.score) / 100} ${C}`, transform: `rotate(-90 ${x} ${y})` }));
     }
-    g.append(el("circle", { cx: x, cy: y, r: 12.5, fill: p.color }));
-    g.append(el("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "#fff" }, p.short));
-    g.append(el("title", {}, `${p.name} in H${p.house} ${p.rasi}` + (st && st.covered ? ` · strength ${st.score}% (${CONDITIONS[st.key].label})` : " · strength not covered by the book")));
+    g.append(el("circle", { cx: x, cy: y, r: 12.5 * m, fill: p.color }));
+    g.append(el("text", { x, y: y + 4 * m, "text-anchor": "middle", "font-size": 10.5 * m, "font-weight": 700, fill: "#fff" }, p.short));
+    g.append(el("title", {}, `${p.name} in H${p.house} ${p.rasi}${p.dignity_en ? `, ${p.dignity_en}` : ""} · ${strengthText(p.id)}`));
     svg.append(g);
   });
   // Centre text
   const lines = [];
   if (s && s.graha !== undefined) {
     const p = chart.planets.find((x) => x.id === s.graha), st = strength[p.id];
-    lines.push([p.name, 17, 700, p.color], [st && st.covered ? `Strength ${st.score}%` : "Strength: not in book", 12.5, 600, "#2a2733"],
+    lines.push([p.name, 17, 700, p.color], [`Strength ${st.score}% (${st.verdict})`, 12.5, 600, scoreColor(st.score)],
       [`In H${p.house} ${p.rasi}`, 11.5, 400, "#55516a"], ["Sees " + p.aspects.map((a) => `H${a.house}`).join(", "), 11.5, 400, "#55516a"]);
   } else if (s && s.sign !== undefined) {
     const r = chart.rasis[s.sign];
@@ -1805,6 +1854,84 @@ function drawAvasthas() {
   if (ul.children.length) { f.append(mk("h3", "ysub", "Readings from the avasthas")); f.append(ul); }
   else f.append(mk("p", "", "None of Parasara's special results of the activity states, and no ashamed or agitated graha in H5 or H7, applies to this chart."));
   $("#avsread").replaceChildren(f);
+}
+// ------------------------------------------------------------------ the Jaimini System (jaimini.js), one tab at a time
+let jTab = "Predictions", jMethod = 1;
+$("#jmethod").onchange = (e) => { jMethod = Number(e.target.value); if (chart) drawJaimini(); };
+function drawJaimini() {
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const J = jaimini(chart, engine.tables, engine, { method: jMethod }), adj = (t) => genderize(t, chart.input.sex || "").text;
+  const chip = (tone) => mk("span", `dtone t-${tone}`, { good: "good", mixed: "mixed", hard: "hard" }[tone]);
+  const line = (x) => { const li = mk("li"); if (x.tone) li.append(chip(x.tone)); li.append(adj(x.text)); if (x.why) li.append(mk("span", "why", x.why)); return li; };
+  const table = (head, rows) => { const w = mk("div", "gridwrap"), t = mk("table"), h = mk("tr"); head.forEach((x) => h.append(mk("th", "", x))); t.append(h);
+    rows.forEach((r) => { const tr = mk("tr"); r.forEach((c) => { const d = mk("td"); d.append(c); tr.append(d); }); t.append(tr); }); w.append(t); return w; };
+  const graha = (id) => { const b = mk("b", "", PLANETS[id].name); b.style.color = PLANETS[id].color; return b; };
+  const some = (ids) => ids.map((id) => PLANETS[id].name).join(", ") || "–";
+  const rasi = (s) => `${RASIS[s]} (H${((s - chart.lagna.sign + 12) % 12) + 1})`;
+  $("#jmethod").value = String(jMethod);
+  $("#jmnote").textContent = J.seven === J.eight ? `${PLANETS[J.eight].name} is the Atma karaka by both methods.` : `The Atma karaka is ${PLANETS[J.eight].name} by eight karakas and ${PLANETS[J.seven].name} by seven, so the readings differ.`;
+
+  const tabs = [["Predictions", () => {
+    const f = document.createDocumentFragment(), AK = J.karakas[0], AmK = J.karakas[1], now = J.now;
+    f.append(mk("p", "areasum", `Atma karaka ${AK.graha}, Karakamsa ${RASIS[J.KA]}, Amatya karaka ${AmK.graha}, Arudha Lagna ${RASIS[J.AL]}, Upapada ${RASIS[J.UL]}.`
+      + (now.maha ? ` Running now: ${now.maha.name} Chara dasa, ${now.antar.name} antardasa (to ${now.antar.end_date}).` : "")));
+    JAREAS.forEach((a) => { const xs = J.items.filter((x) => x.area === a); if (!xs.length) return; const ul = mk("ul"); xs.forEach((x) => ul.append(line(x))); f.append(mk("h4", "", a), ul); });
+    return f;
+  }], ["Karakas", () => {
+    const f = document.createDocumentFragment();
+    f.append(table(["Karaka", "Graha", "Degrees run", "Rasi (bhava)", "Dignity", "Navamsa", "Dignity there", "From AK", "From Karakamsa (D9)", ""],
+      J.karakas.map((k) => [`${k.name} (${k.key})`, graha(k.id), `${k.deg.toFixed(2)}°`, rasi(k.sign), k.dignity, RASIS[k.sign9], k.dignity9, ord(k.fromAK), ord(k.fromKA), chip(k.tone)])));
+    const ul = mk("ul"); J.karakas.forEach((k) => ul.append(line({ tone: k.tone, text: `${k.name}: ${k.graha} stands for ${k.of}.`, why: J.how(k) })));
+    f.append(ul, mk("p", "note", `The karakas are ranked by degrees run in the rasi${jMethod === 1 ? "; Rahu is counted back from the end of his" : ""}. The Karakamsa is ${RASIS[J.KA]}, H${J.KAhouse} in the rasi chart.`));
+    return f;
+  }], ["Arudha padas", () => {
+    const f = document.createDocumentFragment();
+    f.append(table(["Pada", "Rasi (bhava)", "Grahas in it", "Rasi drishti from", "Lord", "From AL", ""],
+      J.padas.map((p) => [p.key, rasi(p.sign), some(p.in), some(p.seen), `${PLANETS[p.lord].name}, ${p.lordDignity}`, ord(p.fromAL), chip(p.tone)])));
+    const ul = mk("ul"); J.padas.forEach((p) => ul.append(line(p))); f.append(ul);
+    return f;
+  }], ["Raja yogas and argala", () => {
+    const f = document.createDocumentFragment();
+    f.append(mk("h4", "", "Jaimini raja yogas"));
+    if (!J.yogas.length) f.append(mk("p", "", "None of the raja yogas checked here is in this chart."));
+    J.yogas.forEach((y) => { const d = mk("div", "yoga"); d.append(mk("h4", "", `${y.name} (${y.level})`), mk("p", "", y.text)); f.append(d); });
+    f.append(mk("p", "note", "Checked: pairs among the AK, AmK, PK, DK and the 5th lord, together or in rasi drishti; one graha on the Lagna, Hora Lagna and Ghatika Lagna; Chandra with Shukra; benefics in the 2nd, 4th and 5th, and malefics in the 3rd and 6th, from the AK; the AK's dignity in the navamsa."));
+    f.append(mk("h4", "", "Argala (intervention)"));
+    const ul = mk("ul");
+    J.argala.forEach((a) => ul.append(line({ tone: a.tone, text: `${a.name} (${RASIS[a.sign]}): ${a.live.length ? a.live.map((x) => `${some(x.by)} from the ${ord(x.k)}, ${{ subha: "helping", papa: "pressing", mixed: "helping and pressing" }[x.kind]}`).join("; ") : "no argala that is not obstructed"}.`,
+      why: a.blocked.length ? `Obstructed: ${a.blocked.map((x) => `${some(x.by)} from the ${ord(x.k)}, by ${some(x.by2)}`).join("; ")}.` : "" })));
+    f.append(ul);
+    return f;
+  }], ["Chara dasa", () => {
+    const f = document.createDocumentFragment(), now = J.now;
+    const themes = (r) => r.themes.length ? ` Brings up ${r.themes.map((x) => x.name).join("; ")}.` : "";
+    const tone = { good: "a supportive time", mixed: "a mixed time", hard: "a demanding time" };
+    const read = (label, r) => line({ tone: r.tone, text: `${label}: ${tone[r.tone]}.${themes(r)}`, why: r.why + (r.themes.length ? ` Themes: ${r.themes.map((x) => x.why.join(", ")).join("; ")}.` : "") });
+    if (now.maha) {
+      const ul = mk("ul");
+      ul.append(read(`${now.maha.name} dasa (${now.maha.start_date} – ${now.maha.end_date}), running now`, J.reads[now.maha.rasi]), read(`${now.antar.name} antardasa (${now.antar.start_date} – ${now.antar.end_date}), running now`, J.reads[now.antar.rasi]));
+      const next = mk("ul"); now.coming.forEach(({ m, a }) => next.append(read(`${m.name} – ${a.name} (${a.start_date} – ${a.end_date})`, J.reads[a.rasi])));
+      f.append(mk("h4", "", "Now"), ul); if (now.coming.length) f.append(mk("h4", "", "Coming next"), next);
+    } else f.append(mk("p", "", "No Chara dasa is running today for this birth date."));
+    f.append(mk("h4", "", "All dasas"));
+    J.cd.mahas.forEach((m) => {
+      const cur = m === now.maha, d = mk("details", "maha" + (cur ? " cur" : "")), b = mk("div", "body"), ul = mk("ul"), r = J.reads[m.rasi];
+      d.append(mk("summary", "", `${m.name} dasa, ${m.years} years (${m.start_date} – ${m.end_date})${m.cycle > 1 ? ", second cycle" : ""}`));
+      ul.append(read(`${m.name} dasa`, r)); b.append(ul);
+      m.antars.forEach((a) => b.append(mk("p", "", `${a.name}: ${a.start_date} – ${a.end_date}${a === now.antar ? "  ← running now" : ""}`)));
+      d.append(b); f.append(d);
+    });
+    f.append(mk("p", "note", `K.N. Rao's Chara dasa: from the Lagna, going ${J.cd.dir > 0 ? "forward" : "backward"}; each rasi's years are the count to its lord less one, 12 when the lord is in it, with no change for exaltation. Twelve equal antardasas, the dasa's own rasi last. The second cycle repeats the same years, which is this site's choice. A period brings up the karakas and padas that are in its rasi or that it aspects by rasi drishti.`));
+    return f;
+  }]];
+  const nav = mk("div", "tabs subtabs no-export"), panels = mk("div", "tpanels"); nav.setAttribute("role", "tablist");
+  tabs.forEach(([name, fn]) => {
+    const p = mk("div", "tpanel"); p.setAttribute("role", "tabpanel"); p.append(mk("h3", "thead", name), fn());
+    const b = mk("button", "", name); b.type = "button"; b.setAttribute("role", "tab");
+    b.onclick = () => { jTab = name; [...nav.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); }); [...panels.children].forEach((c) => c.classList.toggle("on", c === p)); };
+    nav.append(b); panels.append(p); if (name === jTab) b.onclick();
+  });
+  $("#jbody").replaceChildren(nav, panels);
 }
 // A note for a dasa period: the functional nature of its lords, a yogakaraka or yogada, and a baadhaka of the Lagna.
 function functionalNote(mi, bi) {

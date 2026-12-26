@@ -84,13 +84,13 @@ export function grahaStrength(chart, R = BOOK_RULES) {
     }
     if (p.id >= 2) for (const q of chart.planets) {
       if (q.id >= 2 && q.id <= 6 && q.id !== p.id && sep(p.lon, q.lon) < R.war.within)
-        notes.push(`In planetary war with ${q.name} (${fmt(sep(p.lon, q.lon))} apart); the book gives no firm rule.`);
+        notes.push(`In planetary war with ${q.name} (${fmt(sep(p.lon, q.lon))} apart); K.N. Rao gives no firm rule.`);
     }
-    if (p.retro) notes.push("Retrograde: the book advises no conclusion without research, so no deduction here; the real strength adds its cheshta bala.");
+    if (p.retro) notes.push("Retrograde: K.N. Rao advises no conclusion without research, so no deduction here; the real strength adds its cheshta bala.");
     if (c.lord != null && c.lord !== p.id) {
       const h = ((chart.planets.find((q) => q.id === c.lord).sign - p.sign + 12) % 12) + 1;
       const temporal = [2, 3, 4, 10, 11, 12].includes(h) ? "temporal friend" : "temporal enemy";
-      notes.push(`Rasi lord ${NAMES[c.lord]} sits ${h === 1 ? "with it" : `${h}${{ 2: "nd", 3: "rd" }[h] || "th"} from it`}: ${temporal} (the book says this modifies the relationship).`);
+      notes.push(`Rasi lord ${NAMES[c.lord]} sits ${h === 1 ? "with it" : `${h}${{ 2: "nd", 3: "rd" }[h] || "th"} from it`}: ${temporal} (K.N. Rao: this modifies the relationship).`);
     }
     const score = Math.max(0, 100 - deductions.reduce((s, d) => s + d.points, 0));
     return { id: p.id, covered: true, key: c.key, why: c.why, deductions, notes, score };
