@@ -19,7 +19,7 @@ The page has eleven sections (six in Compact view, marked *):
 5. **Ashtakavarga**
 6. **Yogas and doshas**
 7. **Jaimini System**
-8. **Life areas** *: Overall, Timeline, then one tab per topic with its verdict, the reading from its divisional chart (Property under Housing, Health and adversity under Health, Spiritual life in a tab of its own), what the texts say, and remedies
+8. **Life areas** *: Overall, Timeline, then one tab per topic with its verdict, the reading from its divisional chart (Property under Housing, Health and adversity under Health, Spiritual life in a tab of its own), what the texts say, and remedies; Longevity (`longevity.js`) has a tab next to Health
 9. **Now and the coming year** *: the last 6 months and the next 12, by the running dasas and the transits
 10. **Dasas** *: a tab for each dasa
 11. **Source texts**: Janma rasi, Grahas in bhavas, Bhava lords

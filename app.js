@@ -1,29 +1,29 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=64";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=65";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=64";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=64";
-import { genderize } from "./gender.js?v=64";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=64";
-import { findYogas } from "./yogas.js?v=64";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=64";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=64";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=64";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=64";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=64";
-import { judgeGrahas } from "./conditions.js?v=64";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=64";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=64";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=64";
-import { argalaReadings } from "./argala.js?v=64";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=64";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=64";
-import { AREAS } from "./vargaread.js?v=64";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=64";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=64";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=64";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=64";
-import { jaimini, JAREAS } from "./jaimini.js?v=64";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=64";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=65";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=65";
+import { genderize } from "./gender.js?v=65";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=65";
+import { findYogas } from "./yogas.js?v=65";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=65";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=65";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=65";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=65";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=65";
+import { judgeGrahas } from "./conditions.js?v=65";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=65";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=65";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=65";
+import { argalaReadings } from "./argala.js?v=65";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=65";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=65";
+import { AREAS } from "./vargaread.js?v=65";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=65";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=65";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=65";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=65";
+import { jaimini, JAREAS } from "./jaimini.js?v=65";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=65";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -68,9 +68,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=64").then((r) => r.json()),
-      fetch("data/predictions.json?v=64").then((r) => r.json()),
-      fetch("data/yogas.json?v=64").then((r) => r.json()),
+      fetch("data/tables.json?v=65").then((r) => r.json()),
+      fetch("data/predictions.json?v=65").then((r) => r.json()),
+      fetch("data/yogas.json?v=65").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1087,7 +1087,7 @@ function drawPredictions() {
     const areaOf = new Map(chart.areas.map((x) => [x.topic === "Other" ? x.name : x.topic, x]));
     const shown = [...TOPIC_NAMES.filter((name) => name !== "Other"), ...[...areaOf.keys()].filter((n) => !TOPIC_NAMES.includes(n)), "Other"]
       .filter((name) => groups.get(name)?.length || areaOf.has(name));
-    if (!["Overall", "Timeline"].includes(topicNow) && !shown.includes(topicNow)) topicNow = "Overall";
+    if (!["Overall", "Timeline", ...(chart.dasas ? ["Longevity"] : [])].includes(topicNow) && !shown.includes(topicNow)) topicNow = "Overall";
     // The Overall tab: every topic's verdict alone (label and graded score), without the analysis behind it.
     const tabFor = new Map();
     const overall = document.createElement("div"); overall.className = "tpanel overall"; overall.setAttribute("role", "tabpanel");
@@ -1171,6 +1171,14 @@ function drawPredictions() {
       if (!list.length) { n.remove(); n2.remove(); }
       b.onclick = () => choose(name, b, panel); nav.append(b);
       if (name === topicNow) b.onclick();
+      if (name === "Health" && chart.dasas) { // Longevity, next to Health
+        const lp = document.createElement("div"); lp.className = "tpanel"; lp.setAttribute("role", "tabpanel");
+        const lh = document.createElement("h3"); lh.className = "thead"; lh.textContent = "Longevity";
+        lp.append(lh, longevityView()); panels.append(lp);
+        const lb = document.createElement("button"); lb.type = "button"; lb.setAttribute("role", "tab"); lb.textContent = "Longevity";
+        lb.onclick = () => choose("Longevity", lb, lp); nav.append(lb);
+        if (topicNow === "Longevity") lb.onclick();
+      }
     });
     const rules = document.createElement("details"); rules.className = "lpart";
     const rs = document.createElement("summary"); rs.textContent = "How these readings are made";
@@ -1594,28 +1602,7 @@ function dasaReadingsView(mk, adj) {
     item("Kalachakra dasa", K, K && `Chandra is in a ${kc.savya ? "savya (zodiacal)" : "apasavya (anti-zodiacal)"} star; the deha (body) rasi is ${RASIS[kc.deha]} and the jeeva (life) rasi ${RASIS[kc.jeeva]}: malefics transiting the deha rasi call for care against accidents, benefics in the jeeva rasi cheer the spirit and malefics there dull it.${K.gati ? ` ${K.maha.name} dasa came by a ${K.gati.name}; the book's results for that in a ${kc.savya ? "savya" : "apasavya"} star: ${K.gati.result}.` : ""}`);
     f.append(box);
   }
-  // 5. Longevity tools (ch. 14)
-  const LV = D.lv;
-  {
-    f.append(mk("h3", "ysub", "Longevity tools (ch. 14)"));
-    const d = mk("div", "oitem");
-    const pr = LV.pairs.map((p) => `${p.what}: ${RASIS[p.a]} and ${p.b == null ? "?" : RASIS[p.b]}, ${p.span || "?"} life`).join("; ");
-    d.append(mk("p", "", `Marakas: ${LV.marakas.map(describeMaraka).join("; ")}${LV.maybe.length ? `; also possibly ${LV.maybe.map(describeMaraka).join("; ")}` : ""}. Maraka sthanas: ${RASIS[LV.sthanas[0]]} (H2) and ${RASIS[LV.sthanas[1]]} (H7).`),
-      mk("p", "", `Rudra: ${chart.planets[LV.rudra].name} (${LV.rudraWhy})${LV.rudras.length > 1 ? `, and also ${chart.planets[LV.rudras[1]].name}, the weaker, which is afflicted` : ""}; the Trishoola rasis are ${LV.trishoola.map((x) => RASIS[x]).join(", ")}.${LV.mahesh != null ? ` Maheswara, who shows the soul's way to liberation: ${chart.planets[LV.mahesh].name} (${LV.maheshWhy}).` : ""}`),
-      mk("p", "", `Method of three pairs: ${pr}. Together: ${LV.three.span ? `${LV.three.span} life (${SPAN_YEARS[LV.three.span]}${LV.three.years ? `; Parasara's full span for this case ${LV.three.years} years` : ""}), as ${LV.three.how}` : "not known"}. The eighth lord method (from ${RASIS[LV.eighth.ref]}, the stronger of the Lagna and the 7th; its 8th lord ${chart.planets[LV.eighth.lord].name} is in the ${LV.eighth.house}${({ 1: "st", 2: "nd", 3: "rd" }[LV.eighth.house] || "th")} from it) gives ${LV.eighth.span} life.`),
-      mk("p", "note", `After ${PVR14}, in our own words. The book stresses that these methods are not infallible (in its own exercise one method failed) and that this knowledge must never be used to frighten anyone: an ethical reading only advises care before sensitive periods and suggests remedies.`));
-    const AY = RD && RD.ayur;
-    if (AY) {
-      const ns = RD.nsNow, sd = RD.sdNow;
-      const careNs = AY.ns.mahas.filter((m) => m.key).map((m) => `${m.name} (${m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)})`);
-      const careSd = AY.marked.filter((m) => !m.spared).map((m) => `${m.name} (${m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)})`);
-      d.append(mk("p", "", `The book's ayur dasas (ch. 22–23): Niryaana Shoola dasa runs from ${RASIS[AY.ns.seed]} (the stronger of H2 and H8), now ${ns ? `${ns.name} (${ns.start_date} to ${ns.end_date})${ns.why.length ? ", " + ns.why.join(", ") : ""}` : "past its 96 years"}; Shoola dasa runs from ${RASIS[AY.sd.seed]}, now ${sd ? `${sd.name} (${sd.start_date} to ${sd.end_date})${sd.why.length ? ", " + sd.why.join(", ") : ""}` : "past its 108 years"}.`),
-        mk("p", "", AY.span ? `In the ${AY.span}-life span of the three pairs, the periods that most call for care with health are, by Niryaana Shoola dasa, ${careNs.length ? careNs.join(", ") : "none (no Trishoola dasa falls in the span)"}, and by Shoola dasa ${careSd.length ? careSd.join(", ") : "none"}.` : "The span by three pairs is not known, so no period is singled out."),
-        mk("p", "note", "These dasas are what the book uses to time the end of life. The site shows them only as periods for extra care, check-ups and remedies: the book itself calls its methods the tip of an iceberg, its examples need judgement to choose among several candidates, and none of this can tell anyone when a life will end. See the Shoola dasas tab for all the periods."));
-    }
-    f.append(d);
-  }
-  // 6. Ashtottari
+  // 5. Ashtottari
   const A = D.ash, An = D.ashNow;
   if (An) {
     f.append(mk("h3", "ysub", "Ashtottari dasa (ch. 17)"));
@@ -1627,6 +1614,27 @@ function dasaReadingsView(mk, adj) {
     f.append(d);
   }
   return f;
+}
+// Longevity tools (PVR ch. 14, with the ayur dasas of ch. 22-23): the Longevity tab of Life areas.
+function longevityView() {
+  const LV = chart.dasas.lv, RD = chart.rdasas;
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const d = mk("div", "oitem");
+  const pr = LV.pairs.map((p) => `${p.what}: ${RASIS[p.a]} and ${p.b == null ? "?" : RASIS[p.b]}, ${p.span || "?"} life`).join("; ");
+  d.append(mk("p", "", `Marakas: ${LV.marakas.map(describeMaraka).join("; ")}${LV.maybe.length ? `; also possibly ${LV.maybe.map(describeMaraka).join("; ")}` : ""}. Maraka sthanas: ${RASIS[LV.sthanas[0]]} (H2) and ${RASIS[LV.sthanas[1]]} (H7).`),
+    mk("p", "", `Rudra: ${chart.planets[LV.rudra].name} (${LV.rudraWhy})${LV.rudras.length > 1 ? `, and also ${chart.planets[LV.rudras[1]].name}, the weaker, which is afflicted` : ""}; the Trishoola rasis are ${LV.trishoola.map((x) => RASIS[x]).join(", ")}.${LV.mahesh != null ? ` Maheswara, who shows the soul's way to liberation: ${chart.planets[LV.mahesh].name} (${LV.maheshWhy}).` : ""}`),
+    mk("p", "", `Method of three pairs: ${pr}. Together: ${LV.three.span ? `${LV.three.span} life (${SPAN_YEARS[LV.three.span]}${LV.three.years ? `; Parasara's full span for this case ${LV.three.years} years` : ""}), as ${LV.three.how}` : "not known"}. The eighth lord method (from ${RASIS[LV.eighth.ref]}, the stronger of the Lagna and the 7th; its 8th lord ${chart.planets[LV.eighth.lord].name} is in the ${LV.eighth.house}${({ 1: "st", 2: "nd", 3: "rd" }[LV.eighth.house] || "th")} from it) gives ${LV.eighth.span} life.`),
+    mk("p", "note", `After ${PVR14}, in our own words. The book stresses that these methods are not infallible (in its own exercise one method failed) and that this knowledge must never be used to frighten anyone: an ethical reading only advises care before sensitive periods and suggests remedies.`));
+  const AY = RD && RD.ayur;
+  if (AY) {
+    const ns = RD.nsNow, sd = RD.sdNow;
+    const careNs = AY.ns.mahas.filter((m) => m.key).map((m) => `${m.name} (${m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)})`);
+    const careSd = AY.marked.filter((m) => !m.spared).map((m) => `${m.name} (${m.start_date.slice(0, 4)}–${m.end_date.slice(0, 4)})`);
+    d.append(mk("p", "", `The book's ayur dasas (ch. 22–23): Niryaana Shoola dasa runs from ${RASIS[AY.ns.seed]} (the stronger of H2 and H8), now ${ns ? `${ns.name} (${ns.start_date} to ${ns.end_date})${ns.why.length ? ", " + ns.why.join(", ") : ""}` : "past its 96 years"}; Shoola dasa runs from ${RASIS[AY.sd.seed]}, now ${sd ? `${sd.name} (${sd.start_date} to ${sd.end_date})${sd.why.length ? ", " + sd.why.join(", ") : ""}` : "past its 108 years"}.`),
+      mk("p", "", AY.span ? `In the ${AY.span}-life span of the three pairs, the periods that most call for care with health are, by Niryaana Shoola dasa, ${careNs.length ? careNs.join(", ") : "none (no Trishoola dasa falls in the span)"}, and by Shoola dasa ${careSd.length ? careSd.join(", ") : "none"}.` : "The span by three pairs is not known, so no period is singled out."),
+      mk("p", "note", "These dasas are what the book uses to time the end of life. The site shows them only as periods for extra care, check-ups and remedies: the book itself calls its methods the tip of an iceberg, its examples need judgement to choose among several candidates, and none of this can tell anyone when a life will end. See the Shoola dasas tab of the Dasas section for all the periods."));
+  }
+  return d;
 }
 function narayanaTable() {
   const D = chart.dasas, f = document.createDocumentFragment(), now = D.t;
