@@ -1,0 +1,935 @@
+{
+ "about": "Dated events of 12 public lives, each called good or hard for the person before any dasa tone was looked at (tools/event_tones.mjs). Birth data from tools/life_charts.json and P.V.R. Narasimha Rao's example charts. date_seen: the full date stands in the person's English Wikipedia article.",
+ "people": [
+  {
+   "name": "Sri Aurobindo",
+   "wiki": "Sri Aurobindo",
+   "input": {
+    "date": "1872-08-15",
+    "time": "05:17:00",
+    "lat": 22.5,
+    "lon": 88.3333,
+    "tz": 5.8889,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Sri Aurobindo"
+   },
+   "events": [
+    {
+     "date": "1879-08-01",
+     "tone": "hard",
+     "what": "sent to England at 7",
+     "date_seen": false
+    },
+    {
+     "date": "1890-07-01",
+     "tone": "good",
+     "what": "passes the ICS examination",
+     "date_seen": false
+    },
+    {
+     "date": "1893-02-10",
+     "tone": "good",
+     "what": "returns to India and a post in Baroda",
+     "date_seen": false
+    },
+    {
+     "date": "1901-04-30",
+     "tone": "good",
+     "what": "marriage",
+     "date_seen": false
+    },
+    {
+     "date": "1906-09-01",
+     "tone": "good",
+     "what": "leads in the national movement",
+     "date_seen": false
+    },
+    {
+     "date": "1908-05-02",
+     "tone": "hard",
+     "what": "arrested",
+     "date_seen": false
+    },
+    {
+     "date": "1914-08-15",
+     "tone": "good",
+     "what": "starts Arya",
+     "date_seen": false
+    },
+    {
+     "date": "1918-12-17",
+     "tone": "hard",
+     "what": "wife dies",
+     "date_seen": false
+    },
+    {
+     "date": "1926-11-24",
+     "tone": "good",
+     "what": "siddhi day",
+     "date_seen": true
+    },
+    {
+     "date": "1938-11-24",
+     "tone": "hard",
+     "what": "breaks his leg",
+     "date_seen": false
+    },
+    {
+     "date": "1950-12-05",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Mohandas Gandhi",
+   "wiki": "Mahatma Gandhi",
+   "input": {
+    "date": "1869-10-02",
+    "time": "07:20:00",
+    "lat": 21.6167,
+    "lon": 69.8167,
+    "tz": 4.6544,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Mohandas Gandhi"
+   },
+   "events": [
+    {
+     "date": "1883-05-15",
+     "tone": "good",
+     "what": "marriage",
+     "date_seen": false
+    },
+    {
+     "date": "1885-11-16",
+     "tone": "hard",
+     "what": "father dies",
+     "date_seen": false
+    },
+    {
+     "date": "1893-06-07",
+     "tone": "hard",
+     "what": "thrown off the train",
+     "date_seen": false
+    },
+    {
+     "date": "1908-01-10",
+     "tone": "hard",
+     "what": "first jail term",
+     "date_seen": false
+    },
+    {
+     "date": "1915-01-09",
+     "tone": "good",
+     "what": "returns to India acclaimed",
+     "date_seen": false
+    },
+    {
+     "date": "1922-03-18",
+     "tone": "hard",
+     "what": "six-year prison sentence",
+     "date_seen": false
+    },
+    {
+     "date": "1930-04-06",
+     "tone": "good",
+     "what": "Salt March",
+     "date_seen": false
+    },
+    {
+     "date": "1931-03-05",
+     "tone": "good",
+     "what": "Gandhi-Irwin pact",
+     "date_seen": false
+    },
+    {
+     "date": "1942-08-09",
+     "tone": "hard",
+     "what": "arrested",
+     "date_seen": false
+    },
+    {
+     "date": "1944-02-22",
+     "tone": "hard",
+     "what": "wife dies",
+     "date_seen": false
+    },
+    {
+     "date": "1948-01-30",
+     "tone": "hard",
+     "what": "assassinated",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Ronald Reagan",
+   "wiki": "Ronald Reagan",
+   "input": {
+    "date": "1911-02-06",
+    "time": "02:04:00",
+    "lat": 41.6333,
+    "lon": -89.7833,
+    "tz": -6,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Ronald Reagan"
+   },
+   "events": [
+    {
+     "date": "1940-01-26",
+     "tone": "good",
+     "what": "first marriage",
+     "date_seen": false
+    },
+    {
+     "date": "1948-06-28",
+     "tone": "hard",
+     "what": "divorce",
+     "date_seen": false
+    },
+    {
+     "date": "1952-03-04",
+     "tone": "good",
+     "what": "second marriage",
+     "date_seen": false
+    },
+    {
+     "date": "1967-01-02",
+     "tone": "good",
+     "what": "becomes governor",
+     "date_seen": false
+    },
+    {
+     "date": "1976-08-19",
+     "tone": "hard",
+     "what": "loses the nomination",
+     "date_seen": false
+    },
+    {
+     "date": "1980-11-04",
+     "tone": "good",
+     "what": "elected President",
+     "date_seen": true
+    },
+    {
+     "date": "1981-03-30",
+     "tone": "hard",
+     "what": "shot",
+     "date_seen": true
+    },
+    {
+     "date": "1984-11-06",
+     "tone": "good",
+     "what": "re-elected",
+     "date_seen": false
+    },
+    {
+     "date": "1994-11-05",
+     "tone": "hard",
+     "what": "announces Alzheimer's disease",
+     "date_seen": false
+    },
+    {
+     "date": "2004-06-05",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Indira Gandhi",
+   "wiki": "Indira Gandhi",
+   "input": {
+    "date": "1917-11-19",
+    "time": "23:03:00",
+    "lat": 25.4667,
+    "lon": 81.8667,
+    "tz": 5.5,
+    "sex": "F",
+    "ayanamsa": "LAHIRI",
+    "name": "Indira Gandhi"
+   },
+   "events": [
+    {
+     "date": "1936-02-28",
+     "tone": "hard",
+     "what": "mother dies",
+     "date_seen": false
+    },
+    {
+     "date": "1942-03-26",
+     "tone": "good",
+     "what": "marriage",
+     "date_seen": true
+    },
+    {
+     "date": "1942-09-11",
+     "tone": "hard",
+     "what": "arrested",
+     "date_seen": false
+    },
+    {
+     "date": "1944-08-20",
+     "tone": "good",
+     "what": "first son born",
+     "date_seen": true
+    },
+    {
+     "date": "1959-02-02",
+     "tone": "good",
+     "what": "Congress president",
+     "date_seen": false
+    },
+    {
+     "date": "1960-09-08",
+     "tone": "hard",
+     "what": "husband dies",
+     "date_seen": true
+    },
+    {
+     "date": "1964-05-27",
+     "tone": "hard",
+     "what": "father dies",
+     "date_seen": false
+    },
+    {
+     "date": "1966-01-24",
+     "tone": "good",
+     "what": "becomes Prime Minister",
+     "date_seen": false
+    },
+    {
+     "date": "1971-12-16",
+     "tone": "good",
+     "what": "victory in the war",
+     "date_seen": true
+    },
+    {
+     "date": "1975-06-12",
+     "tone": "hard",
+     "what": "election voided",
+     "date_seen": true
+    },
+    {
+     "date": "1977-03-22",
+     "tone": "hard",
+     "what": "loses office",
+     "date_seen": false
+    },
+    {
+     "date": "1980-01-14",
+     "tone": "good",
+     "what": "Prime Minister again",
+     "date_seen": false
+    },
+    {
+     "date": "1980-06-23",
+     "tone": "hard",
+     "what": "son dies",
+     "date_seen": true
+    },
+    {
+     "date": "1984-10-31",
+     "tone": "hard",
+     "what": "assassinated",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Rajiv Gandhi",
+   "wiki": "Rajiv Gandhi",
+   "input": {
+    "date": "1944-08-20",
+    "time": "07:11:00",
+    "lat": 18.9667,
+    "lon": 72.8167,
+    "tz": 5.5,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Rajiv Gandhi"
+   },
+   "events": [
+    {
+     "date": "1960-09-08",
+     "tone": "hard",
+     "what": "father dies",
+     "date_seen": false
+    },
+    {
+     "date": "1968-02-25",
+     "tone": "good",
+     "what": "marriage",
+     "date_seen": false
+    },
+    {
+     "date": "1970-06-19",
+     "tone": "good",
+     "what": "son born",
+     "date_seen": false
+    },
+    {
+     "date": "1980-06-23",
+     "tone": "hard",
+     "what": "brother dies",
+     "date_seen": true
+    },
+    {
+     "date": "1981-08-17",
+     "tone": "good",
+     "what": "enters Parliament",
+     "date_seen": false
+    },
+    {
+     "date": "1984-12-29",
+     "tone": "good",
+     "what": "landslide victory",
+     "date_seen": false
+    },
+    {
+     "date": "1989-12-02",
+     "tone": "hard",
+     "what": "loses office",
+     "date_seen": false
+    },
+    {
+     "date": "1991-05-21",
+     "tone": "hard",
+     "what": "assassinated",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Atal Bihari Vajpayee",
+   "wiki": "Atal Bihari Vajpayee",
+   "input": {
+    "date": "1926-12-25",
+    "time": "05:12:00",
+    "lat": 26.2333,
+    "lon": 78.1667,
+    "tz": 5.5,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Atal Bihari Vajpayee"
+   },
+   "events": [
+    {
+     "date": "1975-06-26",
+     "tone": "hard",
+     "what": "arrested in the Emergency",
+     "date_seen": false
+    },
+    {
+     "date": "1977-03-26",
+     "tone": "good",
+     "what": "foreign minister",
+     "date_seen": false
+    },
+    {
+     "date": "1984-12-28",
+     "tone": "hard",
+     "what": "loses his seat",
+     "date_seen": false
+    },
+    {
+     "date": "1996-05-16",
+     "tone": "good",
+     "what": "becomes Prime Minister",
+     "date_seen": false
+    },
+    {
+     "date": "1996-06-01",
+     "tone": "hard",
+     "what": "resigns after 13 days",
+     "date_seen": false
+    },
+    {
+     "date": "1998-03-19",
+     "tone": "good",
+     "what": "Prime Minister again",
+     "date_seen": false
+    },
+    {
+     "date": "1999-04-17",
+     "tone": "hard",
+     "what": "loses the confidence vote",
+     "date_seen": true
+    },
+    {
+     "date": "1999-10-13",
+     "tone": "good",
+     "what": "third term",
+     "date_seen": true
+    },
+    {
+     "date": "2004-05-22",
+     "tone": "hard",
+     "what": "loses office",
+     "date_seen": false
+    },
+    {
+     "date": "2015-03-27",
+     "tone": "good",
+     "what": "Bharat Ratna",
+     "date_seen": true
+    },
+    {
+     "date": "2018-08-16",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "J. Jayalalithaa",
+   "wiki": "J. Jayalalithaa",
+   "input": {
+    "date": "1948-02-24",
+    "time": "14:36:00",
+    "lat": 13.0833,
+    "lon": 80.3,
+    "tz": 5.5,
+    "sex": "F",
+    "ayanamsa": "LAHIRI",
+    "name": "J. Jayalalithaa"
+   },
+   "events": [
+    {
+     "date": "1971-11-01",
+     "tone": "hard",
+     "what": "mother dies",
+     "date_seen": false
+    },
+    {
+     "date": "1987-12-24",
+     "tone": "hard",
+     "what": "mentor M.G.R. dies, she is driven out",
+     "date_seen": true
+    },
+    {
+     "date": "1991-06-24",
+     "tone": "good",
+     "what": "becomes Chief Minister",
+     "date_seen": true
+    },
+    {
+     "date": "1996-05-12",
+     "tone": "hard",
+     "what": "loses office",
+     "date_seen": true
+    },
+    {
+     "date": "1996-12-07",
+     "tone": "hard",
+     "what": "arrested",
+     "date_seen": true
+    },
+    {
+     "date": "2001-05-14",
+     "tone": "good",
+     "what": "Chief Minister again",
+     "date_seen": true
+    },
+    {
+     "date": "2001-09-21",
+     "tone": "hard",
+     "what": "removed by the court",
+     "date_seen": false
+    },
+    {
+     "date": "2002-03-02",
+     "tone": "good",
+     "what": "Chief Minister again",
+     "date_seen": true
+    },
+    {
+     "date": "2006-05-11",
+     "tone": "hard",
+     "what": "loses office",
+     "date_seen": true
+    },
+    {
+     "date": "2011-05-16",
+     "tone": "good",
+     "what": "Chief Minister again",
+     "date_seen": true
+    },
+    {
+     "date": "2014-09-27",
+     "tone": "hard",
+     "what": "convicted and jailed",
+     "date_seen": true
+    },
+    {
+     "date": "2015-05-11",
+     "tone": "good",
+     "what": "acquitted",
+     "date_seen": true
+    },
+    {
+     "date": "2016-05-23",
+     "tone": "good",
+     "what": "sworn in again",
+     "date_seen": false
+    },
+    {
+     "date": "2016-12-05",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Adolf Hitler",
+   "wiki": "Adolf Hitler",
+   "input": {
+    "date": "1889-04-20",
+    "time": "18:30:00",
+    "lat": 48.25,
+    "lon": 13.0333,
+    "tz": 0.868887,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Adolf Hitler"
+   },
+   "events": [
+    {
+     "date": "1903-01-03",
+     "tone": "hard",
+     "what": "father dies",
+     "date_seen": true
+    },
+    {
+     "date": "1907-12-21",
+     "tone": "hard",
+     "what": "mother dies",
+     "date_seen": true
+    },
+    {
+     "date": "1918-10-15",
+     "tone": "hard",
+     "what": "blinded by gas",
+     "date_seen": true
+    },
+    {
+     "date": "1923-11-09",
+     "tone": "hard",
+     "what": "putsch fails",
+     "date_seen": false
+    },
+    {
+     "date": "1924-04-01",
+     "tone": "hard",
+     "what": "sentenced to prison",
+     "date_seen": false
+    },
+    {
+     "date": "1933-01-30",
+     "tone": "good",
+     "what": "becomes Chancellor",
+     "date_seen": true
+    },
+    {
+     "date": "1940-06-22",
+     "tone": "good",
+     "what": "France surrenders",
+     "date_seen": false
+    },
+    {
+     "date": "1943-02-02",
+     "tone": "hard",
+     "what": "defeat at Stalingrad",
+     "date_seen": false
+    },
+    {
+     "date": "1944-07-20",
+     "tone": "hard",
+     "what": "bomb attack",
+     "date_seen": false
+    },
+    {
+     "date": "1945-04-30",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Frank Sinatra",
+   "wiki": "Frank Sinatra",
+   "input": {
+    "date": "1915-12-12",
+    "time": "03:00:00",
+    "lat": 40.7333,
+    "lon": -74.0333,
+    "tz": -5,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Frank Sinatra"
+   },
+   "events": [
+    {
+     "date": "1939-02-04",
+     "tone": "good",
+     "what": "first marriage",
+     "date_seen": false
+    },
+    {
+     "date": "1950-04-26",
+     "tone": "hard",
+     "what": "loses his voice",
+     "date_seen": false
+    },
+    {
+     "date": "1951-11-07",
+     "tone": "good",
+     "what": "second marriage",
+     "date_seen": false
+    },
+    {
+     "date": "1954-03-25",
+     "tone": "good",
+     "what": "Oscar",
+     "date_seen": false
+    },
+    {
+     "date": "1957-07-03",
+     "tone": "hard",
+     "what": "divorce",
+     "date_seen": false
+    },
+    {
+     "date": "1963-12-08",
+     "tone": "hard",
+     "what": "son kidnapped",
+     "date_seen": false
+    },
+    {
+     "date": "1966-07-19",
+     "tone": "good",
+     "what": "third marriage",
+     "date_seen": true
+    },
+    {
+     "date": "1969-01-24",
+     "tone": "hard",
+     "what": "father dies",
+     "date_seen": false
+    },
+    {
+     "date": "1976-07-11",
+     "tone": "good",
+     "what": "fourth marriage",
+     "date_seen": true
+    },
+    {
+     "date": "1977-01-06",
+     "tone": "hard",
+     "what": "mother dies",
+     "date_seen": false
+    },
+    {
+     "date": "1998-05-14",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Bill Gates",
+   "wiki": "Bill Gates",
+   "input": {
+    "date": "1955-10-28",
+    "time": "21:18:00",
+    "lat": 47.6,
+    "lon": -122.3333,
+    "tz": -8,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "Bill Gates"
+   },
+   "events": [
+    {
+     "date": "1975-04-04",
+     "tone": "good",
+     "what": "founds Microsoft",
+     "date_seen": false
+    },
+    {
+     "date": "1980-11-06",
+     "tone": "good",
+     "what": "IBM contract",
+     "date_seen": false
+    },
+    {
+     "date": "1986-03-13",
+     "tone": "good",
+     "what": "Microsoft goes public",
+     "date_seen": false
+    },
+    {
+     "date": "1994-01-01",
+     "tone": "good",
+     "what": "marriage",
+     "date_seen": true
+    },
+    {
+     "date": "1994-06-10",
+     "tone": "hard",
+     "what": "mother dies",
+     "date_seen": false
+    },
+    {
+     "date": "1996-04-26",
+     "tone": "good",
+     "what": "first child",
+     "date_seen": false
+    },
+    {
+     "date": "1998-05-18",
+     "tone": "hard",
+     "what": "antitrust suit",
+     "date_seen": false
+    },
+    {
+     "date": "2000-04-03",
+     "tone": "hard",
+     "what": "antitrust ruling against Microsoft",
+     "date_seen": false
+    },
+    {
+     "date": "2020-09-14",
+     "tone": "hard",
+     "what": "father dies",
+     "date_seen": false
+    },
+    {
+     "date": "2021-08-02",
+     "tone": "hard",
+     "what": "divorce",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "John F. Kennedy Jr.",
+   "wiki": "John F. Kennedy Jr.",
+   "input": {
+    "date": "1960-11-25",
+    "time": "00:22:00",
+    "lat": 38.9,
+    "lon": -77.0333,
+    "tz": -5,
+    "sex": "M",
+    "ayanamsa": "LAHIRI",
+    "name": "John F. Kennedy Jr."
+   },
+   "events": [
+    {
+     "date": "1963-11-22",
+     "tone": "hard",
+     "what": "father assassinated",
+     "date_seen": true
+    },
+    {
+     "date": "1994-05-19",
+     "tone": "hard",
+     "what": "mother dies",
+     "date_seen": false
+    },
+    {
+     "date": "1995-09-07",
+     "tone": "good",
+     "what": "launches George",
+     "date_seen": false
+    },
+    {
+     "date": "1996-09-21",
+     "tone": "good",
+     "what": "marriage",
+     "date_seen": true
+    },
+    {
+     "date": "1999-07-16",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  },
+  {
+   "name": "Diana, Princess of Wales",
+   "wiki": "Diana, Princess of Wales",
+   "input": {
+    "date": "1961-07-01",
+    "time": "14:00:00",
+    "lat": 52.8333,
+    "lon": 0.5,
+    "tz": 1,
+    "sex": "F",
+    "ayanamsa": "LAHIRI",
+    "name": "Diana, Princess of Wales"
+   },
+   "events": [
+    {
+     "date": "1969-04-15",
+     "tone": "hard",
+     "what": "parents divorce",
+     "date_seen": false
+    },
+    {
+     "date": "1981-07-29",
+     "tone": "good",
+     "what": "marriage",
+     "date_seen": true
+    },
+    {
+     "date": "1982-06-21",
+     "tone": "good",
+     "what": "first son born",
+     "date_seen": true
+    },
+    {
+     "date": "1984-09-15",
+     "tone": "good",
+     "what": "second son born",
+     "date_seen": true
+    },
+    {
+     "date": "1992-03-29",
+     "tone": "hard",
+     "what": "father dies",
+     "date_seen": false
+    },
+    {
+     "date": "1992-12-09",
+     "tone": "hard",
+     "what": "separation",
+     "date_seen": false
+    },
+    {
+     "date": "1996-08-28",
+     "tone": "hard",
+     "what": "divorce",
+     "date_seen": true
+    },
+    {
+     "date": "1997-08-31",
+     "tone": "hard",
+     "what": "dies",
+     "date_seen": true
+    }
+   ]
+  }
+ ]
+}
