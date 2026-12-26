@@ -15,16 +15,16 @@
 //   node tools/subathuvam_areas.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { findYogas } from "../yogas.js?v=75";
-import { judgeGrahas } from "../conditions.js?v=75";
-import { shadbala } from "../shadbala.js?v=75";
-import { grahaStrength, realStrength } from "../strength.js?v=75";
-import { subathuvam } from "../subathuvam.js?v=75";
-import { functionalAnalysis } from "../functional.js?v=75";
-import { relations } from "../pvr.js?v=75";
-import { longevity } from "../longevity.js?v=75";
-import { vimsottariReading } from "../dasas.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { findYogas } from "../yogas.js?v=76";
+import { judgeGrahas } from "../conditions.js?v=76";
+import { shadbala } from "../shadbala.js?v=76";
+import { grahaStrength, realStrength } from "../strength.js?v=76";
+import { subathuvam } from "../subathuvam.js?v=76";
+import { functionalAnalysis } from "../functional.js?v=76";
+import { relations } from "../pvr.js?v=76";
+import { longevity } from "../longevity.js?v=76";
+import { vimsottariReading } from "../dasas.js?v=76";
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
 const engine = new Engine(swe, tables, read("../data/predictions.json")), data = read("./life_events.json");

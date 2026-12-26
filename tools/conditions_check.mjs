@@ -6,17 +6,18 @@
 // conditions.js is the site's own synthesis of Parashari rules, so there is no PyJHora reference to compare with.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { findYogas } from "../yogas.js?v=75";
-import { combustRetro } from "../readings.js?v=75";
-import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=75";
-import { shadbala } from "../shadbala.js?v=75";
-import { natalItems, byTopic } from "../topics.js?v=75";
-import { topicVerdicts } from "../verdicts.js?v=75";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=75";
-import { vargaReadings } from "../vargaread.js?v=75";
-import { periodOutlook } from "../readings.js?v=75";
-import { applyRealStrength, grahaStrength, realStrength } from "../strength.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { findYogas } from "../yogas.js?v=76";
+import { combustRetro } from "../readings.js?v=76";
+import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=76";
+import { shadbala } from "../shadbala.js?v=76";
+import { natalItems, byTopic } from "../topics.js?v=76";
+import { topicVerdicts } from "../verdicts.js?v=76";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=76";
+import { vargaReadings } from "../vargaread.js?v=76";
+import { periodOutlook } from "../readings.js?v=76";
+import { applyRealStrength, grahaStrength, realStrength } from "../strength.js?v=76";
+import { subathuvam } from "../subathuvam.js?v=76";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
@@ -39,7 +40,7 @@ for (const ref of read("./varga_reference.json")) {
   // Real strength (strength.js): starts from the book score, adds the listed points, stays in 0..100; the nodes are
   // never afflicted by each other.
   const B = grahaStrength(c);
-  for (const r of realStrength(B, J)) {
+  for (const r of realStrength(B, J, undefined, subathuvam(c))) {
     const b = B[r.id], sum = Math.max(0, Math.min(100, r.start + r.adds.reduce((a, d) => a + d.points, 0)));
     if ((b.covered && r.start !== b.score) || r.score !== sum || r.score < 0 || r.score > 100
       || (r.id > 6 && r.adds.some((d) => /afflicted by .*(Rahu|Ketu)/.test(d.label) && d.label.includes(r.id === 7 ? "Ketu" : "Rahu"))))

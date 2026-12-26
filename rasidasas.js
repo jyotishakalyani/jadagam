@@ -9,11 +9,11 @@
 // The rasi dasa lengths are those of Narayana dasa (yogas.js narayanaLength); the stronger rasi is §15.5.2
 // (yogas.js strongerRasi). Where the book is silent the choices are the site's and are said so below.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=75";
-import { bhavaArudhas } from "./arudhas.js?v=75";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=75";
-import { longevity, EIGHTH } from "./longevity.js?v=75";
-import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, strengthMark, rasiStrength, vimsottariReading, narayanaReading } from "./dasas.js?v=75";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=76";
+import { bhavaArudhas } from "./arudhas.js?v=76";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=76";
+import { longevity, EIGHTH } from "./longevity.js?v=76";
+import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, strengthMark, rasiStrength, vimsottariReading, narayanaReading } from "./dasas.js?v=76";
 
 export const PVR19 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 19–24";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -394,7 +394,7 @@ export function dasaSetAt(chart, tables, D, RD, t, full = true) {
   const out = [], L = chart.lagna.sign, P = chart.planets;
   const graha = (sys, id, weight, score) => out.push({ sys, what: `${sys} ${NAMES[id]}`, id, houses: grahaHouses(chart, id), score: score ?? grahaDasaScore(chart, tables, id), weight });
   const rasi = (sys, r, weight, score) => out.push({ sys, what: `${sys} ${RASI[r]}`, rasi: r, houses: [rel(L, r)], score, weight }); // a rasi dasa brings up its own house
-  const vim = D.vim[D.choice.general], m = running(vim.mahas, t), b = m && running(m.bhuktis, t);
+  const vim = D.vim[1], m = running(vim.mahas, t), b = m && running(m.bhuktis, t);
   const vr = full && m ? vimsottariReading(chart, tables, vim, t, D.lv) : null;
   if (m) graha("Vimsottari mahadasa", m.lord, 1, vr ? vr.maha.read.score : undefined);
   if (b) graha("Vimsottari antardasa", b.lord, 0.8, vr ? vr.bhukti.read.score : undefined);

@@ -148,9 +148,9 @@ export function subathuvam(chart) {
     }
     if (id <= 6) {
       const moonKendra = id !== 1 && moon.state === "bright" && [0, 3, 6, 9].includes((S(id) - S(1) + 12) % 12), lifted = Object.keys(EXALTED).map(Number).some((x) => x !== id && EXALTED[x] === S(id) && joined(x, id));
-      if (neecha(id) && ![2, 6].includes(id) && !(id === 1 && moon.state === "bright")) { if (!moonKendra && !lifted) put(out.some((x) => /^(Shani|Mangal|Rahu)/.test(x.text)) ? 0.6 : 0.3, "neecha"); } // E-018
-      else if (ENEMY[id].includes(S(id))) put(out.length ? 0.25 : 0.1, "in an enemy's rasi"); // by itself it leaves the graha its own nature (E-004)
-      if ([2, 6].includes(id) && (own(id) || exalted(id)) && !sookshma(id) && sum(helps(id)) < CUT.some) put(0.4, "plain strength in own or exalted rasi makes a malefic harsher"); // E-012, A-011
+      if (neecha(id) && ![2, 6].includes(id) && !(id === 1 && moon.state === "bright")) { if (!moonKendra && !lifted) put(out.some((x) => /^(Shani|Mangal|Rahu)/.test(x.text)) ? 0.6 : 0.3, "neecha", "own"); } // E-018
+      else if (ENEMY[id].includes(S(id))) put(out.length ? 0.25 : 0.1, "in an enemy's rasi", "own"); // by itself it leaves the graha its own nature (E-004)
+      if ([2, 6].includes(id) && (own(id) || exalted(id)) && !sookshma(id) && sum(helps(id)) < CUT.some) put(0.4, "plain strength in own or exalted rasi makes a malefic harsher", "own"); // E-012, A-011
     }
     return out;
   };
@@ -168,17 +168,19 @@ export function subathuvam(chart) {
   const sum = (a) => a.reduce((s, x) => s + x.v, 0), out = [];
   const judge = (id) => {
     const help = helps(id), sk = sookshma(id), harm = harms(id);
-    if (sk) help.push({ v: 0.3, text: `sookshma valu: ${sk}` });
+    if (sk) help.push({ v: 0.3, text: `sookshma valu: ${sk}`, by: "own" });
     if (id === 1 && moon.state === "bright") help.push({ v: moon.give / 2, text: `bright Chandra (${tithi})` });
     if (id === 7) { // E-006: Rahu is good in these rasis and houses; E-016: he gives as his rasi lord does
-      if ([0, 1, 3, 5, 9].includes(S(7))) help.push({ v: 0.3, text: `well placed in ${RASI[S(7)]}` });
-      if ([3, 11].includes(house(7))) help.push({ v: 0.3, text: `well placed in H${house(7)}` });
+      if ([0, 1, 3, 5, 9].includes(S(7))) help.push({ v: 0.3, text: `well placed in ${RASI[S(7)]}`, by: "own" });
+      if ([3, 11].includes(house(7))) help.push({ v: 0.3, text: `well placed in H${house(7)}`, by: "own" });
     }
-    if (id === 7 || id === 8) { const l = out[LORD[S(id)]]; if (Math.abs(l.net) >= CUT.some) (l.net > 0 ? help : harm).push({ v: Math.min(0.4, Math.abs(l.net) * 0.4), text: `its rasi lord ${NAMES[l.id]} is ${l.label.toLowerCase()}` }); }
+    if (id === 7 || id === 8) { const l = out[LORD[S(id)]]; if (Math.abs(l.net) >= CUT.some) (l.net > 0 ? help : harm).push({ v: Math.min(0.4, Math.abs(l.net) * 0.4), text: `its rasi lord ${NAMES[l.id]} is ${l.label.toLowerCase()}`, by: "own" }); }
     const h = sum(help), b = sum(harm), net = h - b;
+    // light: the net without what the Real strength holds already (by "own": rasi, bhava, dig bala, a node's rasi lord)
+    const lit = (a) => sum(a.filter((x) => x.by !== "own")), light = lit(help) - lit(harm);
     let grade = h < CUT.none && b < CUT.none ? "own" : statusOf(net);
     if (id > 6) grade = { strong: "good", severe: "harmful" }[grade] || grade; // the nodes are second class (E-004)
-    return { id, grade, ...GRADES[grade], net, help: help.sort((x, y) => y.v - x.v), harm: harm.sort((x, y) => y.v - x.v), sookshma: sk };
+    return { id, grade, ...GRADES[grade], net, light, help: help.sort((x, y) => y.v - x.v), harm: harm.sort((x, y) => y.v - x.v), sookshma: sk };
   };
   const first = [0, 1, 2, 3, 4, 5, 6].map(judge); // stage 1: each by itself
   first.forEach((j) => { status[j.id] = (to) => statusOf(j.net - sum(j.help.filter((h) => h.by === to)) + sum(j.harm.filter((h) => h.by === to))); });

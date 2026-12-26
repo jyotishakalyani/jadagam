@@ -4,6 +4,8 @@
 // Graha ids: 0 Surya, 1 Chandra, 2 Mangal, 3 Budha, 4 Guru, 5 Shukra, 6 Shani (7 Rahu, 8 Ketu: not covered by the book).
 // Rasi numbers: 0 Mesha ... 11 Meena.
 
+import { subathuvam } from "./subathuvam.js?v=76";
+
 export const BOOK_RULES = {
   // Exalted from 0° up to `upto`°; debilitated in the 7th rasi from it, same degrees.
   exalted: { 0: { sign: 0, upto: 10 }, 1: { sign: 1, upto: 3 }, 2: { sign: 9, upto: 28 }, 3: { sign: 5, upto: 15 },
@@ -107,8 +109,10 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 //  - navamsa (half its dignity there): x10, so -10 debilitated ... +10 exalted; vargottama +8;
 //  - shadbala (shadbala.js, PyJHora's shad_bala): (ratio to the required rupas - 1) x 1.5, -1 ... +1, so up to +/-11;
 //    a provisional sthana bala (-0.75 ... +0.75, up to +/-8) only where shadbala cannot be worked out;
-//  - each natural benefic joining or aspecting it +4, each malefic -4 (Rahu and Ketu together count once), at most
-//    +/-16 in all; severely afflicted (conditions.js's rule) -5 more. Plain affliction is already in the malefics' points.
+//  - subathuvam and papathuvam (subathuvam.js, after Aditya Guruji): the good light a graha receives less the harm, x8, at most
+//    +/-16. On the 60 reference charts this has the same spread (6.4 points) as the plain count it took the place of on
+//    26 Dec 2026, by the user's choice: +4 for each benefic joining or aspecting it, -4 for each malefic, -5 if severely
+//    afflicted. That count is still used where no light is given (the tests' "before"). It showed no gain on known lives.
 // Yogas that change a graha's own strength (standard Parashari rules, the site's own points):
 //  - neecha bhanga, by Aditya Guruji's count (A-006, D-020): see neechaBhanga below. One way out of the debilitation gives
 //    little, five or more bring the start up to 90; a raja yoga (+10) needs strong light from outside as well;
@@ -125,7 +129,7 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 // Rahu and Ketu, which the book leaves out, start 20 below the dignity scale (exalted 80 ... debilitated 0), so that
 // the other terms can still tell one node from another.
 // PVR (ch. 7): for a lord of only the 6th, 8th or 12th a low real strength is good for its bhava; a note says so.
-export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5, combust: 10, topSevere: 35, topHarmful: 60, giver: 12 };
+export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5, light: 8, combust: 10, giver: 12 };
 const DIG_START = { 4: 80, 5: 60, 3: 40, 2: 25, 1: 10, 0: 0 };
 const KENDRAS = [1, 4, 7, 10], DIG_HOUSE = { 0: 10, 1: 4, 2: 10, 3: 1, 4: 1, 5: 4, 6: 7 };
 const MAHAPURUSHA = { 2: "Ruchaka", 3: "Bhadra", 4: "Hamsa", 5: "Malavya", 6: "Sasa" };
@@ -177,7 +181,7 @@ export function neechaBhanga(j, judged, R = BOOK_RULES) {
 const PUSHKARA = [[7, 9], [3, 5], [6, 8], [1, 3]]; // padas of a rasi: fiery, earthy, airy, watery
 export const pushkara = (lon) => { const s = Math.floor(lon / 30) % 12; return PUSHKARA[s % 4].includes(Math.floor((lon - s * 30) / (10 / 3)) + 1); };
 // Yoga terms for graha j, from the judged grahas (conditions.js judgeGrahas). start: its points before them.
-export function strengthYogas(j, judged, start = 0, light = null, R = BOOK_RULES) {
+export function strengthYogas(j, judged, start = 0, R = BOOK_RULES) {
   const out = [], by = (id) => judged.find((x) => x.id === id);
   const nb = neechaBhanga(j, judged, R), sw = swapWith(j, judged, R);
   const lift = nb ? Math.round(nb.share * Math.max(0, 90 - start)) : 0, own = sw !== null ? Math.max(0, 100 - R.deduct.own - start) : 0;
@@ -195,8 +199,7 @@ export function strengthYogas(j, judged, start = 0, light = null, R = BOOK_RULES
       if (Number.isFinite(ch)) { const v = Math.round(8 * Math.min(60, Math.max(0, ch)) / 60); if (v) out.push({ label: `retrograde: cheshta bala ${Math.round(ch)} virupas (strength of motion); results may come late`, points: v }); }
       else out.push({ label: "retrograde: full cheshta bala (strength of motion); results may come late", points: 8 });
     }
-    const plain = [2, 6].includes(j.id) && ["harmful", "severe"].includes(light?.[j.id]?.grade); // Shani and Mangal need light first (D-026)
-    if (!plain && MAHAPURUSHA[j.id] && KENDRAS.includes(j.house) && [4, 5].includes(j.code)) out.push({ label: `${MAHAPURUSHA[j.id]} mahapurusha yoga`, points: 5 });
+    if (MAHAPURUSHA[j.id] && KENDRAS.includes(j.house) && [4, 5].includes(j.code)) out.push({ label: `${MAHAPURUSHA[j.id]} mahapurusha yoga`, points: 5 });
   }
   return out;
 }
@@ -210,8 +213,16 @@ export function nodeGivers(j, score, R = BOOK_RULES) {
   for (const [how, ids] of [["join", own(j.withIt)], ["lord", [R.lord[j.sign]]], ["aspect", own(j.aspectedBy)], ["star", own([j.starLord])]]) if (ids.length) out.push({ how, ids, w: GIVER[how], v: (mean(ids) - 50) / 50 });
   return { mark: out.reduce((a, g) => a + g.w * g.v, 0) / out.reduce((a, g) => a + g.w, 0), out };
 }
-// light: subathuvam.js's entries by id. Where given, the points of the grade (+16 ... -21) take the place of the +4 / -4 for each
-// benefic and malefic and of the -5 for severe affliction, so that no influence counts twice.
+// light: subathuvam.js's entries by id. Where given, its points take the place of the +4 / -4 for each benefic and malefic and of
+// the -5 for severe affliction; entry.light leaves out what is scored elsewhere here (rasi, bhava, dig bala), so nothing counts twice.
+// The label names each source once, by whether it gives more light or more harm.
+const lightLabel = (lt, id) => {
+  const by = {}, tally = (list, k) => list.forEach((x) => { const n = NAMES.findIndex((m) => x.text.includes(m)); if (x.by !== "own" && n >= 0) by[n] = (by[n] || 0) + k * x.v; });
+  tally(lt.help, 1); tally(lt.harm, -1);
+  const pick = (k, self) => Object.keys(by).map(Number).filter((n) => by[n] * k > 0.04).sort((a, b) => (by[b] - by[a]) * k).map((n) => (n === id ? self : NAMES[n])).join(", ");
+  const g = pick(1, "its own brightness"), b = pick(-1, "its own dark phase");
+  return `${lt.light >= 0 ? "subathuvam" : "papathuvam"}: ${[g && `light from ${g}`, b && `harm from ${b}`].filter(Boolean).join("; ")}`;
+};
 export function realStrength(book, judged, W = REAL_WEIGHTS, light = null) {
   const done = {}; // the seven come before the nodes in chart.judged, so their scores are known when the nodes ask
   return judged.map((j) => {
@@ -240,15 +251,12 @@ export function realStrength(book, judged, W = REAL_WEIGHTS, light = null) {
     if (q.bala !== undefined) add(j.id > 6 ? "bala" : q.shadbala ? `shadbala ${q.shadbala.rupas.toFixed(2)} rupas (${Math.round(q.shadbala.ratio * 100)}% of the required)` : "sthana bala", q.bala * W.bala);
     const cap = (x) => Math.max(-W.cap, Math.min(W.cap, x)), ng = q.good?.length || 0, nb = q.bad?.length || 0;
     const lt = light?.[j.id];
-    if (lt) add(`subathuvam: ${lt.label.toLowerCase()}`, lt.points);
+    if (lt) add(lightLabel(lt, j.id), cap(lt.light * W.light));
     if (ng && !lt) add(`helped by ${q.good.join(", ")}`, cap(ng * W.influence / 2));
     if (nb && !lt) add(`afflicted by ${q.bad.join(", ")}`, cap((q.influence - ng / 2) * W.influence));
     if (j.severe && !lt) add("severely afflicted", -W.severe);
-    adds.push(...strengthYogas(j, judged, start, light));
-    let score = Math.max(0, Math.min(100, start + adds.reduce((a, d) => a + d.points, 0)));
-    // With the light counted, harm limits what strength can give (D-055, D-053: an exalted or lifted graha without light does no good).
-    const top = { severe: W.topSevere, harmful: W.topHarmful }[lt?.grade];
-    if (top !== undefined && score > top) { adds.push({ label: `limited by harm: at most ${top}%`, points: top - score }); score = top; }
+    adds.push(...strengthYogas(j, judged, start));
+    const score = Math.max(0, Math.min(100, start + adds.reduce((a, d) => a + d.points, 0)));
     if (j.id <= 6) done[j.id] = score;
     const dus = (j.owns || []).filter((h) => [6, 8, 12].includes(h));
     const note = dus.length && j.owns.every((h) => [6, 8, 12].includes(h))
@@ -266,11 +274,14 @@ export function realStrength(book, judged, W = REAL_WEIGHTS, light = null) {
 // "If ... is weak" sentences, the area readings and the topic verdicts (Life areas), the argalas and the raja yogas read.
 // The words keep one set of cuts (under 45% weak, 70% and over strong), and the score is the same line put on the scale of
 // conditions.js, where -0.5 or less is weak and 1.5 or more strong. Affliction is a separate judgement and stays as it is.
-// markOfReal: the same percentage as a factor of the area readings, in place of the dignity it took over from. Set on the 60
-// reference charts so that it has the mean and spread the dignity had: 61% counts 0, 100% +1.8, 0% -2.7.
-export const markOfReal = (pct) => (pct - 61) * 0.045;
+// markOfReal: the same percentage as a factor of the area readings, in place of the dignity, the bhava from the
+// Lagna and the combustion, which it holds, so that each counts once. Set on the 60 reference charts so that it has the mean and
+// spread the three had together: 61% counts 0, 100% +2.5, 0% -3.8 (3 points up since
+// subathuvam came in, as the average graha rose by that).
+export const markOfReal = (pct) => (pct - 61) * 0.063;
+export const markOfLife = (pct) => (pct - 62) * 0.053; // the same for the timeline, which gave the bhava half the weight
 export const scoreOfReal = (pct) => (pct - 45) * 0.08 - 0.5;
-export function applyRealStrength(chart, light = null) {
+export function applyRealStrength(chart, light = chart.light || subathuvam(chart)) {
   chart.real = Object.fromEntries(realStrength(grahaStrength(chart), chart.judged, undefined, light).map((r) => [r.id, r]));
   for (const j of chart.judged) {
     const r = chart.real[j.id], say = (t) => t.replace(/(score [+−]?[\d.]+|Real strength \d+%)$/, `Real strength ${r.score}%`);

@@ -4,16 +4,17 @@
 //   node tools/period_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { findYogas } from "../yogas.js?v=75";
-import { judgeGrahas } from "../conditions.js?v=75";
-import { shadbala } from "../shadbala.js?v=75";
-import { grahaStrength, realStrength } from "../strength.js?v=75";
-import { functionalAnalysis } from "../functional.js?v=75";
-import { relations } from "../pvr.js?v=75";
-import { longevity } from "../longevity.js?v=75";
-import { vimsottariReading } from "../dasas.js?v=75";
-import { splitResults, periodReading } from "../periods.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { findYogas } from "../yogas.js?v=76";
+import { judgeGrahas } from "../conditions.js?v=76";
+import { shadbala } from "../shadbala.js?v=76";
+import { grahaStrength, realStrength } from "../strength.js?v=76";
+import { subathuvam } from "../subathuvam.js?v=76";
+import { functionalAnalysis } from "../functional.js?v=76";
+import { relations } from "../pvr.js?v=76";
+import { longevity } from "../longevity.js?v=76";
+import { vimsottariReading } from "../dasas.js?v=76";
+import { splitResults, periodReading } from "../periods.js?v=76";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), texts = read("../data/predictions.json");
@@ -39,7 +40,7 @@ const scores = [], T = { period: {}, "lords, Real strength": {}, "lords, before"
 for (const r of read("./yoga_reference.json")) {
   const c = engine.chart(r.input);
   c.found = findYogas(c, tables); c.shadbala = shadbala(engine, c); c.judged = judgeGrahas(c, tables, { shadbala: c.shadbala?.grahas }); c.fa = functionalAnalysis(c, tables);
-  const real = Object.fromEntries(realStrength(grahaStrength(c), c.judged).map((x) => [x.id, x])), lv = longevity(c, tables);
+  const real = Object.fromEntries(realStrength(grahaStrength(c), c.judged, undefined, subathuvam(c)).map((x) => [x.id, x])), lv = longevity(c, tables);
   const R = relations(c.planets.map((p) => p.sign), tables.planet_relations).comp;
   c.dasha.mahas.forEach((m, i) => m.bhuktis.forEach((b, j) => {
     if (b.end < c.jd || b.start > c.jd + 80 * 365.25 || (i + j) % 2) return; // every other bhukti up to 80 years

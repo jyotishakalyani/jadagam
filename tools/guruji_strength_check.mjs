@@ -1,9 +1,10 @@
 // Real strength against Aditya Guruji's own verdicts on worked charts (his articles; the codes name them). The bands were set from
 // his words, not from the program's output: lost 0-35, harmed or no good 0-60, partly lifted 30-75, strong 70-100, better than
-// exalted 85-100. Shown both ways: the page's percentage, and the one with the subathuvam grades counted (the preview).
+// exalted 85-100. Shown both ways: with the plain count of benefics and malefics
+// (before 26 Dec 2026), and the page's percentage, which holds the subathuvam points.
 //   node tools/guruji_strength_check.mjs [root of another copy of the site]
 import { readFileSync } from "node:fs";
-const B = process.argv[2] ? `file:///${process.argv[2]}/` : new URL("../", import.meta.url).href, imp = (f) => import(`${B}${f}.js?v=75`), read = (p) => JSON.parse(readFileSync(new URL(B + p)));
+const B = process.argv[2] ? `file:///${process.argv[2]}/` : new URL("../", import.meta.url).href, imp = (f) => import(`${B}${f}.js?v=76`), read = (p) => JSON.parse(readFileSync(new URL(B + p)));
 const S = (await import(B + "vendor/swisseph-wasm/src/swisseph.js")).default, [{ Engine }, { findYogas }, { combustRetro }, { judgeGrahas }, { shadbala }, st, { subathuvam }] = await Promise.all(["engine", "yogas", "readings", "conditions", "shadbala", "strength", "subathuvam"].map(imp));
 const swe = new S(); await swe.initSwissEph(); const T = read("data/tables.json"), e = new Engine(swe, T, read("data/predictions.json"));
 const N = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani"], LOST = [0, 35], NOGOOD = [0, 60], PART = [30, 75], STRONG = [70, 100], TOP = [85, 100];
@@ -22,6 +23,6 @@ for (const [src, date, time, lat, lon, want] of CHARTS) {
   const c = e.chart({ date, time: time + ":00", lat, lon, tz: 5.5, ayanamsa: "LAHIRI", name: "x" }); c.found = findYogas(c, T); c.combustRetro = combustRetro(c); c.judged = judgeGrahas(c, T, { shadbala: shadbala(e, c)?.grahas });
   const B2 = st.grahaStrength(c), r = [st.realStrength(B2, c.judged), st.realStrength(B2, c.judged, undefined, subathuvam(c))];
   for (const [id, [a, b]] of Object.entries(want)) { n++; const v = r.map((x) => x[id].score); v.forEach((x, i) => { if (x >= a && x <= b) hit[i]++; else off[i] += x < a ? a - x : x - b; });
-    console.log(`${v[1] >= a && v[1] <= b ? "ok  " : "MISS"} ${src.padEnd(10)} ${N[id].padEnd(7)} wants ${a}-${b}: page ${v[0]}, with the grades ${v[1]}${process.argv[3] ? " | " + r[1][id].adds.map((x) => `${x.points} ${x.label}`).join("; ") : ""}`); }
+    console.log(`${v[1] >= a && v[1] <= b ? "ok  " : "MISS"} ${src.padEnd(10)} ${N[id].padEnd(7)} wants ${a}-${b}: plain count ${v[0]}, page ${v[1]}${process.argv[3] ? " | " + r[1][id].adds.map((x) => `${x.points} ${x.label}`).join("; ") : ""}`); }
 }
-console.log(`${n} verdicts: page ${hit[0]} right (points off in all ${off[0]}), with the grades ${hit[1]} right (${off[1]})`);
+console.log(`${n} verdicts: plain count ${hit[0]} right (points off in all ${off[0]}), page ${hit[1]} right (${off[1]})`);

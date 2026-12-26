@@ -4,9 +4,9 @@
 //   node tools/transit_calibrate.mjs [--dry]
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { chartAshtakavarga } from "../ashtakavarga.js?v=75";
-import { transitContext, skyAt, skyReading, TONE_CUT } from "../transits.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { chartAshtakavarga } from "../ashtakavarga.js?v=76";
+import { transitContext, skyAt, skyReading, TONE_CUT } from "../transits.js?v=76";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();

@@ -7,12 +7,12 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=75";
-import { vargaSign } from "./vargas.js?v=75";
-import { bhavaArudhas } from "./arudhas.js?v=75";
-import { longevity } from "./longevity.js?v=75";
-import { baadhakaHarm, baadhakaSays, BAADHAKA_MARK } from "./functional.js?v=75";
-import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=75";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=76";
+import { vargaSign } from "./vargas.js?v=76";
+import { bhavaArudhas } from "./arudhas.js?v=76";
+import { longevity } from "./longevity.js?v=76";
+import { baadhakaHarm, baadhakaSays, BAADHAKA_MARK } from "./functional.js?v=76";
+import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=76";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -265,7 +265,7 @@ function lordNote(chart, tables, id) {
   const bh = baadhakaHarm(chart, id);
   if (bh) bits.push(baadhakaSays(bh));
   // The light of the dasa lord (subathuvam.js): strength says how fully it gives, this says whether it is good or harmful.
-  // Only when chart.lightTone is set (the ?subathuvam=on preview): it did not pass its test (tools/subathuvam_lives.mjs).
+  // Only when chart.lightTone is set (by the tests): it did not pass (tools/subathuvam_lives.mjs). The Real strength holds the light already.
   const lt = chart.lightTone ? chart.real?.[id]?.light : null;
   if (lt) bits.push(`${lt.label.toLowerCase()} by Aditya Guruji's subathuvam`);
   const s = (chart.real ? 0 : d === "exalted" || d === "in its own rasi" ? 0.5 : d === "debilitated" ? -0.5 : 0) // dignity is part of the Real strength
@@ -463,12 +463,14 @@ function healthNow(chart, lv, vimL, nd, t) {
 export function dasaAnalysis(chart, tables, engine, nowMs = Date.now()) {
   const t = nowJd(chart, nowMs);
   const lv = longevity(chart, tables);
+  // The site reads Vimsottari from the birth star everywhere (the user's choice, 26 Dec 2026), so that this view and the life
+  // timeline show the same periods; choice.general, the book's 1st or 5th star, is only named in a note.
   const choice = vimsottariChoice(chart, tables, lv);
   const vim = {};
-  for (const k of new Set([1, choice.general, choice.longevity])) vim[k] = k === 1 ? chart.dasha : engine.vimsottari(chart, k);
+  for (const k of new Set([1, choice.longevity])) vim[k] = k === 1 ? chart.dasha : engine.vimsottari(chart, k);
   const nd = narayana(chart, tables, engine, 1);
   const ash = ashtottari(chart, engine);
-  const vr = vimsottariReading(chart, tables, vim[choice.general], t, lv);
+  const vr = vimsottariReading(chart, tables, chart.dasha, t, lv);
   const nr = narayanaReading(chart, tables, nd, t);
   const am = running(ash.mahas, t), aa = am && running(am.antars, t);
   const areas = vargaNarayana(chart, tables, engine, t);

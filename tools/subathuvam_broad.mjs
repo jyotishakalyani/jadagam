@@ -14,12 +14,15 @@
 // The word "nodes" at the end of either command tests the order in which Rahu and Ketu give results instead (strength.js nodeGivers), by the same
 // pass mark, fixed before that run; "small star" only cuts their nakshatra term to a quarter.
 // Result (26 Dec 2026): before 0.520, givers 0.518 (-0.008 to +0.003), small star 0.521; in the 1218 events of periods it changes 0.463 -> 0.459: PASS, no improvement.
+// Since 26 Dec 2026 the strength takes the light as x8, at most +/-16, with no top limit; the results above are of the first form,
+// the grades' +16 ... -21 with limits of 35% and 60%. The new form (one word, "strength"): old 0.518, new 0.519 (-0.007 to +0.008): PASS,
+// no improvement; right share of the definite calls 50.2% -> 49.7%.
 //   node tools/subathuvam_broad.mjs build <dir> <shard> <shards>   (tables of dasa scores for each chart)
 //   node tools/subathuvam_broad.mjs test <dir>
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 const [, , cmd, dir, shard, shards] = process.argv, J = (p) => JSON.parse(readFileSync(p, "utf8")), NODES = process.argv.includes("nodes"), KS = NODES ? ["before", "givers", "small star"] : ["old", "strength", "strength+tone"];
 if (cmd === "build") {
-  const B = "../", V = "?v=75", imp = (f) => import(`${B}${f}.js${V}`), read = (p) => J(new URL(p, import.meta.url));
+  const B = "../", V = "?v=76", imp = (f) => import(`${B}${f}.js${V}`), read = (p) => J(new URL(p, import.meta.url));
   const SwissEph = (await import("../vendor/swisseph-wasm/src/swisseph.js")).default, { Engine } = await imp("engine"), { findYogas } = await imp("yogas"), { judgeGrahas } = await imp("conditions"), { shadbala } = await imp("shadbala"),
     { grahaStrength, realStrength, REAL_WEIGHTS } = await imp("strength"), { subathuvam } = await imp("subathuvam"), { functionalAnalysis } = await imp("functional"), { relations } = await imp("pvr"), { longevity } = await imp("longevity"), { vimsottariReading } = await imp("dasas");
   const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph(); const engine = new Engine(swe, tables, read("../data/predictions.json")), out = [], bad = [];
@@ -36,7 +39,7 @@ if (cmd === "build") {
   } catch (e) { bad.push(p.label + ": " + e.message); } });
   writeFileSync(`${dir}/tab${shard}.json`, JSON.stringify(out)); console.log(shard, out.length, "charts;", bad.length, "failed", bad.slice(0, 3)); process.exit(0);
 }
-const { periodTone } = await import("../periods.js?v=75");
+const { periodTone } = await import("../periods.js?v=76");
 const L = readdirSync(dir).filter((f) => /^tab\d+\.json$/.test(f)).flatMap((f) => J(`${dir}/${f}`)).sort((a, b) => (a.q < b.q ? -1 : 1));
 // mulberry32. The first run used a linear generator whose products overflow a double, which skewed the intervals.
 let seed = +process.argv[4] || 11; const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

@@ -7,17 +7,18 @@
 //   node tools/event_tones.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { findYogas } from "../yogas.js?v=75";
-import { judgeGrahas } from "../conditions.js?v=75";
-import { shadbala } from "../shadbala.js?v=75";
-import { grahaStrength, realStrength } from "../strength.js?v=75";
-import { functionalAnalysis } from "../functional.js?v=75";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=75";
-import { relations } from "../pvr.js?v=75";
-import { dasaAnalysis, narayanaReading, vimsottariReading } from "../dasas.js?v=75";
-import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=75";
-import { PERIOD_CUT } from "../periods.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { findYogas } from "../yogas.js?v=76";
+import { judgeGrahas } from "../conditions.js?v=76";
+import { shadbala } from "../shadbala.js?v=76";
+import { grahaStrength, realStrength } from "../strength.js?v=76";
+import { subathuvam } from "../subathuvam.js?v=76";
+import { functionalAnalysis } from "../functional.js?v=76";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=76";
+import { relations } from "../pvr.js?v=76";
+import { dasaAnalysis, narayanaReading, vimsottariReading } from "../dasas.js?v=76";
+import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=76";
+import { PERIOD_CUT } from "../periods.js?v=76";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
@@ -28,7 +29,7 @@ for (const [who, p] of read("./life_events.json").people.entries()) {
   const c = engine.chart(p.input);
   c.found = findYogas(c, tables); c.fa = functionalAnalysis(c, tables); c.shadbala = shadbala(engine, c); c.judged = judgeGrahas(c, tables, { shadbala: c.shadbala?.grahas });
   c.chara = charaKarakas(c.planets.map((x) => ((x.lon % 30) + 30) % 30)); c.sthira = sthiraKarakas(c, tables);
-  const real = Object.fromEntries(realStrength(grahaStrength(c), c.judged).map((x) => [x.id, x])), R = relations(c.planets.map((x) => x.sign), tables.planet_relations).comp;
+  const real = Object.fromEntries(realStrength(grahaStrength(c), c.judged, undefined, subathuvam(c)).map((x) => [x.id, x])), R = relations(c.planets.map((x) => x.sign), tables.planet_relations).comp;
   const evs = p.events.map((e) => ({ who, name: p.name, ev: e, S: {} }));
   for (const mode of ["off", "on"]) {
     c.real = mode === "on" ? real : undefined;

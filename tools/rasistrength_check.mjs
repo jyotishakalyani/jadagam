@@ -6,15 +6,16 @@
 //   node tools/rasistrength_check.mjs 1/4    the first of four parts, to run side by side
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { findYogas } from "../yogas.js?v=75";
-import { judgeGrahas } from "../conditions.js?v=75";
-import { shadbala } from "../shadbala.js?v=75";
-import { grahaStrength, realStrength } from "../strength.js?v=75";
-import { functionalAnalysis } from "../functional.js?v=75";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=75";
-import { dasaAnalysis, narayanaReading, rasiStrength } from "../dasas.js?v=75";
-import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { findYogas } from "../yogas.js?v=76";
+import { judgeGrahas } from "../conditions.js?v=76";
+import { shadbala } from "../shadbala.js?v=76";
+import { grahaStrength, realStrength } from "../strength.js?v=76";
+import { subathuvam } from "../subathuvam.js?v=76";
+import { functionalAnalysis } from "../functional.js?v=76";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=76";
+import { dasaAnalysis, narayanaReading, rasiStrength } from "../dasas.js?v=76";
+import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=76";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
@@ -28,7 +29,7 @@ for (const r of read("./yoga_reference.json").filter((_, i) => i % parts === par
   const c = engine.chart(r.input), who = r.input.date;
   c.found = findYogas(c, tables); c.shadbala = shadbala(engine, c); c.judged = judgeGrahas(c, tables, { shadbala: c.shadbala?.grahas }); c.fa = functionalAnalysis(c, tables);
   c.chara = charaKarakas(c.planets.map((p) => ((p.lon % 30) + 30) % 30)); c.sthira = sthiraKarakas(c, tables);
-  const real = Object.fromEntries(realStrength(grahaStrength(c), c.judged).map((x) => [x.id, x])), ms = Date.parse(who.slice(0, 10) + "T06:00:00Z") + 40 * 365.2425 * 864e5;
+  const real = Object.fromEntries(realStrength(grahaStrength(c), c.judged, undefined, subathuvam(c)).map((x) => [x.id, x])), ms = Date.parse(who.slice(0, 10) + "T06:00:00Z") + 40 * 365.2425 * 864e5;
   const run = (R) => { c.real = R; const D = dasaAnalysis(c, tables, engine, ms), RD = rasiDasaAnalysis(c, tables, engine, ms, D.lv);
     return { D, RD, nar: D.nd.mahas.map((m) => (m.years ? narayanaReading(c, tables, D.nd, (m.start + m.end) / 2) : null)), set: dasaSetAt(c, tables, D, RD, D.t) }; };
   const A = run(undefined), B = run(real);

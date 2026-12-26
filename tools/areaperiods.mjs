@@ -11,7 +11,7 @@
 // not good for everything. The mahadasa lord counts 1, the bhukti lord 0.8.
 // Tried and not used by the page: tools/area_tones.mjs found it no better than chance on 27 known lives.
 
-import { natures } from "../dasas.js?v=75";
+import { natures } from "../dasas.js?v=76";
 
 const OWN = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4]; // the lord of each rasi
 const m12 = (x) => ((x % 12) + 12) % 12, rel = (from, s) => m12(s - from) + 1;

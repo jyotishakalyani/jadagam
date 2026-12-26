@@ -32,15 +32,15 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH10 | all | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
-Last run 2026-12-26: topics and flags 18/34 as expected; events 14/18 hit (13.5 expected by luck).
+Last run 2026-12-26: topics and flags 16/34 as expected; events 14/18 hit (13.5 expected by luck).
 
 | Id | Status | What the run found |
 |---|---|---|
-| SH1 | open | Sri Aurobindo Parents: mixed+, expected mixed/mixed-/weak/challenging |
-| SH2 | fixed | Sri Aurobindo Enemies flag: serious |
+| SH1 | open | Sri Aurobindo Parents: good, expected mixed/mixed-/weak/challenging |
+| SH2 | fixed | Sri Aurobindo Enemies flag: caution |
 | SH3 | open | Sri Aurobindo Parents flag: none |
 | SH4 | fixed | Sri Aurobindo Marriage: weak, expected weak/challenging |
-| SH5 | fixed | Sri Aurobindo Other: strong, expected strong |
+| SH5 | open | Sri Aurobindo Other: good, expected strong |
 | SH6 | open | Sri Aurobindo Career: weak, expected mixed/mixed+/good/strong |
 | SH7 | open | Mohandas Gandhi Parents: good, expected mixed/mixed-/weak/challenging |
 | SH8 | open | Mohandas Gandhi Other: good, expected strong |
@@ -49,10 +49,10 @@ Last run 2026-12-26: topics and flags 18/34 as expected; events 14/18 hit (13.5 
 | SH11 | open | Mohandas Gandhi father's death: Shukra–Mangal |
 | SH12 | open | Mohandas Gandhi six-year prison sentence: Mangal–Chandra |
 | SH13 | open | 14 of 18 hits against 13.5 by luck |
-| SH14 | open | Sri Aurobindo Enemies: mixed, expected mixed-/weak/challenging |
+| SH14 | open | Sri Aurobindo Enemies: mixed+, expected mixed-/weak/challenging |
 | SH15 | open | Ronald Reagan Wealth: challenging, expected strong/good/mixed+ |
 | SH16 | open | Ronald Reagan Children: weak, expected mixed/mixed-/mixed+ |
-| SH17 | open | Ronald Reagan Health: mixed-, expected strong/good/mixed+/mixed |
+| SH17 | fixed | Ronald Reagan Health: mixed, expected strong/good/mixed+/mixed |
 | SH18 | open | Ronald Reagan Enemies: strong, expected mixed/mixed+/mixed- |
 | SH19 | open | Ronald Reagan becomes President: Shani–Shani |
 | SH20 | open | Sri Aurobindo married 1901: main Surya–Surya 1896–1896, early none; Mohandas Gandhi married 1883: main Shukra–Guru 1889–1892, early Shukra–Shukra 1879–1882; Ronald Reagan married 1940: main Chandra–Shukra 1935–1936, early Surya–Shukra 1926–1927 |

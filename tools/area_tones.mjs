@@ -8,24 +8,25 @@
 //   node tools/area_tones.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { findYogas } from "../yogas.js?v=75";
-import { judgeGrahas } from "../conditions.js?v=75";
-import { shadbala } from "../shadbala.js?v=75";
-import { grahaStrength, realStrength } from "../strength.js?v=75";
-import { functionalAnalysis } from "../functional.js?v=75";
-import { relations } from "../pvr.js?v=75";
-import { longevity } from "../longevity.js?v=75";
-import { vimsottariReading } from "../dasas.js?v=75";
-import { PERIOD_CUT } from "../periods.js?v=75";
-import { areaPeriod, areaGraha, LIFE_AREAS, areaTone } from "./areaperiods.mjs?v=75";
+import { Engine } from "../engine.js?v=76";
+import { findYogas } from "../yogas.js?v=76";
+import { judgeGrahas } from "../conditions.js?v=76";
+import { shadbala } from "../shadbala.js?v=76";
+import { grahaStrength, realStrength } from "../strength.js?v=76";
+import { subathuvam } from "../subathuvam.js?v=76";
+import { functionalAnalysis } from "../functional.js?v=76";
+import { relations } from "../pvr.js?v=76";
+import { longevity } from "../longevity.js?v=76";
+import { vimsottariReading } from "../dasas.js?v=76";
+import { PERIOD_CUT } from "../periods.js?v=76";
+import { areaPeriod, areaGraha, LIFE_AREAS, areaTone } from "./areaperiods.mjs?v=76";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
 const engine = new Engine(swe, tables, read("../data/predictions.json"));
 let checks = 0, bad = 0; const ok = (w, c) => { checks++; if (!c) { bad++; console.log("FAILED: " + w); } };
 const mk = (input) => { const c = engine.chart(input); c.found = findYogas(c, tables); c.fa = functionalAnalysis(c, tables); c.shadbala = shadbala(engine, c);
-  c.judged = judgeGrahas(c, tables, { shadbala: c.shadbala?.grahas }); c.real = Object.fromEntries(realStrength(grahaStrength(c), c.judged).map((x) => [x.id, x])); return c; };
+  c.judged = judgeGrahas(c, tables, { shadbala: c.shadbala?.grahas }); c.real = Object.fromEntries(realStrength(grahaStrength(c), c.judged, undefined, subathuvam(c)).map((x) => [x.id, x])); return c; };
 let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
 
 // Hand-worked: Mesha Lagna, Shani in Tula. For career (H10, Makara) Shani owns the 1st and 2nd from it (+1, +0.5) and sits in the 10th (+0.5).

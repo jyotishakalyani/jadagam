@@ -3,8 +3,8 @@
 //   node tools/subathuvam_check.mjs [show]
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { subathuvam, chandraLight } from "../subathuvam.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { subathuvam, chandraLight } from "../subathuvam.js?v=76";
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
 const engine = new Engine(swe, read("../data/tables.json"), read("../data/predictions.json"));

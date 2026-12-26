@@ -1,36 +1,33 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=75";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=76";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=75";
-import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=75";
-import { subathuvam } from "./subathuvam.js?v=75";
-import { genderize } from "./gender.js?v=75";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=75";
-import { findYogas } from "./yogas.js?v=75";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=75";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=75";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=75";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=75";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=75";
-import { judgeGrahas } from "./conditions.js?v=75";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=75";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=75";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=75";
-import { argalaReadings } from "./argala.js?v=75";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=75";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=75";
-import { AREAS } from "./vargaread.js?v=75";
-import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=75";
-import { periodReading, strengthWord } from "./periods.js?v=75";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=75";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=75";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=75";
-import { jaimini, JAREAS } from "./jaimini.js?v=75";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=75";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=76";
+import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=76";
+import { subathuvam } from "./subathuvam.js?v=76";
+import { genderize } from "./gender.js?v=76";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=76";
+import { findYogas } from "./yogas.js?v=76";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=76";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=76";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=76";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=76";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=76";
+import { judgeGrahas } from "./conditions.js?v=76";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=76";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=76";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=76";
+import { argalaReadings } from "./argala.js?v=76";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=76";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=76";
+import { AREAS } from "./vargaread.js?v=76";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=76";
+import { periodReading, strengthWord } from "./periods.js?v=76";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=76";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=76";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=76";
+import { jaimini, JAREAS } from "./jaimini.js?v=76";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=76";
 
 const $ = (s) => document.querySelector(s);
-// Subathuvam is shown for information. It changes the Real strength and the dasa tones only with ?subathuvam=on, a preview:
-// on known lives it did not reach the pass mark (tools/subathuvam_lives.mjs).
-const LIGHT_ON = new URLSearchParams(location.search).get("subathuvam") === "on";
 const SVGNS = "http://www.w3.org/2000/svg";
 // South Indian chart: fixed sign positions [row, col]; Meena top-left, signs run clockwise.
 const POS = { 11: [0, 0], 0: [0, 1], 1: [0, 2], 2: [0, 3], 3: [1, 3], 4: [2, 3], 5: [3, 3], 6: [3, 2], 7: [3, 1], 8: [3, 0], 9: [2, 0], 10: [1, 0] };
@@ -73,9 +70,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=75").then((r) => r.json()),
-      fetch("data/predictions.json?v=75").then((r) => r.json()),
-      fetch("data/yogas.json?v=75").then((r) => r.json()),
+      fetch("data/tables.json?v=76").then((r) => r.json()),
+      fetch("data/predictions.json?v=76").then((r) => r.json()),
+      fetch("data/yogas.json?v=76").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -164,7 +161,7 @@ $("#f").addEventListener("submit", async (e) => {
     chart.shadbala = shadbala(engine, chart); // PyJHora's shad_bala (shadbala.js); null if the Sun does not rise or set that day
     chart.judged = judgeGrahas(chart, engine.tables, { shadbala: chart.shadbala?.grahas }); // strength verdict per graha, for the "If ..." sentences (conditions.js)
     chart.light = subathuvam(chart); // good or harmful light, after Aditya Guruji (subathuvam.js)
-    applyRealStrength(chart, LIGHT_ON ? chart.light : null); // the "Real strength" score, 0-100; chart.judged and the Life areas follow it
+    applyRealStrength(chart, chart.light); // the "Real strength" score, 0-100; chart.judged and the Life areas follow it
     chart.outlook = periodOutlook(chart, engine);
     chart.av = chartAshtakavarga(chart); // BAV, SAV, sodhana and pindas (ashtakavarga.js)
     chart.fa = functionalAnalysis(chart, engine.tables); // functional nature, yogakaraka, yogada, baadhakas (PVR ch. 13)
@@ -673,9 +670,8 @@ function drawGrid() {
 
 // ------------------------------------------------------------------ graha condition (book rules)
 function drawStrength() {
-  $("#hlight p").textContent = "After Aditya Guruji (D-048): Shani harms a house by about a third, Shani with Mangal by about half, with Rahu in it as well wholly; benefics keep it alive. For information only. "
+  $("#hlight p").textContent = "After Aditya Guruji (D-048): Shani harms a house by about a third, Shani with Mangal by about half, with Rahu in it as well wholly; benefics keep it alive. The light on houses is for information only. "
     + chart.light.houses.map((h) => `H${h.house}${h.house === 1 ? " (Lagna)" : ""}, ${RASIS[h.sign]}: ${h.label.toLowerCase()}${h.why.length ? ` (${h.why.join(", ")})` : ""}`).join("; ") + ".";
-  if (LIGHT_ON) $("#lightnote").textContent = "Preview: here it changes the Real strength, which the predictions read.";
   const t = $("#sgrid"), s = sel(), rows = grahaStrength(chart);
   const real = chart.real;
   drawRings(rows, s, real);
@@ -727,7 +723,7 @@ function drawStrength() {
   t.append(body);
   const scored = rows.filter((r) => r.covered);
   const ravg = Math.round(scored.reduce((a, r) => a + real[r.id].score, 0) / scored.length);
-  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${ravg}%</b></td><td colspan="2"><small>The real strength starts from K.N. Rao's score for the rasi placement and combustion, then adds the rest of the birth chart: the bhava from the Lagna, combustion beyond 3°, the nakshatra lord, the navamsa and vargottama, shadbala, and the grahas joining or aspecting it, with the affliction rules used by the readings. After Aditya Guruji, neecha bhanga grows with the number of ways it is met, parivartana counts as the own rasi, Shukra is hidden only in H3 and H8, malefics are at home in H6, and a pushkara navamsa adds a little, and Rahu and Ketu give first for the grahas joined to them and their rasi lord, the nakshatra lord last; the points are this site's own.</small></td></tr>`;
+  const foot = document.createElement("tfoot"); foot.innerHTML = `<tr><td colspan="3"><b>Average of the 7 grahas</b></td><td class="score"><b>${ravg}%</b></td><td colspan="2"><small>The real strength starts from K.N. Rao's score for the rasi placement and combustion, then adds the rest of the birth chart: the bhava from the Lagna, combustion beyond 3°, the nakshatra lord, the navamsa and vargottama, shadbala, and the subathuvam or papathuvam it receives from the grahas joining or aspecting it (at most 16 points either way). After Aditya Guruji, neecha bhanga grows with the number of ways it is met, parivartana counts as the own rasi, Shukra is hidden only in H3 and H8, malefics are at home in H6, and a pushkara navamsa adds a little, and Rahu and Ketu give first for the grahas joined to them and their rasi lord, the nakshatra lord last; the points are this site's own.</small></td></tr>`;
   t.append(foot);
 }
 
@@ -1337,7 +1333,7 @@ function rajaTopicItems(chart) {
 const LEAN = { strong: ["Strong support", "#1b6b2d", "#d3f9d8"], good: ["Supported", "#2b7a3d", "#e6f6dc"],
   mixed: ["Mixed", "#7a6a12", "#fbf6d8"], weak: ["Needs effort", "#9a4b00", "#fff0e0"], challenging: ["Challenging", "#a51d1d", "#ffe3e3"] };
 const AREA_NOTE = "For each area of life, the rasi chart is read first, then the divisional chart for that area, then the strength of the grahas involved, the dasa periods and the transits, as Parashari practice advises: a divisional chart is never read on its own. Each step is shown, with every factor counted. This is the site's own synthesis of standard rules, not a PyJHora feature, and it is general in nature.";
-const AREA_RULES = "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); in the rasi chart the lord and the karakas count by their Real strength (61% is neutral), in the divisional charts by dignity, from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time.";
+const AREA_RULES = "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); in the rasi chart the lord and the karakas count by their Real strength (61% is neutral), which already holds their placement and combustion, so these count once; in the divisional charts by dignity, from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time.";
 // The reading of one area of life from the rasi chart and its divisional chart (vargaread.js), for its tab in Life areas.
 function areaView(a) {
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -1641,7 +1637,7 @@ function dasaReadingsView(mk, adj) {
   if (V) {
     f.append(mk("h3", "ysub", "Vimsottari dasa by Rath's tripod of life (§16.5.3)"));
     const box = mk("div", "olist");
-    const which = ch.general === 5 ? `from the 5th (utpanna) star, ${ch.stars[5].name}, which the book prefers here for general results: ${ch.generalWhy}` : `from the birth star: ${ch.generalWhy}`;
+    const which = `from the birth star, as everywhere on this site${ch.general === 5 ? `. For general results the book would start this chart from the 5th (utpanna) star, ${ch.stars[5].name}: ${ch.generalWhy}` : ""}`;
     box.append(mk("p", "note", `This reading uses the Vimsottari dasa ${which}. For questions of longevity the book starts it from the ${ch.longevity === 1 ? "birth star" : ch.longevity + "th star (" + ch.stars[ch.longevity].name + ")"} here (the strongest of the rasis of Chandra and the 4th and 8th stars, where marakas and malefics aspecting a rasi add to it; scores ${ch.longevityWhy}). The mahadasa is judged from Surya, the antardasa from Chandra (and from the mahadasa lord), the pratyantardasa from the Lagna; Ravi yogas give their results in the mahadasa, Chandra yogas in the antardasa, raja yogas mostly in the pratyantardasa.`));
     const item = (label, x, extra) => {
       const d = mk("div", "oitem now");

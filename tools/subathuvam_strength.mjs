@@ -6,20 +6,22 @@
 //   2. the 15 unseen lives: the same; 3. all 27: right minus wrong calls not more than 5 lower.
 // Better by 0.02 or more on (1) would count as an improvement of the predictions; anything between is "no difference shown".
 // Result: met here (0.547 -> 0.541), but FAILED on 1351 new lives (tools/subathuvam_broad.mjs), so it stays off.
+// Since 26 Dec 2026 the strength takes the light as x8, at most +/-16, with no top limit; the results above are of the first form,
+// the grades' +16 ... -21 with limits of 35% and 60%. The new form: 0.544 -> 0.545, condition met, no difference shown; it is on by the user's choice.
 //   node tools/subathuvam_strength.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=75";
-import { findYogas } from "../yogas.js?v=75";
-import { judgeGrahas } from "../conditions.js?v=75";
-import { shadbala } from "../shadbala.js?v=75";
-import { grahaStrength, realStrength } from "../strength.js?v=75";
-import { subathuvam } from "../subathuvam.js?v=75";
-import { functionalAnalysis } from "../functional.js?v=75";
-import { relations } from "../pvr.js?v=75";
-import { longevity } from "../longevity.js?v=75";
-import { vimsottariReading } from "../dasas.js?v=75";
-import { periodTone } from "../periods.js?v=75";
+import { Engine } from "../engine.js?v=76";
+import { findYogas } from "../yogas.js?v=76";
+import { judgeGrahas } from "../conditions.js?v=76";
+import { shadbala } from "../shadbala.js?v=76";
+import { grahaStrength, realStrength } from "../strength.js?v=76";
+import { subathuvam } from "../subathuvam.js?v=76";
+import { functionalAnalysis } from "../functional.js?v=76";
+import { relations } from "../pvr.js?v=76";
+import { longevity } from "../longevity.js?v=76";
+import { vimsottariReading } from "../dasas.js?v=76";
+import { periodTone } from "../periods.js?v=76";
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8")), tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
 const engine = new Engine(swe, tables, read("../data/predictions.json")), data = read("./life_events.json"), rows = [], KS = ["old", "new"];
 const mk = (input) => { const c = engine.chart(input); c.found = findYogas(c, tables); c.fa = functionalAnalysis(c, tables); c.shadbala = shadbala(engine, c); c.judged = judgeGrahas(c, tables, { shadbala: c.shadbala?.grahas });
