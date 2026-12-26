@@ -4,7 +4,7 @@
 // caution is kept in what the site shows: these are general tools, not infallible, and must never be used to frighten
 // anyone; they only mark times to take care of health and to do remedies.
 
-import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=61";
+import { signOwner, strongerPlanet, strongerRasi } from "./yogas.js?v=62";
 
 export const PVR14 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 14";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -135,7 +135,7 @@ export function combinePairs(spans, moonInKendra17) {
     : { span: p3, years: null, how: "the pairs all differ, so the Lagna-Hora Lagna pair decides" };
 }
 
-// Readings for "Predictions by topic" (Health), with the book's caution.
+// Readings for "Life areas" (Health), with the book's caution.
 export function longevityItems(lv) {
   const items = [], src = "Longevity (PVR ch. 14)";
   const t = lv.three;

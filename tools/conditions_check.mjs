@@ -6,17 +6,17 @@
 // conditions.js is the site's own synthesis of Parashari rules, so there is no PyJHora reference to compare with.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=61";
-import { findYogas } from "../yogas.js?v=61";
-import { combustRetro } from "../readings.js?v=61";
-import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=61";
-import { shadbala } from "../shadbala.js?v=61";
-import { natalItems, byTopic } from "../topics.js?v=61";
-import { topicVerdicts } from "../verdicts.js?v=61";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=61";
-import { vargaReadings } from "../vargaread.js?v=61";
-import { periodOutlook } from "../readings.js?v=61";
-import { grahaStrength, realStrength } from "../strength.js?v=61";
+import { Engine } from "../engine.js?v=62";
+import { findYogas } from "../yogas.js?v=62";
+import { combustRetro } from "../readings.js?v=62";
+import { judgeGrahas, judgeText, BHAVA_KARAKA } from "../conditions.js?v=62";
+import { shadbala } from "../shadbala.js?v=62";
+import { natalItems, byTopic } from "../topics.js?v=62";
+import { topicVerdicts } from "../verdicts.js?v=62";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=62";
+import { vargaReadings } from "../vargaread.js?v=62";
+import { periodOutlook } from "../readings.js?v=62";
+import { grahaStrength, realStrength } from "../strength.js?v=62";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();

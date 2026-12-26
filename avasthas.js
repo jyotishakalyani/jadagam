@@ -25,7 +25,7 @@
 // The book gives the numbers P only for Surya..Shani, so Rahu and Ketu have no activity state here; the age, alertness
 // and mood are given for Surya..Shani only, as the book's rules speak of rasi dignity and friendship.
 // G for a birth before sunrise is counted from the previous sunrise, taken as 24 hours before the day's sunrise.
-import { relations } from "./pvr.js?v=61";
+import { relations } from "./pvr.js?v=62";
 
 export const PVR15 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 15";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -145,7 +145,7 @@ function special(x, chart, codes, mal) {
 }
 
 // All readings and verdict factors from the avasthas.
-// Returns { list (the avasthas), items (for Predictions by topic), factors: (topic, mainHouse, lordId) => [{ score, text }] }.
+// Returns { list (the avasthas), items (for Life areas), factors: (topic, mainHouse, lordId) => [{ score, text }] }.
 const HOUSE_TOPIC = { 1: "Personality", 2: "Wealth", 3: "Siblings", 4: "Housing", 5: "Children", 6: "Enemies", 7: "Marriage", 8: "Health",
   9: "Other", 10: "Career", 11: "Wealth", 12: "Travel" };
 export function avasthaReadings(chart, tables) {

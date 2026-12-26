@@ -11,8 +11,8 @@
 //
 // Ids: 0 Surya .. 6 Shani, 7 the Lagna (not Rahu). Rasis: 0 Mesha .. 11 Meena.
 
-import { vargaSign } from "./vargas.js?v=61";
-import { AREAS } from "./vargaread.js?v=61";
+import { vargaSign } from "./vargas.js?v=62";
+import { AREAS } from "./vargaread.js?v=62";
 
 // const.ashtaka_varga_dict[target][giver] = the houses (1..12) counted from the giver where the target gets a bindu.
 export const AV_DICT = [
@@ -244,7 +244,7 @@ export function transitBindus(av, id, sign) {
   return { bav, sav, verdict, text };
 }
 
-// Items for Predictions by topic: the strong and weak bhavas of the rasi chart and each area's divisional SAV.
+// Items for Life areas: the strong and weak bhavas of the rasi chart and each area's divisional SAV.
 export function ashtakavargaItems(av, areas, rasiNames) {
   const src = `Ashtakavarga (${PVR12.replace("Vedic Astrology: An Integrated Approach, ", "")})`;
   const out = savReadings(av, rasiNames).items.map((x) => ({ text: x.text, source: src, topic: BHAVA_TOPIC[x.house], fallback: BHAVA_TOPIC[x.house] }));

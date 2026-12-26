@@ -17,9 +17,9 @@
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=61";
-import { lifeStory } from "./lifeline.js?v=61";
-import { groupLeader } from "./shadbala.js?v=61";
+import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=62";
+import { lifeStory } from "./lifeline.js?v=62";
+import { groupLeader } from "./shadbala.js?v=62";
 import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -388,7 +388,7 @@ export function vargaReadings(chart, tables) {
   });
 }
 
-// Items for "Predictions by topic": one summary sentence per area.
+// Items for "Life areas": one summary sentence per area.
 export function vargaTopicItems(areas) {
   return areas.map((a) => ({ text: a.summary, source: `${a.name}: D1 + ${a.vargas.map((v) => "D" + v.n).join(" + ")}`, fallback: a.topic }));
 }

@@ -24,7 +24,7 @@ const YOGA_TOPIC = {
   saraswathi_yoga: "Education", dharma_karmadhipati_raja_yoga: "Career", vipareetha_raja_yoga: "Career",
   neecha_bhanga_raja_yoga: "Career",
 };
-// What each yoga's result (PVR ch. 11, PyJHora's texts) does to the topics of "Predictions by topic": + good, - bad.
+// What each yoga's result (PVR ch. 11, PyJHora's texts) does to the topics of "Life areas": + good, - bad.
 // verdicts.js weighs these; the first topic is also the fallback topic of the yoga's sentence.
 export const YOGA_EFFECT = {
   vesi_yoga: "Personality+", vosi_yoga: "Personality+", ubhayachara_yoga: "Personality+ Career+", nipuna_yoga: "Education+",
@@ -221,7 +221,7 @@ export function periodOutlook(chart, engine, nowMs = Date.now()) {
   return { from: engine.dateOf(from), to: engine.dateOf(to), today: engine.dateOf(now), fromJd: from, toJd: to, nowJd: now, janma: RASI[moon], bhuktis, transits };
 }
 
-// ------------------------------------------------------------------ items for "Predictions by topic"
+// ------------------------------------------------------------------ items for "Life areas"
 export function topicItems(yr, cr) {
   const items = [];
   for (const y of yr.yogas) items.push({ text: y.result, source: y.name, fallback: y.topic });

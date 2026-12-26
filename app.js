@@ -1,29 +1,29 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=61";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=62";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=61";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=61";
-import { genderize } from "./gender.js?v=61";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=61";
-import { findYogas } from "./yogas.js?v=61";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=61";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=61";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=61";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=61";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=61";
-import { judgeGrahas } from "./conditions.js?v=61";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=61";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=61";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=61";
-import { argalaReadings } from "./argala.js?v=61";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=61";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=61";
-import { AREAS } from "./vargaread.js?v=61";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=61";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=61";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=61";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=61";
-import { jaimini, JAREAS } from "./jaimini.js?v=61";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=61";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=62";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=62";
+import { genderize } from "./gender.js?v=62";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=62";
+import { findYogas } from "./yogas.js?v=62";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=62";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=62";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=62";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=62";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=62";
+import { judgeGrahas } from "./conditions.js?v=62";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=62";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=62";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=62";
+import { argalaReadings } from "./argala.js?v=62";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=62";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=62";
+import { AREAS } from "./vargaread.js?v=62";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=62";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=62";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=62";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=62";
+import { jaimini, JAREAS } from "./jaimini.js?v=62";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=62";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -53,8 +53,9 @@ const LAGNA_RED = "#b42318";
 
 let engine = null, chart = null, yogaTexts = null;
 let vargaNow = 9; // the divisional chart shown (Navamsa first)
-let areaNow = null; // the area tab chosen in "Readings from the divisional charts"
-let topicNow = null; // the topic tab chosen in "Predictions by topic"; kept when the chart is redrawn
+let topicNow = null; // the tab chosen in Life areas; kept when the chart is redrawn
+let dasaNow = "Now and the coming year"; // the tab chosen in Dasas and periods
+let padasOn = false; // the nakshatra pada tab of the divisional charts
 let pinned = null, preview = null; // selection: {graha: id} | {sign: n}
 const sel = () => preview || pinned;
 const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th");
@@ -67,9 +68,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=61").then((r) => r.json()),
-      fetch("data/predictions.json?v=61").then((r) => r.json()),
-      fetch("data/yogas.json?v=61").then((r) => r.json()),
+      fetch("data/tables.json?v=62").then((r) => r.json()),
+      fetch("data/predictions.json?v=62").then((r) => r.json()),
+      fetch("data/yogas.json?v=62").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -238,7 +239,7 @@ function dasaLordsNow(jd) {
   const m = chart.dasha.mahas.find((x) => x.start <= jd && jd < x.end); if (!m) return [];
   const b = m.bhuktis.find((x) => x.start <= jd && jd < x.end); return [m.lord, b ? b.lord : null];
 }
-function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawAvasthas(); drawJaimini(); drawPredictions(); drawAreas(); drawTimeline(); drawOutlook(); drawLegend(); }
+function renderAll() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawVargaTabs(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); drawAshtakavarga(); drawYogas(); drawTables(); drawFunctional(); drawAvasthas(); drawJaimini(); drawPredictions(); drawOutlook(); drawLegend(); }
 function refreshSelection() { drawPills(); drawChakra(); drawDetail(); drawWheel(); drawD9(); drawPadas(); drawGrid(); drawStrength(); drawShadbala(); }
 function setPinned(s) {
   pinned = s && sameSel(s, pinned) ? null : s; preview = null; refreshSelection();
@@ -389,17 +390,19 @@ function setView(v) {
   $("#out").classList.toggle("basic", viewMode === "basic");
   document.querySelectorAll(".viewpick input[type=radio]").forEach((r) => (r.checked = r.value === viewMode));
   const note = viewMode === "basic"
-    ? "Compact: the charts, Graha condition and the predictions. Detailed adds drishti, shadbala, ashtakavarga, yogas, avasthas, the Jaimini System and the other tables."
+    ? "Compact: the charts, the strength of the grahas and the predictions. Detailed adds bhavas and drishti, the other graha tables, ashtakavarga, yogas and the Jaimini System."
     : "Detailed: every panel.";
   document.querySelectorAll(".viewnote").forEach((n) => (n.textContent = note));
+  // Compact view has only the Strength tab and the divisional charts: leave a tab that it hides.
+  if (viewMode === "basic") { $("#gtabs button").click(); if (padasOn) { padasOn = false; drawVargaTabs(); } }
 }
 document.querySelectorAll(".viewpick input[type=radio]").forEach((r) => (r.onchange = () => r.checked && setView(r.value)));
-setView(viewMode);
-// Drishti panel: Wheel and Grid tabs, one at a time (the saved page and printout show both).
-document.querySelectorAll("#dtabs button").forEach((b) => (b.onclick = () => {
-  document.querySelectorAll("#dtabs button").forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
-  b.closest("details").querySelectorAll(".tpanel").forEach((p) => p.classList.toggle("on", p.dataset.name === b.dataset.panel));
+// Panels with fixed tabs (Bhavas and drishti, Grahas): one tab at a time; the saved page and printout show them all.
+document.querySelectorAll("#dtabs button, #gtabs button").forEach((b) => (b.onclick = () => {
+  [...b.parentNode.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
+  [...b.parentNode.nextElementSibling.children].forEach((p) => p.classList.toggle("on", p.dataset.name === b.dataset.panel));
 }));
+setView(viewMode);
 setChartStyle(chartStyle);
 
 function drawChakraNorth() {
@@ -609,7 +612,7 @@ function drawLegend() {
   lords.forEach(([id, signs]) => L.insertAdjacentHTML("beforeend", `<span title="${signs}"><span class="sw" style="background:${OWNER_FILL[id]}"></span>${chart.planets[id].name}'s rasis</span>`));
   Object.entries(ELEM_ICON).forEach(([t, ic]) => L.insertAdjacentHTML("beforeend", `<span><svg class="ei" viewBox="0 0 24 24" width="15" height="15"><path d="${ic.d}" ${ic.stroke ? `fill="none" stroke="${ic.color}" stroke-width="2.2" stroke-linecap="round"` : `fill="${ic.color}"`}/></svg>${t} (${ELEM_IN[t]})</span>`));
   Object.entries(PK_COLOR).forEach(([t, c]) => L.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${c}"></span>${t}</span>`));
-  L.insertAdjacentHTML("beforeend", `<span>Uc Uchcha · Ni Neecha · Sw Swakshetra (own) · Mi Mitra · Sh Shatru · ᴿ retrograde · red diagonal = Lagna · H = bhava from Lagna. The larger a graha's name, the stronger it is (Real strength in the Graha condition panel). Rasis are tinted by their lord; the faint picture is the tattva. Purusharthas run from Mesha: Mesha, Simha, Dhanus Dharma; Vrishabha, Kanya, Makara Artha; Mithuna, Tula, Kumbha Kama; Kataka, Vrischika, Meena Moksha. On phones the purushartha chip shows its first letter and the bhava number (D1 = Dharma, H1).</span>`);
+  L.insertAdjacentHTML("beforeend", `<span>Uc Uchcha · Ni Neecha · Sw Swakshetra (own) · Mi Mitra · Sh Shatru · ᴿ retrograde · red diagonal = Lagna · H = bhava from Lagna. The larger a graha's name, the stronger it is (Real strength in the Grahas section). Rasis are tinted by their lord; the faint picture is the tattva. Purusharthas run from Mesha: Mesha, Simha, Dhanus Dharma; Vrishabha, Kanya, Makara Artha; Mithuna, Tula, Kumbha Kama; Kataka, Vrischika, Meena Moksha. On phones the purushartha chip shows its first letter and the bhava number (D1 = Dharma, H1).</span>`);
 }
 
 // ------------------------------------------------------------------ drishti grid
@@ -795,11 +798,16 @@ function drawVargaTabs() {
   const bar = $("#vtabs"); bar.replaceChildren();
   VARGAS.forEach(([n, name, about]) => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = "D" + n; b.title = `${name}: ${about}`;
-    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", n === vargaNow);
-    b.classList.toggle("on", n === vargaNow);
-    b.onclick = () => { vargaNow = n; drawVargaTabs(); drawD9(); };
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", !padasOn && n === vargaNow);
+    b.classList.toggle("on", !padasOn && n === vargaNow);
+    b.onclick = () => { vargaNow = n; padasOn = false; drawVargaTabs(); drawD9(); };
     bar.append(b);
   });
+  const pb = document.createElement("button"); pb.type = "button"; pb.className = "detail-only" + (padasOn ? " on" : ""); pb.textContent = "Nakshatra padas";
+  pb.setAttribute("role", "tab"); pb.setAttribute("aria-selected", padasOn);
+  pb.onclick = () => { padasOn = true; drawVargaTabs(); };
+  bar.append(pb);
+  [...$("#vpanels").children].forEach((p) => p.classList.toggle("on", p.dataset.name === (padasOn ? "vpadas" : "vcharts")));
   centreTab(bar);
   const [, name, about] = VARGAS.find(([k]) => k === vargaNow);
   $("#vname").textContent = `D${vargaNow} ${name}: read for ${about}. It works on the ${PLANE(vargaNow)} plane — ${PLANE_ABOUT[PLANE(vargaNow)]}. (P.V.R. Narasimha Rao, §6.3–6.4)`;
@@ -1074,9 +1082,12 @@ function drawPredictions() {
     // One topic at a time, chosen from a row of tabs; the download and the printout show every topic.
     const nav = document.createElement("div"); nav.className = "tabs topictabs no-export"; nav.setAttribute("role", "tablist");
     const panels = document.createElement("div"); panels.className = "tpanels";
-    f.append(intro, nav, panels);
-    const shown = TOPIC_NAMES.filter((name) => groups.get(name).length);
-    if (topicNow !== "Overall" && !shown.includes(topicNow)) topicNow = "Overall";
+    f.append(nav, panels);
+    // Each area of life read from the divisional charts goes under its topic (Property under Housing); Spiritual life has a tab of its own.
+    const areaOf = new Map(chart.areas.map((x) => [x.topic === "Other" ? x.name : x.topic, x]));
+    const shown = [...TOPIC_NAMES.filter((name) => name !== "Other"), ...[...areaOf.keys()].filter((n) => !TOPIC_NAMES.includes(n)), "Other"]
+      .filter((name) => groups.get(name)?.length || areaOf.has(name));
+    if (!["Overall", "Timeline"].includes(topicNow) && !shown.includes(topicNow)) topicNow = "Overall";
     // The Overall tab: every topic's verdict alone (label and graded score), without the analysis behind it.
     const tabFor = new Map();
     const overall = document.createElement("div"); overall.className = "tpanel overall"; overall.setAttribute("role", "tabpanel");
@@ -1094,15 +1105,28 @@ function drawPredictions() {
     });
     panels.append(overall);
     const ob = document.createElement("button"); ob.type = "button"; ob.setAttribute("role", "tab"); ob.textContent = "Overall";
-    const pickOverall = () => {
-      topicNow = "Overall";
-      [...nav.children].forEach((c) => { c.classList.toggle("on", c === ob); c.setAttribute("aria-selected", c === ob); });
-      [...panels.children].forEach((c) => c.classList.toggle("on", c === overall));
+    const choose = (name, btn, panel) => {
+      topicNow = name;
+      [...nav.children].forEach((c) => { c.classList.toggle("on", c === btn); c.setAttribute("aria-selected", c === btn); });
+      [...panels.children].forEach((c) => c.classList.toggle("on", c === panel));
     };
-    ob.onclick = pickOverall; nav.append(ob);
-    if (topicNow === "Overall") pickOverall();
+    ob.onclick = () => choose("Overall", ob, overall); nav.append(ob);
+    if (topicNow === "Overall") ob.onclick();
+    // The Timeline tab: every area, mahadasa by mahadasa.
+    const tl = document.createElement("div"); tl.className = "tpanel"; tl.setAttribute("role", "tabpanel");
+    const th = document.createElement("h3"); th.className = "thead"; th.textContent = "Life timeline";
+    tl.append(th, timelineView()); panels.append(tl);
+    const tb = document.createElement("button"); tb.type = "button"; tb.setAttribute("role", "tab"); tb.textContent = "Timeline";
+    tb.onclick = () => choose("Timeline", tb, tl); nav.append(tb);
+    if (topicNow === "Timeline") tb.onclick();
+    const part = (title, ...nodes) => {
+      const d = document.createElement("details"); d.className = "lpart"; d.open = true;
+      const s = document.createElement("summary"); s.textContent = title; d.append(s, ...nodes); return d;
+    };
     shown.forEach((name) => {
-      const list = groups.get(name);
+      const ar = areaOf.get(name);
+      // The area's own summary heads its reading here, so it is not repeated among the texts.
+      const list = (groups.get(name) || []).filter((e) => !(ar && e.sources.every((s) => s.startsWith(ar.name + ": D1"))));
       const panel = document.createElement("div"); panel.className = "tpanel"; panel.setAttribute("role", "tabpanel");
       const h = document.createElement("h3"); h.className = "thead"; h.textContent = name;
       const v = V.get(name);
@@ -1117,6 +1141,7 @@ function drawPredictions() {
         panel.append(h, p);
         if (v.seriousText) { const q = document.createElement("p"); q.className = v.level; q.textContent = v.seriousText; panel.append(q); }
       } else panel.append(h);
+      if (ar) panel.append(part((ar.name === name ? "" : ar.name + ": ") + `your life in this area, from D1 and ${ar.vargas.map((x) => "D" + x.n).join(", ")}`.replace(/^y/, ar.name === name ? "Y" : "y"), areaView(ar)));
       const ul = document.createElement("ul"); let kept = 0;
       const WORD = { outweighed: "outweighed by the verdict", partly: "comes only in part", agrees: "agrees with the verdict" };
       list.forEach((e) => {
@@ -1127,7 +1152,7 @@ function drawPredictions() {
         const src = document.createElement("span"); src.className = "src"; src.textContent = e.sources.join(" · ");
         li.append(src); ul.append(li);
       });
-      panel.append(ul);
+      if (list.length) panel.append(part("What the texts say", ul));
       if (v && (v.remedies.length || v.precautions.length)) {
         const box = document.createElement("div"); box.className = "remedies";
         const h4 = document.createElement("h4"); h4.textContent = "Remedies and precautions";
@@ -1143,14 +1168,14 @@ function drawPredictions() {
       const n = document.createElement("span"); n.className = "count detail-only"; n.textContent = list.length;
       const n2 = document.createElement("span"); n2.className = "count compact-only"; n2.textContent = kept;
       b.append(n, n2); tabFor.set(name, b);
-      const pick = () => {
-        topicNow = name;
-        [...nav.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
-        [...panels.children].forEach((c) => c.classList.toggle("on", c === panel));
-      };
-      b.onclick = pick; nav.append(b);
-      if (name === topicNow) pick();
+      if (!list.length) { n.remove(); n2.remove(); }
+      b.onclick = () => choose(name, b, panel); nav.append(b);
+      if (name === topicNow) b.onclick();
     });
+    const rules = document.createElement("details"); rules.className = "lpart";
+    const rs = document.createElement("summary"); rs.textContent = "How these readings are made";
+    rules.append(rs, intro, ...[AREA_NOTE, AREA_RULES].map((t) => { const p = document.createElement("p"); p.className = "note"; p.textContent = t; return p; }));
+    f.append(rules);
     return f;
   };
   const tabs = [
@@ -1160,6 +1185,8 @@ function drawPredictions() {
     }]),
     ["Grahas in bhavas", () => section(pr.planetsInHouses)],
     ["Bhava lords", () => section(pr.lords)],
+  ];
+  const dasas = [
     ["Vimsottari dasa", () => {
       const f = document.createDocumentFragment();
       pr.dasha.forEach((m, i) => {
@@ -1180,16 +1207,25 @@ function drawPredictions() {
       return f;
     }],
   ];
-  if (chart.dasas) tabs.push(["Narayana dasa", () => narayanaTable()], ["Ashtottari dasa", () => ashtottariTable()]);
-  if (chart.rdasas) tabs.push(["Kendradi, Sudasa, Drig", () => kendradiTables()], ["Shoola dasas", () => shoolaTables()], ["Kalachakra dasa", () => kalachakraTable()]);
-  predTabs = tabs; predCaution = caution;
+  if (chart.dasas) dasas.push(["Narayana dasa", () => narayanaTable()], ["Ashtottari dasa", () => ashtottariTable()]);
+  if (chart.rdasas) dasas.push(["Kendradi, Sudasa, Drig", () => kendradiTables()], ["Shoola dasas", () => shoolaTables()], ["Kalachakra dasa", () => kalachakraTable()]);
+  predTabs = tabs; dasaTabs = dasas; predCaution = caution;
   $("#topics").replaceChildren(caution(), topicView());
-  const bar = $("#ptabs"); bar.innerHTML = "";
-  tabs.forEach(([name, fn], i) => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = name;
-    b.onclick = () => { [...bar.children].forEach((c) => c.classList.remove("on")); b.classList.add("on"); $("#pbody").replaceChildren(caution(), fn()); };
-    bar.append(b); if (i === 0) b.click();
-  });
+  const row = (bar, list, onPick, first) => {
+    bar.replaceChildren(...list.map(([name, fn]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.setAttribute("role", "tab");
+      b.onclick = () => { [...bar.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); }); onPick(name, fn); centreTab(bar); };
+      return b;
+    }));
+    ([...bar.children].find((b) => b.textContent === first) || bar.firstChild).click();
+  };
+  row($("#ptabs"), tabs, (_, fn) => $("#pbody").replaceChildren(caution(), fn()));
+  // Dasas and periods: the coming year (drawOutlook) first, then each dasa's own tables.
+  row($("#ktabs"), [["Now and the coming year", null], ...dasas], (name, fn) => {
+    dasaNow = name;
+    $("#kbody").replaceChildren(...(fn ? [caution(), fn()] : []));
+    document.querySelectorAll("#periods .tpanel").forEach((p) => p.classList.toggle("on", (p.dataset.name === "know") === !fn));
+  }, dasaNow);
 }
 
 // ------------------------------------------------------------------ yogas and doshas
@@ -1247,7 +1283,7 @@ function drawYogas() {
     div.append(mk("p", "", adj(c.text)));
     f.append(div);
   });
-  f.append(mk("p", "note", "Combustion here uses the classical limits from Surya (Chandra 12°, Mangal 17°, Budha 14° or 12° when retrograde, Guru 11°, Shukra 10° or 8° when retrograde, Shani 15°). The Graha condition table above uses its book's own, tighter 3° rule for its score. These combust and retrograde readings are this site's short summary of the classical view, not PyJHora texts."));
+  f.append(mk("p", "note", "Combustion here uses the classical limits from Surya (Chandra 12°, Mangal 17°, Budha 14° or 12° when retrograde, Guru 11°, Shukra 10° or 8° when retrograde, Shani 15°). The Strength tab of the Grahas section uses its book's own, tighter 3° rule for its score. These combust and retrograde readings are this site's short summary of the classical view, not PyJHora texts."));
   f.append(mk("p", "muted", "Also checked, not present: " + Y.absent.join(", ") + "."));
   box.replaceChildren(f);
 }
@@ -1261,86 +1297,73 @@ function rajaTopicItems(chart) {
 // ------------------------------------------------------------------ readings from the divisional charts
 const LEAN = { strong: ["Strong support", "#1b6b2d", "#d3f9d8"], good: ["Supported", "#2b7a3d", "#e6f6dc"],
   mixed: ["Mixed", "#7a6a12", "#fbf6d8"], weak: ["Needs effort", "#9a4b00", "#fff0e0"], challenging: ["Challenging", "#a51d1d", "#ffe3e3"] };
-function drawAreas() {
-  const box = $("#areas"), mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-  const f = document.createDocumentFragment();
-  f.append(mk("p", "note", "For each area of life, the rasi chart is read first, then the divisional chart for that area, then the strength of the grahas involved, the dasa periods and the transits, as Parashari practice advises: a divisional chart is never read on its own. Each step is shown, with every factor counted. This is the site's own synthesis of standard rules, not a PyJHora feature, and it is general in nature."));
-  const nav = mk("div", "tabs topictabs no-export"); nav.setAttribute("role", "tablist");
-  const panels = mk("div", "tpanels");
-  f.append(nav, panels);
-  if (!chart.areas.some((a) => a.key === areaNow)) areaNow = chart.areas[0].key;
-  chart.areas.forEach((a) => {
-    const [label, color, bg] = LEAN[a.lean[0]];
-    const panel = mk("div", "tpanel area"); panel.setAttribute("role", "tabpanel");
-    panel.append(mk("h3", "thead", a.name));
-    const top = mk("div", "areatop");
-    const badge = mk("span", "lean", label); badge.style.color = color; badge.style.background = bg;
-    top.append(badge, mk("span", "charts", `Read from D1 + ${a.vargas.map((v) => "D" + v.n).join(" + ")}, with the dasa and transits · confidence ${a.confidence}`));
-    panel.append(top, mk("p", "areasum", a.summary));
-    if (a.life) {
-      const lb = mk("div", "life");
-      lb.append(mk("h4", "", `Your life in this area (age ${a.life.age} now)`));
-      lb.append(mk("h5", "", "In general"));
-      const gl = mk("ul", "lifelist"); a.life.general.forEach((t) => gl.append(mk("li", "", t))); lb.append(gl);
-      if (a.life.event) lb.append(mk("p", "lifeevent", "★ " + a.life.event.text));
-      if (a.childCount) lb.append(mk("p", "lifeevent", a.childCount.text));
-      if (a.life.present) { lb.append(mk("h5", "", "Now")); lb.append(mk("p", "lifenow", a.life.present)); }
-      const part = (title, ls) => {
-        if (!ls.length) return;
-        lb.append(mk("h5", "", title));
-        ls.forEach((l) => {
-          const d = mk("details", "maha t-" + l.tone + (l.status === "now" ? " nowmaha" : ""));
-          if (l.status === "now") d.open = true;
-          const sm = mk("summary"); sm.append(mk("b", "", l.head), document.createTextNode(" — " + l.bits.join(" ")));
-          const ul = mk("ul", "bhuktis");
-          l.bhuktis.forEach((b) => ul.append(mk("li", "b-" + b.tone + (b.status === "now" ? " bnow" : ""), b.text)));
-          d.append(sm, mk("p", "muted", "Bhukti by bhukti:"), ul);
-          lb.append(d);
-        });
-      };
-      part("Earlier", a.life.past);
-      part("This mahadasa", a.life.now);
-      part("Coming years", a.life.future);
-      lb.append(mk("p", "muted", "Tap a mahadasa to see every bhukti in it. Predicted from the Vimsottari dasa periods: each period gives the results of the bhavas its lords own, occupy or signify, as strong as those lords are in the rasi chart and the divisional chart. A bhukti whose lords are not linked to this area is quiet for it. Ages are counted from birth; the main event (★) is placed in the earliest strong period of the usual age window. A few minutes' error in the birth time can shift the dates."));
-      panel.append(lb);
-    }
-    if (a.note) panel.append(mk("p", "muted", a.note));
-    // The working: every step, closed by default for those who want to dig further.
-    const work = mk("details", "work"); work.append(mk("summary", "", "How this was worked out (the chart factors, step by step)"));
-    if (!a.agree) work.append(mk("p", "muted", "The rasi chart and the divisional chart point in different directions here, so the result is less certain."));
-    const step = (title, lines) => { work.append(mk("h4", "", title)); const ul = mk("ul", "steps"); lines.forEach((t) => ul.append(mk("li", "", t))); work.append(ul); };
-    step("1. The promise in the rasi chart (D1)", [...a.d1.flatMap((h) => h.lines), ...a.kar.map((t) => "Karaka: " + t)]);
-    a.vargas.forEach((v, i) => step(`${i + 2}. The ${v.name}`, [...v.lines, ...v.houses.flatMap((h) => h.lines), ...v.carried]));
-    let k = a.vargas.length + 2;
-    if (a.ind) step(`${k++}. Rasi indications (P.V.R. Narasimha Rao)`, a.ind.lines);
-    if (a.direction) step(`${k++}. Direction (P.V.R. Narasimha Rao)`, a.direction.lines);
-    if (a.abroad) step(`${k++}. Living abroad (P.V.R. Narasimha Rao)`, a.abroad.lines);
-    if (a.diet) step(`${k++}. Tastes and diet (P.V.R. Narasimha Rao)`, a.diet);
-    if (a.childCount) step(`${k++}. Number of children — an indication only`, a.childCount.lines);
-    if (a.childSex) step(`${k++}. Sex of the first child — an indication only (P.V.R. Narasimha Rao)`, a.childSex.lines);
-    step(`${k}. Dasa periods (now and the coming year)`, a.dasa.length ? a.dasa.map((b) => `${b.maha}–${b.bhukti}, ${b.start_date} to ${b.end_date}${b.status === "now" ? " (running now)" : ""}: ${b.active ? "brings these matters up — " + b.why.join("; ") : "not directly linked to these bhavas"}.`) : ["No dasa period in this window."]);
-    step(`${k + 1}. Transits of Guru and Shani (now and the coming year)`, a.transits.length ? a.transits.map((t) => `${t.name} in ${t.rasi} (H${t.fromLagna} from Lagna), ${t.start_date ? "from " + t.start_date : "now"}${t.end_date ? " to " + t.end_date : ""}: ${t.fromLagna === t.on[0] ? "over" : "aspects"} ${t.on.map((h) => "H" + h).join(", ")} — ${t.id === 4 ? "support" : "pressure and responsibility; steady effort pays"}.`) : ["Neither Guru nor Shani transits or aspects these bhavas in this window."]);
-    const det = mk("details", "factors"); det.append(mk("summary", "", `Factors counted (rasi chart ${a.s1 >= 0 ? "+" : ""}${a.s1.toFixed(1)}, divisional ${a.sv >= 0 ? "+" : ""}${a.sv.toFixed(1)}, overall ${a.total >= 0 ? "+" : ""}${a.total.toFixed(1)})`));
-    const ul = mk("ul", "steps");
-    a.factors.forEach((x) => { const li = mk("li", x.score > 0 ? "plus" : x.score < 0 ? "minus" : "zero", `${x.score > 0 ? "+" : x.score < 0 ? "−" : "·"}${Math.abs(x.score).toFixed(2)}  ${x.text}`); ul.append(li); });
-    det.append(ul, mk("p", "muted", "Scores per bhava read: the rasi chart counts fully and the divisional chart at 0.7. Overall 2.5 or more = strong support, 0.75 or more = supported, above −0.75 = mixed, above −2.5 = needs effort, lower = challenging."));
-    work.append(det);
-    panel.append(work);
-    panels.append(panel);
-    const b = mk("button", "", a.name); b.type = "button"; b.setAttribute("role", "tab");
-    const dot = mk("span", "dot"); dot.style.background = color; b.prepend(dot);
-    const pick = () => { areaNow = a.key; [...nav.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); }); [...panels.children].forEach((c) => c.classList.toggle("on", c === panel)); };
-    b.onclick = pick; nav.append(b);
-    if (a.key === areaNow) pick();
-  });
-  f.append(mk("p", "note", "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); dignity by rasi from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time."));
-  box.replaceChildren(f);
+const AREA_NOTE = "For each area of life, the rasi chart is read first, then the divisional chart for that area, then the strength of the grahas involved, the dasa periods and the transits, as Parashari practice advises: a divisional chart is never read on its own. Each step is shown, with every factor counted. This is the site's own synthesis of standard rules, not a PyJHora feature, and it is general in nature.";
+const AREA_RULES = "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); dignity by rasi from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time.";
+// The reading of one area of life from the rasi chart and its divisional chart (vargaread.js), for its tab in Life areas.
+function areaView(a) {
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const [label, color, bg] = LEAN[a.lean[0]];
+  const panel = mk("div", "area");
+  const top = mk("div", "areatop");
+  const badge = mk("span", "lean", label); badge.style.color = color; badge.style.background = bg;
+  top.append(badge, mk("span", "charts", `Read from D1 + ${a.vargas.map((v) => "D" + v.n).join(" + ")}, with the dasa and transits · confidence ${a.confidence}`));
+  panel.append(top, mk("p", "areasum", a.summary));
+  if (a.life) {
+    const lb = mk("div", "life");
+    lb.append(mk("h4", "", `Your life in this area (age ${a.life.age} now)`));
+    lb.append(mk("h5", "", "In general"));
+    const gl = mk("ul", "lifelist"); a.life.general.forEach((t) => gl.append(mk("li", "", t))); lb.append(gl);
+    if (a.life.event) lb.append(mk("p", "lifeevent", "★ " + a.life.event.text));
+    if (a.childCount) lb.append(mk("p", "lifeevent", a.childCount.text));
+    if (a.life.present) { lb.append(mk("h5", "", "Now")); lb.append(mk("p", "lifenow", a.life.present)); }
+    const part = (title, ls) => {
+      if (!ls.length) return;
+      lb.append(mk("h5", "", title));
+      ls.forEach((l) => {
+        const d = mk("details", "maha t-" + l.tone + (l.status === "now" ? " nowmaha" : ""));
+        if (l.status === "now") d.open = true;
+        const sm = mk("summary"); sm.append(mk("b", "", l.head), document.createTextNode(" — " + l.bits.join(" ")));
+        const ul = mk("ul", "bhuktis");
+        l.bhuktis.forEach((b) => ul.append(mk("li", "b-" + b.tone + (b.status === "now" ? " bnow" : ""), b.text)));
+        d.append(sm, mk("p", "muted", "Bhukti by bhukti:"), ul);
+        lb.append(d);
+      });
+    };
+    part("Earlier", a.life.past);
+    part("This mahadasa", a.life.now);
+    part("Coming years", a.life.future);
+    lb.append(mk("p", "muted", "Tap a mahadasa to see every bhukti in it. Predicted from the Vimsottari dasa periods: each period gives the results of the bhavas its lords own, occupy or signify, as strong as those lords are in the rasi chart and the divisional chart. A bhukti whose lords are not linked to this area is quiet for it. Ages are counted from birth; the main event (★) is placed in the earliest strong period of the usual age window. A few minutes' error in the birth time can shift the dates."));
+    panel.append(lb);
+  }
+  if (a.note) panel.append(mk("p", "muted", a.note));
+  // The working: every step, closed by default for those who want to dig further.
+  const work = mk("details", "work"); work.append(mk("summary", "", "How this was worked out (the chart factors, step by step)"));
+  if (!a.agree) work.append(mk("p", "muted", "The rasi chart and the divisional chart point in different directions here, so the result is less certain."));
+  const step = (title, lines) => { work.append(mk("h4", "", title)); const ul = mk("ul", "steps"); lines.forEach((t) => ul.append(mk("li", "", t))); work.append(ul); };
+  step("1. The promise in the rasi chart (D1)", [...a.d1.flatMap((h) => h.lines), ...a.kar.map((t) => "Karaka: " + t)]);
+  a.vargas.forEach((v, i) => step(`${i + 2}. The ${v.name}`, [...v.lines, ...v.houses.flatMap((h) => h.lines), ...v.carried]));
+  let k = a.vargas.length + 2;
+  if (a.ind) step(`${k++}. Rasi indications (P.V.R. Narasimha Rao)`, a.ind.lines);
+  if (a.direction) step(`${k++}. Direction (P.V.R. Narasimha Rao)`, a.direction.lines);
+  if (a.abroad) step(`${k++}. Living abroad (P.V.R. Narasimha Rao)`, a.abroad.lines);
+  if (a.diet) step(`${k++}. Tastes and diet (P.V.R. Narasimha Rao)`, a.diet);
+  if (a.childCount) step(`${k++}. Number of children — an indication only`, a.childCount.lines);
+  if (a.childSex) step(`${k++}. Sex of the first child — an indication only (P.V.R. Narasimha Rao)`, a.childSex.lines);
+  step(`${k}. Dasa periods (now and the coming year)`, a.dasa.length ? a.dasa.map((b) => `${b.maha}–${b.bhukti}, ${b.start_date} to ${b.end_date}${b.status === "now" ? " (running now)" : ""}: ${b.active ? "brings these matters up — " + b.why.join("; ") : "not directly linked to these bhavas"}.`) : ["No dasa period in this window."]);
+  step(`${k + 1}. Transits of Guru and Shani (now and the coming year)`, a.transits.length ? a.transits.map((t) => `${t.name} in ${t.rasi} (H${t.fromLagna} from Lagna), ${t.start_date ? "from " + t.start_date : "now"}${t.end_date ? " to " + t.end_date : ""}: ${t.fromLagna === t.on[0] ? "over" : "aspects"} ${t.on.map((h) => "H" + h).join(", ")} — ${t.id === 4 ? "support" : "pressure and responsibility; steady effort pays"}.`) : ["Neither Guru nor Shani transits or aspects these bhavas in this window."]);
+  const det = mk("details", "factors"); det.append(mk("summary", "", `Factors counted (rasi chart ${a.s1 >= 0 ? "+" : ""}${a.s1.toFixed(1)}, divisional ${a.sv >= 0 ? "+" : ""}${a.sv.toFixed(1)}, overall ${a.total >= 0 ? "+" : ""}${a.total.toFixed(1)})`));
+  const ul = mk("ul", "steps");
+  a.factors.forEach((x) => { const li = mk("li", x.score > 0 ? "plus" : x.score < 0 ? "minus" : "zero", `${x.score > 0 ? "+" : x.score < 0 ? "−" : "·"}${Math.abs(x.score).toFixed(2)}  ${x.text}`); ul.append(li); });
+  det.append(ul, mk("p", "muted", "Scores per bhava read: the rasi chart counts fully and the divisional chart at 0.7. Overall 2.5 or more = strong support, 0.75 or more = supported, above −0.75 = mixed, above −2.5 = needs effort, lower = challenging."));
+  work.append(det);
+  panel.append(work);
+  return panel;
 }
 
 // ------------------------------------------------------------------ life timeline: every area, mahadasa by mahadasa
 const TONE = { good: ["Good", "#1b6b2d", "#d3f9d8"], mixed: ["Mixed", "#7a6a12", "#fbf6d8"], hard: ["Hard", "#a51d1d", "#ffe3e3"] };
-function drawTimeline() {
-  const box = $("#timeline"), mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+function timelineView() {
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const areas = chart.areas.filter((a) => a.life), nowJd = Date.now() / 86400000 + 2440587.5 + chart.input.tz / 24;
   const f = document.createDocumentFragment();
   f.append(mk("p", "note", `Each row is a mahadasa with the ages it covers; each column is an area of life. A coloured cell is the prediction for that area in that period (good, mixed or hard); ★ marks a period when the area is in focus throughout. Tap a cell to read the prediction. "—" means the area is not yet active at that age.`));
@@ -1364,7 +1387,7 @@ function drawTimeline() {
     t.append(tr);
   });
   wrap.append(t); f.append(wrap, out);
-  box.replaceChildren(f);
+  return f;
 }
 
 // ------------------------------------------------------------------ the last 6 months and the coming year
@@ -2006,12 +2029,12 @@ function functionalNote(mi, bi) {
 }
 
 // ------------------------------------------------------------------ download & print
-let predTabs = [], predCaution = null;
+let predTabs = [], dasaTabs = [], predCaution = null;
 // Every prediction tab one after another (for the saved page and for printing).
-function allPredictions() {
+function allPredictions(list = predTabs) {
   const f = document.createDocumentFragment();
   f.append(predCaution());
-  predTabs.forEach(([name, fn]) => {
+  list.forEach(([name, fn]) => {
     const h = document.createElement("h3"); h.className = "ptitle"; h.textContent = name;
     f.append(h, fn());
   });
@@ -2036,7 +2059,8 @@ const exportDoc = () => exportView(() => {
   out.hidden = false;
   out.querySelectorAll(".no-export, #pills, #ptabs").forEach((n) => n.remove());
   out.querySelector("#pbody").replaceChildren(allPredictions());
-  out.querySelectorAll("#pbody .no-export").forEach((n) => n.remove());
+  out.querySelector("#kbody").replaceChildren(allPredictions(dasaTabs));
+  out.querySelectorAll("#pbody .no-export, #kbody .no-export").forEach((n) => n.remove());
   out.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
   out.querySelectorAll(".tpanels").forEach((d) => d.classList.add("showall"));
   out.querySelector("#d9").replaceChildren(allVargas());
@@ -2079,6 +2103,7 @@ addEventListener("beforeprint", () => {
   if (!chart || document.querySelector("iframe.printframe")?.contentDocument?.hasFocus()) return;
   printKeep = [pinned, preview]; pinned = preview = null; refreshSelection();
   $("#pbody").replaceChildren(allPredictions());
+  $("#kbody").replaceChildren(allPredictions(dasaTabs));
   $("#d9").replaceChildren(allVargas());
   $("#out").querySelectorAll("details").forEach((d) => { if (!d.open) { d.open = true; d.dataset.printOpened = "1"; } });
   const h = $("#printhead"); h.hidden = false;

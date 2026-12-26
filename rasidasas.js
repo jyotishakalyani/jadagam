@@ -9,11 +9,11 @@
 // The rasi dasa lengths are those of Narayana dasa (yogas.js narayanaLength); the stronger rasi is §15.5.2
 // (yogas.js strongerRasi). Where the book is silent the choices are the site's and are said so below.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=61";
-import { bhavaArudhas } from "./arudhas.js?v=61";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=61";
-import { longevity, EIGHTH } from "./longevity.js?v=61";
-import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, vimsottariReading, narayanaReading } from "./dasas.js?v=61";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=62";
+import { bhavaArudhas } from "./arudhas.js?v=62";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=62";
+import { longevity, EIGHTH } from "./longevity.js?v=62";
+import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, vimsottariReading, narayanaReading } from "./dasas.js?v=62";
 
 export const PVR19 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 19–24";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
