@@ -7,11 +7,11 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=66";
-import { vargaSign } from "./vargas.js?v=66";
-import { bhavaArudhas } from "./arudhas.js?v=66";
-import { longevity } from "./longevity.js?v=66";
-import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=66";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=69";
+import { vargaSign } from "./vargas.js?v=69";
+import { bhavaArudhas } from "./arudhas.js?v=69";
+import { longevity } from "./longevity.js?v=69";
+import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=69";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -238,6 +238,12 @@ function placeFrom(id, ref, sign, nat) {
   if (h === 8 || h === 12) return [h, -1];
   return [h, nat.mal.has(id) ? 0.5 : -0.5]; // 3, 6
 }
+// How fully a graha gives its results in its period: its Real strength (strength.js, the score of the Grahas section), from
+// -1 (0%) to 1 (100%). It already holds the dignity, the bhava from the Lagna, the shadbala, the navamsa and the
+// afflictions, so where it is known it takes the place of the separate marks for those. null when it is not worked out.
+export const strengthMark = (chart, id) => (chart.real?.[id] ? (chart.real[id].score - 50) / 50 : null);
+export const strengthSays = (chart, id) => { const r = chart.real[id];
+  return `its Real strength is ${r.score}% (${r.verdict}${r.severe ? ", severely afflicted" : r.afflicted ? ", afflicted" : r.wellDisposed ? ", well disposed" : ""}), so it gives its results ${r.score >= 70 ? "fully" : r.score >= 45 ? "in fair measure" : "only weakly"}`; };
 function lordNote(chart, tables, id) {
   const fa = (chart.fa || [])[id] || {}, d = dignity(tables, id, chart.planets[id].sign);
   const bits = [];
@@ -246,7 +252,7 @@ function lordNote(chart, tables, id) {
   else if (fa.nature) bits.push(`a functional ${fa.nature}`);
   if (fa.yogadaPower) bits.push("a yogada for power"); if (fa.yogadaMoney) bits.push("a yogada for money");
   if ((fa.baadhakaFor || []).includes(1)) bits.push("the baadhaka of the Lagna");
-  const s = (d === "exalted" || d === "in its own rasi" ? 0.5 : d === "debilitated" ? -0.5 : 0)
+  const s = (chart.real ? 0 : d === "exalted" || d === "in its own rasi" ? 0.5 : d === "debilitated" ? -0.5 : 0) // dignity is part of the Real strength
     + (fa.yogakaraka ? 0.5 : fa.nature === "benefic" ? 0.3 : fa.nature === "malefic" ? -0.3 : 0) + ((fa.baadhakaFor || []).includes(1) ? -0.3 : 0);
   return { bits, s };
 }
@@ -273,12 +279,13 @@ export function vimsottariReading(chart, tables, dasha, t = nowJd(chart), lv = l
     // Its shadbala (PVR ch. 15.2: strength decides how fully a graha gives its results): (ratio - 1) x 0.4, at most ±0.4.
     const sb = balaOf(chart, id), cap = 0.4 * capacity(sb);
     const yb = yogas ? (yogas.every((y) => y.includes("(led by")) ? 0.25 : 0.5) : 0;
-    const s = s0 + ln.s + yb + natal + cap;
+    const mark = strengthMark(chart, id);
+    const s = s0 + ln.s + yb + (mark === null ? natal + cap : mark);
     const own = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((hh) => OWNERS[(chart.lagna.sign + hh - 1) % 12] === id || (id === 7 && (chart.lagna.sign + hh - 1) % 12 === 10) || (id === 8 && (chart.lagna.sign + hh - 1) % 12 === 7));
     const text = `${NAMES[id]} is in the ${ord(h)} from ${refName} (${HOUSE_WORD[h]})${ln.bits.length ? "; it is " + list(ln.bits) : ""}`
       + `; in the birth chart it sits in H${hL}${natal < 0 ? ", a dusthana, which takes from the period" : natal > 0 ? ", a kendra or trikona, which adds to it" : ""}`
       + (own.length ? `; from the Lagna it rules ${list(own.map((x) => "H" + x))}` : "")
-      + (sb ? `; ${capacityWord(sb)}` : "")
+      + (mark !== null ? `; ${strengthSays(chart, id)}` : sb ? `; ${capacityWord(sb)}` : "")
       + (yogas ? `; it takes part in ${list(yogas)}, whose results come in this ${kind}` : "") + ".";
     return { id, name: NAMES[id], house: h, score: s, tone: toneWord(s), text };
   };
@@ -447,9 +454,9 @@ export function dasaAnalysis(chart, tables, engine, nowMs = Date.now()) {
 export function combine(vr, nr, areas, chart, extra = []) {
   const votes = [];
   if (vr) {
-    votes.push(["Vimsottari mahadasa (from Surya)", vr.maha.read.score, 1]);
-    votes.push(["Vimsottari antardasa (from Chandra)", vr.bhukti.read.score, 0.8]);
-    if (vr.pd) votes.push(["Vimsottari pratyantardasa (from the Lagna)", vr.pd.read.score, 0.4]);
+    votes.push(["Vimsottari mahadasa (from Surya)", vr.maha.read.score, 1, vr.maha.lord]); // the 4th entry: the graha whose strength is shown
+    votes.push(["Vimsottari antardasa (from Chandra)", vr.bhukti.read.score, 0.8, vr.bhukti.lord]);
+    if (vr.pd) votes.push(["Vimsottari pratyantardasa (from the Lagna)", vr.pd.read.score, 0.4, vr.pd.lord]);
   }
   if (nr) {
     votes.push(["Narayana dasa (dasa lagna)", nr.score, 1]);

@@ -157,6 +157,8 @@
   ul.steps li.plus { color: #1b6b2d; } ul.steps li.minus { color: #a51d1d; } ul.steps li.zero { color: var(--muted); }
   details.factors { margin: 10px 0; } details.factors > summary { cursor: pointer; font-size: 13px; color: #3b3560; }
   .lpart { margin: 12px 0; border-top: 1px solid #e6e2f2; padding-top: 8px; } .lpart > summary { cursor: pointer; font-weight: 600; color: #3b3270; margin-bottom: 6px; }
+  .presrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 6px 0; } .pres { border-radius: 8px; padding: 6px 12px; background: #eef7e6; } .pres.hard { background: #fff0e0; }
+  .pres h5 { margin: 2px 0 4px; font-size: 13.5px; } .pres ul { margin: 0; padding-left: 18px; columns: 230px; } .pres li { break-inside: avoid; } .pres li { margin: 2px 0; line-height: 1.4; }
   .topictabs .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
   .topictabs .count { font-size: 11px; color: #8a86a3; margin-left: 2px; }
   .topictabs button.on .count { color: #3b3270; }
@@ -204,7 +206,7 @@
   .oitem.past { opacity: .8; }
   .oitem p { margin: 4px 0; line-height: 1.5; }
   .when { font-size: 11px; font-weight: 600; border-radius: 10px; padding: 1px 8px; margin-left: 4px; white-space: nowrap; vertical-align: middle; }
-  .when.past { background: #eeece6; color: #6b675c; } .when.now { background: #3b3560; color: #fff; } .when.coming { background: #e3efd6; color: #2b5a1d; }
+  .when.past { background: #eeece6; color: #6b675c; } .when.now { background: #3b3560; color: #fff; border: 0; margin-bottom: 0; padding: 1px 8px; border-radius: 10px; } .when.coming { background: #e3efd6; color: #2b5a1d; }
   @media print { .yoga, .oitem { break-inside: avoid; } }
   .dtone { font-size: 11px; font-weight: 600; border-radius: 10px; padding: 1px 8px; white-space: nowrap; vertical-align: middle; }
   .dtone.t-good { background: #e3efd6; color: #2b5a1d; } .dtone.t-mixed { background: #f6edc8; color: #6b5300; } .dtone.t-hard { background: #f6dcdc; color: #8a1c1c; }
@@ -484,6 +486,9 @@
       <div id="current"></div>
       <div class="pred" id="outlook"></div>
     </div>
+    <details class="card panel" id="vimsnow" open><summary><h2>Current Vimsottari Dasa <span class="note">— the periods running now and in the coming year, weighed by the strength of their lords</span></h2></summary>
+      <div class="pred full" id="vims"></div>
+    </details>
     <div class="card" id="dasas">
       <h2>Dasas <span class="note">— the periods of the whole life in each dasa system</span></h2>
       <div class="tabs topictabs" id="ktabs" role="tablist"></div>
@@ -504,6 +509,6 @@
   B.V. Raman's <i>How to Judge a Horoscope</i>. City list from GeoNames via PyJHora.
   This site's source code: <a id="srclink" href="https://github.com/jyotishakalyani/jadagam">github.com/jyotishakalyani/jadagam</a> (AGPL-3.0).
 </footer>
-<script type="module" src="app.js?v=66"></script>
+<script type="module" src="app.js?v=69"></script>
 </body>
 </html>

@@ -9,11 +9,11 @@
 // The rasi dasa lengths are those of Narayana dasa (yogas.js narayanaLength); the stronger rasi is §15.5.2
 // (yogas.js strongerRasi). Where the book is silent the choices are the site's and are said so below.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=66";
-import { bhavaArudhas } from "./arudhas.js?v=66";
-import { chartAshtakavarga } from "./ashtakavarga.js?v=66";
-import { longevity, EIGHTH } from "./longevity.js?v=66";
-import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, vimsottariReading, narayanaReading } from "./dasas.js?v=66";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=69";
+import { bhavaArudhas } from "./arudhas.js?v=69";
+import { chartAshtakavarga } from "./ashtakavarga.js?v=69";
+import { longevity, EIGHTH } from "./longevity.js?v=69";
+import { positions, endOf, split, dated, running, nowJd, antarOrder, rasiAspects, natures, strengthMark, vimsottariReading, narayanaReading } from "./dasas.js?v=69";
 
 export const PVR19 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 19–24";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -368,7 +368,8 @@ export function grahaHouses(chart, id) {
 export function grahaDasaScore(chart, tables, id) {
   const h = rel(chart.lagna.sign, chart.planets[id].sign), fa = (chart.fa || [])[id] || {};
   const st = id < 7 ? tables.house_strengths_of_planets[id][chart.planets[id].sign] : 2;
-  return ([1, 4, 5, 7, 9, 10, 11].includes(h) ? 0.5 : [6, 8, 12].includes(h) ? -0.5 : 0) + (st >= 4 ? 0.5 : st === 0 ? -0.5 : 0)
+  const mark = strengthMark(chart, id); // the Real strength holds the place and the dignity
+  return (mark !== null ? mark : ([1, 4, 5, 7, 9, 10, 11].includes(h) ? 0.5 : [6, 8, 12].includes(h) ? -0.5 : 0) + (st >= 4 ? 0.5 : st === 0 ? -0.5 : 0))
     + (fa.yogakaraka ? 0.5 : fa.nature === "benefic" ? 0.3 : fa.nature === "malefic" ? -0.3 : 0);
 }
 const V = { good: 1.2, mixed: 0, hard: -1 };

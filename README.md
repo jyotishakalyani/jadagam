@@ -10,7 +10,7 @@ A static web page that draws a South Indian rasi chakra and its predictions. Eve
 
 ## What it shows
 
-The page has eleven sections (six in Compact view, marked *):
+The page has twelve sections (seven in Compact view, marked *):
 
 1. **Rasi Chakra** *
 2. **Divisional charts** *, with the nakshatra pada chakra as the last tab in Detailed view
@@ -21,8 +21,9 @@ The page has eleven sections (six in Compact view, marked *):
 7. **Jaimini System**
 8. **Life areas** *: Overall, Timeline, then one tab per topic with its verdict, the reading from its divisional chart (Property under Housing, Health and adversity under Health, Spiritual life in a tab of its own), what the texts say, and remedies; Longevity (`longevity.js`) has a tab next to Health
 9. **Now and the coming year** *: the last 6 months and the next 12, by the running dasas and the transits
-10. **Dasas** *: a tab for each dasa
-11. **Source texts**: Janma rasi, Grahas in bhavas, Bhava lords
+10. **Current Vimsottari Dasa** *: each bhukti of that time, with PyJHora's results sorted by the Real strength of its lords, their nature and relationship, and the transits (`periods.js`, `tools/period_check.mjs`)
+11. **Dasas** *: a tab for each dasa
+12. **Source texts**: Janma rasi, Grahas in bhavas, Bhava lords
 
 The download and the printout show every tab of every section.
 
@@ -73,6 +74,7 @@ The download and the printout show every tab of every section.
 | `functional.js` | Functional nature (Table 30), yogakaraka, yogada, baadhakas (Table 31) and family-member lagnas, after PVR ch. 13 |
 | `shadbala.js` | Shadbala: sthana, dig, kaala, cheshta, naisargika and drik bala, rupas and the ratio to the required rupas (a port of PyJHora's `strength.shad_bala`, quirks included); drives the real strength and the strong/weak judgements |
 | `ashtakavarga.js` | Ashtakavarga: BAV, SAV, prastara, sodhanas and sodhya pindas (a port of PyJHora's `ashtakavarga.py`) for any varga; readings after PVR ch. 12 |
+| `periods.js` | The Vimsottari periods of the outlook: sorts the classical results and weighs them by the strength of the lords |
 | `verdicts.js` | The weighed verdict per topic, the tone of each sentence against it, and the remedies (PVR ch. 34) |
 | `conditions.js` | Judges each graha's strength and resolves the "If ..." sentences of the natal readings into conclusions (the site's own synthesis) |
 | `app.js`, `index.html` | The page: chakra, drishti grid, tables, predictions |

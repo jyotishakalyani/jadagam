@@ -5,8 +5,8 @@
 // rasi; Budha in Kanya counts as exalted; a lord in its own rasi gives 12 years), a mismatch is explained, not counted.
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=66";
-import { narayana, ashtottari } from "../dasas.js?v=66";
+import { Engine } from "../engine.js?v=69";
+import { narayana, ashtottari } from "../dasas.js?v=69";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
