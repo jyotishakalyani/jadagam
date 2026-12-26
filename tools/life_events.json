@@ -1,5 +1,5 @@
 {
- "about": "Dated events of 12 public lives, each called good or hard for the person before any dasa tone was looked at (tools/event_tones.mjs). Birth data from tools/life_charts.json and P.V.R. Narasimha Rao's example charts. date_seen: the full date stands in the person's English Wikipedia article.",
+ "about": "Dated events of 12 public lives, each called good or hard for the person before any dasa tone was looked at (tools/event_tones.mjs). Birth data from tools/life_charts.json and P.V.R. Narasimha Rao's example charts. date_seen: the full date stands in the person's English Wikipedia article. area: the area of life the event belongs to (tools/areaperiods.mjs).",
  "people": [
   {
    "name": "Sri Aurobindo",
@@ -19,67 +19,78 @@
      "date": "1879-08-01",
      "tone": "hard",
      "what": "sent to England at 7",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1890-07-01",
      "tone": "good",
      "what": "passes the ICS examination",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1893-02-10",
      "tone": "good",
      "what": "returns to India and a post in Baroda",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1901-04-30",
      "tone": "good",
      "what": "marriage",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1906-09-01",
      "tone": "good",
      "what": "leads in the national movement",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1908-05-02",
      "tone": "hard",
      "what": "arrested",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1914-08-15",
      "tone": "good",
      "what": "starts Arya",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1918-12-17",
      "tone": "hard",
      "what": "wife dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1926-11-24",
      "tone": "good",
      "what": "siddhi day",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1938-11-24",
      "tone": "hard",
      "what": "breaks his leg",
-     "date_seen": false
+     "date_seen": false,
+     "area": "health"
     },
     {
      "date": "1950-12-05",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -101,67 +112,78 @@
      "date": "1883-05-15",
      "tone": "good",
      "what": "marriage",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1885-11-16",
      "tone": "hard",
      "what": "father dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "father"
     },
     {
      "date": "1893-06-07",
      "tone": "hard",
      "what": "thrown off the train",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1908-01-10",
      "tone": "hard",
      "what": "first jail term",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1915-01-09",
      "tone": "good",
      "what": "returns to India acclaimed",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1922-03-18",
      "tone": "hard",
      "what": "six-year prison sentence",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1930-04-06",
      "tone": "good",
      "what": "Salt March",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1931-03-05",
      "tone": "good",
      "what": "Gandhi-Irwin pact",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1942-08-09",
      "tone": "hard",
      "what": "arrested",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1944-02-22",
      "tone": "hard",
      "what": "wife dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1948-01-30",
      "tone": "hard",
      "what": "assassinated",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -183,61 +205,71 @@
      "date": "1940-01-26",
      "tone": "good",
      "what": "first marriage",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1948-06-28",
      "tone": "hard",
      "what": "divorce",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1952-03-04",
      "tone": "good",
      "what": "second marriage",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1967-01-02",
      "tone": "good",
      "what": "becomes governor",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1976-08-19",
      "tone": "hard",
      "what": "loses the nomination",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1980-11-04",
      "tone": "good",
      "what": "elected President",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1981-03-30",
      "tone": "hard",
      "what": "shot",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     },
     {
      "date": "1984-11-06",
      "tone": "good",
      "what": "re-elected",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1994-11-05",
      "tone": "hard",
      "what": "announces Alzheimer's disease",
-     "date_seen": false
+     "date_seen": false,
+     "area": "health"
     },
     {
      "date": "2004-06-05",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -259,85 +291,99 @@
      "date": "1936-02-28",
      "tone": "hard",
      "what": "mother dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "mother"
     },
     {
      "date": "1942-03-26",
      "tone": "good",
      "what": "marriage",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1942-09-11",
      "tone": "hard",
      "what": "arrested",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1944-08-20",
      "tone": "good",
      "what": "first son born",
-     "date_seen": true
+     "date_seen": true,
+     "area": "children"
     },
     {
      "date": "1959-02-02",
      "tone": "good",
      "what": "Congress president",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1960-09-08",
      "tone": "hard",
      "what": "husband dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1964-05-27",
      "tone": "hard",
      "what": "father dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "father"
     },
     {
      "date": "1966-01-24",
      "tone": "good",
      "what": "becomes Prime Minister",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1971-12-16",
      "tone": "good",
      "what": "victory in the war",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1975-06-12",
      "tone": "hard",
      "what": "election voided",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1977-03-22",
      "tone": "hard",
      "what": "loses office",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1980-01-14",
      "tone": "good",
      "what": "Prime Minister again",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1980-06-23",
      "tone": "hard",
      "what": "son dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "children"
     },
     {
      "date": "1984-10-31",
      "tone": "hard",
      "what": "assassinated",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -359,49 +405,57 @@
      "date": "1960-09-08",
      "tone": "hard",
      "what": "father dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "father"
     },
     {
      "date": "1968-02-25",
      "tone": "good",
      "what": "marriage",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1970-06-19",
      "tone": "good",
      "what": "son born",
-     "date_seen": false
+     "date_seen": false,
+     "area": "children"
     },
     {
      "date": "1980-06-23",
      "tone": "hard",
      "what": "brother dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "siblings"
     },
     {
      "date": "1981-08-17",
      "tone": "good",
      "what": "enters Parliament",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1984-12-29",
      "tone": "good",
      "what": "landslide victory",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1989-12-02",
      "tone": "hard",
      "what": "loses office",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1991-05-21",
      "tone": "hard",
      "what": "assassinated",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -423,67 +477,78 @@
      "date": "1975-06-26",
      "tone": "hard",
      "what": "arrested in the Emergency",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1977-03-26",
      "tone": "good",
      "what": "foreign minister",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1984-12-28",
      "tone": "hard",
      "what": "loses his seat",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1996-05-16",
      "tone": "good",
      "what": "becomes Prime Minister",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1996-06-01",
      "tone": "hard",
      "what": "resigns after 13 days",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1998-03-19",
      "tone": "good",
      "what": "Prime Minister again",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1999-04-17",
      "tone": "hard",
      "what": "loses the confidence vote",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1999-10-13",
      "tone": "good",
      "what": "third term",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2004-05-22",
      "tone": "hard",
      "what": "loses office",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "2015-03-27",
      "tone": "good",
      "what": "Bharat Ratna",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2018-08-16",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -505,85 +570,99 @@
      "date": "1971-11-01",
      "tone": "hard",
      "what": "mother dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "mother"
     },
     {
      "date": "1987-12-24",
      "tone": "hard",
      "what": "mentor M.G.R. dies, she is driven out",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1991-06-24",
      "tone": "good",
      "what": "becomes Chief Minister",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1996-05-12",
      "tone": "hard",
      "what": "loses office",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1996-12-07",
      "tone": "hard",
      "what": "arrested",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2001-05-14",
      "tone": "good",
      "what": "Chief Minister again",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2001-09-21",
      "tone": "hard",
      "what": "removed by the court",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "2002-03-02",
      "tone": "good",
      "what": "Chief Minister again",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2006-05-11",
      "tone": "hard",
      "what": "loses office",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2011-05-16",
      "tone": "good",
      "what": "Chief Minister again",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2014-09-27",
      "tone": "hard",
      "what": "convicted and jailed",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2015-05-11",
      "tone": "good",
      "what": "acquitted",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "2016-05-23",
      "tone": "good",
      "what": "sworn in again",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "2016-12-05",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -605,61 +684,71 @@
      "date": "1903-01-03",
      "tone": "hard",
      "what": "father dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "father"
     },
     {
      "date": "1907-12-21",
      "tone": "hard",
      "what": "mother dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "mother"
     },
     {
      "date": "1918-10-15",
      "tone": "hard",
      "what": "blinded by gas",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     },
     {
      "date": "1923-11-09",
      "tone": "hard",
      "what": "putsch fails",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1924-04-01",
      "tone": "hard",
      "what": "sentenced to prison",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1933-01-30",
      "tone": "good",
      "what": "becomes Chancellor",
-     "date_seen": true
+     "date_seen": true,
+     "area": "career"
     },
     {
      "date": "1940-06-22",
      "tone": "good",
      "what": "France surrenders",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1943-02-02",
      "tone": "hard",
      "what": "defeat at Stalingrad",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1944-07-20",
      "tone": "hard",
      "what": "bomb attack",
-     "date_seen": false
+     "date_seen": false,
+     "area": "health"
     },
     {
      "date": "1945-04-30",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -681,67 +770,78 @@
      "date": "1939-02-04",
      "tone": "good",
      "what": "first marriage",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1950-04-26",
      "tone": "hard",
      "what": "loses his voice",
-     "date_seen": false
+     "date_seen": false,
+     "area": "health"
     },
     {
      "date": "1951-11-07",
      "tone": "good",
      "what": "second marriage",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1954-03-25",
      "tone": "good",
      "what": "Oscar",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1957-07-03",
      "tone": "hard",
      "what": "divorce",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1963-12-08",
      "tone": "hard",
      "what": "son kidnapped",
-     "date_seen": false
+     "date_seen": false,
+     "area": "children"
     },
     {
      "date": "1966-07-19",
      "tone": "good",
      "what": "third marriage",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1969-01-24",
      "tone": "hard",
      "what": "father dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "father"
     },
     {
      "date": "1976-07-11",
      "tone": "good",
      "what": "fourth marriage",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1977-01-06",
      "tone": "hard",
      "what": "mother dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "mother"
     },
     {
      "date": "1998-05-14",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -763,61 +863,71 @@
      "date": "1975-04-04",
      "tone": "good",
      "what": "founds Microsoft",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1980-11-06",
      "tone": "good",
      "what": "IBM contract",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1986-03-13",
      "tone": "good",
      "what": "Microsoft goes public",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1994-01-01",
      "tone": "good",
      "what": "marriage",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1994-06-10",
      "tone": "hard",
      "what": "mother dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "mother"
     },
     {
      "date": "1996-04-26",
      "tone": "good",
      "what": "first child",
-     "date_seen": false
+     "date_seen": false,
+     "area": "children"
     },
     {
      "date": "1998-05-18",
      "tone": "hard",
      "what": "antitrust suit",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "2000-04-03",
      "tone": "hard",
      "what": "antitrust ruling against Microsoft",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "2020-09-14",
      "tone": "hard",
      "what": "father dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "father"
     },
     {
      "date": "2021-08-02",
      "tone": "hard",
      "what": "divorce",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     }
    ]
   },
@@ -839,31 +949,36 @@
      "date": "1963-11-22",
      "tone": "hard",
      "what": "father assassinated",
-     "date_seen": true
+     "date_seen": true,
+     "area": "father"
     },
     {
      "date": "1994-05-19",
      "tone": "hard",
      "what": "mother dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "mother"
     },
     {
      "date": "1995-09-07",
      "tone": "good",
      "what": "launches George",
-     "date_seen": false
+     "date_seen": false,
+     "area": "career"
     },
     {
      "date": "1996-09-21",
      "tone": "good",
      "what": "marriage",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1999-07-16",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   },
@@ -885,51 +1000,1423 @@
      "date": "1969-04-15",
      "tone": "hard",
      "what": "parents divorce",
-     "date_seen": false
+     "date_seen": false,
+     "area": "mother"
     },
     {
      "date": "1981-07-29",
      "tone": "good",
      "what": "marriage",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1982-06-21",
      "tone": "good",
      "what": "first son born",
-     "date_seen": true
+     "date_seen": true,
+     "area": "children"
     },
     {
      "date": "1984-09-15",
      "tone": "good",
      "what": "second son born",
-     "date_seen": true
+     "date_seen": true,
+     "area": "children"
     },
     {
      "date": "1992-03-29",
      "tone": "hard",
      "what": "father dies",
-     "date_seen": false
+     "date_seen": false,
+     "area": "father"
     },
     {
      "date": "1992-12-09",
      "tone": "hard",
      "what": "separation",
-     "date_seen": false
+     "date_seen": false,
+     "area": "marriage"
     },
     {
      "date": "1996-08-28",
      "tone": "hard",
      "what": "divorce",
-     "date_seen": true
+     "date_seen": true,
+     "area": "marriage"
     },
     {
      "date": "1997-08-31",
      "tone": "hard",
      "what": "dies",
-     "date_seen": true
+     "date_seen": true,
+     "area": "health"
     }
    ]
   }
- ]
+ ],
+ "unseen": {
+  "about": "A second set, written down before the area rule was run on anything, to test it on lives that did not shape it. Birth times are the commonly published ones and the dates general knowledge; neither was checked against a source here.",
+  "people": [
+   {
+    "name": "Barack Obama",
+    "input": {
+     "date": "1961-08-04",
+     "time": "19:24:00",
+     "lat": 21.3,
+     "lon": -157.8667,
+     "tz": -10,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Barack Obama"
+    },
+    "events": [
+     {
+      "date": "1982-11-24",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1992-10-03",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1995-11-07",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "1998-07-04",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "2000-03-21",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses the primary"
+     },
+     {
+      "date": "2001-06-10",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "2004-11-02",
+      "area": "career",
+      "tone": "good",
+      "what": "elected senator"
+     },
+     {
+      "date": "2008-11-04",
+      "area": "career",
+      "tone": "good",
+      "what": "elected President"
+     },
+     {
+      "date": "2010-11-02",
+      "area": "career",
+      "tone": "hard",
+      "what": "midterm defeat"
+     },
+     {
+      "date": "2012-11-06",
+      "area": "career",
+      "tone": "good",
+      "what": "re-elected"
+     }
+    ]
+   },
+   {
+    "name": "Bill Clinton",
+    "input": {
+     "date": "1946-08-19",
+     "time": "08:51:00",
+     "lat": 33.6667,
+     "lon": -93.5833,
+     "tz": -6,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Bill Clinton"
+    },
+    "events": [
+     {
+      "date": "1974-11-05",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses the election"
+     },
+     {
+      "date": "1975-10-11",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1978-11-07",
+      "area": "career",
+      "tone": "good",
+      "what": "elected governor"
+     },
+     {
+      "date": "1980-02-27",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1980-11-04",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses office"
+     },
+     {
+      "date": "1982-11-02",
+      "area": "career",
+      "tone": "good",
+      "what": "governor again"
+     },
+     {
+      "date": "1992-11-03",
+      "area": "career",
+      "tone": "good",
+      "what": "elected President"
+     },
+     {
+      "date": "1994-01-06",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "1996-11-05",
+      "area": "career",
+      "tone": "good",
+      "what": "re-elected"
+     },
+     {
+      "date": "1998-08-17",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "admits the affair"
+     },
+     {
+      "date": "1998-12-19",
+      "area": "career",
+      "tone": "hard",
+      "what": "impeached"
+     },
+     {
+      "date": "2004-09-06",
+      "area": "health",
+      "tone": "hard",
+      "what": "heart surgery"
+     }
+    ]
+   },
+   {
+    "name": "Richard Nixon",
+    "input": {
+     "date": "1913-01-09",
+     "time": "21:35:00",
+     "lat": 33.8833,
+     "lon": -117.8167,
+     "tz": -8,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Richard Nixon"
+    },
+    "events": [
+     {
+      "date": "1933-03-07",
+      "area": "siblings",
+      "tone": "hard",
+      "what": "brother dies"
+     },
+     {
+      "date": "1940-06-21",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1946-02-21",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1946-11-05",
+      "area": "career",
+      "tone": "good",
+      "what": "elected to Congress"
+     },
+     {
+      "date": "1948-07-05",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1952-11-04",
+      "area": "career",
+      "tone": "good",
+      "what": "elected Vice President"
+     },
+     {
+      "date": "1956-09-04",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1960-11-08",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses the election"
+     },
+     {
+      "date": "1962-11-06",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses again"
+     },
+     {
+      "date": "1967-09-30",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "1968-11-05",
+      "area": "career",
+      "tone": "good",
+      "what": "elected President"
+     },
+     {
+      "date": "1972-11-07",
+      "area": "career",
+      "tone": "good",
+      "what": "re-elected"
+     },
+     {
+      "date": "1974-08-09",
+      "area": "career",
+      "tone": "hard",
+      "what": "resigns"
+     },
+     {
+      "date": "1974-10-29",
+      "area": "health",
+      "tone": "hard",
+      "what": "near death after surgery"
+     },
+     {
+      "date": "1993-06-22",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "wife dies"
+     },
+     {
+      "date": "1994-04-22",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   },
+   {
+    "name": "John F. Kennedy",
+    "input": {
+     "date": "1917-05-29",
+     "time": "15:00:00",
+     "lat": 42.3333,
+     "lon": -71.1167,
+     "tz": -5,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "John F. Kennedy"
+    },
+    "events": [
+     {
+      "date": "1943-08-02",
+      "area": "health",
+      "tone": "hard",
+      "what": "boat sunk, injured"
+     },
+     {
+      "date": "1944-08-12",
+      "area": "siblings",
+      "tone": "hard",
+      "what": "brother dies"
+     },
+     {
+      "date": "1946-11-05",
+      "area": "career",
+      "tone": "good",
+      "what": "elected to Congress"
+     },
+     {
+      "date": "1948-05-13",
+      "area": "siblings",
+      "tone": "hard",
+      "what": "sister dies"
+     },
+     {
+      "date": "1952-11-04",
+      "area": "career",
+      "tone": "good",
+      "what": "elected senator"
+     },
+     {
+      "date": "1953-09-12",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1954-10-21",
+      "area": "health",
+      "tone": "hard",
+      "what": "back surgery, near death"
+     },
+     {
+      "date": "1956-08-23",
+      "area": "children",
+      "tone": "hard",
+      "what": "stillborn daughter"
+     },
+     {
+      "date": "1957-11-27",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1960-11-08",
+      "area": "career",
+      "tone": "good",
+      "what": "elected President"
+     },
+     {
+      "date": "1960-11-25",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1961-04-19",
+      "area": "career",
+      "tone": "hard",
+      "what": "Bay of Pigs"
+     },
+     {
+      "date": "1961-12-19",
+      "area": "father",
+      "tone": "hard",
+      "what": "father's stroke"
+     },
+     {
+      "date": "1963-08-09",
+      "area": "children",
+      "tone": "hard",
+      "what": "infant son dies"
+     },
+     {
+      "date": "1963-11-22",
+      "area": "health",
+      "tone": "hard",
+      "what": "assassinated"
+     }
+    ]
+   },
+   {
+    "name": "Martin Luther King Jr.",
+    "input": {
+     "date": "1929-01-15",
+     "time": "12:00:00",
+     "lat": 33.75,
+     "lon": -84.3833,
+     "tz": -6,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Martin Luther King Jr."
+    },
+    "events": [
+     {
+      "date": "1953-06-18",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1955-11-17",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1956-11-13",
+      "area": "career",
+      "tone": "good",
+      "what": "bus boycott won"
+     },
+     {
+      "date": "1957-10-23",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1958-09-20",
+      "area": "health",
+      "tone": "hard",
+      "what": "stabbed"
+     },
+     {
+      "date": "1963-04-12",
+      "area": "career",
+      "tone": "hard",
+      "what": "jailed in Birmingham"
+     },
+     {
+      "date": "1963-08-28",
+      "area": "career",
+      "tone": "good",
+      "what": "the Washington speech"
+     },
+     {
+      "date": "1964-10-14",
+      "area": "career",
+      "tone": "good",
+      "what": "Nobel Prize"
+     },
+     {
+      "date": "1968-04-04",
+      "area": "health",
+      "tone": "hard",
+      "what": "assassinated"
+     }
+    ]
+   },
+   {
+    "name": "Albert Einstein",
+    "input": {
+     "date": "1879-03-14",
+     "time": "11:30:00",
+     "lat": 48.4,
+     "lon": 9.9833,
+     "tz": 0.665556,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Albert Einstein"
+    },
+    "events": [
+     {
+      "date": "1902-10-10",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1903-01-06",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1904-05-14",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1905-09-26",
+      "area": "career",
+      "tone": "good",
+      "what": "relativity published"
+     },
+     {
+      "date": "1910-07-28",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1919-02-14",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "divorce"
+     },
+     {
+      "date": "1919-06-02",
+      "area": "marriage",
+      "tone": "good",
+      "what": "second marriage"
+     },
+     {
+      "date": "1919-11-06",
+      "area": "career",
+      "tone": "good",
+      "what": "eclipse result, world fame"
+     },
+     {
+      "date": "1920-02-20",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "1922-11-09",
+      "area": "career",
+      "tone": "good",
+      "what": "Nobel Prize"
+     },
+     {
+      "date": "1933-03-28",
+      "area": "career",
+      "tone": "hard",
+      "what": "exile, gives up his post"
+     },
+     {
+      "date": "1936-12-20",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "wife dies"
+     },
+     {
+      "date": "1948-12-31",
+      "area": "health",
+      "tone": "hard",
+      "what": "surgery"
+     },
+     {
+      "date": "1955-04-18",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   },
+   {
+    "name": "Steve Jobs",
+    "input": {
+     "date": "1955-02-24",
+     "time": "19:15:00",
+     "lat": 37.7833,
+     "lon": -122.4167,
+     "tz": -8,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Steve Jobs"
+    },
+    "events": [
+     {
+      "date": "1976-04-01",
+      "area": "career",
+      "tone": "good",
+      "what": "founds Apple"
+     },
+     {
+      "date": "1980-12-12",
+      "area": "career",
+      "tone": "good",
+      "what": "Apple goes public"
+     },
+     {
+      "date": "1985-09-17",
+      "area": "career",
+      "tone": "hard",
+      "what": "forced out of Apple"
+     },
+     {
+      "date": "1986-11-07",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "1991-03-18",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1991-09-22",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1993-03-05",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1995-11-29",
+      "area": "career",
+      "tone": "good",
+      "what": "Pixar goes public"
+     },
+     {
+      "date": "1997-09-16",
+      "area": "career",
+      "tone": "good",
+      "what": "heads Apple again"
+     },
+     {
+      "date": "2003-10-15",
+      "area": "health",
+      "tone": "hard",
+      "what": "cancer found"
+     },
+     {
+      "date": "2007-01-09",
+      "area": "career",
+      "tone": "good",
+      "what": "iPhone"
+     },
+     {
+      "date": "2009-04-15",
+      "area": "health",
+      "tone": "hard",
+      "what": "liver transplant"
+     },
+     {
+      "date": "2011-10-05",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   },
+   {
+    "name": "Elizabeth II",
+    "input": {
+     "date": "1926-04-21",
+     "time": "02:40:00",
+     "lat": 51.5,
+     "lon": -0.1667,
+     "tz": 1,
+     "sex": "F",
+     "ayanamsa": "LAHIRI",
+     "name": "Elizabeth II"
+    },
+    "events": [
+     {
+      "date": "1947-11-20",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1948-11-14",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1950-08-15",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1952-02-06",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1953-06-02",
+      "area": "career",
+      "tone": "good",
+      "what": "coronation"
+     },
+     {
+      "date": "1960-02-19",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1964-03-10",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1977-06-07",
+      "area": "career",
+      "tone": "good",
+      "what": "jubilee"
+     },
+     {
+      "date": "1992-12-09",
+      "area": "children",
+      "tone": "hard",
+      "what": "children's marriages fail"
+     },
+     {
+      "date": "2002-02-09",
+      "area": "siblings",
+      "tone": "hard",
+      "what": "sister dies"
+     },
+     {
+      "date": "2002-03-30",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "2012-06-03",
+      "area": "career",
+      "tone": "good",
+      "what": "jubilee"
+     },
+     {
+      "date": "2021-04-09",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "husband dies"
+     },
+     {
+      "date": "2022-09-08",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   },
+   {
+    "name": "Franklin D. Roosevelt",
+    "input": {
+     "date": "1882-01-30",
+     "time": "20:45:00",
+     "lat": 41.7833,
+     "lon": -73.9333,
+     "tz": -4.928889,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Franklin D. Roosevelt"
+    },
+    "events": [
+     {
+      "date": "1900-12-08",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1905-03-17",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1906-05-03",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1907-12-23",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1909-11-08",
+      "area": "children",
+      "tone": "hard",
+      "what": "infant son dies"
+     },
+     {
+      "date": "1910-11-08",
+      "area": "career",
+      "tone": "good",
+      "what": "elected to the state senate"
+     },
+     {
+      "date": "1920-11-02",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses the election"
+     },
+     {
+      "date": "1921-08-10",
+      "area": "health",
+      "tone": "hard",
+      "what": "polio"
+     },
+     {
+      "date": "1928-11-06",
+      "area": "career",
+      "tone": "good",
+      "what": "elected governor"
+     },
+     {
+      "date": "1932-11-08",
+      "area": "career",
+      "tone": "good",
+      "what": "elected President"
+     },
+     {
+      "date": "1936-11-03",
+      "area": "career",
+      "tone": "good",
+      "what": "re-elected"
+     },
+     {
+      "date": "1937-07-22",
+      "area": "career",
+      "tone": "hard",
+      "what": "court plan defeated"
+     },
+     {
+      "date": "1941-09-07",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "1945-04-12",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   },
+   {
+    "name": "Marilyn Monroe",
+    "input": {
+     "date": "1926-06-01",
+     "time": "09:30:00",
+     "lat": 34.05,
+     "lon": -118.25,
+     "tz": -8,
+     "sex": "F",
+     "ayanamsa": "LAHIRI",
+     "name": "Marilyn Monroe"
+    },
+    "events": [
+     {
+      "date": "1942-06-19",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1946-08-26",
+      "area": "career",
+      "tone": "good",
+      "what": "film contract"
+     },
+     {
+      "date": "1946-09-13",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "divorce"
+     },
+     {
+      "date": "1953-07-15",
+      "area": "career",
+      "tone": "good",
+      "what": "hit film"
+     },
+     {
+      "date": "1954-01-14",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1954-10-27",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "divorce"
+     },
+     {
+      "date": "1956-06-29",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1957-08-01",
+      "area": "children",
+      "tone": "hard",
+      "what": "loses a pregnancy"
+     },
+     {
+      "date": "1960-03-08",
+      "area": "career",
+      "tone": "good",
+      "what": "Golden Globe"
+     },
+     {
+      "date": "1961-01-20",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "divorce"
+     },
+     {
+      "date": "1962-06-08",
+      "area": "career",
+      "tone": "hard",
+      "what": "fired by the studio"
+     },
+     {
+      "date": "1962-08-05",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   },
+   {
+    "name": "Charles III",
+    "input": {
+     "date": "1948-11-14",
+     "time": "21:14:00",
+     "lat": 51.5,
+     "lon": -0.1667,
+     "tz": 0,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Charles III"
+    },
+    "events": [
+     {
+      "date": "1969-07-01",
+      "area": "career",
+      "tone": "good",
+      "what": "investiture"
+     },
+     {
+      "date": "1981-07-29",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1982-06-21",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1984-09-15",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1992-12-09",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "separation"
+     },
+     {
+      "date": "1996-08-28",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "divorce"
+     },
+     {
+      "date": "2005-04-09",
+      "area": "marriage",
+      "tone": "good",
+      "what": "second marriage"
+     },
+     {
+      "date": "2021-04-09",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "2022-09-08",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "2023-05-06",
+      "area": "career",
+      "tone": "good",
+      "what": "coronation"
+     },
+     {
+      "date": "2024-02-05",
+      "area": "health",
+      "tone": "hard",
+      "what": "cancer announced"
+     }
+    ]
+   },
+   {
+    "name": "Donald Trump",
+    "input": {
+     "date": "1946-06-14",
+     "time": "10:54:00",
+     "lat": 40.7,
+     "lon": -73.8,
+     "tz": -4,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "Donald Trump"
+    },
+    "events": [
+     {
+      "date": "1977-04-07",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1977-12-31",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1981-09-26",
+      "area": "siblings",
+      "tone": "hard",
+      "what": "brother dies"
+     },
+     {
+      "date": "1983-11-30",
+      "area": "career",
+      "tone": "good",
+      "what": "opens Trump Tower"
+     },
+     {
+      "date": "1990-12-11",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "divorce"
+     },
+     {
+      "date": "1991-07-16",
+      "area": "career",
+      "tone": "hard",
+      "what": "casino bankruptcy"
+     },
+     {
+      "date": "1993-12-20",
+      "area": "marriage",
+      "tone": "good",
+      "what": "second marriage"
+     },
+     {
+      "date": "1999-06-08",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "divorce"
+     },
+     {
+      "date": "1999-06-25",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "2000-08-07",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "2004-01-08",
+      "area": "career",
+      "tone": "good",
+      "what": "television success"
+     },
+     {
+      "date": "2005-01-22",
+      "area": "marriage",
+      "tone": "good",
+      "what": "third marriage"
+     },
+     {
+      "date": "2006-03-20",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "2016-11-08",
+      "area": "career",
+      "tone": "good",
+      "what": "elected President"
+     },
+     {
+      "date": "2020-08-15",
+      "area": "siblings",
+      "tone": "hard",
+      "what": "brother dies"
+     },
+     {
+      "date": "2020-10-02",
+      "area": "health",
+      "tone": "hard",
+      "what": "Covid"
+     },
+     {
+      "date": "2020-11-07",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses office"
+     },
+     {
+      "date": "2024-05-30",
+      "area": "career",
+      "tone": "hard",
+      "what": "convicted"
+     },
+     {
+      "date": "2024-07-13",
+      "area": "health",
+      "tone": "hard",
+      "what": "shot"
+     },
+     {
+      "date": "2024-11-05",
+      "area": "career",
+      "tone": "good",
+      "what": "elected again"
+     }
+    ]
+   },
+   {
+    "name": "George W. Bush",
+    "input": {
+     "date": "1946-07-06",
+     "time": "07:26:00",
+     "lat": 41.3,
+     "lon": -72.9167,
+     "tz": -4,
+     "sex": "M",
+     "ayanamsa": "LAHIRI",
+     "name": "George W. Bush"
+    },
+    "events": [
+     {
+      "date": "1953-10-11",
+      "area": "siblings",
+      "tone": "hard",
+      "what": "sister dies"
+     },
+     {
+      "date": "1977-11-05",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1978-11-07",
+      "area": "career",
+      "tone": "hard",
+      "what": "loses the election"
+     },
+     {
+      "date": "1981-11-25",
+      "area": "children",
+      "tone": "good",
+      "what": "daughters born"
+     },
+     {
+      "date": "1994-11-08",
+      "area": "career",
+      "tone": "good",
+      "what": "elected governor"
+     },
+     {
+      "date": "1998-11-03",
+      "area": "career",
+      "tone": "good",
+      "what": "re-elected"
+     },
+     {
+      "date": "2000-12-13",
+      "area": "career",
+      "tone": "good",
+      "what": "wins the presidency"
+     },
+     {
+      "date": "2004-11-02",
+      "area": "career",
+      "tone": "good",
+      "what": "re-elected"
+     },
+     {
+      "date": "2006-11-07",
+      "area": "career",
+      "tone": "hard",
+      "what": "midterm defeat"
+     },
+     {
+      "date": "2018-04-17",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "2018-11-30",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     }
+    ]
+   },
+   {
+    "name": "Jacqueline Kennedy",
+    "input": {
+     "date": "1929-07-28",
+     "time": "14:30:00",
+     "lat": 40.8833,
+     "lon": -72.3833,
+     "tz": -4,
+     "sex": "F",
+     "ayanamsa": "LAHIRI",
+     "name": "Jacqueline Kennedy"
+    },
+    "events": [
+     {
+      "date": "1953-09-12",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1956-08-23",
+      "area": "children",
+      "tone": "hard",
+      "what": "stillborn daughter"
+     },
+     {
+      "date": "1957-08-03",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1957-11-27",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1960-11-25",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1963-08-09",
+      "area": "children",
+      "tone": "hard",
+      "what": "infant son dies"
+     },
+     {
+      "date": "1963-11-22",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "husband assassinated"
+     },
+     {
+      "date": "1968-10-20",
+      "area": "marriage",
+      "tone": "good",
+      "what": "second marriage"
+     },
+     {
+      "date": "1975-03-15",
+      "area": "marriage",
+      "tone": "hard",
+      "what": "husband dies"
+     },
+     {
+      "date": "1989-07-22",
+      "area": "mother",
+      "tone": "hard",
+      "what": "mother dies"
+     },
+     {
+      "date": "1994-05-19",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   },
+   {
+    "name": "Grace Kelly",
+    "input": {
+     "date": "1929-11-12",
+     "time": "05:31:00",
+     "lat": 39.95,
+     "lon": -75.1667,
+     "tz": -5,
+     "sex": "F",
+     "ayanamsa": "LAHIRI",
+     "name": "Grace Kelly"
+    },
+    "events": [
+     {
+      "date": "1955-03-30",
+      "area": "career",
+      "tone": "good",
+      "what": "Oscar"
+     },
+     {
+      "date": "1956-04-19",
+      "area": "marriage",
+      "tone": "good",
+      "what": "marriage"
+     },
+     {
+      "date": "1957-01-23",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1958-03-14",
+      "area": "children",
+      "tone": "good",
+      "what": "son born"
+     },
+     {
+      "date": "1960-06-20",
+      "area": "father",
+      "tone": "hard",
+      "what": "father dies"
+     },
+     {
+      "date": "1965-02-01",
+      "area": "children",
+      "tone": "good",
+      "what": "daughter born"
+     },
+     {
+      "date": "1982-09-14",
+      "area": "health",
+      "tone": "hard",
+      "what": "dies"
+     }
+    ]
+   }
+  ]
+ }
 }
