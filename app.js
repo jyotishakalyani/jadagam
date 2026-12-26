@@ -1,29 +1,29 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=63";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=64";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=63";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=63";
-import { genderize } from "./gender.js?v=63";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=63";
-import { findYogas } from "./yogas.js?v=63";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=63";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=63";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=63";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=63";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=63";
-import { judgeGrahas } from "./conditions.js?v=63";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=63";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=63";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=63";
-import { argalaReadings } from "./argala.js?v=63";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=63";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=63";
-import { AREAS } from "./vargaread.js?v=63";
-import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=63";
-import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=63";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=63";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, transitText, murthiOf, MURTHI_ABOUT, sbcLabel, kakshyaName, NAK, PVR25 } from "./transits.js?v=63";
-import { jaimini, JAREAS } from "./jaimini.js?v=63";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=63";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=64";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=64";
+import { genderize } from "./gender.js?v=64";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=64";
+import { findYogas } from "./yogas.js?v=64";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=64";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=64";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=64";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=64";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=64";
+import { judgeGrahas } from "./conditions.js?v=64";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=64";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=64";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=64";
+import { argalaReadings } from "./argala.js?v=64";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=64";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=64";
+import { AREAS } from "./vargaread.js?v=64";
+import { dasaAnalysis, combine, PVR16 } from "./dasas.js?v=64";
+import { rasiDasaAnalysis, dasaSetAt, PVR19 } from "./rasidasas.js?v=64";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=64";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=64";
+import { jaimini, JAREAS } from "./jaimini.js?v=64";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=64";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -68,9 +68,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=63").then((r) => r.json()),
-      fetch("data/predictions.json?v=63").then((r) => r.json()),
-      fetch("data/yogas.json?v=63").then((r) => r.json()),
+      fetch("data/tables.json?v=64").then((r) => r.json()),
+      fetch("data/predictions.json?v=64").then((r) => r.json()),
+      fetch("data/yogas.json?v=64").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1432,11 +1432,11 @@ function drawOutlook() {
     tl.append(d);
   });
   f.append(tl);
-  f.append(mk("p", "note", `Transit readings: the site's short summary of the usual rules for the slow grahas (Shani in the 12th, 1st and 2nd from the Janma rasi is Sade Sati), weighed by ashtakavarga (P.V.R. Narasimha Rao, ch. 12 and §25.5) and by the murthi at entry (§26.2). The full analysis of the sky today, with vedha, taras, kakshyas, latta and the Sarvatobhadra chakra, is above.`));
+  f.append(mk("p", "note", `Transit readings: the site's short summary of the usual rules for the slow grahas (Shani in the 12th, 1st and 2nd from the Janma rasi is Sade Sati), weighed by ashtakavarga (P.V.R. Narasimha Rao, ch. 12 and §25.5) and by the murthi at entry (§26.2).`));
   box.replaceChildren(f);
 }
 
-// ------------------------------------------------------------------ the sky today and the coming weeks (PVR ch. 25-26, transits.js)
+// ------------------------------------------------------------------ now and the coming weeks by transits (PVR ch. 25-26, transits.js)
 const TT_WORD = { good: "supportive", mixed: "mixed", hard: "testing" };
 // The four areas of life (material, health, relationships, spiritual) with their transit tones.
 function areaLine(mk, dom) {
@@ -1463,51 +1463,13 @@ function transitNowView(mk, tag, O) {
   const T = chart.transits, R = T.reading, f = document.createDocumentFragment(), N9 = chart.planets.map((p) => p.name);
   const tt = (t) => mk("span", "dtone t-" + t, TT_WORD[t]);
   const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th");
-  f.append(mk("h3", "ysub", `The sky today (${T.date}): all nine grahas against your chart`));
+  f.append(mk("h3", "ysub", `Now (${T.date})`));
   const top = mk("div", "oitem now t-" + toneOf(R.score)), h = mk("h4", "", "Transits today, all together ");
   h.append(tt(toneOf(R.score)));
   const lords = T.lords.filter((x) => x !== null && x !== undefined).map((i) => N9[i]);
   top.append(h, mk("p", "", `Weighed graha by graha (slow grahas count most${lords.length ? `, and the dasa lords ${lords.join(" and ")} more still, as the book stresses the dasa lord's transit` : ""}). ${R.inRekha.length} of 7 grahas are in kakshyas with a rekha (${R.inRekha.map((i) => N9[i]).join(", ") || "none"})${R.inRekha.length >= 5 ? ": good days for fine timing" : R.inRekha.length <= 2 ? ": a poor day by kakshyas" : ""}.`));
   top.append(areaLine(mk, R.dom));
   if (T.due.length) top.append(dueList(mk, T.due, false));
-  const tb = mk("table", "darea"), hr = mk("tr");
-  ["Graha", "Rasi · nakshatra", "From Janma rasi", "From Lagna", "BAV · SAV", "Tara", "Tone"].forEach((x) => hr.append(mk("th", "", x)));
-  tb.append(hr);
-  const out = mk("p", "lifeevent tlout", "Tap a row to read that graha's transit in full.");
-  R.grahas.forEach((g) => {
-    const tr = mk("tr"), tone = toneOf(g.score);
-    tr.append(mk("td", "", g.name + (T.lords[0] === g.id ? " (dasa lord)" : T.lords[1] === g.id ? " (bhukti lord)" : "")), mk("td", "", `${RASIS[g.sign]} ${g.deg.toFixed(1)}° · ${NAK[g.nak]}`),
-      mk("td", "", `${ord(g.hMoon)} ${g.good > 0 ? (g.vedha.length ? "good, obstructed" : "good") : g.good < 0 ? "hard" : "mixed"}`), mk("td", "", `H${g.hLagna}`),
-      mk("td", "", `${g.bav === null ? "—" : g.bav} · ${g.sav}`), mk("td", "", g.tara[0]));
-    const td = mk("td"); td.append(tt(tone)); tr.append(td);
-    tr.tabIndex = 0; tr.style.cursor = "pointer";
-    tr.onclick = tr.onkeydown = (e) => { if (e.type === "keydown" && e.key !== "Enter") return;
-      out.textContent = `${g.name} in ${RASIS[g.sign]}: ${transitText(g, T.ctx)}${g.murthi ? ` Murthi: ${g.murthi.murthi} (${MURTHI_ABOUT[g.murthi.murthi][0]}, ${MURTHI_ABOUT[g.murthi.murthi][1]}), since it entered on ${g.murthi.since}.` : ""}`; };
-    tb.append(tr);
-  });
-  const wrap = mk("div", "gridwrap"); wrap.append(tb); top.append(wrap, out);
-  // Sarvatobhadra chakra
-  const hit = T.sbc.filter((p) => p.ben.length + p.mal.length >= 2);
-  if (hit.length) {
-    top.append(mk("p", "", "Sarvatobhadra chakra (§26.8): natal points under the vedha of two or more grahas today:"));
-    const ul = mk("ul", "dvotes");
-    hit.forEach((p) => { const li = mk("li", "", `${p.label} (${p.area}): ${p.ben.length ? "benefics " + p.ben.map((i) => N9[i]).join(", ") : ""}${p.ben.length && p.mal.length ? "; " : ""}${p.mal.length ? "malefics " + p.mal.map((i) => N9[i]).join(", ") : ""} `);
-      li.append(tt(p.net > 0 ? "good" : p.net < 0 ? "hard" : "mixed")); ul.append(li); });
-    top.append(ul);
-  }
-  // natal divisional charts x transit rasi
-  top.append(mk("p", "", "Areas of life by their divisional charts (§25.4, §25.5): where the slow grahas fall in each natal varga, and how the seven grahas stand in that varga's ashtakavarga today:"));
-  const ul2 = mk("ul", "dvotes");
-  T.vargas.forEach((v) => {
-    const bits = v.items.map((it) => `${N9[it.id]} in H${it.house}${it.natal.length ? " with natal " + it.natal.map((i) => N9[i]).join(", ") : ""}${it.hitHouses.length ? ` (on or aspecting H${it.hitHouses.join(", H")})` : ""}${it.bav !== null ? `, ${it.bav} rekhas` : ""}`);
-    const li = mk("li", "", `D${v.n}, ${v.what}: ${bits.join("; ")}. `); li.append(tt(toneOf(v.score))); ul2.append(li);
-  });
-  top.append(ul2);
-  // sodhya pinda points
-  const pn = T.pinda.filter((p) => p.shani || p.guru);
-  top.append(mk("p", "", `Sodhya pinda points (§25.6, open to research): ${T.pinda.map((p) => `${p.what} ${NAK[p.nak]} / ${RASIS[p.rasi]}`).join("; ")}. ${pn.length ? pn.map((p) => `${p.shani ? "Shani" : ""}${p.shani && p.guru ? " and " : ""}${p.guru ? "Guru" : ""} ${p.shani && p.guru ? "are" : "is"} on the point for ${p.what} now: ${p.shani && !p.guru ? "a time of strain for it" : p.guru && !p.shani ? "a helpful time for it" : "help and strain together"}`).join(". ") + "." : "Neither Shani nor Guru is on any of them now."}`));
-  top.append(mk("p", "note", `Each graha's result from the Janma rasi is read by what it touches: material matters, health, relationships or spiritual life, and a gain in any of them counts half as much again as a loss, and the 12th house (moksha) counts as a spiritual gain only when one is visible in the chart (Guru or Ketu transiting, 5 or more rekhas, transit Guru on the rasi, natal Guru or Ketu there, or the natal 9th or 12th); otherwise it is a loss, in spiritual life too when the graha is weak there. A change is called "likely" only when three or more dasa systems also bring up its houses; "possible" with one or two. The tone cuts are set so that "supportive" and "testing" each describe about a quarter of the days in the lives of the site's 60 reference charts.`));
-  top.append(mk("p", "note", `After ${PVR25}, retold in our own words: the results of each graha from the Janma rasi (Tables 53-59; Rahu as Shani, Ketu as Mangal), vedha, the Lagna, paaka lagna, natal grahas and arudha padas, the graha's own BAV and the SAV, kakshyas, murthis, taras and special nakshatras, body parts, latta, nakshatra aspects and the Sarvatobhadra chakra. Weighing these into one tone is this site's own step, and the book insists such transit methods only fine-tune what the dasas show.`));
   f.append(top);
   // coming weeks
   f.append(mk("h3", "ysub", "The coming 12 weeks by transits"));
