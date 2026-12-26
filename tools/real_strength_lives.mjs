@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 const [, , cmd, dir, mode, sh, shs, root] = process.argv, J = (p) => JSON.parse(readFileSync(p, "utf8"));
 if (cmd === "build") {
-  const B = root ? `file:///${root}/` : new URL("../", import.meta.url).href, imp = (f) => import(`${B}${f}.js?v=74`), R = (p) => J(new URL(B + p));
+  const B = root ? `file:///${root}/` : new URL("../", import.meta.url).href, imp = (f) => import(`${B}${f}.js?v=75`), R = (p) => J(new URL(B + p));
   const S = (await import(B + "vendor/swisseph-wasm/src/swisseph.js")).default, [{ Engine }, { findYogas }, { combustRetro, periodOutlook }, { judgeGrahas }, { shadbala }, { topicVerdicts }, { charaKarakas, sthiraKarakas }, { vargaReadings }, st, { longevity }] = await Promise.all(["engine", "yogas", "readings", "conditions", "shadbala", "verdicts", "karakas", "vargaread", "strength", "longevity"].map(imp));
   const swe = new S(); await swe.initSwissEph(); const T = R("data/tables.json"), e = new Engine(swe, T, R("data/predictions.json")), out = [];
   J(`${dir}/people.json`).filter((p) => p.w).forEach((p, i) => { if (i % +shs !== +sh) return; const c = e.chart({ ...p.input, ayanamsa: "LAHIRI", name: "x" }); c.found = findYogas(c, T); c.combustRetro = combustRetro(c); c.judged = judgeGrahas(c, T, { shadbala: shadbala(e, c)?.grahas });

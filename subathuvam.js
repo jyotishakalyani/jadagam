@@ -70,6 +70,7 @@ export function subathuvam(chart) {
     const k = (ASPECTS[from] || [7]).find((x) => (S(from) + x - 1) % 12 === S(to));
     return k ? { k, d: sep(P[from].lon + (k - 1) * 30, P[to].lon) } : null; };
   // status[from](to): the first-stage status of a graha, leaving out what it has from the very graha it now acts on.
+  const swallowed = joined(0, 7) && D(0, 7) <= 8; // so close to Rahu no light comes out, not even Surya's (E-005): he passes none on
   const status = {}, passes = (from, to) => (status[from] ? status[from](to) : "mixed"), kind = (st) => st === "strong" || st === "good";
   // Budha with a malefic is malefic (E-002, D-051): Shani, Mangal, Rahu or a malefic Chandra within 14°, unless that graha has
   // himself become subathuva. Surya, nearly always near him, does not count alone.
@@ -108,7 +109,7 @@ export function subathuvam(chart) {
         if (b === 4 && nav(P[4].lon) === n) put(0.15, "with Guru in the navamsa"); }
     }
     for (const m of [6, 2, 0]) { // the second stage only: status is empty in the first
-      const v = RELAY[passes(m, id)]; if (!v || m === id) continue; b0 = m;
+      const v = RELAY[passes(m, id)]; if (!v || m === id || (m === 0 && swallowed)) continue; b0 = m;
       const a = aspect(m, id), nm = `${NAMES[m]}, himself subathuva,`;
       if (joined(m, id)) put(v * joinHarm(D(m, id)), `${nm} joins it and passes on some light`);
       else if (a) put(v * reach(m, a.k) * aspectFull(a.d), `${nm} aspects it and passes on some light`);
@@ -123,11 +124,15 @@ export function subathuvam(chart) {
     const out = [], put = (v, text, by) => { if (v >= 0.04) out.push({ v, text, by }); }, deg = (d) => `${Math.round(d)}°`;
     for (const m of [6, 2, 0]) {
       if (m === id) continue;
-      const a = m === 0 ? null : aspect(m, id), j = joined(m, id); if (!a && !j) continue;
-      const lord8 = LORD[(L + 7) % 12] === m, w = MALEFIC[m] * (m !== 0 && (own(m) || exalted(m)) ? 1.15 : 1) * (lord8 && m !== 0 ? 1.25 : 1) * PASS_HARM[passes(m, id)]; // D-045
-      const nm = NAMES[m] + (lord8 && m !== 0 ? " (8th lord)" : "") + (kind(passes(m, id)) ? ", himself subathuva," : "");
+      const j = joined(m, id), a = m === 0 && (![2, 6].includes(id) || !status[0] || (kind(passes(0, id)) && !swallowed)) ? null : aspect(m, id); if (!a && !j) continue;
+      // Surya, half a malefic, harms by aspect too, but mildly, and only without good light of his own (answer 231 of 2 Apr 2019: one case, so
+      // half of what he does by joining). On Mangal and Shani only: Chandra he makes full, Guru gains strength
+      // opposite him (D-020), Budha and Shukra are never there, and opposite a node he sits with the other one. In the second stage
+      // only, when his own light is known.
+      const lord8 = LORD[(L + 7) % 12] === m, w = MALEFIC[m] * (m !== 0 && (own(m) || exalted(m)) ? 1.15 : 1) * (lord8 && m !== 0 ? 1.25 : 1) * (m === 0 && swallowed ? 1 : PASS_HARM[passes(m, id)]); // D-045
+      const nm = NAMES[m] + (lord8 && m !== 0 ? " (8th lord)" : "") + (m === 0 && swallowed ? " (close to Rahu)" : kind(passes(m, id)) ? ", himself subathuva," : "");
       if (j) { if (m !== 0 || id !== 1) put(w * joinHarm(D(m, id)), `${nm} joins it, ${deg(D(m, id))} away`, m); }
-      else put(w * reach(m, a.k) * aspectFull(a.d), `${nm} aspects it (${ord(a.k)}, ${deg(a.d)} from exact)`, m);
+      else put(w * (m === 0 ? 0.5 : 1) * reach(m, a.k) * aspectFull(a.d), `${nm} aspects it (${ord(a.k)}, ${deg(a.d)} from exact)`, m);
     }
     if (id !== 7 && id !== 8 && joined(7, id)) put(rahuHarm(D(7, id)), `Rahu joins it, ${deg(D(7, id))} away`);
     if ((id === 0 || id === 1) && joined(8, id) && D(8, id) <= 14) put(0.6, `Ketu joins it, ${deg(D(8, id))} away: eclipse`); // E-006

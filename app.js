@@ -1,31 +1,31 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=74";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=75";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=74";
-import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=74";
-import { subathuvam } from "./subathuvam.js?v=74";
-import { genderize } from "./gender.js?v=74";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=74";
-import { findYogas } from "./yogas.js?v=74";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=74";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=74";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=74";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=74";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=74";
-import { judgeGrahas } from "./conditions.js?v=74";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=74";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=74";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=74";
-import { argalaReadings } from "./argala.js?v=74";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=74";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=74";
-import { AREAS } from "./vargaread.js?v=74";
-import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=74";
-import { periodReading, strengthWord } from "./periods.js?v=74";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=74";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=74";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=74";
-import { jaimini, JAREAS } from "./jaimini.js?v=74";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=74";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=75";
+import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=75";
+import { subathuvam } from "./subathuvam.js?v=75";
+import { genderize } from "./gender.js?v=75";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=75";
+import { findYogas } from "./yogas.js?v=75";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=75";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=75";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=75";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=75";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=75";
+import { judgeGrahas } from "./conditions.js?v=75";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=75";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=75";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=75";
+import { argalaReadings } from "./argala.js?v=75";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=75";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=75";
+import { AREAS } from "./vargaread.js?v=75";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=75";
+import { periodReading, strengthWord } from "./periods.js?v=75";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=75";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=75";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=75";
+import { jaimini, JAREAS } from "./jaimini.js?v=75";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=75";
 
 const $ = (s) => document.querySelector(s);
 // Subathuvam is shown for information. It changes the Real strength and the dasa tones only with ?subathuvam=on, a preview:
@@ -73,9 +73,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=74").then((r) => r.json()),
-      fetch("data/predictions.json?v=74").then((r) => r.json()),
-      fetch("data/yogas.json?v=74").then((r) => r.json()),
+      fetch("data/tables.json?v=75").then((r) => r.json()),
+      fetch("data/predictions.json?v=75").then((r) => r.json()),
+      fetch("data/yogas.json?v=75").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);

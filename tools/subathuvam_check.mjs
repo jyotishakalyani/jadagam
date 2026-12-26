@@ -3,8 +3,8 @@
 //   node tools/subathuvam_check.mjs [show]
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=74";
-import { subathuvam, chandraLight } from "../subathuvam.js?v=74";
+import { Engine } from "../engine.js?v=75";
+import { subathuvam, chandraLight } from "../subathuvam.js?v=75";
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
 const engine = new Engine(swe, read("../data/tables.json"), read("../data/predictions.json"));
@@ -20,6 +20,7 @@ const CH = [
   ["D-067", "1970-06-19", "14:31", 28.61, 77.21, { 5: ["strong"], 0: G, 2: G, 6: G }],
   ["A-011", "1968-07-31", "12:00", 13.08, 80.27, { 6: G }],
   ["D-066", "1953-12-22", "01:30", 13.08, 80.27, { 0: G, 3: G, 5: G }],
+  ["answer 231", "2018-07-25", "14:00", 10.79, 78.7, { 2: B, 6: G }],
   ["D-062", "1894-05-20", "13:15", 11.94, 79.49, { 6: G }],
 ];
 let n = 0, bad = 0; const ok = (w, c, t = "") => { n++; if (!c) { bad++; console.log(`FAILED ${w} ${t}`); } };

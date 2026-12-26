@@ -27,17 +27,17 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
 // (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
 // are treated as functional malefics here.
-import { vargaSign } from "./vargas.js?v=74";
-import { KARAKAS } from "./karakas.js?v=74";
-import { BHAVA_KARAKA } from "./conditions.js?v=74";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=74";
-import { argalaReadings } from "./argala.js?v=74";
-import { signOwner } from "./yogas.js?v=74";
-import { yogaEffects } from "./readings.js?v=74";
-import { advancedRajaYogas } from "./rajayogas.js?v=74";
-import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=74";
-import { avasthaReadings } from "./avasthas.js?v=74";
-import { groupLeader } from "./shadbala.js?v=74";
+import { vargaSign } from "./vargas.js?v=75";
+import { KARAKAS } from "./karakas.js?v=75";
+import { BHAVA_KARAKA } from "./conditions.js?v=75";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=75";
+import { argalaReadings } from "./argala.js?v=75";
+import { signOwner } from "./yogas.js?v=75";
+import { yogaEffects } from "./readings.js?v=75";
+import { advancedRajaYogas } from "./rajayogas.js?v=75";
+import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=75";
+import { avasthaReadings } from "./avasthas.js?v=75";
+import { groupLeader } from "./shadbala.js?v=75";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];

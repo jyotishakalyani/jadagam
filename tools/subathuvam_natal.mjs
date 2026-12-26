@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 const [, , cmd, dir, shard, shards] = process.argv, J = (p) => JSON.parse(readFileSync(p, "utf8"));
 if (cmd === "build") {
-  const imp = (f) => import(`../${f}.js?v=74`), read = (p) => J(new URL(p, import.meta.url));
+  const imp = (f) => import(`../${f}.js?v=75`), read = (p) => J(new URL(p, import.meta.url));
   const SwissEph = (await import("../vendor/swisseph-wasm/src/swisseph.js")).default, { Engine } = await imp("engine"), { findYogas } = await imp("yogas"), { judgeGrahas } = await imp("conditions"), { shadbala } = await imp("shadbala"),
     { grahaStrength, realStrength } = await imp("strength"), { subathuvam } = await imp("subathuvam");
   const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph(); const engine = new Engine(swe, tables, read("../data/predictions.json")), out = [], bad = [];
