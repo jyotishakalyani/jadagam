@@ -1,30 +1,30 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=70";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=71";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=70";
-import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=70";
-import { genderize } from "./gender.js?v=70";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=70";
-import { findYogas } from "./yogas.js?v=70";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=70";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=70";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=70";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=70";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=70";
-import { judgeGrahas } from "./conditions.js?v=70";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=70";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=70";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=70";
-import { argalaReadings } from "./argala.js?v=70";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=70";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=70";
-import { AREAS } from "./vargaread.js?v=70";
-import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength } from "./dasas.js?v=70";
-import { periodReading, strengthWord } from "./periods.js?v=70";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, PVR19 } from "./rasidasas.js?v=70";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=70";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=70";
-import { jaimini, JAREAS } from "./jaimini.js?v=70";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=70";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=71";
+import { grahaStrength, realStrength, CONDITIONS } from "./strength.js?v=71";
+import { genderize } from "./gender.js?v=71";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=71";
+import { findYogas } from "./yogas.js?v=71";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=71";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=71";
+import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=71";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=71";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=71";
+import { judgeGrahas } from "./conditions.js?v=71";
+import { shadbala, BALA_NAMES } from "./shadbala.js?v=71";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=71";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=71";
+import { argalaReadings } from "./argala.js?v=71";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=71";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, PVR13 } from "./functional.js?v=71";
+import { AREAS } from "./vargaread.js?v=71";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=71";
+import { periodReading, strengthWord } from "./periods.js?v=71";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=71";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=71";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=71";
+import { jaimini, JAREAS } from "./jaimini.js?v=71";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=71";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -69,9 +69,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=70").then((r) => r.json()),
-      fetch("data/predictions.json?v=70").then((r) => r.json()),
-      fetch("data/yogas.json?v=70").then((r) => r.json()),
+      fetch("data/tables.json?v=71").then((r) => r.json()),
+      fetch("data/predictions.json?v=71").then((r) => r.json()),
+      fetch("data/yogas.json?v=71").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1201,6 +1201,9 @@ function drawPredictions() {
   const dasas = [
     ["Vimsottari dasa", () => {
       const f = document.createDocumentFragment();
+      const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+      const rel2 = relations(chart.planets.map((p) => p.sign), engine.tables.planet_relations).comp;
+      f.append(mk("p", "note", "Each bhukti carries a tone and its classical results sorted for this chart by the Real strength and nature of its two lords and how they regard each other, as in Current Vimsottari Dasa. The transits are worked out, and counted, only for the periods shown there."));
       pr.dasha.forEach((m, i) => {
         const md = chart.dasha.mahas[i];
         const isCur = cur && cur.maha === md.name && md.end_date === cur.maha_end;
@@ -1208,10 +1211,18 @@ function drawPredictions() {
         const sm = document.createElement("summary"); sm.textContent = m.heading;
         const body = document.createElement("div"); body.className = "body";
         const p = document.createElement("p"); p.textContent = adj(m.text); body.append(p);
+        body.append(mk("p", "", `Strength of the mahadasa lord: ${md.name}: ${strengthSays(chart, md.lord)}.`));
         m.bhuktis.forEach((b, j) => {
           const bd = md.bhuktis[j], div = document.createElement("div");
           div.className = "bk" + (isCur && cur.bhukti === bd.name && cur.bhukti_end === bd.end_date ? " cur" : "");
-          div.append(section([b]));
+          const lords = [md.lord, bd.lord], same = chart.outlook.bhuktis.find((x) => x.lords[0] === lords[0] && x.lords[1] === lords[1] && x.start_date === bd.start_date);
+          const per = { lords, start: bd.start, end: bd.end, text: b.text };
+          const X = same ? same.read : bd.end <= chart.jd ? null : periodReading(chart, engine.tables, per, { rel: md.lord === bd.lord ? 4 : rel2[md.lord][bd.lord] + rel2[bd.lord][md.lord], lv: chart.dasas.lv });
+          if (X) {
+            const h = mk("h4", "", b.heading + " "); h.append(mk("span", "dtone t-" + X.tone, TONE_WORD[X.tone])); div.append(h);
+            vimsSorted(div, per, X, adj, mk);
+            const w = mk("details", "lpart"); w.append(mk("summary", "", "The text as written"), mk("p", "", adj(b.text))); div.append(w);
+          } else div.append(section([b]));
           body.append(div);
         });
         det.append(sm, body); f.append(det);
@@ -1427,14 +1438,30 @@ function drawOutlook() {
 
 // ------------------------------------------------------------------ the Vimsottari periods of the outlook, by the strength of their lords (periods.js)
 const BHAVA_MATTERS = [, "self and health", "money and family", "effort and siblings", "home and mother", "children and learning", "rivals, debts and illness", "marriage and partners", "sudden changes", "fortune and father", "work and standing", "gains and friends", "expenses, travel and retreat"];
+// One Vimsottari period with its reading X (periods.js): the strength of its lords, and its results sorted by it.
+function vimsSorted(d, b, X, adj, mk) {
+  const R = chart.real, [mi, bi] = b.lords, NAMES9 = chart.planets.map((p) => p.name);
+  const list = (title, cls, items) => { const d = mk("div", "pres " + cls); d.append(mk("h5", "", title)); const u = mk("ul"); items.forEach((t) => u.append(mk("li", "", adj(t)))); d.append(u); return d; };
+  const say = (i, role) => `${NAMES9[i]}, the ${role}, is ${R[i].verdict} at ${R[i].score}%${R[i].severe ? " and severely afflicted" : R[i].afflicted ? " and afflicted" : R[i].wellDisposed ? " and well disposed" : ""}`;
+  d.append(mk("p", "", (mi === bi ? `${say(mi, "lord of both the mahadasa and the bhukti")}. ` : `${say(mi, "mahadasa lord")}; ${say(bi, "bhukti lord")}. Together: ${X.S}%, ${X.word}. `)
+    + { good: { strong: "A supportive period with strong lords: its good results come fully, and the hard ones are mild.", middling: "A supportive period: its good results come in good measure, and the hard ones are milder.", weak: "A supportive period, but its lords are weak: the good results come in part and need effort." },
+      mixed: { strong: "A mixed period with strong lords: the good results have the upper hand, and the hard ones can be handled.", middling: X.lean === "good" ? "A mixed period, leaning a little to the good results." : "A mixed period: good and hard results both come, each in part.", weak: "A mixed period with weak lords: the hard results are felt more, and the good ones come only in part." },
+      hard: { strong: "A testing period, but its lords are strong: both good and hard results come, with the strength to get through the hard ones.", middling: "A testing period: the hard results are more likely, and the good ones come in part.", weak: "A testing period with weak lords: the hard results are felt more, and little of the good comes. A time for care and remedies." } }[X.tone][X.word]));
+  const g = X.split.good, hd = X.split.hard, row = mk("div", "presrow");
+  const G = { good: "More likely", hard: "Less likely, or only in part", "": "Good results, in part" }[X.lean], H = { good: "Less likely, or milder", hard: "More likely: take care", "": "Hard results, in part" }[X.lean];
+  const lg = g.length ? list(G, "good", g) : null, lh = hd.length ? list(H, "hard", hd) : null;
+  row.append(...(X.lean === "hard" ? [lh, lg] : [lg, lh]).filter(Boolean)); d.append(row);
+  const matters = (i) => `${NAMES9[i]} (${R[i].verdict}): ${grahaHouses(chart, i).sort((x, y) => x - y).map((n) => `${BHAVA_MATTERS[n]} (H${n})`).join(", ")}`;
+  d.append(mk("p", "", `${g.length ? "" : "The classical text names only hard results here; what goes well comes through the lords' own bhavas. "}${hd.length ? "" : "The classical text names only good results here; any strain comes through the lords' own bhavas. "}Matters the lords bring up in this chart — ${(mi === bi ? [mi] : [mi, bi]).map(matters).join("; ")}.`));
+  if (X.split.other.length) d.append(mk("p", "note", `Also in this period: ${adj(X.split.other.join(", "))}.`));
+}
 function drawVimsNow() {
-  const O = chart.outlook, R = chart.real, sex = chart.input.sex || "", box = $("#vims");
+  const O = chart.outlook, sex = chart.input.sex || "", box = $("#vims");
   const NAMES9 = chart.planets.map((p) => p.name), REL = relations(chart.planets.map((p) => p.sign), engine.tables.planet_relations);
   const adj = (t) => genderize(t, sex).text;
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const f = document.createDocumentFragment();
   f.append(mk("p", "note", `The bhuktis from ${O.from} to ${O.to}. PyJHora's classical text for a period is the same list of good and hard results for everyone; here it is sorted for this chart by the strength and nature of the two lords, how they regard each other, and the transits. A strong lord gives its good results fully; a weak one gives little of them. These are tendencies, not events that must happen.`));
-  const list = (title, cls, items) => { const d = mk("div", "pres " + cls); d.append(mk("h5", "", title)); const u = mk("ul"); items.forEach((t) => u.append(mk("li", "", adj(t)))); d.append(u); return d; };
   const ul = mk("div", "olist");
   O.bhuktis.forEach((b) => {
     const X = b.read, [mi, bi] = b.lords;
@@ -1443,18 +1470,7 @@ function drawVimsNow() {
     if (X) h.append(" ", mk("span", "dtone t-" + X.tone, TONE_WORD[X.tone]));
     d.append(h, mk("p", "dates", `${b.start_date} to ${b.end_date}`));
     if (X) {
-      const say = (i, role) => `${NAMES9[i]}, the ${role}, is ${R[i].verdict} at ${R[i].score}%${R[i].severe ? " and severely afflicted" : R[i].afflicted ? " and afflicted" : R[i].wellDisposed ? " and well disposed" : ""}`;
-      d.append(mk("p", "", (mi === bi ? `${say(mi, "lord of both the mahadasa and the bhukti")}. ` : `${say(mi, "mahadasa lord")}; ${say(bi, "bhukti lord")}. Together: ${X.S}%, ${X.word}. `)
-        + { good: { strong: "A supportive period with strong lords: its good results come fully, and the hard ones are mild.", middling: "A supportive period: its good results come in good measure, and the hard ones are milder.", weak: "A supportive period, but its lords are weak: the good results come in part and need effort." },
-          mixed: { strong: "A mixed period with strong lords: the good results have the upper hand, and the hard ones can be handled.", middling: X.lean === "good" ? "A mixed period, leaning a little to the good results." : "A mixed period: good and hard results both come, each in part.", weak: "A mixed period with weak lords: the hard results are felt more, and the good ones come only in part." },
-          hard: { strong: "A testing period, but its lords are strong: both good and hard results come, with the strength to get through the hard ones.", middling: "A testing period: the hard results are more likely, and the good ones come in part.", weak: "A testing period with weak lords: the hard results are felt more, and little of the good comes. A time for care and remedies." } }[X.tone][X.word]));
-      const g = X.split.good, hd = X.split.hard, row = mk("div", "presrow");
-      const G = { good: "More likely", hard: "Less likely, or only in part", "": "Good results, in part" }[X.lean], H = { good: "Less likely, or milder", hard: "More likely: take care", "": "Hard results, in part" }[X.lean];
-      const lg = g.length ? list(G, "good", g) : null, lh = hd.length ? list(H, "hard", hd) : null;
-      row.append(...(X.lean === "hard" ? [lh, lg] : [lg, lh]).filter(Boolean)); d.append(row);
-      const matters = (i) => `${NAMES9[i]} (${R[i].verdict}): ${grahaHouses(chart, i).sort((x, y) => x - y).map((n) => `${BHAVA_MATTERS[n]} (H${n})`).join(", ")}`;
-      d.append(mk("p", "", `${g.length ? "" : "The classical text names only hard results here; what goes well comes through the lords' own bhavas. "}${hd.length ? "" : "The classical text names only good results here; any strain comes through the lords' own bhavas. "}Matters the lords bring up in this chart — ${(mi === bi ? [mi] : [mi, bi]).map(matters).join("; ")}.`));
-      if (X.split.other.length) d.append(mk("p", "note", `Also in this period: ${adj(X.split.other.join(", "))}.`));
+      vimsSorted(d, b, X, adj, mk);
     } else d.append(mk("p", "", adj(b.text)));
     if (b.tt) {
       const tone = toneOf(b.tt.score), p = mk("p", "", `Transits ${b.status === "past" ? "during" : b.status === "now" ? "in" : "through"} this period${b.status === "now" ? " (the part in this window)" : ""}: `);
@@ -1693,13 +1709,17 @@ function kalachakraTable() {
 function ashtottariTable() {
   const D = chart.dasas, A = D.ash, f = document.createDocumentFragment(), now = D.t;
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-  f.append(mk("p", "note", `Ashtottari dasa (${PVR16.replace("ch. 16–18", "ch. 17")}): 108 years, from the arc of the zodiac that holds Chandra; ${A.balance.name} dasa had ${A.balance.years.toFixed(2)} years left at birth. The antardasas begin with the next lord and end with the dasa lord, as the book gives them (PyJHora's default starts with the dasa lord).`));
+  f.append(mk("p", "note", `Ashtottari dasa (${PVR16.replace("ch. 16–18", "ch. 17")}): 108 years, from the arc of the zodiac that holds Chandra; ${A.balance.name} dasa had ${A.balance.years.toFixed(2)} years left at birth. The antardasas begin with the next lord and end with the dasa lord, as the book gives them (PyJHora's default starts with the dasa lord). The tone of a period comes from the Real strength of its lord and from its functional nature for this Lagna; the antardasa is judged by its own lord. The book gives no results for each pair of lords here, so there are none to sort.`));
+  const tone = (id) => { const s = grahaDasaScore(chart, engine.tables, id), t = s >= 1 ? "good" : s <= -0.5 ? "hard" : "mixed"; return mk("span", "dtone t-" + t, TONE_WORD[t]); };
   A.mahas.forEach((m) => {
     const cur = m.start <= now && now < m.end;
     const det = mk("details", "maha" + (cur ? " cur" : "")); det.open = cur;
-    det.append(mk("summary", "", `${m.name} mahadasa, ${m.years} years (${m.start_date} – ${m.end_date})`));
+    det.append(mk("summary", "", `${m.name} mahadasa, ${m.years} years (${m.start_date} – ${m.end_date}) `));
+    det.firstChild.append(tone(m.lord));
     const body = mk("div", "body");
-    m.antars.forEach((a) => body.append(mk("p", a.start <= now && now < a.end ? "bk cur" : "bk", `${m.name}–${a.name}: ${a.start_date} – ${a.end_date}${a.start <= now && now < a.end ? "  ← running now" : ""}`)));
+    body.append(mk("p", "", `${m.name}: ${strengthSays(chart, m.lord)}. ${functionalNote(m.lord, m.lord) || ""}`));
+    m.antars.forEach((a) => { const p = mk("p", a.start <= now && now < a.end ? "bk cur" : "bk", `${m.name}–${a.name}: ${a.start_date} – ${a.end_date} · ${a.name} ${chart.real[a.lord].score}%, ${chart.real[a.lord].verdict} `);
+      p.append(tone(a.lord)); if (a.start <= now && now < a.end) p.append("  ← running now"); body.append(p); });
     det.append(body); f.append(det);
   });
   return f;

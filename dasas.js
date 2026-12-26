@@ -7,11 +7,11 @@
 // The readings of the running periods are the book's rules applied to this chart; combining them into one view of
 // the current period is the site's own step.
 
-import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=70";
-import { vargaSign } from "./vargas.js?v=70";
-import { bhavaArudhas } from "./arudhas.js?v=70";
-import { longevity } from "./longevity.js?v=70";
-import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=70";
+import { strongerRasi, dasaOwner, narayanaLength } from "./yogas.js?v=71";
+import { vargaSign } from "./vargas.js?v=71";
+import { bhavaArudhas } from "./arudhas.js?v=71";
+import { longevity } from "./longevity.js?v=71";
+import { balaOf, groupLeader, capacity, capacityWord } from "./shadbala.js?v=71";
 
 export const PVR16 = "P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, ch. 16–18";
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];

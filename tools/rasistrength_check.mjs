@@ -6,15 +6,15 @@
 //   node tools/rasistrength_check.mjs 1/4    the first of four parts, to run side by side
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=70";
-import { findYogas } from "../yogas.js?v=70";
-import { judgeGrahas } from "../conditions.js?v=70";
-import { shadbala } from "../shadbala.js?v=70";
-import { grahaStrength, realStrength } from "../strength.js?v=70";
-import { functionalAnalysis } from "../functional.js?v=70";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=70";
-import { dasaAnalysis, narayanaReading, rasiStrength } from "../dasas.js?v=70";
-import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=70";
+import { Engine } from "../engine.js?v=71";
+import { findYogas } from "../yogas.js?v=71";
+import { judgeGrahas } from "../conditions.js?v=71";
+import { shadbala } from "../shadbala.js?v=71";
+import { grahaStrength, realStrength } from "../strength.js?v=71";
+import { functionalAnalysis } from "../functional.js?v=71";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=71";
+import { dasaAnalysis, narayanaReading, rasiStrength } from "../dasas.js?v=71";
+import { rasiDasaAnalysis, dasaSetAt } from "../rasidasas.js?v=71";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
