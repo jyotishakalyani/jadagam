@@ -8,16 +8,16 @@
 // (1 - (1 - k/9)^2 for k grahas in the set): a hit only counts for much when that chance is low.
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=77";
-import { findYogas } from "../yogas.js?v=77";
-import { combustRetro, periodOutlook } from "../readings.js?v=77";
-import { judgeGrahas } from "../conditions.js?v=77";
-import { applyRealStrength } from "../strength.js?v=77";
-import { shadbala } from "../shadbala.js?v=77";
-import { topicVerdicts } from "../verdicts.js?v=77";
-import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=77";
-import { vargaReadings } from "../vargaread.js?v=77";
-import { argalaOn } from "../argala.js?v=77";
+import { Engine } from "../engine.js?v=78";
+import { findYogas } from "../yogas.js?v=78";
+import { combustRetro, periodOutlook } from "../readings.js?v=78";
+import { judgeGrahas } from "../conditions.js?v=78";
+import { applyRealStrength } from "../strength.js?v=78";
+import { shadbala } from "../shadbala.js?v=78";
+import { topicVerdicts } from "../verdicts.js?v=78";
+import { charaKarakas, sthiraKarakas, KARAKAS } from "../karakas.js?v=78";
+import { vargaReadings } from "../vargaread.js?v=78";
+import { argalaOn } from "../argala.js?v=78";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));

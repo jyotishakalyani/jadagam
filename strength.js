@@ -4,7 +4,7 @@
 // Graha ids: 0 Surya, 1 Chandra, 2 Mangal, 3 Budha, 4 Guru, 5 Shukra, 6 Shani (7 Rahu, 8 Ketu: not covered by the book).
 // Rasi numbers: 0 Mesha ... 11 Meena.
 
-import { subathuvam } from "./subathuvam.js?v=77";
+import { subathuvam } from "./subathuvam.js?v=78";
 
 export const BOOK_RULES = {
   // Exalted from 0° up to `upto`°; debilitated in the 7th rasi from it, same degrees.

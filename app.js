@@ -1,31 +1,31 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=77";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=78";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=77";
-import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=77";
-import { subathuvam } from "./subathuvam.js?v=77";
-import { genderize } from "./gender.js?v=77";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=77";
-import { findYogas } from "./yogas.js?v=77";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=77";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=77";
-import { pvrItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=77";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=77";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=77";
-import { judgeGrahas } from "./conditions.js?v=77";
-import { shadbala, BALA_NAMES } from "./shadbala.js?v=77";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=77";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=77";
-import { argalaReadings } from "./argala.js?v=77";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=77";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=77";
-import { AREAS } from "./vargaread.js?v=77";
-import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=77";
-import { periodReading, strengthWord } from "./periods.js?v=77";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=77";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=77";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=77";
-import { jaimini, JAREAS } from "./jaimini.js?v=77";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=77";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=78";
+import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=78";
+import { subathuvam } from "./subathuvam.js?v=78";
+import { genderize } from "./gender.js?v=78";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=78";
+import { findYogas } from "./yogas.js?v=78";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=78";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=78";
+import { pvrItems, looksItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=78";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=78";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=78";
+import { judgeGrahas } from "./conditions.js?v=78";
+import { shadbala, BALA_NAMES, groupLeader } from "./shadbala.js?v=78";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=78";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=78";
+import { argalaReadings } from "./argala.js?v=78";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=78";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=78";
+import { AREAS } from "./vargaread.js?v=78";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=78";
+import { periodReading, strengthWord } from "./periods.js?v=78";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=78";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=78";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=78";
+import { jaimini, JAREAS } from "./jaimini.js?v=78";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=78";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -71,9 +71,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=77").then((r) => r.json()),
-      fetch("data/predictions.json?v=77").then((r) => r.json()),
-      fetch("data/yogas.json?v=77").then((r) => r.json()),
+      fetch("data/tables.json?v=78").then((r) => r.json()),
+      fetch("data/predictions.json?v=78").then((r) => r.json()),
+      fetch("data/yogas.json?v=78").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1108,7 +1108,7 @@ function drawPredictions() {
   };
   // "By topic": every natal reading sentence regrouped under the topic it talks about.
   const topicView = () => {
-    const items = [...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items, ...rajaTopicItems(chart), ...ashtakavargaItems(chart.av, chart.avAreas, RASIS), ...functionalItems(chart.faRead, chart.relatives, chart.areaBaadhakas), ...chart.avasthas.items, ...(chart.dasas ? longevityItems(chart.dasas.lv) : [])];
+    const items = [...looksItems(chart, { vargaSign, groupLeader }), ...natalItems(chart, engine.tables), ...topicItems(chart.yogaReadings, chart.combustRetro), ...vargaTopicItems(chart.areas), ...pvrItems(chart), ...karakaItems(chart.chara, chart.sthira), ...(chart.arudhas || (chart.arudhas = arudhaReadings(chart, engine.tables))).items, ...(chart.argalas || (chart.argalas = argalaReadings(chart, engine.tables))).items, ...rajaTopicItems(chart), ...ashtakavargaItems(chart.av, chart.avAreas, RASIS), ...functionalItems(chart.faRead, chart.relatives, chart.areaBaadhakas), ...chart.avasthas.items, ...(chart.dasas ? longevityItems(chart.dasas.lv) : [])];
     const f = document.createDocumentFragment(), groups = byTopic(items, adj);
     const V = topicVerdicts(chart, engine.tables); // one weighed verdict, and remedies, per topic
     const intro = document.createElement("p"); intro.className = "note";
@@ -1180,7 +1180,7 @@ function drawPredictions() {
       const WORD = { outweighed: "outweighed by the verdict", partly: "comes only in part", agrees: "agrees with the verdict" };
       list.forEach((e) => {
         const li = document.createElement("li"); li.textContent = e.text + " ";
-        const st = standing(e.text, v);
+        const st = e.neutral ? "" : standing(e.text, v); // a description (of the look) is not for or against the verdict
         if (st === "outweighed") li.classList.add("detail-only"); else kept++; // compact view leaves out what the verdict outweighs
         if (st && st !== "agrees") { li.classList.add("st-" + st); const t = document.createElement("span"); t.className = "stand"; t.textContent = WORD[st]; li.append(t, " "); }
         const src = document.createElement("span"); src.className = "src"; src.textContent = e.sources.join(" · ");

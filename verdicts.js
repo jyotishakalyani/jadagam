@@ -10,7 +10,7 @@
 //  - Personality and Appearance (H1), Enemies (H6) and Travel (H3, H9, H12) are scored here from the rasi chart:
 //    each bhava's lord (its strength score from conditions.js; for a dusthana the sign is turned round, as a weak
 //    lord of the 6th, 8th or 12th is good) and the grahas in the bhava (benefic +0.5, malefic -0.5, but +0.5 in
-//    the 3rd, 6th and 11th), averaged over the bhavas.
+//    the 3rd, 6th and 11th) and, at half that, the grahas aspecting it, averaged over the bhavas.
 // Every topic also weighs the functional analysis of P.V.R. Narasimha Rao, ch. 13 (functional.js): the yogakaraka, the
 // functional nature of the grahas in the main bhava, the yogadas and the baadhaka of the main bhava (details below).
 // And the avasthas (states) of the grahas of ch. 15 (avasthas.js).
@@ -27,17 +27,17 @@
 // The prayers are the traditional Navagraha stotra (one shloka per graha). Functional nature is PVR's Table 30
 // (ch. 13, functional.js), with Chandra by paksha where the table leaves her out; Rahu and Ketu, not in the table,
 // are treated as functional malefics here.
-import { vargaSign } from "./vargas.js?v=77";
-import { KARAKAS } from "./karakas.js?v=77";
-import { BHAVA_KARAKA } from "./conditions.js?v=77";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=77";
-import { argalaReadings } from "./argala.js?v=77";
-import { signOwner } from "./yogas.js?v=77";
-import { yogaEffects } from "./readings.js?v=77";
-import { advancedRajaYogas } from "./rajayogas.js?v=77";
-import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=77";
-import { avasthaReadings } from "./avasthas.js?v=77";
-import { groupLeader } from "./shadbala.js?v=77";
+import { vargaSign } from "./vargas.js?v=78";
+import { KARAKAS } from "./karakas.js?v=78";
+import { BHAVA_KARAKA } from "./conditions.js?v=78";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=78";
+import { argalaReadings } from "./argala.js?v=78";
+import { signOwner } from "./yogas.js?v=78";
+import { yogaEffects } from "./readings.js?v=78";
+import { advancedRajaYogas } from "./rajayogas.js?v=78";
+import { functionalNature, functionalAnalysis, baadhaka } from "./functional.js?v=78";
+import { avasthaReadings } from "./avasthas.js?v=78";
+import { groupLeader } from "./shadbala.js?v=78";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
@@ -105,7 +105,7 @@ const TOPIC_HOUSES = { Personality: [1], Appearance: [1], Enemies: [6], Travel: 
 // is then taken off, and the result rescaled (CAL._k) to the same spread. CAL is written by tools/verdict_calibrate.mjs.
 export const BANDS = [[1.3, "strong", "favourable"], [0.45, "good", "favourable, with minor setbacks"], [-0.45, "mixed", "mixed"],
   [-1.3, "weak", "difficult"], [-Infinity, "challenging", "very difficult"]];
-export const CAL = {"Education":[1.69,1.76], "Health":[2.73,2.51], "Wealth":[3.59,2.29], "Career":[4.55,3.42], "Business":[3,3.35], "Parents":[2.14,2.58], "Siblings":[4.12,2.24], "Housing":[1.99,3.83], "Vehicles":[3.28,4.14], "Marriage":[1.56,3.2], "Children":[2.6,2.95], "Other":[1.6,1.93], "Personality":[2.12,1.88], "Appearance":[1.73,1.8], "Enemies":[-0.75,1.86], "Travel":[1.02,1.07], "_k":0.82}; // topic -> [median, sd]
+export const CAL = {"Education":[1.69,1.76], "Health":[2.73,2.51], "Wealth":[3.59,2.29], "Career":[4.55,3.42], "Business":[3,3.35], "Parents":[2.14,2.58], "Siblings":[4.12,2.24], "Housing":[1.99,3.83], "Vehicles":[3.28,4.14], "Marriage":[1.56,3.2], "Children":[2.6,2.95], "Other":[1.6,1.93], "Personality":[2.37,1.91], "Appearance":[1.61,1.83], "Enemies":[-0.49,1.86], "Travel":[1.05,1.08], "_k":0.82}; // topic -> [median, sd]
 
 // What a serious affliction means for each topic, said plainly.
 const SERIOUS = { Marriage: "serious trouble in marriage — discord, separation, or the spouse's ill health",
@@ -234,6 +234,15 @@ export function topicVerdicts(chart, tables, opts = {}) {
           const good = benefics.has(p.id) || [3, 6, 11].includes(h), k = lead === null || p.id > 6 ? 1 : p.id === lead ? 1.5 : 0.75;
           v += k * (good ? 0.5 : -0.5);
           (good ? plus : minus).push(`D1: ${p.name} sits in H${h}${benefics.has(p.id) ? " (a benefic)" : good ? " (a malefic, helpful here)" : " (a malefic)"}${p.id === lead ? ", the strongest of its grahas by shadbala, so it leads the results" : ""}.`);
+        });
+        // The grahas aspecting the bhava count half as much as those in it (benefic +0.25, malefic -0.25, but +0.25
+        // in the 3rd, 6th and 11th); Rahu and Ketu together count once.
+        const sg = (chart.lagna.sign + h - 1) % 12, near = new Set(occ.map((p) => p.id));
+        chart.planets.filter((p) => p.house !== h && p.aspects.some((a) => a.sign === sg)).forEach((p) => {
+          if (p.id > 6 && near.has(p.id === 7 ? 8 : 7)) return; near.add(p.id);
+          const good = benefics.has(p.id) || [3, 6, 11].includes(h);
+          v += good ? 0.25 : -0.25;
+          (good ? plus : minus).push(`D1: ${p.name} aspects H${h}${benefics.has(p.id) ? " (a benefic)" : good ? " (a malefic, helpful here)" : " (a malefic)"}.`);
         });
         grahas.push(lord);
         return v;

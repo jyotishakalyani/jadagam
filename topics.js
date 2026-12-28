@@ -4,7 +4,7 @@
 // Dasa texts stay in their own tab, because they describe periods rather than the birth chart.
 // The "If ..." sentences of the Grahas in bhavas and Bhava lords readings are judged against the chart first
 // (conditions.js): kept as conclusions with their reasons when the condition holds, left out when it does not.
-import { judgeText, dusthanaLine, BHAVA_KARAKA } from "./conditions.js?v=77";
+import { judgeText, dusthanaLine, BHAVA_KARAKA } from "./conditions.js?v=78";
 
 export const TOPICS = [
   // Appearance: the body and looks. Personality: character traits only (fame and reputation go under Career).
@@ -49,7 +49,7 @@ export function byTopic(items, adjust = (t) => t) {
       for (const h of hits) {
         const m = out.get(h), key = s.toLowerCase();
         if (m.has(key)) { const e = m.get(key); if (!e.sources.includes(it.source)) e.sources.push(it.source); }
-        else m.set(key, { text: s, sources: [it.source] });
+        else m.set(key, { text: s, sources: [it.source], ...(it.neutral ? { neutral: true } : {}) });
       }
     }
   }
@@ -71,7 +71,7 @@ export function natalItems(chart, tables) {
   chart.dropped = 0;
   const lordOf = (h) => tables?.house_owners[(chart.lagna.sign + h - 1) % 12];
   pr.janma.forEach((j, n) => j.sections.forEach((s) =>
-    items.push({ text: s.text, source: `Janma rasi${n ? " (2)" : ""}: ${s.heading}`, fallback: HEADING_TOPIC[s.heading] || "Personality" })));
+    items.push({ text: s.text, source: `Janma rasi${n ? " (2)" : ""}: ${s.heading}${HEADING_TOPIC[s.heading] === "Appearance" ? " (Chandra's rasi: for the body the Lagna leads)" : ""}`, fallback: HEADING_TOPIC[s.heading] || "Personality" })));
   chart.planets.forEach((p, i) => {
     const t = pr.planetsInHouses[i];
     if (t) items.push({ text: judge(t.text, { subject: p.id, subjectWho: p.name, karaka: BHAVA_KARAKA[p.house], house: p.house }),

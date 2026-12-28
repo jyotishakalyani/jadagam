@@ -44,14 +44,67 @@ export const RASI_IND = [
     looks: "short, plump, large eyes, large eyebrows", nature: "lazy, emotional, timid, honest, irresolute, talkative, intuitive" },
 ];
 
-// Topic items from the Lagna rasi and Chandra's rasi: looks under Appearance, nature and guna under Personality.
+// The look of each graha (0 Surya ... 8 Ketu), after Parasara, Brihat Parasara Hora Sastra ch. 3 (the grahas'
+// natures), summarised in our own words. Rahu and Ketu are given for completeness: they rule no rasi here and
+// never lead by shadbala, so the page does not use them yet.
+export const GRAHA_LOOKS = [
+  "a square, medium build, reddish-brown eyes and thin hair on the head, with a warm, bilious constitution",
+  "a round, full body, a pleasant face, attractive eyes and a soft voice",
+  "a lean, compact, youthful body with a narrow waist, reddish eyes and a quick, fiery bearing",
+  "a well-formed, youthful body, a lively face and quick, witty speech",
+  "a large, heavy build, light-brown hair and eyes, and a dignified bearing",
+  "a charming, graceful look, large fine eyes and dark, curly hair",
+  "a lean, tall body, deep-set eyes, large teeth, coarse hair and a slow gait",
+  "a dark, smoky complexion and a lean, wiry frame",
+  "a smoky complexion like Rahu's, often with a scar or mark",
+];
+const GRAHA_BUILD = ["a square, medium build", "a round, full body", "a lean, compact body", "a youthful, lively build", "a large, heavy build",
+  "a graceful look and fine eyes", "a lean, tall body", "a dark, wiry frame", "a smoky complexion"]; // the gist of GRAHA_LOOKS
+export const BPHS = "Parasara, Brihat Parasara Hora Sastra, ch. 3";
+const NAMES9 = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
+const OWNER = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4]; // lord of each rasi, Mesha ... Meena
+
+// Appearance, led by the Lagna (the body is read from the Lagna; Chandra's rasi, in the Janma rasi texts, only adds
+// to it). In this order, each with a fixed topic so it opens the Appearance tab:
+//  1. the look of the Lagna rasi (PVR §2.3);
+//  2. the look of the Lagna lord (BPHS ch. 3), as clear as the lord is strong (its Real strength);
+//  3. the strongest graha in or aspecting the Lagna, when it is stronger than the Lagna lord by shadbala (the
+//     classics let the strongest influence on the Lagna shape the body; choosing by shadbala is the site's rule,
+//     as for the group leader of PVR §15.2);
+//  4. the navamsa Lagna and its lord, which the classics also read for the form (Brihat Jataka puts the body after
+//     the lord of the rising navamsa); given as a refinement.
+export function looksItems(chart, { vargaSign, groupLeader } = {}) {
+  const L = chart.lagna.sign, ll = OWNER[L], items = [], src = `${PVR_BOOK.split(",")[0]}, §2.3`;
+  const push = (text, source) => items.push({ text, source, topic: "Appearance", neutral: true }); // descriptions: never "outweighed"
+  if (RASI_IND[L].looks) push(`The Lagna is in ${RASI[L]}, which gives this look: ${RASI_IND[L].looks}.`, `Lagna rasi (${src})`);
+  const st = chart.real?.[ll], sc = st?.score;
+  const how = sc === undefined ? "" : sc >= 70 ? `; it is strong (Real strength ${sc}%), so its look shows clearly`
+    : sc >= 45 ? `; it is of moderate strength (Real strength ${sc}%), so its look blends with the Lagna rasi's`
+    : `; it is weak (Real strength ${sc}%), so its look shows only faintly and the Lagna rasi's look leads`;
+  push(`The Lagna lord ${NAMES9[ll]} gives ${GRAHA_LOOKS[ll]}${how}.`, `Lagna lord's look (${BPHS})`);
+  if (groupLeader) {
+    const inL = chart.planets.filter((p) => p.sign === L && p.id < 7).map((p) => p.id);
+    const asp = chart.planets.filter((p) => p.id < 7 && p.aspects.some((a) => a.sign === L)).map((p) => p.id);
+    const lead = groupLeader(chart, [ll, ...inL, ...asp]);
+    if (lead !== null && lead !== ll)
+      push(`${NAMES9[lead]}, which ${inL.includes(lead) ? "sits in" : "aspects"} the Lagna and is stronger than the Lagna lord by shadbala, also shapes the look: ${GRAHA_LOOKS[lead]}.`,
+        `Strongest influence on the Lagna (${BPHS}; chosen by shadbala, the site's rule)`);
+  }
+  if (vargaSign) {
+    const n = vargaSign(9, L, chart.lagna.deg), nl = OWNER[n];
+    push(`The navamsa Lagna is in ${RASI[n]}${RASI_IND[n].looks ? ` (${RASI_IND[n].looks})` : ""}, ruled by ${NAMES9[nl]}${nl === ll ? ", the Lagna lord itself, which confirms its look" : `, which adds ${GRAHA_BUILD[nl]}`}; the navamsa refines the look given by the rasi chart.`,
+      `Navamsa Lagna (${src}; ${BPHS})`);
+  }
+  return items;
+}
+
+// Topic items from the Lagna rasi and Chandra's rasi: nature, nature and guna under Personality.
 // (Reading the Lagna rasi for the body and nature, and Chandra's rasi for the mind, is the usual practice; the
 // words are the book's indications for those rasis.)
 const RASI = ["Mesha", "Vrishabha", "Mithuna", "Kataka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanus", "Makara", "Kumbha", "Meena"];
 export function pvrItems(chart) {
   const L = chart.lagna.sign, M = chart.planets[1].sign, src = `${PVR_BOOK.split(",")[0]}, §2.2.7 and §2.3`, items = [];
   const g = (s) => GUNA[RASI_GUNA[s]];
-  if (RASI_IND[L].looks) items.push({ text: `The Lagna is in ${RASI[L]}, which indicates this look: ${RASI_IND[L].looks}.`, source: `Lagna rasi (${src})`, fallback: "Appearance" });
   items.push({ text: `The Lagna is in ${RASI[L]}, a ${g(L).adj} rasi (${g(L).meaning}); its nature is ${RASI_IND[L].nature}.`, source: `Lagna rasi (${src})`, fallback: "Personality" });
   items.push({ text: `Chandra, the mind, is in ${RASI[M]}, a ${g(M).adj} rasi (${g(M).meaning}); its nature is ${RASI_IND[M].nature}.`, source: `Chandra's rasi (${src})`, fallback: "Personality" });
   // The nature of the Lagna lord by its element (§3.2.8): applying it to the Lagna lord is this site's use.

@@ -32,12 +32,12 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH10 | all | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
-Last run 2026-12-26: topics and flags 16/34 as expected; events 14/18 hit (13.5 expected by luck).
+Last run 2026-12-28: topics and flags 16/34 as expected; events 14/18 hit (13.5 expected by luck).
 
 | Id | Status | What the run found |
 |---|---|---|
 | SH1 | open | Sri Aurobindo Parents: good, expected mixed/mixed-/weak/challenging |
-| SH2 | fixed | Sri Aurobindo Enemies flag: caution |
+| SH2 | fixed | Sri Aurobindo Enemies flag: serious |
 | SH3 | open | Sri Aurobindo Parents flag: none |
 | SH4 | fixed | Sri Aurobindo Marriage: weak, expected weak/challenging |
 | SH5 | open | Sri Aurobindo Other: good, expected strong |
@@ -49,7 +49,7 @@ Last run 2026-12-26: topics and flags 16/34 as expected; events 14/18 hit (13.5 
 | SH11 | open | Mohandas Gandhi father's death: Shukra–Mangal |
 | SH12 | open | Mohandas Gandhi six-year prison sentence: Mangal–Chandra |
 | SH13 | open | 14 of 18 hits against 13.5 by luck |
-| SH14 | open | Sri Aurobindo Enemies: mixed+, expected mixed-/weak/challenging |
+| SH14 | open | Sri Aurobindo Enemies: mixed, expected mixed-/weak/challenging |
 | SH15 | open | Ronald Reagan Wealth: challenging, expected strong/good/mixed+ |
 | SH16 | open | Ronald Reagan Children: weak, expected mixed/mixed-/mixed+ |
 | SH17 | fixed | Ronald Reagan Health: mixed, expected strong/good/mixed+/mixed |

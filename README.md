@@ -66,7 +66,7 @@ The download and the printout show every tab of every section.
 | `vargas.js` | Divisional charts D2–D60: a port of PyJHora's varga functions in `charts.py`, default method for each |
 | `vargaread.js` | Readings from the divisional charts, by area of life (the site's own rule-based synthesis) |
 | `lifeline.js` | Life predictions by age for each area (past, now, coming), from the dasa periods |
-| `pvr.js` | Rasi and graha qualities from P.V.R. Narasimha Rao's book, and the readings built on them |
+| `pvr.js` | Rasi and graha qualities from P.V.R. Narasimha Rao's book, and the readings built on them; the look of each graha after Parasara (BPHS ch. 3), for the Appearance readings led by the Lagna, its lord, the strongest graha on the Lagna and the navamsa Lagna |
 | `yogas.js` | Yogas, Raja yogas and doshas: a line-by-line port of PyJHora's `yoga.py`, `raja_yoga.py` and `dosha.py` for the rasi chart |
 | `rajayogas.js` | PVR's further Raja yogas and Raja sambandha yogas (§11.7.3, §11.8), from the book, with their reading for today |
 | `readings.js` | Turns the yogas, doshas, combust/retrograde grahas and the period outlook into readings |
