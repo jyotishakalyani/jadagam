@@ -1,31 +1,31 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=78";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=79";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=78";
-import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=78";
-import { subathuvam } from "./subathuvam.js?v=78";
-import { genderize } from "./gender.js?v=78";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=78";
-import { findYogas } from "./yogas.js?v=78";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=78";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=78";
-import { pvrItems, looksItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=78";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=78";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=78";
-import { judgeGrahas } from "./conditions.js?v=78";
-import { shadbala, BALA_NAMES, groupLeader } from "./shadbala.js?v=78";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=78";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=78";
-import { argalaReadings } from "./argala.js?v=78";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=78";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=78";
-import { AREAS } from "./vargaread.js?v=78";
-import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=78";
-import { periodReading, strengthWord } from "./periods.js?v=78";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=78";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=78";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=78";
-import { jaimini, JAREAS } from "./jaimini.js?v=78";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=78";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=79";
+import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=79";
+import { subathuvam } from "./subathuvam.js?v=79";
+import { genderize } from "./gender.js?v=79";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=79";
+import { findYogas } from "./yogas.js?v=79";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=79";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=79";
+import { pvrItems, looksItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=79";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=79";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=79";
+import { judgeGrahas } from "./conditions.js?v=79";
+import { shadbala, BALA_NAMES, groupLeader } from "./shadbala.js?v=79";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=79";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=79";
+import { argalaReadings } from "./argala.js?v=79";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=79";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=79";
+import { AREAS } from "./vargaread.js?v=79";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=79";
+import { periodReading, strengthWord } from "./periods.js?v=79";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=79";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=79";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=79";
+import { jaimini, JAREAS } from "./jaimini.js?v=79";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=79";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -71,9 +71,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=78").then((r) => r.json()),
-      fetch("data/predictions.json?v=78").then((r) => r.json()),
-      fetch("data/yogas.json?v=78").then((r) => r.json()),
+      fetch("data/tables.json?v=79").then((r) => r.json()),
+      fetch("data/predictions.json?v=79").then((r) => r.json()),
+      fetch("data/yogas.json?v=79").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -929,15 +929,15 @@ function drawRings(rows, s, real = {}) {
 // Places for n markers inside one bhava's 30° slice: rows from the rim inward, each marker wholly inside the slice, so
 // markers never overlap, within a bhava or across two. The markers shrink only when they do not all fit.
 // Returns [{ r, off (degrees from the middle of the bhava), m (marker size, 1 = full) }].
-function wheelSpots(n) {
+function wheelSpots(n, half = 15) { // half: half the bhava's width in degrees
   if (n === 1) return [{ r: 138, off: 0, m: 1 }];
   const deg = 180 / Math.PI;
   for (const m of [1, 0.78, 0.62, 0.5]) {
     const R = 19 * m, out = []; // 19: the marker with its strength ring
-    for (let r = 167 - R; r > 50 && R / r < Math.sin(15 / deg) && out.length < n; r -= 2 * R + 1) {
-      const own = Math.asin(R / r) * deg, half = 15 - own, room = 1 + Math.floor((2 * half) / (2 * own * 1.01));
+    for (let r = 167 - R; r > 50 && R / r < Math.sin(half / deg) && out.length < n; r -= 2 * R + 1 + 9 * m) { // + 9m: room for the lordship label
+      const own = Math.asin(R / r) * deg, room0 = half - own, room = 1 + Math.floor((2 * room0) / (2 * own * 1.01));
       const k = Math.min(room, n - out.length);
-      for (let i = 0; i < k; i++) out.push({ r, off: k > 1 ? -half + (2 * half * i) / (k - 1) : 0, m });
+      for (let i = 0; i < k; i++) out.push({ r, off: k > 1 ? -room0 + (2 * room0 * i) / (k - 1) : 0, m });
     }
     if (out.length === n || m === 0.5) return out;
   }
@@ -945,7 +945,13 @@ function wheelSpots(n) {
 function drawWheel() {
   const host = $("#wheel"), s = sel(), strength = chart.real; // the Real strength of the Graha condition panel, Rahu and Ketu included
   const W = 460, c = W / 2, R0 = 172, R1 = 218, RT = 168;
-  const rad = (h, off = 0) => ((-90 + (h - 1) * 30 + off) * Math.PI) / 180;
+  // A bhava holding three or more grahas is widened (each graha past two adds 40% of a plain bhava) and the others
+  // narrowed to make room, so its grahas keep their full size; with no crowded bhava every bhava is 30°.
+  const cnt = Array(13).fill(0); chart.planets.forEach((p) => cnt[p.house]++);
+  const wt = (h) => 1 + 0.4 * Math.max(0, cnt[h] - 2), tot = Array.from({ length: 12 }, (_, i) => wt(i + 1)).reduce((a, b) => a + b, 0);
+  const span = [0], mid = [0];
+  for (let h = 1; h <= 12; h++) { span[h] = (360 * wt(h)) / tot; mid[h] = h === 1 ? -90 : mid[h - 1] + (span[h - 1] + span[h]) / 2; }
+  const rad = (h, off = 0) => ((mid[h] + off) * Math.PI) / 180;
   const pt = (r, a) => [c + r * Math.cos(a), c + r * Math.sin(a)];
   const svg = el("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": "Drishti wheel" });
   const byHouse = {}; chart.rasis.forEach((r) => (byHouse[r.house] = r));
@@ -957,7 +963,7 @@ function drawWheel() {
   if (s && s.sign !== undefined) { const r = chart.rasis[s.sign]; litH = new Set([r.house]); litG = new Set([...r.aspected_by.map((a) => a.id), ...chart.planets.filter((p) => p.sign === s.sign).map((p) => p.id)]); }
   // Bhava ring
   for (let h = 1; h <= 12; h++) {
-    const r = byHouse[h], a0 = rad(h, -15), a1 = rad(h, 15);
+    const r = byHouse[h], a0 = rad(h, -span[h] / 2), a1 = rad(h, span[h] / 2);
     const [x0, y0] = pt(R1, a0), [x1, y1] = pt(R1, a1), [x2, y2] = pt(R0, a1), [x3, y3] = pt(R0, a0);
     const g = el("g", { "data-sign": r.sign, class: "hit", opacity: litH && !litH.has(h) ? 0.4 : 1 });
     g.append(el("path", { d: `M${x0},${y0} A${R1},${R1} 0 0 1 ${x1},${y1} L${x2},${y2} A${R0},${R0} 0 0 0 ${x3},${y3} Z`,
@@ -972,7 +978,7 @@ function drawWheel() {
   const pos = {};
   for (let h = 1; h <= 12; h++) {
     const here = chart.planets.filter((p) => p.house === h), n = here.length;
-    const spots = wheelSpots(n);
+    const spots = wheelSpots(n, span[h] / 2);
     here.forEach((p, i) => { const q = spots[i]; pos[p.id] = { a: rad(h, q.off), r: q.r, xy: pt(q.r, rad(h, q.off)), m: q.m }; });
   }
   // Aspect curves (drawn under the markers).
