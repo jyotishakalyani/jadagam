@@ -3,15 +3,15 @@
 //   node tools/verdict_calibrate.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=76";
-import { findYogas } from "../yogas.js?v=76";
-import { combustRetro, periodOutlook } from "../readings.js?v=76";
-import { judgeGrahas } from "../conditions.js?v=76";
-import { applyRealStrength } from "../strength.js?v=76";
-import { shadbala } from "../shadbala.js?v=76";
-import { topicVerdicts } from "../verdicts.js?v=76";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=76";
-import { vargaReadings } from "../vargaread.js?v=76";
+import { Engine } from "../engine.js?v=77";
+import { findYogas } from "../yogas.js?v=77";
+import { combustRetro, periodOutlook } from "../readings.js?v=77";
+import { judgeGrahas } from "../conditions.js?v=77";
+import { applyRealStrength } from "../strength.js?v=77";
+import { shadbala } from "../shadbala.js?v=77";
+import { topicVerdicts } from "../verdicts.js?v=77";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=77";
+import { vargaReadings } from "../vargaread.js?v=77";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();

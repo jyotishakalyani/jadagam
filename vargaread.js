@@ -21,10 +21,10 @@
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=76";
-import { lifeStory } from "./lifeline.js?v=76";
-import { markOfReal } from "./strength.js?v=76";
-import { groupLeader } from "./shadbala.js?v=76";
+import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=77";
+import { lifeStory } from "./lifeline.js?v=77";
+import { markOfReal } from "./strength.js?v=77";
+import { groupLeader } from "./shadbala.js?v=77";
 import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
