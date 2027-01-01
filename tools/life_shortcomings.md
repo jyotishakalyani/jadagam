@@ -10,7 +10,7 @@ makes one chart come out right; check that the grading over the 60 reference cha
 
 | Id | Found on | Shortcoming | Likely cause |
 |---|---|---|---|
-| SH1 | Sri Aurobindo | Parents comes out favourable, with minor setbacks. In life his mother was insane, and he was parted from both parents at 7 and lost his father while abroad. | The exalted 9th lord Guru in the Lagna outweighs Chandra, the karaka of the mother, afflicted by Shani in H6. The karakas of the parents weigh too little against the bhava lords. |
+| SH1 | Sri Aurobindo | Parents comes out favourable, with minor setbacks. In life his mother was insane, and he was parted from both parents at 7 and lost his father while abroad. | The exalted 9th lord Guru in the Lagna outweighs Chandra, the karaka of the mother, afflicted by Shani in H6. The karakas of the parents weigh too little against the bhava lords. Update 2027-01-01: natural karakas now weigh as much as the bhava lords (BPHS), but Parents did not move, because the Real strength rates Chandra 99% (strong) despite Shani's affliction in H6; the affliction of the mother's karaka needs to count in its strength. |
 | SH2 | Sri Aurobindo | No serious or caution flag for Enemies, though he was arrested and spent a year in jail. | The Lagna lord Chandra with the 8th lord Shani in H6 is not a flag: the rules fire only for a graha that is outright weak, and Chandra scores moderate. |
 | SH3 | Sri Aurobindo | No flag for Parents, though his mother was insane. | Same as SH2: Chandra, the karaka of the mother, is afflicted in a dusthana but scores moderate. |
 | SH4 | Sri Aurobindo | (Fixed by the arudha padas: Ketu in the 2nd and Rahu in the 8th from the upapada.) Marriage was only mixed, leaning difficult; in life the couple were apart after 1910 and never met again. | The 7th lord Shani in H6 and Mangal aspecting H7 are outweighed by the Dara karaka Surya exalted in the D9. |
@@ -32,7 +32,7 @@ makes one chart come out right; check that the grading over the 60 reference cha
 | SH10 | all | The timing lines quote today's transits (2026 and later) even for a native who has died. | The site has no date of death and reads transits from today. |
 
 <!-- status:start -->
-Last run 2026-12-28: topics and flags 16/34 as expected; events 14/18 hit (13.5 expected by luck).
+Last run 2027-01-01: topics and flags 17/34 as expected; events 14/18 hit (13.5 expected by luck).
 
 | Id | Status | What the run found |
 |---|---|---|
@@ -40,7 +40,7 @@ Last run 2026-12-28: topics and flags 16/34 as expected; events 14/18 hit (13.5 
 | SH2 | fixed | Sri Aurobindo Enemies flag: serious |
 | SH3 | open | Sri Aurobindo Parents flag: none |
 | SH4 | fixed | Sri Aurobindo Marriage: weak, expected weak/challenging |
-| SH5 | open | Sri Aurobindo Other: good, expected strong |
+| SH5 | fixed | Sri Aurobindo Other: strong, expected strong |
 | SH6 | open | Sri Aurobindo Career: weak, expected mixed/mixed+/good/strong |
 | SH7 | open | Mohandas Gandhi Parents: good, expected mixed/mixed-/weak/challenging |
 | SH8 | open | Mohandas Gandhi Other: good, expected strong |
@@ -51,7 +51,7 @@ Last run 2026-12-28: topics and flags 16/34 as expected; events 14/18 hit (13.5 
 | SH13 | open | 14 of 18 hits against 13.5 by luck |
 | SH14 | open | Sri Aurobindo Enemies: mixed, expected mixed-/weak/challenging |
 | SH15 | open | Ronald Reagan Wealth: challenging, expected strong/good/mixed+ |
-| SH16 | open | Ronald Reagan Children: weak, expected mixed/mixed-/mixed+ |
+| SH16 | open | Ronald Reagan Children: challenging, expected mixed/mixed-/mixed+ |
 | SH17 | fixed | Ronald Reagan Health: mixed, expected strong/good/mixed+/mixed |
 | SH18 | open | Ronald Reagan Enemies: strong, expected mixed/mixed+/mixed- |
 | SH19 | open | Ronald Reagan becomes President: Shani–Shani |

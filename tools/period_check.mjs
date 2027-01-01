@@ -4,17 +4,17 @@
 //   node tools/period_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=79";
-import { findYogas } from "../yogas.js?v=79";
-import { judgeGrahas } from "../conditions.js?v=79";
-import { shadbala } from "../shadbala.js?v=79";
-import { grahaStrength, realStrength } from "../strength.js?v=79";
-import { subathuvam } from "../subathuvam.js?v=79";
-import { functionalAnalysis } from "../functional.js?v=79";
-import { relations } from "../pvr.js?v=79";
-import { longevity } from "../longevity.js?v=79";
-import { vimsottariReading } from "../dasas.js?v=79";
-import { splitResults, periodReading } from "../periods.js?v=79";
+import { Engine } from "../engine.js?v=80";
+import { findYogas } from "../yogas.js?v=80";
+import { judgeGrahas } from "../conditions.js?v=80";
+import { shadbala } from "../shadbala.js?v=80";
+import { grahaStrength, realStrength } from "../strength.js?v=80";
+import { subathuvam } from "../subathuvam.js?v=80";
+import { functionalAnalysis } from "../functional.js?v=80";
+import { relations } from "../pvr.js?v=80";
+import { longevity } from "../longevity.js?v=80";
+import { vimsottariReading } from "../dasas.js?v=80";
+import { splitResults, periodReading } from "../periods.js?v=80";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const tables = read("../data/tables.json"), texts = read("../data/predictions.json");

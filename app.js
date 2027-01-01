@@ -1,31 +1,31 @@
-import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=79";
+import { advancedRajaYogas, PVR11 } from "./rajayogas.js?v=80";
 import SwissEph from "./vendor/swisseph-wasm/src/swisseph.js";
-import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=79";
-import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=79";
-import { subathuvam } from "./subathuvam.js?v=79";
-import { genderize } from "./gender.js?v=79";
-import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=79";
-import { findYogas } from "./yogas.js?v=79";
-import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=79";
-import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=79";
-import { pvrItems, looksItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=79";
-import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=79";
-import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=79";
-import { judgeGrahas } from "./conditions.js?v=79";
-import { shadbala, BALA_NAMES, groupLeader } from "./shadbala.js?v=79";
-import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=79";
-import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=79";
-import { argalaReadings } from "./argala.js?v=79";
-import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=79";
-import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=79";
-import { AREAS } from "./vargaread.js?v=79";
-import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=79";
-import { periodReading, strengthWord } from "./periods.js?v=79";
-import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=79";
-import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=79";
-import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=79";
-import { jaimini, JAREAS } from "./jaimini.js?v=79";
-import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=79";
+import { Engine, PLANETS, RASIS, NAKSHATRAS } from "./engine.js?v=80";
+import { grahaStrength, applyRealStrength, CONDITIONS } from "./strength.js?v=80";
+import { subathuvam } from "./subathuvam.js?v=80";
+import { genderize } from "./gender.js?v=80";
+import { byTopic, natalItems, TOPIC_NAMES } from "./topics.js?v=80";
+import { findYogas } from "./yogas.js?v=80";
+import { vargaSign, VARGAS, PLANE, PLANE_ABOUT } from "./vargas.js?v=80";
+import { vargaReadings, vargaTopicItems } from "./vargaread.js?v=80";
+import { pvrItems, looksItems, RASI_GUNA, GUNA, RASI_DIRECTION, GRAHA_PVR, MOOD, moods, relations, COMPOUND } from "./pvr.js?v=80";
+import { charaKarakas, karakasByGraha, karakaItems, sthiraKarakas } from "./karakas.js?v=80";
+import { yogaReadings, combustRetro, periodOutlook, topicItems } from "./readings.js?v=80";
+import { judgeGrahas } from "./conditions.js?v=80";
+import { shadbala, BALA_NAMES, groupLeader } from "./shadbala.js?v=80";
+import { topicVerdicts, standing, PVR34 } from "./verdicts.js?v=80";
+import { arudhaReadings, bhavaArudhas } from "./arudhas.js?v=80";
+import { argalaReadings } from "./argala.js?v=80";
+import { avasthaReadings, AGE, SAYANAADI, MOODS, SOUNDS, CHESHTA, nameSound } from "./avasthas.js?v=80";
+import { functionalAnalysis, functionalReadings, relativeLagnas, areaBaadhakas, functionalItems, baadhaka, baadhakaHarm, baadhakaSays, PVR13 } from "./functional.js?v=80";
+import { AREAS } from "./vargaread.js?v=80";
+import { dasaAnalysis, combine, PVR16, narayanaReading, rasiStrength, strengthSays } from "./dasas.js?v=80";
+import { periodReading, strengthWord } from "./periods.js?v=80";
+import { rasiDasaAnalysis, dasaSetAt, grahaHouses, grahaDasaScore, PVR19 } from "./rasidasas.js?v=80";
+import { longevityItems, describeMaraka, SPAN_YEARS, PVR14 } from "./longevity.js?v=80";
+import { transitNow, stretchTone, stretchText, stretchDues, AREAS4, toneOf, murthiOf, MURTHI_ABOUT, PVR25 } from "./transits.js?v=80";
+import { jaimini, JAREAS } from "./jaimini.js?v=80";
+import { chartAshtakavarga, savReadings, transitBindus, natalBav, muhurtaRasis, areaSav, ashtakavargaItems, savLevel, bavLevel, PVR12 } from "./ashtakavarga.js?v=80";
 
 const $ = (s) => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -71,9 +71,9 @@ async function start() {
   try {
     const swe = new SwissEph();
     const [tables, texts, ytexts] = await Promise.all([
-      fetch("data/tables.json?v=79").then((r) => r.json()),
-      fetch("data/predictions.json?v=79").then((r) => r.json()),
-      fetch("data/yogas.json?v=79").then((r) => r.json()),
+      fetch("data/tables.json?v=80").then((r) => r.json()),
+      fetch("data/predictions.json?v=80").then((r) => r.json()),
+      fetch("data/yogas.json?v=80").then((r) => r.json()),
       swe.initSwissEph(),
     ]);
     engine = new Engine(swe, tables, texts);
@@ -1352,7 +1352,7 @@ function rajaTopicItems(chart) {
 const LEAN = { strong: ["Strong support", "#1b6b2d", "#d3f9d8"], good: ["Supported", "#2b7a3d", "#e6f6dc"],
   mixed: ["Mixed", "#7a6a12", "#fbf6d8"], weak: ["Needs effort", "#9a4b00", "#fff0e0"], challenging: ["Challenging", "#a51d1d", "#ffe3e3"] };
 const AREA_NOTE = "For each area of life, the rasi chart is read first, then the divisional chart for that area, then the strength of the grahas involved, the dasa periods and the transits, as Parashari practice advises: a divisional chart is never read on its own. Each step is shown, with every factor counted. This is the site's own synthesis of standard rules, not a PyJHora feature, and it is general in nature.";
-const AREA_RULES = "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); in the rasi chart the lord and the karakas count by their Real strength (61% is neutral), which already holds their placement and combustion, so these count once; in the divisional charts by dignity, from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time.";
+const AREA_RULES = "Rules used: a bhava is helped when its lord sits in a kendra or trikona and weakened in a dusthana (6, 8, 12); in the rasi chart the lord and the karakas count by their Real strength (61% is neutral), which already holds their placement and combustion, so these count once — a natural karaka as much as the bhava lord (BPHS reads them together), a chara or sthira karaka half; in the divisional charts by dignity, from exalted to debilitated (PyJHora's table); benefics in or aspecting a bhava help, malefics hurt except in the 3rd, 6th and 11th; vargottama strengthens and combustion weakens; the natal lords and karakas are also judged in the divisional chart, which qualifies but never replaces the rasi chart; a dasa brings up the matters of the bhavas its lord owns or occupies, or of which it is karaka; Guru's transit over or aspecting a bhava supports it, Shani's brings pressure. Higher divisional charts (D24, D30) change with a few minutes of birth time.";
 // The reading of one area of life from the rasi chart and its divisional chart (vargaread.js), for its tab in Life areas.
 function areaView(a) {
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };

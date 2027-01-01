@@ -14,17 +14,17 @@
 //  - Vargottama (same rasi in D1 and D9) strengthens a graha. A combust graha is weakened.
 //  - In the D1 the Real strength of a graha (strength.js, 0-100%) stands for its dignity, its bhava from the Lagna and its
 //    combustion (each counted once), as it holds them with the nakshatra
-//    lord, navamsa, shadbala and influences: 61% counts 0, 100% +2.5, 0% -3.8 (markOfReal); half
-//    for a karaka. The vargas keep dignity, as the Real strength is of the rasi chart.
+//    lord, navamsa, shadbala and influences: 61% counts 0, 100% +2.5, 0% -3.8 (markOfReal); as much
+//    for a natural karaka as for a bhava lord (BPHS reads them together), half for a chara or sthira karaka. The vargas keep dignity, as the Real strength is of the rasi chart.
 //  - The D1 promise counts most; the varga confirms, refines or qualifies it (weight 0.7 against 1). Scores are
 //    averaged per bhava read. Leaning: 2.5 or more strong, 0.75 good, above -0.75 mixed, above -2.5 weak, else challenging.
 //  - A dasa or bhukti brings up a matter when its lord owns or occupies the matter's bhava in D1, or is its karaka.
 //  - Guru transiting a bhava or aspecting it supports it; Shani doing so brings pressure, delay and responsibility.
 import { vargaSign } from "./vargas.js";
-import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=79";
-import { lifeStory } from "./lifeline.js?v=79";
-import { markOfReal } from "./strength.js?v=79";
-import { groupLeader } from "./shadbala.js?v=79";
+import { charaKarakas, KARAKAS, STHIRA, sthiraKarakas } from "./karakas.js?v=80";
+import { lifeStory } from "./lifeline.js?v=80";
+import { markOfReal } from "./strength.js?v=80";
+import { groupLeader } from "./shadbala.js?v=80";
 import { RASI_DIRECTION, PVR_BOOK, RASI_IND, GRAHA_PVR, TASTE_CAUTION } from "./pvr.js";
 
 const NAMES = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani", "Rahu", "Ketu"];
@@ -189,9 +189,13 @@ export function vargaReadings(chart, tables) {
     const d1 = A.houses.map((h) => readHouse(D1, h, "D1", "D1"));
     const kar = karakas.map((id) => {
       const h = D1.house(id), [dw, ds] = dig(id, D1.signs[id]);
-      if (strong(id) !== null) add("D1", strong(id) * 0.5, `D1: the ${karName(id)} ${NAMES[id]} is ${says(id)}, ${dw}${combust.has(id) ? ", combust" : ""}.`);
-      else add("D1", ds * 0.5, `D1: the ${karName(id)} ${NAMES[id]} is ${dw}.`);
-      if (strong(id) === null && combust.has(id)) add("D1", -0.25, `D1: the ${karName(id)} ${NAMES[id]} is combust.`);
+      // BPHS judges each bhava by its lord and its natural karaka together (the 4th lord and Chandra for the mother,
+      // the 5th lord and Guru for children), so a natural karaka weighs as much as a bhava lord. The chara and sthira
+      // karakas, for which BPHS sets no weight against them, count half.
+      const kw = natural.includes(id) ? 1 : 0.5;
+      if (strong(id) !== null) add("D1", strong(id) * kw, `D1: the ${karName(id)} ${NAMES[id]} is ${says(id)}, ${dw}${combust.has(id) ? ", combust" : ""}.`);
+      else add("D1", ds * kw, `D1: the ${karName(id)} ${NAMES[id]} is ${dw}.`);
+      if (strong(id) === null && combust.has(id)) add("D1", -0.5 * kw, `D1: the ${karName(id)} ${NAMES[id]} is combust.`);
       const roles = [natural.includes(id) && KAR_OF[A.key] && KAR_OF[A.key][id], ...(charaOf[id] || []).map((key) => `${KARAKAS.find((k) => k.key === key).name}, ${key}`),
         sthiraOf[id] && `sthira karaka of ${list(sthiraOf[id])}`].filter(Boolean);
       let t = `${NAMES[id]}${roles.length ? ` (${roles.join("; ")})` : ""} in H${h} (${RASI[D1.signs[id]]}), ${dw}${combust.has(id) ? ", combust" : ""}${chart.planets[id].retro ? ", retrograde" : ""}.`;

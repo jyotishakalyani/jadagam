@@ -6,13 +6,13 @@
 //   node tools/rasidasa_check.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=79";
-import { findYogas } from "../yogas.js?v=79";
-import { functionalAnalysis } from "../functional.js?v=79";
-import { charaKarakas, sthiraKarakas } from "../karakas.js?v=79";
-import { longevity } from "../longevity.js?v=79";
-import { bhavaArudhas } from "../arudhas.js?v=79";
-import { sreeLagna, kendradi, sudasa, drig, niryaanaShoola, shoola, ayurDasas, kalachakra, kalachakraStart, rasiDasaAnalysis } from "../rasidasas.js?v=79";
+import { Engine } from "../engine.js?v=80";
+import { findYogas } from "../yogas.js?v=80";
+import { functionalAnalysis } from "../functional.js?v=80";
+import { charaKarakas, sthiraKarakas } from "../karakas.js?v=80";
+import { longevity } from "../longevity.js?v=80";
+import { bhavaArudhas } from "../arudhas.js?v=80";
+import { sreeLagna, kendradi, sudasa, drig, niryaanaShoola, shoola, ayurDasas, kalachakra, kalachakraStart, rasiDasaAnalysis } from "../rasidasas.js?v=80";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const swe = new SwissEph(); await swe.initSwissEph();
