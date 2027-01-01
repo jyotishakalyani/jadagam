@@ -4,7 +4,7 @@
 // (before 26 Dec 2026), and the page's percentage, which holds the subathuvam points.
 //   node tools/guruji_strength_check.mjs [root of another copy of the site]
 import { readFileSync } from "node:fs";
-const B = process.argv[2] ? `file:///${process.argv[2]}/` : new URL("../", import.meta.url).href, imp = (f) => import(`${B}${f}.js?v=80`), read = (p) => JSON.parse(readFileSync(new URL(B + p)));
+const B = process.argv[2] ? `file:///${process.argv[2]}/` : new URL("../", import.meta.url).href, imp = (f) => import(`${B}${f}.js?v=81`), read = (p) => JSON.parse(readFileSync(new URL(B + p)));
 const S = (await import(B + "vendor/swisseph-wasm/src/swisseph.js")).default, [{ Engine }, { findYogas }, { combustRetro }, { judgeGrahas }, { shadbala }, st, { subathuvam }] = await Promise.all(["engine", "yogas", "readings", "conditions", "shadbala", "strength", "subathuvam"].map(imp));
 const swe = new S(); await swe.initSwissEph(); const T = read("data/tables.json"), e = new Engine(swe, T, read("data/predictions.json"));
 const N = ["Surya", "Chandra", "Mangal", "Budha", "Guru", "Shukra", "Shani"], LOST = [0, 35], NOGOOD = [0, 60], PART = [30, 75], STRONG = [70, 100], TOP = [85, 100];

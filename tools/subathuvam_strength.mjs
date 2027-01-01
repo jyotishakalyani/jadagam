@@ -11,17 +11,17 @@
 //   node tools/subathuvam_strength.mjs
 import { readFileSync } from "node:fs";
 import SwissEph from "../vendor/swisseph-wasm/src/swisseph.js";
-import { Engine } from "../engine.js?v=80";
-import { findYogas } from "../yogas.js?v=80";
-import { judgeGrahas } from "../conditions.js?v=80";
-import { shadbala } from "../shadbala.js?v=80";
-import { grahaStrength, realStrength } from "../strength.js?v=80";
-import { subathuvam } from "../subathuvam.js?v=80";
-import { functionalAnalysis } from "../functional.js?v=80";
-import { relations } from "../pvr.js?v=80";
-import { longevity } from "../longevity.js?v=80";
-import { vimsottariReading } from "../dasas.js?v=80";
-import { periodTone } from "../periods.js?v=80";
+import { Engine } from "../engine.js?v=81";
+import { findYogas } from "../yogas.js?v=81";
+import { judgeGrahas } from "../conditions.js?v=81";
+import { shadbala } from "../shadbala.js?v=81";
+import { grahaStrength, realStrength } from "../strength.js?v=81";
+import { subathuvam } from "../subathuvam.js?v=81";
+import { functionalAnalysis } from "../functional.js?v=81";
+import { relations } from "../pvr.js?v=81";
+import { longevity } from "../longevity.js?v=81";
+import { vimsottariReading } from "../dasas.js?v=81";
+import { periodTone } from "../periods.js?v=81";
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8")), tables = read("../data/tables.json"), swe = new SwissEph(); await swe.initSwissEph();
 const engine = new Engine(swe, tables, read("../data/predictions.json")), data = read("./life_events.json"), rows = [], KS = ["old", "new"];
 const mk = (input) => { const c = engine.chart(input); c.found = findYogas(c, tables); c.fa = functionalAnalysis(c, tables); c.shadbala = shadbala(engine, c); c.judged = judgeGrahas(c, tables, { shadbala: c.shadbala?.grahas });

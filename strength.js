@@ -4,7 +4,7 @@
 // Graha ids: 0 Surya, 1 Chandra, 2 Mangal, 3 Budha, 4 Guru, 5 Shukra, 6 Shani (7 Rahu, 8 Ketu: not covered by the book).
 // Rasi numbers: 0 Mesha ... 11 Meena.
 
-import { subathuvam } from "./subathuvam.js?v=80";
+import { subathuvam } from "./subathuvam.js?v=81";
 
 export const BOOK_RULES = {
   // Exalted from 0° up to `upto`°; debilitated in the 7th rasi from it, same degrees.
@@ -129,7 +129,26 @@ export function grahaStrength(chart, R = BOOK_RULES) {
 // Rahu and Ketu, which the book leaves out, start 20 below the dignity scale (exalted 80 ... debilitated 0), so that
 // the other terms can still tell one node from another.
 // PVR (ch. 7): for a lord of only the 6th, 8th or 12th a low real strength is good for its bhava; a note says so.
-export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5, light: 8, combust: 10, giver: 12 };
+export const REAL_WEIGHTS = { placeUp: 8, placeDown: 12, star: 8, navamsa: 10, vargottama: 8, bala: 32 / 3, influence: 8, cap: 16, severe: 5, light: 8, combust: 10, giver: 12, afflict: 8 };
+// Affliction by BPHS: a malefic in the same rasi as a graha, or aspecting it, afflicts it whatever the degrees between them, and an
+// afflicted graha loses strength. Subathuvam (after Aditya Guruji) lets off a malefic about 15 degrees away or one that is itself
+// subathuva; so each afflicting malefic still takes at least W.afflict points times its weight below (Shani, Rahu full; Mangal, Ketu
+// three quarters; Surya, a malefic Chandra or Budha half), less the harm subathuvam already charges for it, so nothing counts twice.
+// Severe affliction (conditions.js) takes W.severe more when the light does not already grade it harmful. At most W.cap in all.
+// Surya with Budha is not counted (Budha-Aditya; Budha's combustion is counted already). The points are the site's own.
+const AFFLICT_WEIGHT = { 6: 1, 7: 1, 2: 0.75, 8: 0.75, 0: 0.5, 1: 0.5, 3: 0.5 };
+function bphsAffliction(j, lt, W = REAL_WEIGHTS) {
+  let ids = [...new Set(j.bad || [])].filter((m) => m !== j.id && !(j.id > 6 && m > 6) && !(j.id === 3 && m === 0));
+  if (ids.includes(7) && ids.includes(8)) ids = ids.filter((m) => m !== 8); // the node pair counts once
+  let pts = 0; const who = [];
+  for (const m of ids) {
+    const charged = lt.harm.filter((x) => x.by === m || (x.by === undefined && x.text.startsWith(NAMES[m]))).reduce((a, x) => a + x.v, 0) * W.light;
+    const miss = W.afflict * AFFLICT_WEIGHT[m] - charged;
+    if (miss >= 0.5) { pts += miss; who.push(NAMES[m]); }
+  }
+  const sev = j.severe && !["harmful", "severe"].includes(lt.grade) ? W.severe : 0;
+  return { points: -Math.min(W.cap, pts + sev), who, sev: !!sev };
+}
 const DIG_START = { 4: 80, 5: 60, 3: 40, 2: 25, 1: 10, 0: 0 };
 const KENDRAS = [1, 4, 7, 10], DIG_HOUSE = { 0: 10, 1: 4, 2: 10, 3: 1, 4: 1, 5: 4, 6: 7 };
 const MAHAPURUSHA = { 2: "Ruchaka", 3: "Bhadra", 4: "Hamsa", 5: "Malavya", 6: "Sasa" };
@@ -252,6 +271,8 @@ export function realStrength(book, judged, W = REAL_WEIGHTS, light = null) {
     const cap = (x) => Math.max(-W.cap, Math.min(W.cap, x)), ng = q.good?.length || 0, nb = q.bad?.length || 0;
     const lt = light?.[j.id];
     if (lt) add(lightLabel(lt, j.id), cap(lt.light * W.light));
+    if (lt && W.afflict) { const a = bphsAffliction(j, lt, W);
+      if (a.points) add(`afflicted (BPHS)${a.who.length ? ` by ${a.who.join(", ")}, joining or aspecting it in the rasi chart` : ""}${a.sev ? `${a.who.length ? "; " : ""}severely` : ""}`, a.points); }
     if (ng && !lt) add(`helped by ${q.good.join(", ")}`, cap(ng * W.influence / 2));
     if (nb && !lt) add(`afflicted by ${q.bad.join(", ")}`, cap((q.influence - ng / 2) * W.influence));
     if (j.severe && !lt) add("severely afflicted", -W.severe);
